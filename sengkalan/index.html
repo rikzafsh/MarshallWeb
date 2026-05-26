@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Sengkalan Otomatis</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f6; color: #333; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: #fff; padding: 20px 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #2c3e50; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 16px; }
+        button { width: 100%; padding: 12px; background-color: #3498db; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        button:hover { background-color: #2980b9; }
+        .result-box { margin-top: 20px; padding: 15px; background-color: #e8f4f8; border-left: 4px solid #3498db; border-radius: 4px; display: none; }
+        ul { margin: 0; padding-left: 20px; }
+        li { margin-bottom: 10px; font-size: 1.1em; border-bottom: 1px dashed #b2bec3; padding-bottom: 5px;}
+        .pattern-badge { font-size: 0.75em; background: #dfe6e9; padding: 2px 6px; border-radius: 4px; color: #636e72; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Generator Sengkalan</h2>
+    
+    <div class="form-group">
+        <label for="tahun">Angka Tahun:</label>
+        <input type="number" id="tahun" placeholder="Contoh: 1945" required>
+    </div>
+
+    <div class="form-group">
+        <label for="jumlahKata">Jumlah Kata (Digit Sengkalan):</label>
+        <input type="number" id="jumlahKata" value="4" min="1" required>
+        <small style="color:#7f8c8d;">Otomatis dibatasi agar tidak kurang dari jumlah digit tahun.</small>
+    </div>
+
+    <div class="form-group">
+        <label for="pola">Pilih Pola:</label>
+        <select id="pola">
+            <option value="RANDOM">-- Acak (Pilih Pola Otomatis) --</option>
+            </select>
+    </div>
+
+    <div class="form-group">
+        <label for="opsi">Jumlah Opsi Keluaran:</label>
+        <input type="number" id="opsi" value="10" min="1" max="50" required>
+    </div>
+
+    <button id="btnSubmit">Buat Sengkalan</button>
+
+    <div id="resultContainer" class="result-box">
+        <strong>Hasil Sengkalan:</strong>
+        <ul id="resultList"></ul>
+    </div>
+
+</div>
+<div class="container" style="margin-top: 20px">
+
+    <div class="decoder-section">
+        <h2>Dekode Sengkalan</h3>
+            <p>Masukkan kalimat sengkalan untuk mengetahui angka tahunnya.</p>
+            <label for="inputSengkalan">Kalimat Sengkalan:</label>
+            <input type="text" id="inputSengkalan" placeholder="Contoh: butå rogå någå naréndrå">
+            <button id="btnDekode">Cari Tahun</button>
+            <div id="hasilDekode" style="margin-top: 15px; font-size: 1.2em;"></div>
+    </div>
+        
+</div>
+<hr>
+
+
+<script src="kamus.js"></script>
+<script src="pola.js"></script>
+<script src="sengkalan.js"></script>
+
+</body>
+</html>

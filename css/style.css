@@ -1,0 +1,165 @@
+body {
+  font-family: "Junicode", serif;
+  background-color: #fff;
+}
+
+.calendar-cell {
+  padding: 0;
+}
+
+.table {
+  width: 100%;
+  font-size: 12px;
+}
+
+td {
+  padding: 2px 6px;
+  vertical-align: middle;
+}
+
+.fw-bold {
+  font-weight: bold !important;
+}
+
+.outer-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-spacing: 0;
+    }
+
+.outer-table td {
+      border: 1px solid #999;
+      vertical-align: top;
+      padding: 0; /* Hilangkan padding luar */
+      width: calc(100% / 7); /* 7 kolom */
+}
+
+.inner-table td {
+  border: none;
+  padding: 0 2px;
+  margin: 0;
+}
+
+/* Tentukan kolom secara eksplisit dengan kelas */
+.kolom-kiri {
+  width: 25% !important; 
+  text-align: left;
+}
+.kolom-tengah {
+  width: 10% !important;
+  text-align: center;
+}
+.kolom-kanan {
+  width: 70% !important;
+  text-align: right;
+}
+
+/* Untuk angka besar di tengah */
+.angka-besar {
+  font-size: 42px;
+  font-weight: bold;
+  text-align: center;
+  vertical-align: middle;
+  width: 15%;
+}
+
+.container {
+  max-width: 95%; /* hilangkan batas maksimum Bootstrap */
+  padding: 0 5px;
+}
+
+@font-face {
+    font-family: "Junicode";
+    src: url("./fonts/JunicodeVF-Roman.ttf") format("truetype");
+    
+    font-weight: 300 700;
+    font-stretch: 75% 125%;
+
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Junicode";
+    src: url("./fonts/JunicodeVF-Italic.ttf") format("truetype");
+
+    font-weight: 300 700;
+    font-stretch: 75% 125%;
+
+    font-style: italic;
+}
+
+.light {
+    font-weight: 300;
+}
+
+.normal {
+    font-weight: 400;
+}
+
+.semibold {
+    font-weight: 600;
+}
+
+.bold {
+    font-weight: 700;
+}
+
+.italic {
+    font-style: italic;
+}
+
+.smcond {
+    font-stretch: semi-condensed;
+}
+
+.cond {
+    font-stretch: ultra-condensed !important;
+    /* transform: scaleX(0.9); */
+}
+
+.exp {
+    font-stretch: expanded;
+}
+
+.bg-lavender {
+    background-color: #cdcff6;
+}
+
+.bg-royalBlue{
+  background-color: #3942df;
+}
+
+.navbar {
+    height: 90px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.navbar-brand {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0;
+    margin: 0;
+}
+
+.navbar-logo {
+    height: 70px;
+    width: auto;
+
+    display: block;
+
+    position: static;
+}
+
+.vertikal {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+
+    text-align: center;
+    vertical-align: middle;
+
+    font-size: 20px;
+}

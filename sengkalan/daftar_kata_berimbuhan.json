@@ -1,0 +1,1649 @@
+[
+  {
+    "kata": "ambubrah",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + bubrah",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "merusak / meruntuhkan",
+    "watak": 0
+  },
+  {
+    "kata": "amĕliṅi",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + wĕliṅ + i",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "mengingatkan / memberi tanda",
+    "watak": 0
+  },
+  {
+    "kata": "awaṅ⹝awaṅ",
+    "jenis": "kata dasar",
+    "analisis_imbuhan": "reduplikasi dwilingga",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "awang-awang / langit",
+    "watak": 0
+  },
+  {
+    "kata": "awuk",
+    "jenis": "kata dasar",
+    "analisis_imbuhan": "-",
+    "kelas_kata": "adj",
+    "posisi": "adj",
+    "terjemahan": "abu / musnah",
+    "watak": 0
+  },
+  {
+    "kata": "aṅambårå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + ambårå",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "terbang di angkasa / mengangkasa",
+    "watak": 0
+  },
+  {
+    "kata": "aṅraras",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + raras",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "meresapi / menikmati keindahan",
+    "watak": 0
+  },
+  {
+    "kata": "aṅrusak",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + rusak",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "merusak",
+    "watak": 0
+  },
+  {
+    "kata": "barakaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "barakan + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "golongan dari / kelompok dari",
+    "watak": 0
+  },
+  {
+    "kata": "bomaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "bomå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "langit dari / antariksa dari",
+    "watak": 0
+  },
+  {
+    "kata": "gĕgånå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "dwipurwa + gånå",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "angkasa / awan",
+    "watak": 0
+  },
+  {
+    "kata": "kacidrèṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + cidrå + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "dikhianati di / dicurangi di",
+    "watak": 0
+  },
+  {
+    "kata": "kamuksan",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + mukṣå + an",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "tempat kebebasan abadi / moksa",
+    "watak": 0
+  },
+  {
+    "kata": "kasampurnan",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + sampurnå + an",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "kesempurnaan",
+    "watak": 0
+  },
+  {
+    "kata": "kasuñan",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + suñå + an",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "kesunyian / kehampaan",
+    "watak": 0
+  },
+  {
+    "kata": "kaḍĕṣṭi",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + dĕṣṭi",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "terlihat / diketahui",
+    "watak": 0
+  },
+  {
+    "kata": "kombul",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + umbul",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "membumbung tinggi / tersohor",
+    "watak": 0
+  },
+  {
+    "kata": "limĕṅan",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "limĕṅ + an",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "remang-remang / kabut",
+    "watak": 0
+  },
+  {
+    "kata": "malĕtikiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "m- + alĕtik + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "memercik di / melompat di",
+    "watak": 0
+  },
+  {
+    "kata": "muksaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "mukså + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "hilangnya dari / moksanya",
+    "watak": 0
+  },
+  {
+    "kata": "muksèṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "mukså + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "moksa di / menghilang di",
+    "watak": 0
+  },
+  {
+    "kata": "muluk",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "m- + wuluk",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "membumbung tinggi / terbang naik",
+    "watak": 0
+  },
+  {
+    "kata": "patiniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "pati + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kematian dari",
+    "watak": 0
+  },
+  {
+    "kata": "rumusak",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-um- + rusak",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "mengalami kerusakan / merusak",
+    "watak": 0
+  },
+  {
+    "kata": "rusakiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "rusak + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kerusakan dari",
+    "watak": 0
+  },
+  {
+    "kata": "satiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "sat + iṅ",
+    "kelas_kata": "adj",
+    "posisi": "adj",
+    "terjemahan": "surut di / kering di",
+    "watak": 0
+  },
+  {
+    "kata": "sirnaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "sirnå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "hilangnya dari / sirnanya",
+    "watak": 0
+  },
+  {
+    "kata": "soñaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "soñå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kesunyian dari / kehampaan dari",
+    "watak": 0
+  },
+  {
+    "kata": "winisåyå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + wisåyå",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "diperdaya / dijebak",
+    "watak": 0
+  },
+  {
+    "kata": "ñĕluman",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + sĕluman",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "menjadi makhluk halus / menghilang",
+    "watak": 0
+  },
+  {
+    "kata": "ḍĕḍuwuraniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "dwipurwa + ḍuwur + an + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "atasan dari / pemimpin dari",
+    "watak": 0
+  },
+  {
+    "kata": "anuṅgal",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + tuṅgal",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "menyatu / manunggal",
+    "watak": 1
+  },
+  {
+    "kata": "añåndrå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + candrå",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menggambarkan / meramal",
+    "watak": 1
+  },
+  {
+    "kata": "ikuniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "iku + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "ekor dari / buntut dari",
+    "watak": 1
+  },
+  {
+    "kata": "jĕjanmå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "dwipurwa + janmå",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "sesama manusia",
+    "watak": 1
+  },
+  {
+    "kata": "rupaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "rupå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "wujud dari / bentuk dari",
+    "watak": 1
+  },
+  {
+    "kata": "saḍapur",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "sa + ḍapur",
+    "kelas_kata": "num",
+    "posisi": "num-pos",
+    "terjemahan": "serumpun (untuk bambu)",
+    "watak": 1
+  },
+  {
+    "kata": "tinĕṅĕran",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + tĕṅĕr + an",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "ditandai / diciri",
+    "watak": 1
+  },
+  {
+    "kata": "wéḍaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "wéḍå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kitab suci dari",
+    "watak": 1
+  },
+  {
+    "kata": "agamaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "agamå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "ajaran/agama dari",
+    "watak": 2
+  },
+  {
+    "kata": "amaṅlar",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "a + maṅlar",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "mempunyai sayap",
+    "watak": 2
+  },
+  {
+    "kata": "anĕmbah",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + sĕmbah",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menyembah (dengan dua tangan)",
+    "watak": 2
+  },
+  {
+    "kata": "añikårå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ- + sikårå",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menganiaya / menyiksa",
+    "watak": 2
+  },
+  {
+    "kata": "aṅrĕṅgani",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + rĕṅgå + i",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menghias / memperindah",
+    "watak": 2
+  },
+  {
+    "kata": "binojå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + bojå",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "disuguhi hidangan / dipestakan",
+    "watak": 2
+  },
+  {
+    "kata": "bojaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "bojå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "makanan/suguhan dari",
+    "watak": 2
+  },
+  {
+    "kata": "caraniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "carå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "metode/cara dari",
+    "watak": 2
+  },
+  {
+    "kata": "kacaksuh",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + caksuh",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "terlihat oleh mata",
+    "watak": 2
+  },
+  {
+    "kata": "kapèṣṭi",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + pa + èṣṭi",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "dikehendaki / dituju",
+    "watak": 2
+  },
+  {
+    "kata": "kapĕkså",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + pĕkså",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "terpaksa / dipaksa",
+    "watak": 2
+  },
+  {
+    "kata": "karoyå",
+    "jenis": "kata dasar",
+    "analisis_imbuhan": "",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "pohon beringin",
+    "watak": 2
+  },
+  {
+    "kata": "kasikårå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + sikårå",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "dianiaya / disiksa",
+    "watak": 2
+  },
+  {
+    "kata": "katiṅal",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + tiṅal",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "terlihat (oleh mata)",
+    "watak": 2
+  },
+  {
+    "kata": "kaṇṭiniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "kaṇṭi + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "pasangan dari / teman dari",
+    "watak": 2
+  },
+  {
+    "kata": "kinĕmbar",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + kĕmbar",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "dikembari / disamai",
+    "watak": 2
+  },
+  {
+    "kata": "kĕkalih",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "dwipurwa + kalih",
+    "kelas_kata": "num",
+    "posisi": "num",
+    "terjemahan": "kedua-duanya",
+    "watak": 2
+  },
+  {
+    "kata": "kĕmbaraniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "kĕmbar + an + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kembaran dari / tandingan dari",
+    "watak": 2
+  },
+  {
+    "kata": "kĕmbariṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "kĕmbar + iṅ",
+    "kelas_kata": "adj",
+    "posisi": "adj",
+    "terjemahan": "kembar di / sama di",
+    "watak": 2
+  },
+  {
+    "kata": "panĕmbahiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "paṅ + sĕmbah + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "penyembahan kepada / rasa hormat kepada",
+    "watak": 2
+  },
+  {
+    "kata": "paṅantèn",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "paṅ + antèn",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "pengantin (sepasang suami istri)",
+    "watak": 2
+  },
+  {
+    "kata": "rinĕṅgå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + rĕṅgå",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "dihias / diperindah",
+    "watak": 2
+  },
+  {
+    "kata": "rĕṅganiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "rĕṅgå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "hiasan dari",
+    "watak": 2
+  },
+  {
+    "kata": "sikaraniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "sikårå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "siksaan dari / penganiayaan dari",
+    "watak": 2
+  },
+  {
+    "kata": "sinikårå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + sikårå",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "dianiaya / disiksa",
+    "watak": 2
+  },
+  {
+    "kata": "sinĕmbah",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + sĕmbah",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "disembah / dihormati",
+    "watak": 2
+  },
+  {
+    "kata": "sukuniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "suku + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kaki dari (sepasang kaki)",
+    "watak": 2
+  },
+  {
+    "kata": "taliṅan",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "taliṅ + an",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "telinga (sepasang)",
+    "watak": 2
+  },
+  {
+    "kata": "tinĕmbah",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + sĕmbah",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "disembah",
+    "watak": 2
+  },
+  {
+    "kata": "tiṅaliṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "tiṅal + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "penglihatan dari / mata dari",
+    "watak": 2
+  },
+  {
+    "kata": "anaut",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + saut",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menggigit / menerkam",
+    "watak": 3
+  },
+  {
+    "kata": "gunaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "gunå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kegunaan dari / sifat dari (Triguna)",
+    "watak": 3
+  },
+  {
+    "kata": "katon",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + ton",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "terlihat / tampak menyala",
+    "watak": 3
+  },
+  {
+    "kata": "maṅgalaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "maṅgålå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "pemimpin dari / panglima dari",
+    "watak": 3
+  },
+  {
+    "kata": "murub",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "m- + urub",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "menyala (api)",
+    "watak": 3
+  },
+  {
+    "kata": "triniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "tri + niṅ",
+    "kelas_kata": "num",
+    "posisi": "num-ing",
+    "terjemahan": "ketiga dari",
+    "watak": 3
+  },
+  {
+    "kata": "ujwalaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ujwålå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "sinar berkilau dari / cahaya dari",
+    "watak": 3
+  },
+  {
+    "kata": "uniṅèṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "uniṅå + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "melihat di / mengetahui di",
+    "watak": 3
+  },
+  {
+    "kata": "amarnå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + warnå",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menggubah / menghias / menceritakan",
+    "watak": 4
+  },
+  {
+    "kata": "amawarnå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "a + ma + warnå",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "berwarna-warni / bermacam rupa",
+    "watak": 4
+  },
+  {
+    "kata": "amĕmisik",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "a + maṅ + wisik",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "berbisik-bisik / merencanakan rahasia",
+    "watak": 4
+  },
+  {
+    "kata": "caturiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "catur + iṅ",
+    "kelas_kata": "num",
+    "posisi": "num-ing",
+    "terjemahan": "keempat dari",
+    "watak": 4
+  },
+  {
+    "kata": "dumadi",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-um- + dadi",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "tercipta / menjelma makhluk",
+    "watak": 4
+  },
+  {
+    "kata": "kartiniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "karti + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "perbuatan dari / karya dari",
+    "watak": 4
+  },
+  {
+    "kata": "kawarnå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + warnå",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "diceritakan / digambarkan rupa",
+    "watak": 4
+  },
+  {
+    "kata": "pakartiniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "pa + karti + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "perbuatan dari / tingkah laku dari",
+    "watak": 4
+  },
+  {
+    "kata": "tataniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "tåtå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "aturan dari / tatanan dari",
+    "watak": 4
+  },
+  {
+    "kata": "wahananiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "wahånå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kendaraan dari / sarana dari",
+    "watak": 4
+  },
+  {
+    "kata": "warnaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "warnå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "warna dari / rupa dari",
+    "watak": 4
+  },
+  {
+    "kata": "yoganiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "yogå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "meditasi/yoga dari",
+    "watak": 4
+  },
+  {
+    "kata": "amisayèṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + wisåyå + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menjerat di / menggoda di",
+    "watak": 5
+  },
+  {
+    "kata": "amisik",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + wisik",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "membisiki / memberi petunjuk",
+    "watak": 5
+  },
+  {
+    "kata": "amisåyå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + wisåyå",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menjebak / mengelabui",
+    "watak": 5
+  },
+  {
+    "kata": "anåtå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + tåtå",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "mengatur / menata",
+    "watak": 5
+  },
+  {
+    "kata": "gatiniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "gati + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kepentingan dari / kesungguhan dari",
+    "watak": 5
+  },
+  {
+    "kata": "guliṅan",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "guliṅ + an",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "bantal guling / tempat berguling",
+    "watak": 5
+  },
+  {
+    "kata": "gumuliṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-um- + guliṅ",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "berguling / berputar",
+    "watak": 5
+  },
+  {
+    "kata": "gumuliṅan",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-um- + guliṅ + an",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "berguling-gulingan",
+    "watak": 5
+  },
+  {
+    "kata": "gumuluṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-um- + guluṅ",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "menggulung / berombak gulung",
+    "watak": 5
+  },
+  {
+    "kata": "kalimå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + limå",
+    "kelas_kata": "num",
+    "posisi": "num-pos",
+    "terjemahan": "kelima",
+    "watak": 5
+  },
+  {
+    "kata": "kawisåyå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + wisåyå",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "terjerat / teperdaya",
+    "watak": 5
+  },
+  {
+    "kata": "marganiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "margå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "jalan dari / penyebab dari",
+    "watak": 5
+  },
+  {
+    "kata": "margèṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "margå + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "berada di jalan / perantara di",
+    "watak": 5
+  },
+  {
+    "kata": "paguliṅan",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "pa + guliṅ + an",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "tempat peraduan / tempat tidur",
+    "watak": 5
+  },
+  {
+    "kata": "panåtå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "paṅ + tåtå",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "pengatur / penata",
+    "watak": 5
+  },
+  {
+    "kata": "paprĕman",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "pa + prĕm + an",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "kamar tidur / peraduan suci",
+    "watak": 5
+  },
+  {
+    "kata": "pinåñcå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + påñcå",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "dibagi lima / dikenakan panca indra",
+    "watak": 5
+  },
+  {
+    "kata": "pranåtå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "pra + aṅ + tatå",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "peraturan / tatanan resmi",
+    "watak": 5
+  },
+  {
+    "kata": "tinåtå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + tåtå",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "ditata / diatur rapi",
+    "watak": 5
+  },
+  {
+    "kata": "warastraniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "warastrå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "panah utama dari",
+    "watak": 5
+  },
+  {
+    "kata": "winisayèṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + wisåyå + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "dijerat di / diperdaya di",
+    "watak": 5
+  },
+  {
+    "kata": "wisayaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "wisåyå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "jeratan dari / tipu daya dari",
+    "watak": 5
+  },
+  {
+    "kata": "wisikan",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "wisik + an",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "bisikan / wahyu",
+    "watak": 5
+  },
+  {
+    "kata": "wisikaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "wisik + an + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "bisikan dari / petunjuk gaib dari",
+    "watak": 5
+  },
+  {
+    "kata": "amåṅså",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + måṅså",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "memangsa / memakan daging",
+    "watak": 6
+  },
+  {
+    "kata": "aṅgoñjiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + goñjiṅ",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menggoyang / membuat tidak stabil",
+    "watak": 6
+  },
+  {
+    "kata": "aṅobahakĕn",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + obah + akĕn",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menggerakkan",
+    "watak": 6
+  },
+  {
+    "kata": "aṅoyag",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + oyag",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menggoyang-goyang",
+    "watak": 6
+  },
+  {
+    "kata": "aṅrasani",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + råså + i",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "merasakan / membicarakan",
+    "watak": 6
+  },
+  {
+    "kata": "aṅråså",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + råså",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "merasakan (indra pengecap/rasa)",
+    "watak": 6
+  },
+  {
+    "kata": "aṅébahakĕn",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + ébah + akĕn",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menggerakkan / mengocok",
+    "watak": 6
+  },
+  {
+    "kata": "karåså",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + råså",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "terasa",
+    "watak": 6
+  },
+  {
+    "kata": "karĕṅå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + rĕṅå",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "terdengar",
+    "watak": 6
+  },
+  {
+    "kata": "karĕṅèṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + rĕṅå + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "terdengar di",
+    "watak": 6
+  },
+  {
+    "kata": "kumilat",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-um- + kilat",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "berkilat / menyambar seperti kilat",
+    "watak": 6
+  },
+  {
+    "kata": "mapaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "mapan + iṅ",
+    "kelas_kata": "p",
+    "posisi": "p",
+    "terjemahan": "bertempat di / padahal di",
+    "watak": 6
+  },
+  {
+    "kata": "maṅsaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "maṅså + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "musim dari / waktu dari",
+    "watak": 6
+  },
+  {
+    "kata": "mobah",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "m- + obah",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "bergerak / bergoyang",
+    "watak": 6
+  },
+  {
+    "kata": "obahiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "obah + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "gerakan dari",
+    "watak": 6
+  },
+  {
+    "kata": "oyagiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "oyag + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "goyangan dari",
+    "watak": 6
+  },
+  {
+    "kata": "oyagé",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "oyag + é",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "goyangannya",
+    "watak": 6
+  },
+  {
+    "kata": "paṅraras",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "paṅ + raras",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "perasaan indah / penikmatan keindahan",
+    "watak": 6
+  },
+  {
+    "kata": "paṅrasaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "paṅ + råså + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "perasaan dari / pendapat dari",
+    "watak": 6
+  },
+  {
+    "kata": "paṅråså",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "paṅ + råså",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "perasaan / indra perasa",
+    "watak": 6
+  },
+  {
+    "kata": "rarasiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "raras + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "keindahan dari / rasa estetis dari",
+    "watak": 6
+  },
+  {
+    "kata": "rasaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "råså + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "rasa dari (Sad Rasa)",
+    "watak": 6
+  },
+  {
+    "kata": "rinaras",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + raras",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "diserasikan / dinikmati keindahannya",
+    "watak": 6
+  },
+  {
+    "kata": "rinårå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + rarå",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "dipingit / diperlakukan seperti gadis",
+    "watak": 6
+  },
+  {
+    "kata": "rĕtuniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "rĕtu + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kekacauan dari / huru-hara dari",
+    "watak": 6
+  },
+  {
+    "kata": "ébahiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ébah + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "gerakan dari / goyangan dari",
+    "watak": 6
+  },
+  {
+    "kata": "ṅraras",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ṅ + raras",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menikmati keindahan",
+    "watak": 6
+  },
+  {
+    "kata": "ṅråså",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ṅ + råså",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "merasakan",
+    "watak": 6
+  },
+  {
+    "kata": "aṅratoni",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + ratu + i",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "merajai / menguasai bagai raja",
+    "watak": 7
+  },
+  {
+    "kata": "goraniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "gorå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kedahsyatan dari / kehebatan dari",
+    "watak": 7
+  },
+  {
+    "kata": "kaswarèṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + swarå + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "terkenal di / tersohor di",
+    "watak": 7
+  },
+  {
+    "kata": "mañabdå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "maṅ + sabdå",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "bersabda / berkata-kata",
+    "watak": 7
+  },
+  {
+    "kata": "sukaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "sukå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kegembiraan dari / kesenangan dari",
+    "watak": 7
+  },
+  {
+    "kata": "swaraniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "swarå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "suara dari",
+    "watak": 7
+  },
+  {
+    "kata": "truṣṭaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "truṣṭå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kegembiraan tulus dari / kepuasan dari",
+    "watak": 7
+  },
+  {
+    "kata": "ṅåṅså",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ṅ + aṅså",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "berambisi / mendesak",
+    "watak": 7
+  },
+  {
+    "kata": "aṅèṣṭi",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + èṣṭi",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "menuju / bercita-cita / membayangkan",
+    "watak": 8
+  },
+  {
+    "kata": "dwipåṅgå",
+    "jenis": "kata dasar",
+    "analisis_imbuhan": "",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "gajah (berbelalai bagai dua tangan)",
+    "watak": 8
+  },
+  {
+    "kata": "kasarirèṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + sarirå + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "diresapi oleh tubuh di / dijiwai di",
+    "watak": 8
+  },
+  {
+    "kata": "kaèṣṭi",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + èṣṭi",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "dikehendaki / dituju / dibidik",
+    "watak": 8
+  },
+  {
+    "kata": "kèṣṭi",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + èṣṭi (sandhi)",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "dikehendaki / dipikirkan",
+    "watak": 8
+  },
+  {
+    "kata": "madyaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "madyå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "bagian tengah dari",
+    "watak": 8
+  },
+  {
+    "kata": "matĕṅgèṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ma- + tĕṅgå + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "menengadah di",
+    "watak": 8
+  },
+  {
+    "kata": "maṅgalaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "maṅgålå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "panglima dari / pelindung utama dari",
+    "watak": 8
+  },
+  {
+    "kata": "murtiniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "murti + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "manifestasi tubuh dari / wujud dari",
+    "watak": 8
+  },
+  {
+    "kata": "paṅèṣṭi",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "paṅ + èṣṭi",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "tujuan hati / doa restu / kehendak",
+    "watak": 8
+  },
+  {
+    "kata": "paṅèṣṭiniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "paṅ + èṣṭi + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "kehendak/doa restu dari",
+    "watak": 8
+  },
+  {
+    "kata": "samadyaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "sa + madyå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "di tengah-tengah dari",
+    "watak": 8
+  },
+  {
+    "kata": "sariraniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "sarirå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "badan/tubuh dari (Astanangga)",
+    "watak": 8
+  },
+  {
+    "kata": "ṅèṣṭi",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ṅ + èṣṭi",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "berniat / membidik tujuan",
+    "watak": 8
+  },
+  {
+    "kata": "anrus",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ṅ + trus",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "menembus / terus langsung",
+    "watak": 9
+  },
+  {
+    "kata": "anrusiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + trus + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "menembus ke / tembus di",
+    "watak": 9
+  },
+  {
+    "kata": "aṅgåtrå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + gatrå",
+    "kelas_kata": "v",
+    "posisi": "v-act",
+    "terjemahan": "mewujudkan bentuk / merancang gatra",
+    "watak": 9
+  },
+  {
+    "kata": "aṅlèṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "aṅ + lèṅ",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "berlubang / masuk ke lubang (Nawasanġa)",
+    "watak": 9
+  },
+  {
+    "kata": "babahan",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "babah + an",
+    "kelas_kata": "n",
+    "posisi": "n",
+    "terjemahan": "lubang / pintu gerbang terbuka",
+    "watak": 9
+  },
+  {
+    "kata": "babahaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "babah + an + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "lubang dari / pintu dari",
+    "watak": 9
+  },
+  {
+    "kata": "déwaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "déwå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "dewa dari (Dewata Nawa Sanga)",
+    "watak": 9
+  },
+  {
+    "kata": "gapuraniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "gapurå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "pintu gerbang dari / lubang pintu dari",
+    "watak": 9
+  },
+  {
+    "kata": "gatraniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "gatrå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "wujud gatra dari / bagan dari",
+    "watak": 9
+  },
+  {
+    "kata": "guwaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "guwå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "gua dari / lubang gua dari",
+    "watak": 9
+  },
+  {
+    "kata": "kasaṅå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "ka + saṅå",
+    "kelas_kata": "num",
+    "posisi": "num-pos",
+    "terjemahan": "kesembilan",
+    "watak": 9
+  },
+  {
+    "kata": "mukaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "mukå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "wajah dari / lubang muka dari",
+    "watak": 9
+  },
+  {
+    "kata": "pramukaniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "pramukå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "pemimpin utama dari / pemuka dari",
+    "watak": 9
+  },
+  {
+    "kata": "raṅgoniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "raṅgon + iṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "dangau dari / gubuk panggung dari",
+    "watak": 9
+  },
+  {
+    "kata": "rinago",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "-in- + rago",
+    "kelas_kata": "v",
+    "posisi": "v-pas",
+    "terjemahan": "dihalangi",
+    "watak": 9
+  },
+  {
+    "kata": "rudraniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "rudrå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "dewa Rudra dari / kemarahan dari",
+    "watak": 9
+  },
+  {
+    "kata": "sasaṅå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "dwipurwa + saṅå",
+    "kelas_kata": "num",
+    "posisi": "num",
+    "terjemahan": "sembilan jumlahnya",
+    "watak": 9
+  },
+  {
+    "kata": "sĕsåṅå",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "dwipurwa + saṅå",
+    "kelas_kata": "num",
+    "posisi": "num",
+    "terjemahan": "sembilan sembilan",
+    "watak": 9
+  },
+  {
+    "kata": "trusiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "trus + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "tembus ke / langsung ke",
+    "watak": 9
+  },
+  {
+    "kata": "tĕrusiṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "tĕrus + iṅ",
+    "kelas_kata": "v",
+    "posisi": "v-int",
+    "terjemahan": "tembus hingga ke",
+    "watak": 9
+  },
+  {
+    "kata": "wiwaraniṅ",
+    "jenis": "kata berimbuhan",
+    "analisis_imbuhan": "wiwårå + niṅ",
+    "kelas_kata": "n",
+    "posisi": "n-ing",
+    "terjemahan": "gerbang dari / lubang pintu dari",
+    "watak": 9
+  }
+]

@@ -1,0 +1,539 @@
+jĕbug awuk: N ADJ
+kacaksuh iṅ siluman: ka+N P N
+gĕni tibå malĕtik iṅ laṅit: N V ma+V P N
+toyå muluk iṅ gĕgånå: N V P N
+tåtå suñå tanpå barakan: N ADJ P N
+aṅgas pĕjah iṅ awaṅ⹝awaṅ: N V P N
+gorå sirnå: N ADJ
+någå murcå: N V
+cèlèṅ mati: N V
+sirnå rupaniṅ ḍuwur: ADJ N+niṅ ADJ
+priṅ saḍapur: N sa+N
+déwaniṅ panĕmbah: N+niṅ N
+janmå gunå muksèṅ gĕgånå: N N V+èṅ N
+anĕmbah gĕni malĕtik: aṅ+V N ma+V
+wĕḍå tri aṅambårå: N NUM aṅ+N
+toyå katon iṅ gĕgånå: N ka+V P N
+satiṅ samudrå: N N
+janmå suci: N ADJ
+panĕmbahiṅ driyå: N+iṅ N
+katon tataniṅ gĕgånå: ka+V N+niṅ N
+någå amåṅså bomå: N aṅ+V N
+sirnaniṅ wiku: ADJ+niṅ N
+ikuniṅ turåṅgå: PRON+niṅ N
+tataniṅ prawåtå: N+niṅ N
+paṇḍitå kaswarèŋ doh: N ka+N+èṅ ADJ
+barakan aṅrusak janmå: N aṅ+V N
+katon rusakiṅ bumi: ka+V ADJ+iṅ N
+dadi ḍĕḍuwuraniṅ janmå: V N+niṅ N
+carånå tanpå rupå: N P N
+tåtå barakaniṅ janmå: N N+niṅ N
+gåtrå ujwalaniṅ bumi: N N+niṅ N
+atri caturiṅ janmå: N NUM+iṅ N
+barakan warnaniṅ janmå: N N+niṅ N
+yogå dadi råjå: N V N
+tuṅgal warnå rupå: NUM N N
+tåtå wahananiṅ bumi: N N+niṅ N
+bojå amarnå rupå: N aṅ+N N
+mobah pakartiniṅ janmå: V N+niṅ N
+wĕlut dadi janmå: N V N
+swårå warnå tuṅgal: N N NUM
+suci warnaniṅ bumi: ADJ N+niṅ N
+sarirå rogå anuṅgal barakan: N N aṅ+NUM N
+aṅgas marnå rupaniṅ swargå: N N N+niṅ N
+sirna wisayaniṅ bumi: ADJ N+niṅ N
+sabdå wahånå tuṅgal: N N NUM
+rupaniṅ wisåyå wuṅkul: N+niṅ N ADJ
+brahmånå marnå rupå: N N N
+anĕmbah warastraniṅ rat: aṅ+V N+niṅ N
+truṣṭå pakartiniṅ janmå: ADJ N+niṅ N
+uniṅå tataniṅ bumi: V N+niṅ N
+barakaniṅ wisikan tuṅgal: N+niṅ N NUM
+dadi marganiṅ rupå: V N+niṅ N
+påñcå butå tuṅgal kamuksan: NUM N NUM N
+barakan ébahiṅ janmå: N V+iṅ N
+rasaniṅ gati tuṅgal barakan: N+niṅ N NUM N
+janmå aṅgoñjiṅ bumi: N aṅ+ADJ N
+katiṅal paṅrasaniṅ janmå: ka+V paṅ+N+niṅ N
+swårå karĕṅèṅ jagad: N ka+V+èṅ N
+wéḍaniṅ måså budå: N+niṅ N N
+karyå obahiṅ jĕjanmå: N N+iṅ N
+rudrå aṅgånå rupå: N N N
+butå måṅså janmå: N N N
+rusak goraniṅ bumi: ADJ ADJ+niṅ N
+aṅgas aṅobahakĕn bumi: N aṅ+V+akĕn N
+tuṅgal swaraniṅ janmå: NUM N+niṅ N
+panĕmbahiṅ paṇḍitå råjå: N+iṅ N N
+någå aṅébahakĕn bumi: N aṅ+V+akĕn N
+tri swaraniṅ janmå: NUM N+niṅ N
+déwå rĕtu nuṅgal kamuksan: N N NUM N
+wahananiṅ wiku tuṅgal: N+niṅ N NUM
+påñcå aṅratoni wiyat: NUM aṅ+N+oni N
+rupå rĕsi nuṅgal barakan: N N NUM N
+karĕṅå sukaniṅ bumi: ka+V ADJ+niṅ N
+gunaniṅ rĕsi tuṅgal: N+niṅ N NUM
+sariraniṅ paṇḍitå råjå: N+niṅ N N
+barakaniṅ sarirå råjå: N+niṅ N N
+tåtå samadyaniṅ bumi: N N+niṅ N
+kalih kasarirèṅ råjå: NUM ka+N+èṅ N
+rĕsi murti rupå bomå: N N N N
+gunaniṅ brahmånå råjå: N+niṅ N N
+pakartiniṅ någå bumi: N+niṅ N N
+trus någå naréndrå: V N N
+butå murti wani mati: N N ADJ V
+sirnå ragoniṅ bumi: ADJ N+niṅ N
+rĕtuniṅ brahmånå tuṅgal kamuksan: N+niṅ N NUM N
+rupå anrusiṅ bumi: N aṅ+V+iṅ N
+paṇḍitå aṅèṣṭi surå: N aṅ+V N
+pakså anrusiṅ bumi: N aṅ+V+iṅ N
+brahmånå wolu tuṅgal kamuksan: N NUM NUM N
+wĕlut aṅlèṅ iṅ siti: N aṅ+V iṅ N
+gåtrå samadyaniṅ bumi: N N+niṅ N
+karyå truṣṭaniṅ janmå: N ADJ+niṅ N
+suñå ragoniṅ bumi: ADJ N+niṅ N
+påñcå trusiṅ lĕmah: NUM V+iṅ N
+rupå gatraniṅ bumi: N N+niṅ N
+karĕṅå truṣṭaniṅ janmå: ka+V ADJ+niṅ N
+murub mukaniṅ janmå: V N+niṅ N
+anrus babahaniṅ bumi: V N+niṅ N
+pakartiniṅ déwå ratu: N+niṅ N N
+bomå suñå pakṣå mukṣå: N ADJ N V
+dityå rinago iṅ janmå: N rin+N P N
+janmå tanpå nétrå: N P N
+oyag gapuraniṅ ratu: V N+niṅ N
+karoyå sĕmpal paṅñå: N V N
+swårå anrus pratålå: N V N
+katon mukṣå kapĕkså: ka+V V ka+V
+kèṣṭi truṣṭaniṅ ratu: ka+N ADJ+niṅ N
+warnå mukså kasikårå: N V ka+N
+gatrå gapuraniṅ ratu: N N+niṅ N
+kalimå mukså kapĕkså: ka+NUM V ka+V
+tanpå barakan pakså mukså: P N N V
+aṅgas mati kasikårå: N V ka+N
+janmå ambubrah panĕmbah: N aṅ+V N
+paṇḍitå mukså kapĕkså: N V ka+V
+anĕmbah tanpå astå: aṅ+V P N
+èṣṭi sirnaniṅ ḍĕṣṭi: N ADJ+niṅ N
+uniṅå barakaniṅ panĕmbah: V N+niṅ N
+gapurå tanpå timbaṅ: N P ADJ
+warnå tanpå bojå: N P N
+patiniṅ janmå kacaksuh: N+niṅ N ka+N
+tåtå barakaniṅ panĕmbah: N N+niṅ N
+rupå kĕñå kasikårå: N N ka+N
+råså barakan kĕmbar: N N ADJ
+kalih tuṅgal bojå: NUM NUM N
+swårå amĕliṅi karnå: N aṅ+V+i N
+triniṅ bumi kacaksuh: NUM+iṅ N ka+N
+tinĕṅĕran brahmånå sirnå kaḍĕṣṭi: in+N+an N ADJ ka+N
+yogå wani kapĕkså: N ADJ ka+V
+trus sirnaniṅ ḍĕṣṭi: V ADJ+niṅ N
+warastraniṅ rat sinĕmbah: N+niṅ N sin+V
+tanpå rupå panĕmbahiṅ kamuksan: P N N+iṅ N
+råså tuṅgal kacaksuh iṅ laṅit: N NUM ka+N P N
+janmå rupå kĕmbar: N N ADJ
+prawåtå sutå kapĕkså: N N ka+V
+kalih tuṅgal panĕmbah: NUM NUM N
+någå rupå bojå: N N N
+truṣṭaniṅ janmå nĕmbah iṅ kamuksan: ADJ+niṅ N aṅ+V P N
+tåtå bojaniṅ panĕmbah: N N+niṅ N
+sirnå agamaniṅ panĕmbah: ADJ N+niṅ N
+obahiṅ astå kalih: N+iṅ N NUM
+rupå kalih pakså malĕtik: N NUM N ma+V
+paṇḍitå pakså sinĕmbah: N N sin+V
+panĕmbahiṅ asta kalih: N+iṅ N NUM
+någå pakså sikårå: N N N
+gunå ḍĕṣṭi nĕmbah iṅ gĕgånå: N N aṅ+V P N
+rudrå kalih kembariṅ barakan: N NUM ADJ+iṅ N
+warnå bau añikårå wiyat: N N aṅ+N N
+tanpå latu pakså malĕtik: P N N ma+V
+butå kalih pakṣå rumusak: N NUM N V
+tuṅgal gunaniṅ panĕmbah: NUM N+niṅ N
+ébahiṅ ḍĕṣṭi pakså aṅrusak: V+iṅ N N aṅ+V
+sikårå anaut bau: N aṅ+V N
+gapurå kalih kĕmbar: N NUM ADJ
+oyagé wéḍå kapĕkså: V+é N ka+V
+bomå katon bojå: N ka+V N
+swårå tri iṅ karnå: N NUM P N
+rupå wĕḍaniṅ panĕmbah: N N+niṅ N
+någå katiṅal bojå: N ka+V N
+panĕmbahiṅ gunå ḍĕṣṭi: N+iṅ N N
+wiwårå katon kĕmbar: N ka+V ADJ
+goraniṅ agni carånå: ADJ+niṅ N N
+wédaṅ dadi sikårå: N V N
+sarirå tri binojå: N NUM in+N
+margå yoganiṅ suku: N N+niṅ N
+tåtå kartiniṅ panĕmbah: N N+niṅ N
+bojaniṅ butå kacaksuh iṅ siluman: N+niṅ N ka+N P N
+aṅgånå warnå bojå: N N N
+katon tataniṅ panĕmbah: ka+V N+niṅ N
+rĕsi karyå panĕmbah: N N N
+dadi gatiniṅ bojå: V N+niṅ N
+brahmånå karyå panĕmbah: N N N
+butå anåtå carånå: N aṅ+V N
+rupå butå nĕmbah iṅ wiyat: N N aṅ+V P N
+truṣṭaniṅ butå ḍĕṣṭi: ADJ+niṅ N N
+agni wiyåså pakså malĕtik: N N N ma+V
+janmå aṅobahakĕn panĕmbah: N aṅ+V+akĕn N
+gati pakså mukså: N N V
+kalih agånå bojå: NUM N N
+marganiṅ kawisåyå kalih: N+niṅ ka+N NUM
+wéḍå ṅråså sinikårå: N aṅ+V sin+N
+rarasiṅ tåtå kĕmbar: N+iṅ N ADJ
+warnå aṅobahakĕn nétrå: N aṅ+V+akĕn N
+sukå tataniṅ panĕmbah: ADJ N+niṅ N
+gatiniṅ råså kapĕkså: N+niṅ N ka+V
+sarirå tinåtå bojå: N in+N N
+karåså oyag kapĕkså: ka+V V ka+V
+trus marganiṅ panĕmbah: V N+niṅ N
+swårå karĕṅèṅ iṅ karnå: N ka+V+èṅ P N
+barakan rasaniṅ karnå: N N+niṅ N
+murti karĕṅèṅ taliṅan: N ka+V+èṅ N
+tuṅgal paṅråså kalih: NUM paṅ+N NUM
+rudrå obah pakså mukså: N V N V
+bau obah kacaksuh: N V ka+N
+patiniṅ rĕsi pakså mukså: N+niṅ N N V
+katon aṅgånå rĕṅganiṅ kamuksan: ka+V N N+niṅ N
+råjå paṇḍitå pakså mukså: N N N V
+dadi rasaniṅ panĕmbah: V N+niṅ N
+sukuniṅ paṇḍitå sinĕmbah: N+niṅ N sin+V
+brahmånå aṅraras panĕmbah: N aṅ+V N
+råså gorå kacaksuh: N ADJ ka+N
+truṣṭå rarasiṅ karnå: ADJ N+iṅ N
+swårå muni iṅ taliṅan: N V P N
+babahaniṅ swårå aṅrĕṅgani swargå: N+niṅ N aṅ+V+i N
+swårå matĕṅgèṅ karnå: N N+èṅ N
+bojaniṅ sarirå sinĕmbah: N+niṅ N sin+V
+sirnaniṅ guwå kacaksuh: ADJ+niṅ N ka+N
+gunaniṅ brahmånå sinĕmbah: N+niṅ N sin+V
+janmå truṣṭå anĕmbah iṅ wiyat: N ADJ aṅ+V P N
+pakartiniṅ brahmånå ambojå: N+niṅ N aṅ+N
+sikaraniṅ gapurå tinĕmbah: N+niṅ N in+V
+brahmånå ṅèṣṭi panĕmbah: N aṅ+V N
+måṅså kasaṅå amaṅlar: N ka+NUM aṅ+N
+janmå sasaṅå sinĕmbah: N NUM sin+V
+trus ragoniṅ panĕmbah: V N+niṅ N
+rupå déwå sinĕmbah: N N sin+V
+barakaniṅ gĕgånå katon suñå: N+niṅ N ka+V ADJ
+wiwaraniṅ guwå rinĕṅgå: N+niṅ N rin+V
+liman pĕjah iṅ wantilan: N V P N
+uniṅå marganiṅ yogå: V N+niṅ N
+rĕsi rasaniṅ catur: N N+niṅ NUM
+dadi tataniṅ pakarti: V N+niṅ N
+sarirå aṅråså suci: N aṅ+V ADJ
+amisayèṅ marganiṅ pakarti: aṅ+N+èṅ N+niṅ N
+tĕrus rasaniṅ dadi: V N+niṅ V
+kaswarèṅ marganiṅ catur: ka+N+èṅ N+niṅ NUM
+nåtå mañabdå karyå: N ma+N N
+barakan obahiṅ toyå: N N+iṅ N
+dadi swaraniṅ samudrå: V N+niṅ N
+sutå aṅråså suci: N aṅ+V ADJ
+tåtå sukaniṅ yogå: N ADJ+niṅ N
+sinikårå obahiṅ samudrå: sin+N N+iṅ N
+obahiṅ wukir dadi mukså: N+iṅ N V V
+katon rarasiṅ dumadi: ka+V N+iṅ [um]V
+kaswarèṅ paṇḍitå suci: ka+N+èṅ N ADJ
+warnå aṅråså suci: N aṅ+V ADJ
+murti swaraniṅ pakarti: N N+niṅ N
+tåtå råså dadi barakan: N N V N
+gatraniṅ argå catur: N+niṅ N NUM
+rĕtu obah dadi mukså: N V V V
+muksaniṅ brahmånå suci: V+niṅ N ADJ
+swårå aṅobahakĕn samudrå: N aṅ+V+akĕn N
+putrå madyå iṅ warnå: N N P N
+brahmånå aṅråså suci: N aṅ+V ADJ
+pakså murti dadi mukså: N N V V
+tĕrus rarasiṅ pakarti: V N+iṅ N
+gunaniṅ brahmånå dadi bomå: N+niṅ N V N
+mukså kaswarèṅ samudrå: V ka+N+èṅ N
+warnå murti dadi sirnå: N N V ADJ
+rupå rĕsi dadi mukså: N N V V
+tåtå maṅgalaniṅ yogå: N N+niṅ N
+pakså ṅåṅså dadi mukså: N N V V
+obah madyaniṅ hèrnåwå: V N+niṅ N
+gunaniṅ paṇḍitå suci: N+niṅ N ADJ
+swaraniṅ dwipåṅgå dadi mukså: N+niṅ N V V
+dadi goraniṅ samudrå: V ADJ+niṅ N
+basu murti dadi barakan: N N V N
+sirnå maṅgalaniṅ pakarti: ADJ N+niṅ N
+danåwå sĕsåṅå karyå risak: N NUM N ADJ
+rupå någå warnå mukså: N N N V
+rĕtu gatraniṅ toyå: N N+niṅ N
+anĕmbah murtiniṅ warnå: aṅ+V N+niṅ N
+sukå truṣṭaniṅ yogå: ADJ ADJ+niṅ N
+atri samadyaniṅ pakarti: N N+niṅ N
+sarirå anrus iṅ yogå: N V P N
+dadi paṅèṣṭiniṅ yogå: V paṅ+V+niṅ N
+truṣṭå mukaniṅ dadi: ADJ N+niṅ V
+tåtå murti dadi barakan: N N V N
+bomå tanpå wisåyå: N P N
+rarasiṅ sarirå suci: N+iṅ N ADJ
+janmå kacidrèṅ paprĕman: N ka+V+èṅ N
+sukå maṅgalaniṅ warnå: ADJ N+niṅ N
+anĕmbah iṅ barakan tåtå: aṅ+V P N N
+sarirå murti dadi barakan: N N V N
+ujwålå tanpå margå: N P N
+truṣṭaniṅ bramånå suci: ADJ N+niṅ ADJ
+warnå bomaniṅ gati: N N+niṅ N
+tanpå gåtrå dadi wiyat: P N V N
+tåtå barakaniṅ wisikan: N N+niṅ N
+rupå rodrå dadi malĕtik: N N V ma+V
+aṅgas mati iṅ paguliṅan: N V P N
+ḍĕṣṭi anrus dadi sirnå: N V V ADJ
+swårå tanpå wisåyå: N P N
+maṅgalaniṅ siluman amĕmisik: N+niṅ N aṅ+V
+truṣṭå tanpå margå: ADJ P N
+catur pramukaniṅ dadi: NUM N+niṅ V
+barakan anuṅgal paguliṅan: N aṅ+NUM N
+tilam gåtrå kawarnå: N N ka+N
+ratu añåndrå paguliṅan: N aṅ+V N
+obah babahaniṅ toyå: V N+niṅ N
+panĕmbahiṅ janmå tinåtå: N+iṅ N in+N
+rĕsi truṣṭå karyå bomå: N ADJ N N
+gunaniṅ ratu amĕmisik: N+niṅ N aṅ+V
+brahmånå aṅgåtrå yogå: N aṅ+N N
+karyå råjå marganiṅ mukså: N N N+niṅ V
+truṣṭaniṅ mukå dadi luṅå: ADJ+niṅ N V V
+gumuliṅ kismå marganiṅ mukså: [um]V N N+niṅ V
+bomå mukså margèṅ wiyat: N V N+èṅ N
+obah rupaniṅ gati: V N+niṅ N
+bumi soñå tinåtå: N ADJ in+N
+kaswarèṅ bumi måñcå: ka+N+èṅ N NUM
+kalih mukså gumuliṅ iṅ tawaṅ: NUM V [um]V P N
+sarirå tuṅgal gati: N NUM N
+katon barakaniṅ paguliṅan: ka+V N+niṅ N
+gatraniṅ bumi wisåyå sirnå: N+niṅ N N ADJ
+wisåyå sirnå iṅ paguliṅan: N ADJ P N
+muksaniṅ ḍĕṣṭi margèṅ wiyat: V+niṅ N N+èṅ N
+rĕtu barakaniṅ gati: N N+niṅ N
+ratu kalih gumuliṅ iṅ tawaṅ: N NUM [um]V P N
+wukir gugur marganiṅ mukså: N V N+niṅ V
+astå kalih amisåyå: N NUM aṅ+N
+brahmånå mukså iṅ paguliṅan: N V P N
+tigaṅ caråkå tinåtå: NUM+ṅ N in+N
+truṣṭå barakan tinåtå: ADJ N in+N
+catur bujå anåtå barakan: NUM N aṅ+V N
+tanpå putrå wisikan sirnå: P N N ADJ
+tåtå kaṇṭiniṅ margå: N N+niṅ N
+ratu tuṅgal panåtå: N NUM paṅ+N
+rarasiṅ panĕmbah tinåtå: N+iṅ N in+N
+pakså anuṅgal gati: N aṅ+NUM N
+rĕsi kalih anåtå barakan: N NUM aṅ+V N
+gunaniṅ ratu anåtå bomå: N+niṅ N aṅ+V N
+maṅgalaniṅ panĕmbah tinåtå windu: N+niṅ N in+N N
+toyå anuṅgal wisåyå: N aṅ+NUM N
+guwå kalih margèṅ tawaṅ: N NUM N+èṅ N
+saré anuṅgal paprĕman: V aṅ+NUM N
+barakan gunaniṅ gati: N N+niṅ N
+obahiṅ bumi prahårå limĕṅan: N+iṅ N N N
+putrå tigå tinåtå barakan: N NUM in+N N
+rĕsi tuṅgal panåtå: N NUM paṅ+N
+caraniṅ gunå tinåtå barakan: N+niṅ N in+N N
+paṅèṣṭi ayu winisåyå: paṅ+V ADJ in+N
+murub wéḍaniṅ gati: V N+niṅ N
+gunå ḍĕṣṭi amisåyå bomå: N N aṅ+N N
+maṅgalaniṅ rånå margèṅ wiyat: N+niṅ N N+èṅ N
+warnå bujå anåtå barakan: N N aṅ+V N
+gåtrå gunaniṅ gati: N N+niṅ N
+margå kĕkalih tinåtå: N NUM in+N
+rupå pakartiniṅ bånå: N N+niṅ N
+rarasiṅ paṅantèn tinåtå bomå: N+iṅ N in+N N
+kalih kawarnå iṅ paguliṅan: NUM ka+N P N
+rĕsi pakså amisåyå: N N aṅ+N
+gunå dadi wisayaniṅ bomå: N V N+niṅ N
+aṅèṣṭi kĕmbar paguliṅan: aṅ+V ADJ N
+warnå dadi pranåtå: N V paṅ+N
+truṣṭå bojaniṅ margå: ADJ N+niṅ N
+tataniṅ pakarti wisåyå sirnå: N+niṅ N N ADJ
+tanpå gunå marganiṅ barakan: P N N+niṅ N
+rĕtuniṅ pakarti tåtå sirnå: N+niṅ N N ADJ
+janmå gunå gumuliṅ iṅ tawaṅ: N N [um]V P N
+rĕsi karyå margånå: N N N
+anĕmbah wéḍaniṅ gati: aṅ+V N+niṅ N
+brahmånå amarnå tåtå: N aṅ+N N
+wéḍå uniṅèṅ gati: N V+èṅ N
+mukaniṅ yogå tinåtå barakan: N+niṅ N in+N N
+karyå triniṅ paprĕman: N NUM+iṅ N
+barakan tataniṅ gati: N N+niṅ N
+tanpå karyå wisåyå mukså: P N N V
+aṅgånå tinåtå gati: N in+N N
+putrå dadi wisåyå: N V N
+rĕsi gati anåtå barakan: N N aṅ+V N
+pakså karyå tåtå: N N N
+maṅgålå tinåtå gati: N in+N N
+gunå karyå tåtå: N N N
+truṣṭå marganiṅ gati: ADJ N+niṅ N
+warnå dadi samirånå: N V N
+barakan aṅråså tåtå: N aṅ+V N
+tåtå suci marganiṅ mukså: N ADJ N+niṅ V
+bumi obah guliṅan rĕbah: N V N V
+rarasiṅ pakarti tinåtå iṅ gĕgånå: N+iṅ N in+N P N
+bojå obah iṅ paguliṅan: N V P N
+tanpå margå guliṅan mukså: P N N V
+sukå rarasiṅ gati: ADJ N+iṅ N
+ratu anåtå gati: N aṅ+V N
+sarirå aṅråså tåtå: N aṅ+V N
+bujå tinåtå iṅ margå: N in+N P N
+truṣṭå aṅråså tåtå: ADJ aṅ+V N
+gunå anåtå gati: N aṅ+V N
+barakan swaraniṅ aṅin: N N+niṅ N
+karyå gati marganiṅ mukså: N N N+niṅ V
+tuṅgal swaraniṅ marutå: NUM N+niṅ N
+tataniṅ margå pinåñcå bomå: N+niṅ N in+NUM N
+panĕmbahiṅ rĕsi tinåtå barakan: N+iṅ N in+N N
+mapaniṅ gati anåtå barakan: ADJ+niṅ N aṅ+V N
+gunaniṅ rĕsi anåtå wiyat: N+niṅ N aṅ+V N
+rĕsi gati anåtå wiyat: N N aṅ+V N
+karyå swaraniṅ butå: N N+niṅ N
+maṅgalaniṅ butå kawisåyå: N+niṅ N ka+N
+wisikaniṅ paṇḍitå anåtå barakan: N+niṅ N aṅ+V N
+mĕṅå marganiṅ paguliṅan: V N+niṅ N
+karĕṅå swaraniṅ gati: ka+V N+niṅ N
+tanpå raras tataniṅ barakan: P N N+niṅ N
+sorå swaraniṅ butå: N N+niṅ N
+janmå aṅråså tåtå: N aṅ+V N
+aṅèṣṭi sukaniṅ gati: aṅ+V ADJ+niṅ N
+bau aṅoyag paguliṅan: N aṅ+V N
+guwaniṅ wukir tinåtå barakan: N+niṅ N in+N N
+samudrå obah gumuliṅan: N V [um]V+an
+tinĕṅĕran rupå någå winisåyå: in+N+an N N in+N
+tåtå rĕtu marganiṅ mukså: N N N+niṅ V
+panĕmbahiṅ maṅgålå gati: N+iṅ N N
+aṅraras paṅråså marganiṅ mukså: aṅ+V paṅ+N N+niṅ V
+uniṅå paṅèṣṭiniṅ gati: V paṅ+V+niṅ N
+tuṅgal swårå tataniṅ barakan: NUM N N+niṅ N
+sarirå murti gumuluṅ awiyat: N N [um]V N
+kinĕmbar swaraniṅ gati: in+ADJ N+niṅ N
+truṣṭå aṅèṣṭi paguliṅan: ADJ aṅ+V N
+gunaniṅ rĕsi gumuliṅ awiyat: N+niṅ N [um]V N
+mukså truṣṭaniṅ paguliṅan: V ADJ+niṅ N
+warnå kudå amisåyå barakan: N N aṅ+N N
+ratu truṣṭå gumuliṅ awiyat: N ADJ [um]V N
+tata swaraniṅ margå: N N+niṅ N
+karo truṣṭå iṅ paguliṅan: NUM ADJ P N
+oyagiṅ wukir kawisåyå: V+iṅ N ka+N
+gunå anrus wisikan: N V N
+rĕsi saptå anåtå wiyat: N NUM aṅ+V N
+warnaniṅ gapurå tinåtå: N+niṅ N in+N
+kaèṣṭi swaraniṅ paguliṅan: ka+V N+niṅ N
+tåtå rudrå marganiṅ mukså: N N N+niṅ V
+anrus sukaniṅ gati: V ADJ+niṅ N
+karĕṅå truṣṭaniṅ paguliṅan: ka+V ADJ+niṅ N
+muksaniṅ sarirå winisayèṅ barakan: V+niṅ N in+N+èṅ N
+swaraniṅ gapurå gumuliṅ sirnå: N+niṅ N [um]V ADJ
+kaèṣṭi truṣṭaniṅ gati: ka+V ADJ+niṅ N
+kapèṣṭi madyaniṅ paguliṅan: ka+V N+niṅ N
+låwå uwå marganiṅ mukså: N N N+niṅ V
+gunå nuksmå marganiṅ ṅambårå: N ADJ N+niṅ aṅ+N
+ratu mukså aṅoyag aṅin: N V aṅ+V N
+dadi maṅgålå marganiṅ sirnå: V N N+niṅ ADJ
+paṅantèn ñĕluman karåså kombul: N aṅ+N ka+V V
+marganiṅ aṅèṣṭi påñcå muluk: N+niṅ aṅ+V NUM V
+gunå tanpå råså: N P N
+obah samadyaniṅ margå: V sa+N+niṅ N
+karyå barakaniṅ råså: N N+niṅ N
+rĕsi aṅèṣṭi tåtå: N aṅ+V N
+marganiṅ tanpå rĕtu: N+niṅ P N
+brahmånå aṅèṣṭi tåtå: N aṅ+V N
+obah barakaniṅ råså: V N+niṅ N
+truṣṭaniṅ brahmånå anåtå barakan: ADJ+niṅ N aṅ+V N
+rĕsi gånå aṅraras wiyat: N N aṅ+V N
+tanpå babahan marganiṅ mukså: P N N+niṅ V
+brahmånå tanpå ṅråså: N P aṅ+V
+rupå gatraniṅ paguliṅan: N N+niṅ N
+truṣṭå barakaniṅ paṅråså: ADJ N+niṅ paṅ+N
+kĕmbar mukå anåtå wiyat: ADJ N aṅ+V N
+barakaniṅ putrå aṅråså suñå: N+niṅ N aṅ+V ADJ
+uniṅå tĕrusiṅ tåtå: V V+iṅ N
+rupå janmå aṅoyag laṅit: N N aṅ+V N
+karyå raṅgoniṅ margå: N N+niṅ N
+bau tuṅgal aṅoyag laṅit: N NUM aṅ+V N
+marganiṅ truṣṭå wisåyå sirnå: N+niṅ ADJ N ADJ
+gunaniṅ woṅ karĕṅèṅ wiyat: N+niṅ N ka+V+èṅ N
+aṅråså trus tataniṅ barakan: aṅ+V V N+niṅ N
+warnå janmå aṅraras kasuñan: N N aṅ+V ka+N+an
+rĕsi truṣṭå marganiṅ mukså: N ADJ N+niṅ V
+gati tuṅgal paṅråså: N NUM paṅ+N
+tuṅgal barakaniṅ råså: NUM N+niṅ N
+gapuraniṅ ratu rinårå: N+niṅ N rin+N
+karoyå sĕmpal aṅobahakĕn wiyat: N V aṅ+V+akĕn N
+janmå nĕmbah obahiṅ laṅit: N aṅ+V N+iṅ N
+uniṅå barakaniṅ råså: V N+niṅ N
+pakså anĕmbah rarasiṅ gĕgånå: N aṅ+V N+iṅ N
+karyå soñaniṅ rĕtu: N ADJ+niṅ N
+gunaniṅ panĕmbah aṅraras kamuksan: N+niṅ N aṅ+V N
+wisikan tanpå ṅråså: N P aṅ+V
+warnå bau aṅoyag laṅit: N N aṅ+V N
+karĕṅèṅ wiyat rarasiṅ kamuksan: ka+V+èṅ N N+iṅ N
+tåtå tiṅaliṅ wrĕkså: N N+iṅ N
+sukå barakaniṅ måså: ADJ N+niṅ N
+aṅgas pakså aṅoyag laṅit: N N aṅ+V N
+sarirå mukså aṅobahakĕn gĕgånå: N V aṅ+V+akĕn N
+swårå pakså karĕṅèṅ tawaṅ: N N ka+V+èṅ N
+gåtrå barakaniṅ paṅraras: N N+niṅ paṅ+N
+brahmånå pakså aṅoyag laṅit: N N aṅ+V N
+tanpå rupå aṅraras barakan: P N aṅ+V N
+rudrå sinĕmbah iṅ aṅgas: N sin+V P N
+janmå anuṅgal rarasiṅ barakan: N aṅ+NUM N+iṅ N
+malĕtikiṅ agni aṅobahakĕn gĕgånå: V+iṅ N aṅ+V+akĕn N
+kĕmbaraniṅ putrå rinaras barakan: ADJ+niṅ N rin+V N
+gunå wéḍå aṅébahakĕn wiyat: N N aṅ+V+akĕn N
+gunaniṅ janmå aṅråså barakan: N+niṅ N aṅ+V N
+amarnå gunaniṅ wrĕkså: aṅ+N N+niṅ N
+tuṅgal wéḍaniṅ rĕtu: NUM N+niṅ N
+yakså tri aṅoyag laṅit: N NUM aṅ+V N
+warnå anuṅgal warså: N aṅ+NUM N
+aṅgas gunå aṅraras swargå: N N aṅ+V N
+tataniṅ janmå aṅraras barakan: N+niṅ N aṅ+V N
+tanpå warnå aṅråså barakan: P N aṅ+V N
+karĕṅèṅ janmå obahiṅ wiyat: ka+V+èṅ N N+iṅ N
+janmå catur aṅoyag laṅit: N NUM aṅ+V N
+paṇḍitå råjå aṅråså malĕtik: N N aṅ+V ma+V
+bojå amawarnå aṅgas: N aṅ+V N
+janmå sinĕmbah iṅ aṅgas: N sin+V P N
+gunå dadi rĕtuniṅ barakan: N V N+niṅ N
+anĕmbah bojaniṅ wrĕkså: aṅ+V N+niṅ N
+dadi pakartiniṅ ṅraras barakan: V N+niṅ aṅ+V N
+agni añikårå wrĕkså: N aṅ+N N
+gatiniṅ samudrå karĕṅå iṅ gĕgånå: N+niṅ N ka+V P N
+warnå bau aṅoyag laṅit: N N aṅ+V N
+aṅraras warnaniṅ wrĕkså: aṅ+V N+niṅ N
+tåtå bojaniṅ rĕtu: N N+niṅ N
+kaswarèṅ samodrå obahiṅ laṅit: ka+N+èṅ N N+iṅ N
+aṅgas pakså aṅobahakĕn wiyat: N N aṅ+V+akĕn N
+brahmånå catur aṅrasani kamuksan: N NUM aṅ+V+i N
+swaraniṅ carånå karĕṅèṅ wiyat: N+niṅ N ka+V+èṅ N
+mukaniṅ pakarti aṅråså barakan: N+niṅ N aṅ+V N
+ṅèṣṭi anĕmbah tahĕn: aṅ+V aṅ+V N
+tanpå bayu aṅoyag laṅit: P N aṅ+V N
+truṣṭaniṅ panĕmbah aṅraras barakan: ADJ+niṅ N aṅ+V N
+ratu butå aṅobahakĕn barakan: N N aṅ+V+akĕn N
+sirnaniṅ agni aṅĕbahakĕn wiyat: ADJ+niṅ N aṅ+V+akĕn N
+panĕmbahiṅ gati karĕṅèṅ wiyat: N+iṅ N ka+V+èṅ N
+janmå tri aṅraras kasuñan: N NUM aṅ+V ka+N+an
+uniṅå gatiniṅ råså: V N+niṅ N
+pakså uniṅå rarasiṅ swargå: N V N+iṅ N
+pakartiniṅ bayu aṅébahakĕn laṅit: N+niṅ N aṅ+V+akĕn N
+wéḍaniṅ gunå aṅrasani kamuksan: N+niṅ N aṅ+V+i N
+tåtå gati aṅraras kasuñan: N N aṅ+V ka+N+an
+warnå bahni miyat iṅ laṅit: N N V P N
+ébahiṅ gati aṅraras kamuksan: V+iṅ N aṅ+V N
+tåtå gunå aṅråså suñå: N N aṅ+V ADJ
+rĕsi amisik rasaniṅ kasampurnan: N aṅ+V N+niṅ ka+ADJ+an
+aṅråså uniṅå maṅsaniṅ mukså: aṅ+V V N+niṅ V
+sarirå gumuliṅ aṅébahakĕn gĕgånå: N [um]V aṅ+V+akĕn N
+swaraniṅ agni karĕṅå iṅ gĕgånå: N+niṅ N ka+V P N
+rudraniṅ butå aṅoyag laṅit: N+niṅ N aṅ+V N
+brahmånå uniṅå rarasiṅ kamuksan: N V N+iṅ N
+barakan aṅoyag wrĕkså: N aṅ+V N
+truṣṭå uniṅå iṅ råså: ADJ V P N
+ratu aṅgas aṅébahakĕn gĕgånå: N N aṅ+V+akĕn N
+tanpå warnå rarasiṅ wiyat: P N N+iṅ N
+pakså karĕṅå oyagiṅ laṅit: N ka+V V+iṅ N
+tinĕṅĕran rupå catur aṅraras wiyat: in+N+an N NUM aṅ+V N
+triniṅ rĕtu karĕṅèṅ wiyat: NUM+iṅ N ka+V+èṅ N
+pakså dadi obahiṅ barakan: N V N+iṅ N
+warnå aṅgas aṅråså barakan: N N aṅ+V N
+gunaniṅ pakarti kumilat sirnå: N+niṅ N [um]N ADJ
+catur yogå paṅråså mukså: NUM N paṅ+N V
+wisåyå karyå rĕtu: N N N
+warnå aṅgas aṅråså barakan: N N aṅ+V N

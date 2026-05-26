@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="jv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalender Jawa Otomatis</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Kunci layout tabel agar tidak otomatis berubah-ubah mengikuti panjang teks */
+        #outer-calendar {
+            table-layout: fixed;
+            width: 100%;
+            font-size: 16px; /* Memperbesar ukuran teks kalender sesuai permintaan */
+        }
+
+        /* Kolom Wuku (kolom pertama) dikunci ukurannya di 5% */
+        .kolom-mingguan {
+            width: 5%;
+            vertical-align: middle !important;
+            text-align: center !important;
+            border: 1px solid #000;
+            padding: 5px !important;
+        }
+
+        /* Kolom Hari (7 kolom setelahnya) membagi 95% sisa ruang sama rata */
+        .kolom-harian {
+            width: 13.57%; /* Sekitar 95% dibagi 7 */
+        }
+
+        /* Teks Wuku dirotasi vertikal dari bawah ke atas. Tanpa flexbox agar lebih stabil di tabel */
+        .vertikal {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            white-space: nowrap;
+            font-size: 18px; /* Teks wuku sedikit lebih besar, atau sesuaikan */
+            display: inline-block; /* Penting agar sel memperlakukan ukurannya dengan benar */
+            margin: auto;
+        }
+
+        /* Styling header untuk hari */
+        .header-hari th {
+            text-align: center;
+            vertical-align: middle;
+            padding: 10px;
+            background-color: #f8f9fa; /* Warna latar sedikit abu-abu */
+            border: 1px solid black;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .table-bordered > :not(caption) > * > * {
+            border-color: #000;
+        }
+        
+        /* Pastikan inner table juga mengikuti font size parent */
+        .inner-table {
+            font-size: inherit;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-lavender sticky-top shadow-sm">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand position-relative" href="#">
+            <img 
+                src="assets/Marshall_JawaMataramanWeb.png"
+                alt="Marshall Logo"
+                class="navbar-logo"
+            >
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <form id="form-filter" class="d-flex flex-wrap gap-3 ms-auto align-items-center text-black py-2 py-lg-0">
+                <div class="d-flex align-items-center gap-2">
+                    <label for="select-bulan" class="form-label text-nowrap mb-0">Bulan Jawa:</label>
+                    <select id="select-bulan" class="form-select form-select-sm" style="width: 180px;">
+                        <option value="1">1. Sura</option>
+                        <option value="2">2. Sapar</option>
+                        <option value="3" selected>3. Mulud</option>
+                        <option value="4">4. Bakda Mulud</option>
+                        <option value="5">5. Jumadil Awal</option>
+                        <option value="6">6. Jumadil Akhir</option>
+                        <option value="7">7. Rajab</option>
+                        <option value="8">8. Ruwah</option>
+                        <option value="9">9. Pasa</option>
+                        <option value="10">10. Sawal</option>
+                        <option value="11">11. Sela</option>
+                        <option value="12">12. Besar</option>
+                    </select>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <label for="input-tahun" class="form-label text-nowrap mb-0">Tahun Jawa:</label>
+                    <input id="input-tahun" type="number" class="form-control form-control-sm text-center" value="1960" style="width: 100px;" min="1">
+                </div>
+                <button type="submit" class="btn btn-sm btn-primary px-3 fw-bold bg-royalBlue">Tampilkan</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-0">
+    <!-- <h1 class="h2 text-dark mb-3">Kalender Jawa</h1> -->
+    
+    <div class="overflow-auto mb-0">
+        <table id="tabel-periode" class="table table-bordered text-center align-middle w-100 my-2 py-0 mb-0 text-black" style="border-color: black;">
+            <tbody>
+                <tr>
+                    <td style="width: 20%; min-width: 200px; font-size: 16px;" class="p-3">
+                        <span class="fw-bold text-uppercase text-dark d-block">Kalender Hijriah</span>
+                        <span id="hijriah-range" class="text-dark text-nowrap mb-1">-</span>
+                        <span class="fw-bold text-uppercase text-dark d-block">Kalender Gregorian</span>
+                        <span id="greg-range" class="text-dark text-nowrap">-</span>
+                    </td>
+                    <td style="width: 20%; min-width: 200px; font-size: 16px;" class="p-3">
+                        <span class="fw-bold text-uppercase text-dark d-block mb-1">Kalender Jawa Mataraman</span>
+                        <span id="jawa-range" class="text-dark">-</span>
+                    </td>
+                    <td style="width: 20%; min-width: 200px; font-size: 16px;" class="p-3">
+                        <span id="kolom3-range" class="text-dark">-</span>
+                    </td>
+                    <td style="width: 20%; min-width: 200px; font-size: 16px;" class="p-3">
+                        <span id="kolom4-range" class="text-dark">-</span>
+                    </td>
+                    <td style="width: 20%; min-width: 200px; font-size: 16px;" class="p-3">
+                        <span id="kolom5-range" class="text-dark">-</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="container mb-5 overflow-auto">
+    <table id="outer-calendar" class="outer-table table table-bordered">
+        <thead id="header-kalender">
+            </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<div class="container mb-5">
+    <h2 class="h4 mb-3 text-secondary">Data Primbon</h2>
+    <table id="tabel-primbon" class="table table-bordered table-striped align-middle text-center"  style="font-size: 16px; border-color: black;">
+        <thead class="table-dark">
+            <tr>
+                <th>JD</th>
+                <th style="width: 20%;" class="text-start">Primbon</th>
+                <th colspan="2">Tithi</th>
+                <th colspan="2">Naksatra</th>
+                <th colspan="2">Yoga</th>
+                <th colspan="3">Karana</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/farcode.js"></script>
+<script src="js/namaUnsurKalender.js"></script>
+<script src="js/khgt-browser.js"></script>
+<script src="js/astronomy.browser.min.js"></script>
+
+<script>
+// Ambil snapshot object window tepat sebelum berkas primbon dimuat
+const beforePrimbon = new Set(Object.keys(window));
+</script>
+
+<script src="js/primbon.js"></script>
+
+<script>
+// Filter fungsi agar murni hanya mengambil fungsi dari primbon.js saja
+const lat = -7.770734277952403;
+const long = 110.3872430854764;
+const elev = 98;
+
+const primbonFunctions = Object.keys(window)
+    .filter(key => !beforePrimbon.has(key))
+    .map(key => window[key])
+    .filter(fn => typeof fn === "function" && fn.name !== "cekPrimbon" && fn.name !== "renderKalender");
+
+// =====================================================
+// UTILITAS FORMULASI
+// =====================================================
+function pad2(n) {
+    return String(n).padStart(2, "0");
+}
+
+function formatGreg(g) {
+    return `${g.day}/${g.month}/${g.year}`;
+}
+
+function formatHijri(h) {
+    return h ? `${h.day}/${h.month}/${h.year}` : "";
+}
+
+// =====================================================
+// CEK PRIMBON
+// =====================================================
+function cekPrimbon(jd) {
+    return primbonFunctions.flatMap(fn => {
+        try {
+            const hasil = fn(jd);
+            if (!hasil || typeof hasil !== "object") return [];
+            if (!hasil.result) return [];
+            if (!Array.isArray(hasil.data)) return [];
+
+            return hasil.data.map(item => ({
+                fungsi: fn.name,
+                ...item
+            }));
+        } catch {
+            return [];
+        }
+    });
+}
+
+// =====================================================
+// TEMPLATE BLOK SEL KALENDER
+// =====================================================
+function createInnerTable(
+    num = "", ekawara = "", dwiwara = "", triwara = "", caturwara = "",
+    pancawara = "", sadwara = "", astawara = "", sangawara = "", dasawara = "", watakTanggal = "",
+    pancasudaAsli = "", pancasudaPawukon = "", rakam = "", paarasan = "",
+    neptu75 = "", tanggalGreg_format = "", hijriah_format = "", masaWuku = "", pranataMangsa = "", sunrise ="", sunset = "", lintang = ""
+) {
+    return `
+    <table class="inner-table text-center align-middle table-borderless m-0 w-100 h-100">
+        <tr>
+            <td class="kolom-kiri">${ekawara}</td>
+            <td rowspan="3" class="angka-besar">${num}</td>
+            <td class="kolom-kanan cond">${pancasudaAsli}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${dwiwara}</td>
+            <td class="kolom-kanan smcond">${pancasudaPawukon}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${triwara}</td>
+            <td class="kolom-kanan ${rakam.length > 9 ? "smcond": ""}">${rakam}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${caturwara}</td>
+            <td class="">${pancawara}</td>
+            <td class="kolom-kanan">${paarasan}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri ${sadwara.length > 5 ? "smcond": ""}">${sadwara}</td>
+            <td>${hijriah_format}</td>
+            <td class="kolom-kanan">${masaWuku}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${astawara}</td>
+            <td>${tanggalGreg_format}</td>
+            <td class="kolom-kanan">${pranataMangsa}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${sangawara}</td>
+            <td class="">${lintang}</td>
+            <td class="kolom-kanan">${sunrise}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${dasawara}</td>
+            <td class="${watakTanggal.length > 9 ? "smcond": ""}">${watakTanggal}</td>
+            <td class="kolom-kanan">${sunset}</td>
+        </tr>
+    </table>
+    `;
+}
+
+// =====================================================
+// FUNGSI UTAMA UNTUK MERENDER KALENDER SECARA DINAMIS
+// =====================================================
+function renderKalender(bulanJawa, tahunJawa) {
+    const theadHeader = document.querySelector("#header-kalender");
+    const outerBody = document.querySelector("#outer-calendar tbody");
+    const tbodyPrimbon = document.querySelector("#tabel-primbon tbody");
+    const observer = new Astronomy.Observer(lat, long, elev);
+    
+    theadHeader.innerHTML = "";
+    outerBody.innerHTML = "";
+    tbodyPrimbon.innerHTML = "";
+    const bulanBerikut = bulanJawa === 12 ? 1 : bulanJawa + 1;
+    const tahunBerikut = bulanJawa === 12 ? tahunJawa + 1 : tahunJawa;
+    const jdAwalBulan = jawa2jd(1, bulanJawa, tahunJawa);
+    const jdAkhirBulan = jawa2jd(1, bulanBerikut, tahunBerikut) - 1;
+    
+    const jawaRangeElem = document.getElementById("jawa-range");
+    if (jawaRangeElem) {
+        jawaRangeElem.innerHTML = `
+          ${superscript(bulanJawa)}${daftar_bulanJawa[bulanJawa]}${subscript(neptu_bulanJawa[bulanJawa])}
+          ${superscript(tahunJawa2noTahunJawa(tahunJawa))}${daftar_tahunJawa[tahunJawa2noTahunJawa(tahunJawa)]}${subscript(neptu_tahunJawa[tahunJawa2noTahunJawa(tahunJawa)])}
+          ${tahunJawa}${tahunJawa>=1555 ? subscript(tahunJawa-1554) : ``}
+          <br>
+
+          <b>lambang:</b> ${daftar_lambangTahun[jd2w7(jd2hariAwalTahunJawa(jdAwalBulan))]},
+          <b>guru:</b> ${daftar_pancawara[jd2w5(jd2hariAwalTahunJawa(jdAwalBulan))]},
+          <b>sirah:</b> ${superscript(String(tahunJawa).slice(-1))}${daftar_tahunSirah[String(tahunJawa).slice(-1)]},
+          <b>tĕṅgak:</b> ${String(tahunJawa).slice(-2,-1)},
+          <b>tusan:</b> ${String(tahunJawa).slice(-3,-2)},
+          <b>pèwon:</b> ${String(tahunJawa).slice(-4,-3)}
+          
+      `;
+    }
+
+    const kolom3RangeElem = document.getElementById("kolom3-range");
+    if (kolom3RangeElem) {
+        kolom3RangeElem.innerHTML = `
+          <b>windu 2:</b>
+          ${superscript(jd2windu2Jawa(jdAwalBulan))}${daftar_windu2[jd2windu2Jawa(jdAwalBulan)]},
+
+          <b>3:</b>
+          ${superscript(jd2windu3Jawa(jdAwalBulan))}${daftar_windu3[jd2windu3Jawa(jdAwalBulan)]},
+
+          <b>4:</b>
+          ${superscript(jd2windu4Jawa(jdAwalBulan))}${daftar_windu4[jd2windu4Jawa(jdAwalBulan)]}${subscript(neptu_windu4Jawa[jd2windu4Jawa(jdAwalBulan)])},
+
+          <b>5:</b>
+          ${superscript(jd2windu5Jawa(jdAwalBulan))}${daftar_windu5[jd2windu5Jawa(jdAwalBulan)]},
+
+          <b>6:</b>
+          ${superscript(jd2windu6Jawa(jdAwalBulan))}${daftar_windu6[jd2windu6Jawa(jdAwalBulan)]},
+
+          <b>7:</b>
+          ${superscript(jd2windu7Jawa(jdAwalBulan))}${daftar_windu7[jd2windu7Jawa(jdAwalBulan)]},
+
+          <b>8:</b>
+          ${superscript(jd2windu8Jawa(jdAwalBulan))}${daftar_windu8[jd2windu8Jawa(jdAwalBulan)]},
+
+          <b>10:</b>
+          ${superscript(jd2windu10Jawa(jdAwalBulan))}${daftar_windu10[jd2windu10Jawa(jdAwalBulan)]},
+
+          <b>lambaṅ:</b>
+          ${daftar_wuku[jd2wuku(jd2hariAwalWinduJawa(jdAwalBulan))]},
+
+          <b>sirah:</b>
+          ${superscript(String(jd2tahunAwalWinduJawa(jdAwalBulan)).slice(-1))}${daftar_winduSirah[String(jd2tahunAwalWinduJawa(jdAwalBulan)).slice(-1)]},
+
+          <b>jaman:</b>
+                    ${
+              !daftar_jaman[jd2urutanWinduDalamKurupJawa(jdAwalBulan)]
+              ? jd2urutanWinduDalamKurupJawa(jdAwalBulan)
+              : superscript(
+                  jd2urutanWinduDalamKurupJawa(jdAwalBulan)
+                ) + daftar_jaman[
+                  jd2urutanWinduDalamKurupJawa(jdAwalBulan)
+                ]
+          },
+
+          <b>kurup:</b>
+          a${daftar_saptawara_kurup[jd2kurupJawa(jdAwalBulan).w7]}${daftar_pancawara_kurup[jd2kurupJawa(jdAwalBulan).w5]}
+          ${daftar_wuku[jd2kurupJawa(jdAwalBulan).wuku]}
+    `;
+    }
+
+    const kolom4RangeElem = document.getElementById("kolom4-range");
+    if (kolom4RangeElem) {
+        kolom4RangeElem.innerHTML = `
+        <b>måså wuku:</b> ${jd2masaWuku(jdAwalBulan).tanggalMasaWuku} ${superscript(jd2masaWuku(jdAwalBulan).masaWuku)}${daftar_masaWuku[jd2masaWuku(jdAwalBulan).masaWuku]} (${daftar_wuku[jd2masaWuku(jdAwalBulan).wukuMasa]}) ${superscript(jd2masaWuku(jdAwalBulan).tahunMasaWuku)}${daftar_paliWarsa[jd2masaWuku(jdAwalBulan).tahunMasaWuku]}
+        &ndash;
+        ${jd2masaWuku(jdAkhirBulan).tanggalMasaWuku} ${superscript(jd2masaWuku(jdAkhirBulan).masaWuku)}${daftar_masaWuku[jd2masaWuku(jdAkhirBulan).masaWuku]} (${daftar_wuku[jd2masaWuku(jdAkhirBulan).wukuMasa]}) ${superscript(jd2masaWuku(jdAkhirBulan).tahunMasaWuku)}${daftar_paliWarsa[jd2masaWuku(jdAkhirBulan).tahunMasaWuku]}
+        <br>
+
+        <b>pranåtå måṅså:</b> ${jd2pranataMangsa(jdAwalBulan).tanggalMangsa} ${superscript(jd2pranataMangsa(jdAwalBulan).bulanMangsa)}${daftar_masaWuku[jd2pranataMangsa(jdAwalBulan).bulanMangsa]} (${daftar_mangsaUtama[jd2pranataMangsa(jdAwalBulan).mangsaUtama]}-${daftar_mangsaPendek[jd2pranataMangsa(jdAwalBulan).mangsaPendek]}) ${jd2pranataMangsa(jdAwalBulan).tahunMangsa}
+        &ndash;
+        ${jd2pranataMangsa(jdAkhirBulan).tanggalMangsa} ${superscript(jd2pranataMangsa(jdAkhirBulan).bulanMangsa)}${daftar_masaWuku[jd2pranataMangsa(jdAkhirBulan).bulanMangsa]} (${daftar_mangsaUtama[jd2pranataMangsa(jdAkhirBulan).mangsaUtama]}-${daftar_mangsaPendek[jd2pranataMangsa(jdAkhirBulan).mangsaPendek]}) ${jd2pranataMangsa(jdAkhirBulan).tahunMangsa}
+    `;
+    }
+    // 
+
+    const kolom5RangeElem = document.getElementById("kolom5-range");
+    if (kolom5RangeElem) {
+        kolom5RangeElem.innerHTML = `
+        <b>saṅgråhå måså:</b> ${jd2sanggrahaMasa(jdAwalBulan).tanggal}
+        ${superscript(jd2sanggrahaMasa(jdAwalBulan).bulan)}${daftar_sanggrahaMasa[jd2sanggrahaMasa(jdAwalBulan).bulan]}
+        ${superscript((jd2sanggrahaMasa(jdAwalBulan).tahun-1)%12 +1)}${daftar_prawaWarsa[(jd2sanggrahaMasa(jdAwalBulan).tahun-1)%12 +1]}
+        ${jd2sanggrahaMasa(jdAwalBulan).tahun}
+        &ndash;
+        ${jd2sanggrahaMasa(jdAkhirBulan).tanggal}
+        ${superscript(jd2sanggrahaMasa(jdAkhirBulan).bulan)}${daftar_sanggrahaMasa[jd2sanggrahaMasa(jdAkhirBulan).bulan]}
+        ${superscript((jd2sanggrahaMasa(jdAkhirBulan).tahun-1)%12 +1)}${daftar_prawaWarsa[(jd2sanggrahaMasa(jdAkhirBulan).tahun-1)%12 +1]}
+        ${jd2sanggrahaMasa(jdAkhirBulan).tahun},
+
+        <b>pali måså:</b> ${jd2paliMasa(jdAwalBulan).tanggal}
+        ${superscript(jd2paliMasa(jdAwalBulan).bulan)}${daftar_paliMasa[jd2paliMasa(jdAwalBulan).bulan]}
+        ${superscript((jd2paliMasa(jdAwalBulan).tahun-1)%60 +1)}${daftar_paliWarsa[(jd2paliMasa(jdAwalBulan).tahun-1)%12 +1]}
+        ${jd2paliMasa(jdAwalBulan).tahun}
+        &ndash;
+        ${jd2paliMasa(jdAkhirBulan).tanggal}
+        ${superscript(jd2paliMasa(jdAkhirBulan).bulan)}${daftar_paliMasa[jd2paliMasa(jdAkhirBulan).bulan]}
+        ${superscript((jd2paliMasa(jdAkhirBulan).tahun-1)%60 +1)}${daftar_paliWarsa[(jd2paliMasa(jdAkhirBulan).tahun-1)%12 +1]}
+        ${jd2paliMasa(jdAkhirBulan).tahun},
+
+        <b>purwå måså:</b> ${jd2purwaMasa(jdAwalBulan).tanggal}
+        ${superscript(jd2purwaMasa(jdAwalBulan).bulan)}${daftar_paliMasa[jd2purwaMasa(jdAwalBulan).bulan]}
+        ${superscript((jd2purwaMasa(jdAwalBulan).tahun-1)%12 +1)}${daftar_purwaWarsa[(jd2purwaMasa(jdAwalBulan).tahun-1)%12 +1]}
+        ${jd2purwaMasa(jdAwalBulan).tahun}
+        &ndash;
+        ${jd2purwaMasa(jdAkhirBulan).tanggal}
+        ${superscript(jd2purwaMasa(jdAkhirBulan).bulan)}${daftar_paliMasa[jd2purwaMasa(jdAkhirBulan).bulan]}
+        ${superscript((jd2purwaMasa(jdAkhirBulan).tahun-1)%12 +1)}${daftar_purwaWarsa[(jd2purwaMasa(jdAkhirBulan).tahun-1)%12 +1]}
+        ${jd2purwaMasa(jdAkhirBulan).tahun},
+    `;
+    }
+    // 
+    
+
+
+    let hijriStartStr = "-";
+    let hijriEndStr = "-";
+    
+    try {
+        const gregStart = jd2greg(jdAwalBulan);
+        const resStart = KHGT.getKhgtHijriByGregorian(`${gregStart.year}-${pad2(gregStart.month)}-${pad2(gregStart.day)}`);
+        if (resStart && resStart.hijriKhgt) {
+            const h = resStart.hijriKhgt;
+            const namaBlnStart = (typeof daftar_bulanHijriah !== 'undefined' && daftar_bulanHijriah[h.month]) ? daftar_bulanHijriah[h.month] : h.month;
+            hijriStartStr = `${h.day} ${superscript(h.month)}${namaBlnStart} ${h.year}`;
+            tahunWinduStart = (h.year-17)%30 +1;
+        }
+    } catch { hijriStartStr = "-"; }
+
+    try {
+        const gregEnd = jd2greg(jdAkhirBulan);
+        const resEnd = KHGT.getKhgtHijriByGregorian(`${gregEnd.year}-${pad2(gregEnd.month)}-${pad2(gregEnd.day)}`);
+        if (resEnd && resEnd.hijriKhgt) {
+            const h = resEnd.hijriKhgt;
+            const namaBlnEnd = (typeof daftar_bulanHijriah !== 'undefined' && daftar_bulanHijriah[h.month]) ? daftar_bulanHijriah[h.month] : h.month;
+            hijriEndStr = `${h.day} ${superscript(h.month)}${namaBlnEnd} ${h.year}`;
+            tahunWinduEnd = (h.year-17)%30 +1;
+        }
+    } catch { hijriEndStr = "-"; }
+
+    const hijriRangeElem = document.getElementById("hijriah-range");
+    if (hijriRangeElem) {
+        hijriRangeElem.innerHTML = `
+          ${hijriStartStr} &ndash; ${hijriEndStr} <br>
+          tahun
+          ${
+              tahunWinduEnd === tahunWinduStart
+                  ? tahunWinduEnd
+                  : `${tahunWinduStart} &ndash; ${tahunWinduEnd}`
+          }
+          iṅ dalĕm sawindu
+        `;
+    }
+
+    let gregStartStr = "-";
+    let gregEndStr = "-";
+    try {
+        const gregStart = jd2greg(jdAwalBulan);
+            const namaBlnStart = (typeof daftar_bulanGreg !== 'undefined' && daftar_bulanGreg[gregStart.month]) ? daftar_bulanGreg[gregStart.month] : gregStart.month;
+            gregStartStr = `${gregStart.day} ${superscript(gregStart.month)}${namaBlnStart} ${gregStart.year}${superscript(jd2dominicalLetter(jdAwalBulan).hurufTahun)}`;
+    } catch { gregStartStr = "-"; }
+    try {
+        const gregEnd = jd2greg(jdAkhirBulan);
+            const namaBlnEnd = (typeof daftar_bulanGreg !== 'undefined' && daftar_bulanGreg[gregEnd.month]) ? daftar_bulanGreg[gregEnd.month] : gregEnd.month;
+            gregEndStr = `${gregEnd.day} ${superscript(gregEnd.month)}${namaBlnEnd} ${gregEnd.year}${superscript(jd2dominicalLetter(jdAkhirBulan).hurufTahun)}`;
+    } catch { gregEndStr = "-"; }
+    const gregRangeElem = document.getElementById("greg-range");
+    if (gregRangeElem) {
+        gregRangeElem.innerHTML = `${gregStartStr} &ndash; ${gregEndStr}`;
+    }
+    
+
+    const jumlahHariDalamBulan = jdAkhirBulan - jdAwalBulan + 1;
+    const hariAwalBulan = jd2w7(jdAwalBulan);
+    const selKosongAwal = hariAwalBulan - 1;
+
+    const jdArray = [];
+    for (let i = 1; i <= jumlahHariDalamBulan; i++) {
+        jdArray[i] = jdAwalBulan + i - 1;
+    }
+
+    // --- PROSES PEMBUATAN HEADER NAMA HARI (SAPTAWARA) ---
+    const trHeader = document.createElement("tr");
+    trHeader.className = "header-hari";
+    
+    // Kolom kosong untuk wuku
+    const thKosong = document.createElement("th");
+    thKosong.innerHTML = "";
+    thKosong.className = "kolom-mingguan"; // Lebar 5%
+    trHeader.appendChild(thKosong);
+
+    // Mengambil nama hari (1 = Ahad, 2 = Senin, dst sampai 7 = Sabtu)
+    for (let i = 1; i <= 7; i++) {
+        const th = document.createElement("th");
+        th.innerHTML = superscript(i)+daftar_saptawara[i]+subscript(neptu_saptawara[i]);
+        th.className = "kolom-harian"; // Lebar 13.57%
+        trHeader.appendChild(th);
+    }
+    theadHeader.appendChild(trHeader);
+
+    // --- PROSES PEMBUATAN GRID KALENDER ---
+    let num = 1;
+    const rows = 6;
+    const cols = 7;
+
+    for (let i = 1; i <= rows; i++) {
+        const tr = document.createElement("tr");
+        let barisMemilikiHari = false;
+
+        for (let j = 1; j <= cols; j++) {
+            const nomorSel = ((i - 1) * cols) + j;
+            const td = document.createElement("td");
+            td.className = "kolom-harian p-0"; // Tetapkan kelas kolom pada sel data
+
+            if (nomorSel <= selKosongAwal || num > jumlahHariDalamBulan) {
+                td.innerHTML = createInnerTable();
+            } else {
+                barisMemilikiHari = true;
+                const jd = jdArray[num];
+                const greg = jd2greg(jd);
+                const tanggalGreg_format = formatGreg(greg);
+
+                const ekawara = daftar_ekawara[jd2w1(jd)] || "";
+                const dwiwara = daftar_dwiwara[jd2w2(jd)] || "";
+                const triwara = daftar_triwara[jd2w3(jd)] || "";
+                const caturwara = daftar_caturwara[jd2w4(jd)] || "";
+                const pancawara = `<b>${daftar_pancawara[jd2w5(jd)]}</b>${subscript(neptu_pancawara[jd2w5(jd)])}` || "";
+                const sadwara = daftar_sadwara[jd2w6(jd)] || "";
+                const astawara = daftar_astawara[jd2w8(jd)] || "";
+                const sangawara = daftar_sangawara[jd2w9(jd)] || "";
+                const dasawara = daftar_dasawara[jd2w10(jd)] || "";
+                const watakTanggal = daftar_watakTanggal[jd2jawa(jd).tanggalJawa];
+                const pancasudaAsli = daftar_pancasudaAsli[jd2pancasudaAsli(jd)] || "";
+                const pancasudaPawukon = daftar_pancasudaPawukon[jd2pancasudaPawukon(jd)] || "";
+                const rakam = daftar_rakam[jd2rakam(jd)] || "";
+                const paarasan = daftar_paarasan[jd2paarasan(jd)] || "";
+                const neptu75 = `${jd2neptu7w(jd)} + ${jd2neptu5w(jd)} = ${jd2neptu75w(jd)}`;
+                const lintang = `${superscript(jd2neptu75w(jd))}${daftar_lintang[jd2neptu75w(jd)-6]}`;
+                const masaWuku = jd2masaWuku(jd).tanggalMasaWuku + " " + daftar_masaWuku[jd2masaWuku(jd).masaWuku];
+                const pranataMangsa = jd2pranataMangsa(jd).tanggalMangsa + " " + daftar_masaWuku[jd2pranataMangsa(jd).bulanMangsa];
+                
+                let hijriah_format = "";
+                let hijriahResult = null; 
+                try {
+                    hijriahResult = KHGT.getKhgtHijriByGregorian(`${greg.year}-${pad2(greg.month)}-${pad2(greg.day)}`);
+                    if (hijriahResult && hijriahResult.hijriKhgt) {
+                        hijriah_format = formatHijri(hijriahResult.hijriKhgt);
+                    }
+                } catch {
+                    hijriah_format = "-";
+                }
+
+                const time = new Astronomy.AstroTime(jd);
+                const startDate = time.date;
+                const calc_sunrise = Astronomy.SearchRiseSet(Astronomy.Body.Sun, observer, +1, startDate, 1);
+                const calc_sunset = Astronomy.SearchRiseSet(Astronomy.Body.Sun, observer, -1, startDate, 1);
+                
+                const sunrise = calc_sunrise ? formatUTC7(calc_sunrise.date) : "-";
+                const sunset = calc_sunset ? formatUTC7(calc_sunset.date) : "-";
+
+                td.innerHTML = createInnerTable(
+                    num, ekawara, dwiwara, triwara, caturwara, pancawara, sadwara, 
+                    astawara, sangawara, dasawara, watakTanggal, pancasudaAsli, pancasudaPawukon, 
+                    rakam, paarasan, neptu75, tanggalGreg_format, hijriah_format,
+                    masaWuku, pranataMangsa, sunrise, sunset, lintang
+                );
+
+                num++;
+            }
+            tr.appendChild(td);
+        }
+
+        // --- TAMBAHAN KOLOM: WUKU & RINGKEL WUKU PER MINGGU (DI KIRI) ---
+        const tdMingguan = document.createElement("td");
+        
+        tdMingguan.className = "kolom-mingguan";
+        
+        if (barisMemilikiHari) {
+            const nomorSelMinggu = ((i - 1) * cols) + 1;
+            const numMinggu = nomorSelMinggu - selKosongAwal;
+            const jdMingguan = jdAwalBulan + numMinggu - 1;
+
+            let wukuMingguan = "-";
+            let ringkelMingguan = "-";
+            
+            try {
+                wukuMingguan = `${superscript(jd2wuku(jdMingguan))}${daftar_wuku[jd2wuku(jdMingguan)]}` || "-";
+                ringkelMingguan = daftar_ringkelWuku[jd2ringkelWuku(jdMingguan)] || "-";
+            } catch (e) {
+                // Abaikan
+            }
+
+            // Membungkus isi dengan div vertikal. Flexbox dihapus, diganti inline-block.
+            tdMingguan.innerHTML = `
+                <div class="vertikal">
+                    <span class="fw-bold text-dark">${wukuMingguan}</span> 
+                    <span class="text-muted fst-italic ms-1">${ringkelMingguan}</span>
+                </div>
+            `;
+        } else {
+            tdMingguan.innerHTML = "";
+        }
+        
+        tr.insertBefore(tdMingguan, tr.firstChild);
+        // ------------------------------------------------------------
+        
+        outerBody.appendChild(tr);
+    }
+
+    // --- PROSES PEMBUATAN TABEL PRIMBON ---
+    for (let j = 1; j <= jumlahHariDalamBulan; j++) {
+        const hasil = cekPrimbon(jdArray[j]);
+        const teks = hasil.length > 0 ? hasil.map(v => `${v.name} — ${v.trig}`).join("<br>") : "-";
+        
+        const jdIteration = jdArray[j];
+        const calc_tithi = jd2tithi(jdIteration, lat, long, elev, 7);
+        const calc_naksatra = jd2naksatra(jdIteration, lat, long, elev, 7);
+        const calc_yoga = jd2yoga(jdIteration, lat, long, elev, 7);
+        const calc_karana = jd2karana(jdIteration, lat, long, elev, 7);
+        
+        tbodyPrimbon.innerHTML += `
+            <tr>
+                <td>${formatGreg(jd2greg(jdIteration))}<br><small class="text-muted">JD ${jdIteration}</small></td>
+                <td class="text-start">${teks}</td>
+                <td>${daftar_tithi[calc_tithi.tithi1]} ${daftar_paksa[calc_tithi.paksa1]}<br><small class="text-muted">${calc_tithi.tithi1_end_str}</small></td>
+                <td>${calc_tithi.tithi2 ? `${daftar_tithi[calc_tithi.tithi2]} ${daftar_paksa[calc_tithi.paksa2]}<br><small class="text-muted">${calc_tithi.tithi2_end_str}</small>` : "-"}</td>
+                <td>${daftar_naksatra[calc_naksatra.naksatra1]}<br><small class="text-muted">${calc_naksatra.naksatra1_end_str}</small></td>
+                <td>${calc_naksatra.naksatra2 ? `${daftar_naksatra[calc_naksatra.naksatra2]}<br><small class="text-muted">${calc_naksatra.naksatra2_end_str}</small>` : "-"}</td>
+                <td>${daftar_yoga[calc_yoga.yoga1]}<br><small class="text-muted">${calc_yoga.yoga1_end_str}</small></td>
+                <td>${calc_yoga.yoga2 ? `${daftar_yoga[calc_yoga.yoga2]}<br><small class="text-muted">${calc_yoga.yoga2_end_str}</small>` : "-"}</td>
+                <td>${daftar_karana[calc_karana.karana1]}<br><small class="text-muted">${calc_karana.karana1_end_str}</small></td>
+                <td>${daftar_karana[calc_karana.karana2]}<br><small class="text-muted">${calc_karana.karana2_end_str}</small></td>
+                <td>${calc_karana.karana3 ? `${daftar_karana[calc_karana.karana3]}<br><small class="text-muted">${calc_karana.karana3_end_str}</small>` : "-"}</td>
+            </tr>
+        `;
+    }
+}
+
+// =====================================================
+// MANAGEMENT EVENT FILTER SAAT DOM SIAP
+// =====================================================
+document.addEventListener("DOMContentLoaded", () => {
+    const formFilter = document.getElementById("form-filter");
+    const selectBulan = document.getElementById("select-bulan");
+    const inputTahun = document.getElementById("input-tahun");
+
+    let defaultBulan = parseInt(selectBulan.value);
+    let defaultTahun = parseInt(inputTahun.value);
+    renderKalender(defaultBulan, defaultTahun);
+
+    formFilter.addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        const b = parseInt(selectBulan.value);
+        const t = parseInt(inputTahun.value);
+        
+        if (b && t) {
+            renderKalender(b, t);
+        }
+    });
+});
+</script>
+
+</body>
+</html>

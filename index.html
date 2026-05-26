@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kalender Marshall - Juli 2025</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+    h1 {
+      text-align: center;
+    }
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .day {
+      background: white;
+      border: 1px solid #ccc;
+      padding: 8px;
+      height: 70px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .day-header {
+      font-weight: bold;
+      background: #ddd;
+      text-align: center;
+      padding: 6px 0;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Kalender Juli 2025</h1>
+
+<div class="calendar" id="calendar">
+  <!-- Hari dalam seminggu -->
+  <div class="day-header">Min</div>
+  <div class="day-header">Sen</div>
+  <div class="day-header">Sel</div>
+  <div class="day-header">Rab</div>
+  <div class="day-header">Kam</div>
+  <div class="day-header">Jum</div>
+  <div class="day-header">Sab</div>
+</div>
+
+<script>
+  // Fungsi konversi Masehi → JD
+  function gregorianToJD(year, month, day, hour = 0, minute = 0, second = 0) {
+    if (month <= 2) {
+      year -= 1;
+      month += 12;
+    }
+    const A = Math.floor(year / 100);
+    const B = 2 - A + Math.floor(A / 4);
+    const fractionOfDay = (hour + (minute / 60) + (second / 3600)) / 24;
+    const jd = Math.floor(365.25 * (year + 4716)) +
+               Math.floor(30.6001 * (month + 1)) +
+               day + B - 1524.5 + fractionOfDay;
+    return jd;
+  }
+
+  // Menampilkan kalender bulan Juli 2025
+  const year = 2025;
+  const month = 7; // Juli
+  const startDay = new Date(year, month - 1, 1).getDay(); // 0: Minggu
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const calendar = document.getElementById('calendar');
+
+  // Isi dengan sel kosong sebelum tanggal 1
+  for (let i = 0; i < startDay; i++) {
+    const emptyCell = document.createElement('div');
+    emptyCell.className = 'day';
+    calendar.appendChild(emptyCell);
+  }
+
+  // Array untuk menyimpan JD
+  const jdArray = [];
+
+  // Isi tanggal dan JD
+  for (let day = 1; day <= daysInMonth; day++) {
+    const jd = gregorianToJD(year, month, day);
+    jdArray.push(jd);
+
+    const cell = document.createElement('div');
+    cell.className = 'day';
+    cell.innerHTML = `<strong>${day}</strong><small>JD: ${jd.toFixed(1)}</small>`;
+    calendar.appendChild(cell);
+  }
+
+  console.log("JD Array:", jdArray);
+</script>
+
+</body>
+</html>
