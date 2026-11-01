@@ -1,931 +1,506 @@
-// Struktur Data Aturan Kegunaan (Tanpa perlu deklarasi jenis benefit/cost lagi)
+// =============================================================================
+// ATURAN HARI BAIK (struktur ringkas)
+//
+// Dua bagian:
+//   1. FAKTOR           : cara menghitung tiap unsur kalender dari satu hari (JD). Ditulis SEKALI.
+//   2. ATURAN_KEGUNAAN  : per kegiatan, daftar kriteria. Satu kriteria = satu baris.
+//
+// Menambah kriteria ke suatu kegiatan cukup satu baris di daftar 'kriteria':
+//     { f: 'wuku', bobot: 4, nilai: { 26: 4, 12: -4 }, ket: 'KPBA 303' },
+//
+//   f       nama faktor di FAKTOR (wajib)
+//   bobot   bobot angka (wajib; 0 = tidak berpengaruh)
+//   nilai   { indeks: nilai }. Indeks yang tidak ditulis bernilai 0 (tidak ada aturan).
+//           Untuk faktor ya/tidak (hasil 0/1) cukup satu angka: nilai: -4
+//   ket     catatan sumber/keterangan (opsional, ikut tampil di rincian hasil)
+//   larangan true = bila nilainya negatif, hari itu DIGUGURKAN dari hasil berapa pun
+//           skornya (opsional, bawaan: tidak ada yang bersifat larangan keras)
+//
+// Menambah faktor baru: tambahkan satu baris di FAKTOR, lalu pakai namanya di 'f'.
+// Kesalahan penulisan (nama faktor salah, bobot hilang, dsb.) dilaporkan di console
+// oleh validator di farcode.js, bukan menghasilkan skor yang salah secara diam-diam.
+// Nilai dan bobot di bawah ini dikonversi otomatis dari berkas versi lama tanpa diubah.
+// =============================================================================
+
+const FAKTOR = {
+  np: jd => jd2np(jd),
+  wuku: jd => jd2wuku(jd),
+  w7: jd => jd2w7(jd),
+  w6: jd => jd2w6(jd),
+  neptu_mod4: jd => ((jd2neptu75w(jd)-1)%4)+1,
+  neptu_mod5: jd => ((jd2neptu75w(jd)-1)%5)+1,
+  ringkelWuku: jd => jd2ringkelWuku(jd),
+  bulanJawa: jd => jd2bulanJawa(jd),
+  bulanMangsa: jd => jd2pranataMangsa(jd).bulanMangsa,
+  dinaTaliwangke: jd => dinaTaliwangke(jd).result ? 1 : 0,
+  dinaAla: jd => dinaAla(jd).result ? 1 : 0,
+  dinaTanpaTanggal: jd => dinaTanpaTanggal(jd).result ? 1 : 0,
+  sasiRahayu: jd => sasiRahayu(jd).result ? 1 : 0,
+  sasiSarju: jd => sasiSarju(jd).result ? 1 : 0,
+  sangaringWarsa: jd => sangaringWarsa(jd).result ? 1 : 0,
+  sangaringTanggal: jd => sangaringTanggal(jd).result ? 1 : 0,
+  naasingParaNabi: jd => naasingParaNabi(jd).result ? 1 : 0,
+  rakam: jd => jd2rakam(jd),
+  w8: jd => jd2w8(jd),
+  w9: jd => jd2w9(jd),
+  tahunTetanen: (() => {
+    const taunTetanen = [0, 6, 4, 7, 5, 1, 2, 3, 6];
+    return jd => jd2w7(jd) == taunTetanen[jd2noTahunJawa(jd)] ? 1 : 0;
+  })(),
+  w5: jd => jd2w5(jd),
+  pancasudaPawukon: jd => jd2pancasudaPawukon(jd),
+  dinaSamparwangke: jd => dinaSamparwangke(jd).result ? 1 : 0,
+  kunarpaningWarsa: jd => kunarpaningWarsa(jd).result ? 1 : 0,
+  supitWarsa: jd => supitWarsa(jd).result ? 1 : 0,
+  telasanWarsa: jd => telasanWarsa(jd).result ? 1 : 0,
+  taliwangkeWarsa: jd => taliwangkeWarsa(jd).result ? 1 : 0,
+  patiUripingSasi: jd => ({ "sasi kaṅ bĕcik": 1, "sasi kaṅ ålå": 2 }[patiUripingSasi(jd).data[0]?.name] || 0),
+  sasiSunya: jd => sasiSunya(jd).result ? 1 : 0,
+  laranganSasi: jd => laranganSasi(jd).result ? 1 : 0,
+  dinaAla2: jd => dinaAla2(jd).result ? 1 : 0,
+  sangaringSasi: jd => sangaringSasi(jd).result ? 1 : 0,
+  naasingTanggal: jd => naasingTanggal(jd).result ? 1 : 0,
+  sarikAgung: jd => sarikAgung(jd).result ? 1 : 0,
+  bangasPadewan: jd => bangasPadewan(jd).result ? 1 : 0,
+  taliwangkeSasi: jd => taliwangkeSasi(jd).result ? 1 : 0,
+  pancaWuku: jd => jd2pancaWuku(jd),
+  neptu_kurang6_mod6: jd => ((jd2neptu75w(jd)-1-6)%6)+1,
+  tanggal_mod5: jd => ((jd2tanggalJawa(jd)-1)%5)+1,
+  tanggal_mod7: jd => ((jd2tanggalJawa(jd)-1)%7)+1,
+  tanggal: jd => jd2tanggalJawa(jd),
+  tanggal_mod4: jd => ((jd2tanggalJawa(jd)-1)%4)+1,
+  nilai7w_neptu5w_mod4: (() => {
+    const nilai7w = [0, 6, 4, 3, 6, 5, 7, 8];
+    return jd => ((nilai7w[jd2w7(jd)] + jd2neptu5w(jd) - 1) % 4) + 1;
+  })(),
+  kertaaji_mod4: (() => {
+    const kertaaji_w7 = [0, 6, 4, 3, 6, 5, 7, 8];
+    const kertaaji_w5 = [0, 5, 9, 7, 4, 8];
+    return jd => (((kertaaji_w7[jd2w7(jd)] + kertaaji_w5[jd2w5(jd)]) - 1) % 4) + 1;
+  })(),
+  neptu_mod6: jd => ((jd2neptu75w(jd)-1)%6)+1,
+};
+
 const ATURAN_KEGUNAAN = {
-    
-    mantu: {
-        bobot: [4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 1, 1, 4, 4, 4, 2, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, -6, -2, -8, -2, -2, 6, 6, 8, -6, -2, -6, 6], //KPBA 33
-        c2_nilai: [0, -4], // taliwangke
-        c3_nilai: [0, -4], // samparwangke
-        c4_nilai: [0, -4], // dina ala
-        c5_nilai: [0, -6], // dina tanpa tanggal
-        c6_nilai: [0, 8], // sasi rahayu
-        c7_nilai: [0, 4], // sasi sarju
-        c8_nilai: [0, -4], // kunarpaning warsa
-        c9_nilai: [0, -4], // sangaring warsa
-        c10_nilai: [0, -4], // supit warsa
-        c11_nilai: [0, -4], // telasan warsa
-        c12_nilai: [0, -4], // taliwangke warsa
-        c13_nilai: [0, 6, -4], // pati uriping sasi
-        c14_nilai: [0, -6], // sasi sunya
-        c15_nilai: [0, -6], // larangan sasi
-        c16_nilai: [0, -4], // sangaring tanggal
-        c17_nilai: [0, -4], // dina ala 2
-        c18_nilai: [0, -4], // sangaring sasi
-        c19_nilai: [0, -4], // naasing para nabi
-        c20_nilai: [0, -4], // naasing tanggal
-        c21_nilai: [0, -4], // sarik agung
-        c22_nilai: [0, -6], // bangas padewan
-        c23_nilai: [0, -4], // taliwangke sasi
-        c24_nilai: [0, 0, 0, 4, 4, 0, 0], //rakam PPDP 16
-        c25_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -6, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, -6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wg d
-        c26_nilai: [0, 4, -4, 4, -4, 4, 4, 0, 4, 0, 4, 0, -4, 4, 4, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 4, 0, 4, 0, 6], // wg w
-
-        hitungKriteria: function(jd) {
-            const neptu = jd2neptu75w(jd); // Panggil fungsi neptu luar
-            const tanggalJawa = jd2tanggalJawa(jd);
-            const bulanJawa = jd2bulanJawa(jd);
-            
-            const crips_c1 = bulanJawa;
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = dinaTaliwangke(jd).result ? 1 : 0;
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = dinaSamparwangke(jd).result ? 1 : 0;
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = dinaAla(jd).result ? 1 : 0;
-            const v4 = this.c4_nilai[crips_c4]; 
-
-            const crips_c5 = dinaTanpaTanggal(jd).result ? 1 : 0;
-            const v5 = this.c5_nilai[crips_c5]; 
-
-            const crips_c6 = sasiRahayu(jd).result ? 1 : 0;
-            const v6 = this.c6_nilai[crips_c6];
-
-            const crips_c7 = sasiSarju(jd).result ? 1 : 0;
-            const v7 = this.c7_nilai[crips_c7];
-
-            const crips_c8 = kunarpaningWarsa(jd).result ? 1 : 0;
-            const v8 = this.c8_nilai[crips_c8];
-
-            const crips_c9 = sangaringWarsa(jd).result ? 1 : 0;
-            const v9 = this.c9_nilai[crips_c9];
-
-            const crips_c10 = supitWarsa(jd).result ? 1 : 0;
-            const v10 = this.c10_nilai[crips_c10];
-
-            const crips_c11 = telasanWarsa(jd).result ? 1 : 0;
-            const v11 = this.c11_nilai[crips_c11];
-
-            const crips_c12 = taliwangkeWarsa(jd).result ? 1 : 0;
-            const v12 = this.c12_nilai[crips_c12];
-
-            const crips_c13 = { "sasi kaṅ bĕcik": 1, "sasi kaṅ ålå": 2 }[patiUripingSasi(jd).data[0]?.name] || 0;
-            const v13 = this.c13_nilai[crips_c13];
-
-            const crips_c14 = sasiSunya(jd).result ? 1 : 0;
-            const v14 = this.c14_nilai[crips_c14];
-
-            const crips_c15 = laranganSasi(jd).result ? 1 : 0;
-            const v15 = this.c15_nilai[crips_c15];
-
-            const crips_c16 = sangaringTanggal(jd).result ? 1 : 0;
-            const v16 = this.c16_nilai[crips_c16];
-
-            const crips_c17 = dinaAla2(jd).result ? 1 : 0;
-            const v17 = this.c17_nilai[crips_c17];
-
-            const crips_c18 = sangaringSasi(jd).result ? 1 : 0;
-            const v18 = this.c18_nilai[crips_c18];
-
-            const crips_c19 = naasingParaNabi(jd).result ? 1 : 0;
-            const v19 = this.c19_nilai[crips_c19];
-
-            const crips_c20 = naasingTanggal(jd).result ? 1 : 0;
-            const v20 = this.c20_nilai[crips_c20];
-
-            const crips_c21 = sarikAgung(jd).result ? 1 : 0;
-            const v21 = this.c21_nilai[crips_c21];
-
-            const crips_c22 = bangasPadewan(jd).result ? 1 : 0;
-            const v22 = this.c22_nilai[crips_c22];
-
-            const crips_c23 = taliwangkeSasi(jd).result ? 1 : 0;
-            const v23 = this.c23_nilai[crips_c23];
-
-            const crips_c24 = jd2rakam(jd);
-            const v24 = this.c24_nilai[crips_c24];
-
-            const crips_c25 = jd2np(jd);
-            const v25 = this.c25_nilai[crips_c25];
-
-            const crips_c26 = jd2wuku(jd);
-            const v26 = this.c26_nilai[crips_c26];
-
-            return [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19, v20, v21, v22, v23, v24, v25, v26]; 
-        }
-    },
-
-    umum: {
-        bobot: [6], // Bobot untuk C1, C2
-        c1_nilai: [0, 8, 8, -4, 8, 0, -4, -4, 10, 8, 8, -4, -4, 8, -4, 8, 8, 8, 8, 8, 8, -4, -4, -4, -4, 10, -4, -4, 8, -4, 8, -4, 8, 8, 10, 8, -4, -4, -4, 8, 10, 8, 8, -4, 8, 8, 8, -4, 8, 0, 8, 8, 8, 8, -4, 8, 8, -4, 8, -4, 0, 8, 8, -4, 0, 4, -4, 8, 8, 8, -6, -4, 8, 0, 8, 0, 6, 0, 8, 8, 8, 0, -4, -4, 8, 8, 8, 8, 8, 8, 8, 8, -4, 8, -4, 8, 8, 8, 6, 8, 8, 8, 8, -4, -4, 8, -4, -4, -4, 8, 8, -6, 8, 0, 8, -4, -4, 8, 8, -4, 8, 8, -4, 8, 8, 0, 8, -4, 8, 8, -4, 8, 8, 8, -4, 8, 4, -4, 8, -4, 4, -4, 0, -4, 8, 8, -4, 8, 8, -4, 8, 8, 8, 10, 8, 0, 8, -4, 8, -4, 8, 8, 0, 8, -4, 0, -4, -4, 10, 8, 8, 0, 8, 4, -4, 8, -4, 8, 8, -6, 4, 8, 8, 4, -4, -8, 4, 8, -4, -4, 8, 8, -4, -4, -6, 8, 8, 8, 8, -4, 8, 8, 8, -4, 8, 10, -4, -4, 8, 4, 8], // wgd
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-
-            return [v1,]; 
-        }
-    },
-
-    samubarang_gawe: {
-        bobot: [6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, 4, 0, 0, 0, 0, 0, -4, 6, 4, 0, -4, -4, 0, 0, 0, 4, 4, 4, 4, 0, 0, -4, -4, -4, 4, -4, -4, 8, 0, 0, -4, 4, 0, 0, 0, -4, 0, 0, 0, 6, 4, 4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 4, 0, 4, 0, -4, 0, 0, 0, 0, 0, -4, 0, 0, 0, 4, 0, 0, -6, -4, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 4, -4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, -4, 4, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 4, 8, 0, -4, 0, 0, 0, 0, 0, 0, 8, 0, 0, -4, 0, 4, 0, -4, 0, 0, 0, 0, 0, 0, 4], // wgd
-        c2_nilai: [0, 0, 0, 0, 0, 0, -4, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgw
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2wuku(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            return [v1, v2]; 
-        }
-    },
-
-    wiwit_asesawah: {
-        bobot: [6, 6, 4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, -4, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0], // wgw
-        c3_nilai: [0, 0, 0, -4, 0, 0, -4, -4, 0, 0, 0, -4, -4, 0, -4, 0, 0, 0, 0, 0, 0, -4, -4, -4, -4, 0, -4, -4, 0, -4, 0, -4, 0, 0, 0, 0, -4, -4, -4, 0, 0, 0, 0, -4, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, -4, 0, 0, -4, 0, -4, 0, 0, 0, -4, 0, 0, -4, 0, 0, 0, -6, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, -4, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, -4, -4, 0, -4, -4, -4, 0, 0, -6, 0, 0, 0, -4, -4, 0, 0, -4, 0, 0, -4, 0, 0, 0, 0, -4, 0, 0, -4, 0, 0, 0, -4, 0, 0, -4, 0, -4, 0, -4, 0, -4, 0, 0, -4, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, -4, 0, -4, 0, 0, 0, 0, -4, 0, -4, -4, 0, 0, 0, 0, 0, 0, -4, 0, -4, 0, 0, -6, 0, 0, 0, 0, -4, -8, 0, 0, -4, -4, 0, 0, -4, -4, -6, 0, 0, 0, 0, -4, 0, 0, 0, -4, 0, 0, -4, -4, 0, 0, 0], // wgw umum <0
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2wuku(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2np(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            return [v1, v2, v3]; 
-        }
-    },
-
-    maluku_sawah: {
-        bobot: [2, 2, 2, 4, 4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 4], // w6
-        c2_nilai: [0, 0, 0, 0, 0, 0, 4, 0, 0], // w8
-        c3_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 4, 0], // w9
-        c4_nilai: [0, 4], // tahun, PDj p. 29
-        c5_nilai: [0, 0, 0, -4, 0, 0, -4, -4, 0, 0, 0, -4, -4, 0, -4, 0, 0, 0, 0, 0, 0, -4, -4, -4, -4, 0, -4, -4, 0, -4, 0, -4, 0, 0, 0, 0, -4, -4, -4, 0, 0, 0, 0, -4, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, -4, 0, 0, -4, 0, -4, 0, 0, 0, -4, 0, 0, -4, 0, 0, 0, -6, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, -4, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, -4, -4, 0, -4, -4, -4, 0, 0, -6, 0, 0, 0, -4, -4, 0, 0, -4, 0, 0, -4, 0, 0, 0, 0, -4, 0, 0, -4, 0, 0, 0, -4, 0, 0, -4, 0, -4, 0, -4, 0, -4, 0, 0, -4, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, -4, 0, -4, 0, 0, 0, 0, -4, 0, -4, -4, 0, 0, 0, 0, 0, 0, -4, 0, -4, 0, 0, -6, 0, 0, 0, 0, -4, -8, 0, 0, -4, -4, 0, 0, -4, -4, -6, 0, 0, 0, 0, -4, 0, 0, 0, -4, 0, 0, -4, -4, 0, 0, 0], // wgw umum <0
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2w6(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2w8(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2w9(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            const taunTetanen = [0, 6, 4, 7, 5, 1, 2, 3, 6];
-            const crips_c4 = jd2w7(jd) == taunTetanen[jd2noTahunJawa(jd)] ? 1 : 0;
-            const v4 = this.c4_nilai[crips_c4];
-
-            const crips_c5 = jd2np(jd);
-            const v5 = this.c5_nilai[crips_c5];
-
-            return [v1, v2, v3, v4, v5]; 
-        }
-    },
-
-    masang_welah: {
-        bobot: [6, 4, 4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, 0, 0, 4, 0, 0], // PDj p. 32 Sri-naga
-        c3_nilai: [0, 0, 0, -4, 0, 0, -4, -4, 0, 0, 0, -4, -4, 0, -4, 0, 0, 0, 0, 0, 0, -4, -4, -4, -4, 0, -4, -4, 0, -4, 0, -4, 0, 0, 0, 0, -4, -4, -4, 0, 0, 0, 0, -4, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, -4, 0, 0, -4, 0, -4, 0, 0, 0, -4, 0, 0, -4, 0, 0, 0, -6, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, -4, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, -4, -4, 0, -4, -4, -4, 0, 0, -6, 0, 0, 0, -4, -4, 0, 0, -4, 0, 0, -4, 0, 0, 0, 0, -4, 0, 0, -4, 0, 0, 0, -4, 0, 0, -4, 0, -4, 0, -4, 0, -4, 0, 0, -4, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, -4, 0, -4, 0, 0, 0, 0, -4, 0, -4, -4, 0, 0, 0, 0, 0, 0, -4, 0, -4, 0, 0, -6, 0, 0, 0, 0, -4, -8, 0, 0, -4, -4, 0, 0, -4, -4, -6, 0, 0, 0, 0, -4, 0, 0, 0, -4, 0, 0, -4, -4, 0, 0, 0], // wgw umum <0
-        
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = ((jd2neptu75w(jd)-1)%5)+1;
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2np(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            return [v1,v2,v3]; 
-        }
-    },
-
-    nyebar_winih: {
-        bobot: [6, 4, 4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 4, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, 0, 0, 0, 0, 0, -4], // w6
-        c3_nilai: [0, 4], // tahun, PDj p. 29
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2w6(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const taunTetanen = [0, 6, 4, 7, 5, 1, 2, 3, 6];
-            const crips_c3 = jd2w7(jd) == taunTetanen[jd2noTahunJawa(jd)] ? 1 : 0;
-            const v3 = this.c3_nilai[crips_c3];
-
-
-            return [v1, v2, v3]; 
-        }
-    },
-
-    ngunggah_pari: {
-        bobot: [6, 2], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, 0, 0, 0, 0, 4, 0, 0], // w7
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2w7(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            return [v1, v2]; 
-        }
-    },
-
-    nenandur: {
-        bobot: [6, 6, 2], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, -4, 0, 0, -6, 4, 0, 0, 4, 4, 4, 0, -4, 4, 0, 0, 4, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 4], // wgw
-        c3_nilai: [0, 0, 0, 0, 4, 0, 0, 0], // w7
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2wuku(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2w7(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            return [v1, v2, v3]; 
-        }
-    },
-
-    nandur_wit: {
-        bobot: [6, 4, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 4, 0, 0], // n mod 4
-        c2_nilai: [0, 4, 0, 0, 0, 0, 0, 0], // w7
-        c3_nilai: [0, -4, 0, 0, -6, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgw <0
-        c4_nilai: [0, 0, -4, 0, 0, 0, 0], // w6
-
-        hitungKriteria: function(jd) {
-            const crips_c1 = ((jd2neptu75w(jd)-1)%4)+1;
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2w7(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2wuku(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = jd2w6(jd);
-            const v4 = this.c4_nilai[crips_c4];
-
-            return [v1, v2,v3,v4]; 
-        }
-    },
-
-    nandur_godhong: {
-        bobot: [6, 4, 4, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 4, 0], // n mod 4
-        c2_nilai: [0, 0, 4, 0, 0, 0, 0, 0], // w7
-        c3_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0], // pancawuku PDj p. 31
-        c4_nilai: [0, -4, 0, 0, -6, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgw <0
-        c5_nilai: [0, 0, -4, 0, 0, 0, 0], // w6
-        hitungKriteria: function(jd) {
-            const crips_c1 = ((jd2neptu75w(jd)-1)%4)+1;
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2w7(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2pancaWuku(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = jd2wuku(jd);
-            const v4 = this.c4_nilai[crips_c4];
-
-            const crips_c5 = jd2w6(jd);
-            const v5 = this.c5_nilai[crips_c5];
-
-            return [v1, v2, v3,v4,v5]; 
-        }
-    },
-
-    nandur_kembang: {
-        bobot: [6, 4, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, 0, 0, 4, 0, 0, 0, 0], // w7
-        c3_nilai: [0, -4, 0, 0, -6, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgw <0
-        c4_nilai: [0, 0, -4, 0, 0, 0, 0], // w6
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2w7(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2wuku(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = jd2w6(jd);
-            const v4 = this.c4_nilai[crips_c4];
-
-            return [v1, v2,v3,v4]; 
-        }
-    },
-
-    nandur_pentil: {
-        bobot: [4, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 4, 0, 0, 0], // w7
-        c3_nilai: [0, -4, 0, 0, -6, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgw <0
-        c4_nilai: [0, 0, -4, 0, 0, 0, 0], // w6
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2w7(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c3 = jd2wuku(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = jd2w6(jd);
-            const v4 = this.c4_nilai[crips_c4];
-
-            return [v1,v3,v4]; 
-        }
-    },
-
-    nandur_woh: {
-        bobot: [6, 4, 4, 4, 4, 4, 6, 6, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 4], // KPBA 303
-        c2_nilai: [0, 0, 0, 0, 0, 4, 0, 0], //KPBA 304
-        c3_nilai: [0, 0, 0, 0, 0, 0, -4], // KPBA 174
-        c4_nilai: [0, 4, 0, 0, 0, 0], // PDj p. 31
-        c5_nilai: [0, 4, 0, 0, 0, 0], // PDj p. 32 Sri-naga
-        c6_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 4, 0, 0, 0, 0, 0], // wgd
-        c7_nilai: [0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, -4, 0, 0, 0, 0, 4, 0], // wgw
-        c8_nilai: [0, -4, 0, 0, -6, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgw <0
-        c9_nilai: [0, 0, -4, 0, 0, 0, 0], // w6
-        hitungKriteria: function(jd) {
-            const neptu = jd2neptu75w(jd); // Panggil fungsi neptu luar
-            const tanggalJawa = jd2tanggalJawa(jd);
-            const bulanJawa = jd2bulanJawa(jd);
-            
-            const crips_c1 = ((jd2neptu75w(jd)-1)%4)+1;
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2w7(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2w6(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = jd2w5(jd);
-            const v4 = this.c4_nilai[crips_c4];
-
-            const crips_c5 = ((jd2neptu75w(jd)-1)%5)+1;
-            const v5 = this.c5_nilai[crips_c5];
-
-            const crips_c6 = jd2np(jd);
-            const v6 = this.c6_nilai[crips_c6];
-
-            const crips_c7 = jd2wuku(jd);
-            const v7 = this.c7_nilai[crips_c7];
-
-            const crips_c8 = jd2wuku(jd);
-            const v8 = this.c8_nilai[crips_c8];
-
-            const crips_c9 = jd2w6(jd);
-            const v9 = this.c9_nilai[crips_c9];
-
-
-            return [v1, v2, v3, v4, v5, v6, v7, v8, v9]; 
-        }
-    },
-
-    nandur_oyod: {
-        bobot: [6, 6, 4, 4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6], // wgd
-        c2_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0], // wgw
-        c3_nilai: [0, 4, 0, 0, 0], // wgw
-        c4_nilai: [0, 0, 0, 0, 0, 0, 6, 0], // w7
-        c5_nilai: [0, 0, 0, 0, 0, 4], // w5
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2wuku(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = ((jd2neptu75w(jd)-1)%5)+1;
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = jd2w7(jd);
-            const v4 = this.c4_nilai[crips_c4];
-
-            const crips_c5 = jd2w5(jd);
-            const v5 = this.c5_nilai[crips_c5];
-
-            return [v1, v2, v3, v4, v5]; 
-        }
-    },
-
-    nandur_dhangkel: {
-        bobot: [4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 4], // w7
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2w7(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            return [v1,]; 
-        }
-    },
-
-    //TERNAK
-
-    ngandhangake_sikil_papat: {
-        bobot: [6, 4, 4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, -6], // dina taliwangke
-        c3_nilai: [0, -4, -4, -4, 4, 4], // KPBA 302, n mod 5
-        
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = dinaTaliwangke(jd).result ? 1 : 0;
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = ((jd2neptu75w(jd)-1)%5)+1;
-            const v3 = this.c3_nilai[crips_c3];
-
-            return [v1, v2, v3]; 
-        }
-    },
-
-    tuku_pitik_iwen: {
-        bobot: [6, 4, 4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, 0, 0, 0, -4, 0, 0], // w6
-        c3_nilai: [0, 4, 0, 0, 0], // n mod 4 KSP 44
-        
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2w6(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = ((jd2neptu75w(jd)-1)%4)+1;
-            const v3 = this.c3_nilai[crips_c3];
-
-            return [v1, v2, v3]; 
-        }
-    },
-
-    njamoni_sikil_papat: {
-        bobot: [4, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, 4, 0, 0, 0, 0, 0, 0], // w7  KSP 33
-        c2_nilai: [0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgw
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2w7(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2wuku(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            return [v1, v2]; 
-        }
-    },
-
-    njamoni_sikil_loro: {
-        bobot: [4, 6, 4, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, 4, 0, 0, 0, 0, 0, 0], // w7  KSP 33
-        c2_nilai: [0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgw
-        c3_nilai: [0, 4, 0, 0, 0], // n mod 4 KSP 44
-        c4_nilai: [0, 0, 0, 0, -4, 0, 0], // ringkel wuku
-        c5_nilai: [0, 0, 0, 0, 0, -4, 0], // w6
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2w7(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2wuku(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = ((jd2neptu75w(jd)-1)%4)+1;
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = jd2ringkelWuku(jd);
-            const v4 = this.c4_nilai[crips_c4];
-
-            const crips_c5 = jd2w6(jd);
-            const v5 = this.c5_nilai[crips_c5];
-
-            return [v1, v2, v3, v4, v5]; 
-        }
-    },
-
-    golek_iwak: {
-        bobot: [6, 6, 4, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgw
-        c3_nilai: [0, 0, 0, 0, 4, 0, 0, 0], // w7
-        c4_nilai: [0, 0, 0, 0, 0, 4, 0], // w6
-        c5_nilai: [0, 0, 0, 4, 0, 0, 0], // ringkel wuku
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2wuku(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2w7(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = jd2w6(jd);
-            const v4 = this.c4_nilai[crips_c4];
-
-            const crips_c5 = jd2ringkelWuku(jd);
-            const v5 = this.c5_nilai[crips_c5];
-
-            return [v1, v2, v3, v4, v5]; 
-        }
-    },
-
-    mikat_manuk: {
-        bobot: [6, 6, 4, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0], // wgw
-        c3_nilai: [0, 4, 0, 0, 0], // n mod 4 KSP 44
-        c4_nilai: [0, 0, 0, 0, 4, 0, 0], // w6
-        c5_nilai: [0, 0, 0, 0, 4, 0, 0], // ringkel wuku
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2wuku(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = ((jd2neptu75w(jd)-1)%4)+1;
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = jd2w6(jd);
-            const v4 = this.c4_nilai[crips_c4];
-
-            const crips_c5 = jd2ringkelWuku(jd);
-            const v5 = this.c5_nilai[crips_c5]; 
-
-            return [v1, v2, v3, v4, v5]; 
-        }
-    },
-
-    ngebiri_jago: {
-        bobot: [4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 4, 0, 0, 0], // w7
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2w7(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            return [v1, ]; 
-        }
-    },
-
-    gawe_kurungan_manuk: {
-        bobot: [4, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, 4, 0, 0, 0], // n mod 4 KSP 44
-        c2_nilai: [0, 0, 0, 0, -4, 0, 0], // w6 PPDP 9
-        c3_nilai: [0, 0, 0, 0, -4, 0, 0], // ringkel wuku
-        hitungKriteria: function(jd) {
-            const crips_c1 = ((jd2neptu75w(jd)-1)%4)+1;
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2w6(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2ringkelWuku(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            return [v1, v2, v3]; 
-        }
-    },
-
-    milala_ingon_ingon: {
-        bobot: [6], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgw
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2wuku(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            return [v1, ]; 
-        }
-    },
-
-    masang_tarub: {
-        bobot: [4, 4, 4], // Bobot untuk C1, C2
-        c1_nilai: [0, 4, -4, -4, 4, -4, -6], // KPBA 39
-        c2_nilai: [0, -6, -4, -4, 6, -8], // KPBA 40
-        c3_nilai: [0, -6, -4, -4, 8, 8, -8, -8], // KPBA 41
-        hitungKriteria: function(jd) {
-            const crips_c1 = ((jd2neptu75w(jd)-1-6)%6)+1;
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = ((jd2tanggalJawa(jd)-1)%5)+1;
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = ((jd2tanggalJawa(jd)-1)%7)+1;
-            const v3 = this.c3_nilai[crips_c3];
-
-            return [v1, v2, v3]; 
-        }
-    },
-
-    lelungan: {
-        bobot: [4, 4, 4, 4, 4, 3, 3, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, -4, 6, -4, 6], //KPBA 138
-        c2_nilai: [0, -4, -6, 4, -6, 4], //KPBA 141
-        c3_nilai: [0, -4, 6, -4, -6, 6, 2, 8, -6, -8, 8, 6, -4, -6, 6, 8, -4, 8, 6, 8, -6, -6, 6, -4, 4, -4, -8, -4, 6, 6, -6], //KSP 47
-        c4_nilai: [0, -4], // dina ala
-        c5_nilai: [0, -6], // dina tanpa tanggal
-        c6_nilai: [0, 6], // sasi rahayu
-        c7_nilai: [0, 4], // sasi sarju
-        c8_nilai: [0, 0, 0, -6, 4, 0, 0, -6, 0, 0, 6, -6, 0, 0, -6, 0, 0, 6, 0, 6, 0, -8, 0, -6, -10, 0, -8, -10, 0, -6, 0, -6, 0, 0, 0, 0, -6, -6, 0, 0, 6, 6, 0, 0, 0, 0, 0, -6, 4, 0, 0, 0, 0, 0, 0, 6, 0, -4, 0, -8, 0, 0, 0, 0, -6, 0, 0, 4, 6, 0, 0, 0, 0, 0, 4, -6, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 0, 0, 0, 0, -6, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, -6, -4, 0, -6, -4, -6, 0, 0, -6, 0, 0, 0, -6, -4, 0, 0, 0, 0, 0, -6, -6, 0, 0, 6, -6, 6, 0, -6, 0, 6, 0, 0, 0, 0, 0, 6, 0, 0, -6, 0, -6, 0, -6, -6, 0, 0, -6, 0, 0, 6, 0, 0, 0, 6, -4, 0, -4, 6, 0, -6, 0, -6, 0, -6, -6, 6, 0, 8, 0, 6, 0, -6, 6, -6, 8, 0, 0, 0, 6, 4, 0, -6, -8, -4, 0, -6, 0, 0, 0, -6, -6, 0, 0, 6, 0, 0, -6, 0, 0, 0, 0, -4, 0, -6, -6, 6, -6, 0], // wariga gemet dina
-        c9_nilai: [0, 0, 0, 0, 0, -4, -4, -4, -4, -4, -4, -4, 0, 4, -4, 0, -4, -4, 0, 4, 4, -4, -4, 4, -4, 0, 4, 0, -4, 0, 4], // wariga gemet wuku
-        hitungKriteria: function(jd) {
-            const neptu = jd2neptu75w(jd); // Panggil fungsi neptu luar
-            const tanggalJawa = jd2tanggalJawa(jd);
-            const np = jd2np(jd);
-            const wuku = jd2wuku(jd);
-            
-            const crips_c1 = ((neptu - 1) % 4) + 1;
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = ((neptu - 1) % 5) + 1;
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = tanggalJawa;
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = dinaAla(jd).result ? 1 : 0;
-            const v4 = this.c4_nilai[crips_c4]; 
-
-            const crips_c5 = dinaTanpaTanggal(jd).result ? 1 : 0;
-            const v5 = this.c5_nilai[crips_c5]; 
-
-            const crips_c6 = sasiRahayu(jd).result ? 1 : 0;
-            const v6 = this.c6_nilai[crips_c6];
-
-            const crips_c7 = sasiSarju(jd).result ? 1 : 0;
-            const v7 = this.c7_nilai[crips_c7];
-
-            const crips_c8 = np;
-            const v8 = this.c8_nilai[crips_c8];
-
-            const crips_c9 = wuku;
-            const v9 = this.c9_nilai[crips_c9];
-
-            return [v1, v2, v3, v4, v5, v6, v7, v8, v9]; 
-        }
-    },
-
-    masang_tumbal: {
-        bobot: [6, 6, 4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 6, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, 4, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgw
-        c3_nilai: [0, 0, 0, 4, 0, 0, 0, 0, 0], // w8 PPDP 10
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2wuku(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2w8(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            return [v1, v2, v3]; 
-        }
-    },
-
-    sowan_wong_agung: {
-        bobot: [4,], // Bobot untuk C1, C2
-        c1_nilai: [0, 6, 4, -4, -4], // KPBA 39
-        hitungKriteria: function(jd) {
-            const crips_c1 = ((jd2tanggalJawa(jd)-1)%4)+1;
-            const v1 = this.c1_nilai[crips_c1];
-
-
-            return [v1, ]; 
-        }
-    },
-
-    perang: {
-        bobot: [6, 6, 4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, 0, 0, 0, 0, 0, 0, -4, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0], // wgw
-        c3_nilai: [0, -6, -4, 6, -6], // KPBA 206
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2wuku(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = ((jd2neptu75w(jd)-1)%4)+1;
-            const v3 = this.c3_nilai[crips_c3];
-
-            return [v1, v2, v3]; 
-        }
-    },
-
-    njumenengake_priyayi: {
-        bobot: [6, 4, 4, 4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgw
-        c2_nilai: [0, 0, 4, 0, 0, 4, 0, 0], // w7 KSP 33
-        c3_nilai: [0, 0, 0, 0, 4, 0, 0, 0, 0, 0], // w9 PPDP 11
-        c4_nilai: [0, 0, 0, 0, 0, 4, 0, 0], // psp PPDP 15
-
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2wuku(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2w7(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2w9(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = jd2pancasudaPawukon(jd);
-            const v4 = this.c4_nilai[crips_c4];
-
-            return [v1, v2, v3, v4]; 
-        }
-    },
-
-    niksa_priyayi: {
-        bobot: [4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 4, 0, 0], // w7
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2w7(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            return [v1, ]; 
-        }
-    },
-
-    njamoni_wong: {
-        bobot: [6, 6, 4, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, 4, 0, -4, 0, 4, 0, 0, 0, 0, 0, -4, 0, 4, 4, 0, 4, -4, 0, 0, 0, 0, 0, 4, -4, 0, 0, 0, 4, 4, 0], // wgw
-        c3_nilai: [0, 4, 0, 0, 4, 0, 0, 0], // w7 KSP 33
-        c4_nilai: [0, 0, -4, 0, 0, 0, 0], // w6
-        c5_nilai: [0, -4, 0, 0, 0, 0, 0], // ringkel
-
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2wuku(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2w7(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = jd2w6(jd);
-            const v4 = this.c4_nilai[crips_c4];
-
-            const crips_c5 = jd2ringkelWuku(jd);
-            const v5 = this.c5_nilai[crips_c5];
-
-            return [v1, v2, v3, v4, v5]; 
-        }
-    },
-
-    // BANGUNAN
-
-    ngalih_omah: {
-        bobot: [4, 4, 4, 4, 4, 6, 6], // Bobot untuk C1, C2
-        c1_nilai: [0, -4, -6, 6, 6, -6, -6], // KPBA 151
-        c2_nilai: [0, 8, -6, -6, 8, -6, -6, 6, 2, -6, 6, -8, -6], //KPBA 175
-        c3_nilai: [0, -6, 4, -8, 6, -6, -6, 6, 6, 6, -8, 2, 6], // KPBA 174
-        c4_nilai: [0, 8, 6, -6, -6], //KPBA 176
-        c5_nilai: [0, 4, 6, -6, -4], //KPBA 179
-        c6_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c7_nilai: [0, 0, 0, 0, 0, 4, 0, 0, -4, -4, 4, 0, 0, 0, 0, 0, 0, 0, -4, 0, 0, -4, 0, 0, 0, 0, 0, 0, -4, 0, 0], // wgw
-        hitungKriteria: function(jd) {
-            const neptu = jd2neptu75w(jd); // Panggil fungsi neptu luar
-            const tanggalJawa = jd2tanggalJawa(jd);
-            const bulanJawa = jd2bulanJawa(jd);
-            
-            const crips_c1 = jd2rakam(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2pranataMangsa(jd).bulanMangsa;
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = bulanJawa;
-            const v3 = this.c3_nilai[crips_c3];
-
-            const nilai7w = [0, 6,4,3,6,5,7,8];
-            const crips_c4 = ((nilai7w[jd2w7(jd)] + jd2neptu5w(jd)-1)%4)+1;
-            const v4 = this.c4_nilai[crips_c4];
-
-            const crips_c5 = ((jd2neptu75w(jd)-1)%4)+1;
-            const v5 = this.c5_nilai[crips_c5];
-
-            const crips_c6 = jd2np(jd);
-            const v6 = this.c6_nilai[crips_c6];
-
-            const crips_c7 = jd2wuku(jd);
-            const v7 = this.c7_nilai[crips_c7];
-
-
-            return [v1, v2, v3, v4, v5, v6, v7]; 
-        }
-    },
-
-    ngadegake_omah: {
-        bobot: [6, 6, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 4, 4, 4, 4, 4], // Bobot untuk C1, C2
-        c1_nilai: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], // wgd
-        c2_nilai: [0, 0, 0, -4, 0, 0, -4, 0, 4, -4, 0, -4, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0], // wgw
-        c3_nilai: [0, -6, 2, -8, 10, -6, 2, -2, 2, 6, -6, 6, 8], // KPBA 174
-        c4_nilai: [0, 4, -4, -8, 6, 4, 4, -4, -4, -4, 4, -8, -4], // KPBA 175
-        c5_nilai: [0, 8, 6, -6, -6], // KPBA 176
-        c6_nilai: [0, 6, 6, 8, -6, -4], // KPBA 177
-        c7_nilai: [0, 4, 6, 6, 4, -6, -8], // KPBA 178
-        c8_nilai: [0, 4, 4, 0, 0, 0, 0, 0], // KPBA 181, KSP 33
-        c9_nilai: [0, 8, -6, -8, -8], // KSP 41
-        c10_nilai: [0, -4], // naas nabi
-        c11_nilai: [0, -4], // sangar tahun
-        c12_nilai: [0, -4], // sangar sasi
-        c13_nilai: [0, 0, -4, 0, 0, 0, 0], // w6 PPDP 9-10
-        c14_nilai: [0, 0, 0, 4, 0, 0, 0, 0], // psp PPDP 15
-        c15_nilai: [0, -4, 0, 0, 0, 0, 0], // ringkel wuku
-        c16_nilai: [0, 8, -4, -6, 8, -4, -6, 8, 8, -6, 6, -8, 4], // PJ 41
-        c17_nilai: [0,-6, -4, -8, 6, -4, 6, -6, 8, -6, -8, 2, 6], // PJ 7
-
-        hitungKriteria: function(jd) {
-            const crips_c1 = jd2np(jd);
-            const v1 = this.c1_nilai[crips_c1];
-
-            const crips_c2 = jd2wuku(jd);
-            const v2 = this.c2_nilai[crips_c2];
-
-            const crips_c3 = jd2bulanJawa(jd);
-            const v3 = this.c3_nilai[crips_c3];
-
-            const crips_c4 = jd2pranataMangsa(jd).bulanMangsa;
-            const v4 = this.c4_nilai[crips_c4];
-
-            const kertaaji_w7 = [0, 6, 4, 3, 6, 5, 7, 8];
-            const kertaaji_w5 = [0, 5, 9, 7, 4, 8];
-            const kertaaji_w75 = kertaaji_w7[jd2w7(jd)] + kertaaji_w5[jd2w5(jd)];
-            const crips_c5 = ((kertaaji_w75-1)%4)+1;
-            const v5 = this.c5_nilai[crips_c5];
-
-            const crips_c6 = ((jd2neptu75w(jd)-1)%5)+1;
-            const v6 = this.c6_nilai[crips_c6];
-
-            const crips_c7 = ((jd2neptu75w(jd)-1)%6)+1;
-            const v7 = this.c7_nilai[crips_c7];
-
-            const crips_c8 = jd2w7(jd);
-            const v8 = this.c8_nilai[crips_c8];
-
-            const crips_c9 = ((jd2neptu75w(jd)-1)%4)+1;
-            const v9 = this.c9_nilai[crips_c9];
-
-            const crips_c10 = naasingParaNabi(jd).result ? 1 : 0;
-            const v10 = this.c10_nilai[crips_c10];
-
-            const crips_c11 = sangaringWarsa(jd).result ? 1 : 0;
-            const v11 = this.c11_nilai[crips_c11];
-
-            const crips_c12 = sangaringTanggal(jd).result ? 1 : 0;
-            const v12 = this.c12_nilai[crips_c12];
-
-            const crips_c13 = jd2w6(jd);
-            const v13 = this.c13_nilai[crips_c13];
-
-            const crips_c14 = jd2pancasudaPawukon(jd);
-            const v14 = this.c14_nilai[crips_c14];
-
-            const crips_c15 = jd2ringkelWuku(jd);
-            const v15 = this.c15_nilai[crips_c15];
-
-            const crips_c16 = jd2pranataMangsa(jd).bulanMangsa;
-            const v16 = this.c16_nilai[crips_c16];
-
-            const crips_c17 = jd2bulanJawa(jd);
-            const v17 = this.c17_nilai[crips_c17];
-
-            return [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17]; 
-        }
-    },
-
-
-    // Anda bisa menambah kegunaan lain di sini dengan format yang sama
+
+  mantu: {
+    kriteria: [
+      { f: 'bulanJawa', bobot: 4, nilai: { 1: -6, 2: -2, 3: -8, 4: -2, 5: -2, 6: 6, 7: 6, 8: 8, 9: -6, 10: -2, 11: -6, 12: 6 }, ket: 'KPBA 33' },
+      { f: 'dinaTaliwangke', bobot: 4, nilai: -4, ket: 'taliwangke' },
+      { f: 'dinaSamparwangke', bobot: 4, nilai: -4, ket: 'samparwangke' },
+      { f: 'dinaAla', bobot: 4, nilai: -4, ket: 'dina ala' },
+      { f: 'dinaTanpaTanggal', bobot: 4, nilai: -6, ket: 'dina tanpa tanggal' },
+      { f: 'sasiRahayu', bobot: 4, nilai: 8, ket: 'sasi rahayu' },
+      { f: 'sasiSarju', bobot: 4, nilai: 4, ket: 'sasi sarju' },
+      { f: 'kunarpaningWarsa', bobot: 4, nilai: -4, ket: 'kunarpaning warsa' },
+      { f: 'sangaringWarsa', bobot: 4, nilai: -4, ket: 'sangaring warsa' },
+      { f: 'supitWarsa', bobot: 1, nilai: -4, ket: 'supit warsa' },
+      { f: 'telasanWarsa', bobot: 1, nilai: -4, ket: 'telasan warsa' },
+      { f: 'taliwangkeWarsa', bobot: 1, nilai: -4, ket: 'taliwangke warsa' },
+      { f: 'patiUripingSasi', bobot: 4, nilai: { 1: 6, 2: -4 }, ket: 'pati uriping sasi' },
+      { f: 'sasiSunya', bobot: 4, nilai: -6, ket: 'sasi sunya' },
+      { f: 'laranganSasi', bobot: 4, nilai: -6, ket: 'larangan sasi' },
+      { f: 'sangaringTanggal', bobot: 2, nilai: -4, ket: 'sangaring tanggal' },
+      { f: 'dinaAla2', bobot: 4, nilai: -4, ket: 'dina ala 2' },
+      { f: 'sangaringSasi', bobot: 4, nilai: -4, ket: 'sangaring sasi' },
+      { f: 'naasingParaNabi', bobot: 4, nilai: -4, ket: 'naasing para nabi' },
+      { f: 'naasingTanggal', bobot: 4, nilai: -4, ket: 'naasing tanggal' },
+      { f: 'sarikAgung', bobot: 4, nilai: -4, ket: 'sarik agung' },
+      { f: 'bangasPadewan', bobot: 4, nilai: -6, ket: 'bangas padewan' },
+      { f: 'taliwangkeSasi', bobot: 4, nilai: -4, ket: 'taliwangke sasi' },
+      { f: 'rakam', bobot: 6, nilai: { 3: 4, 4: 4 }, ket: 'rakam PPDP 16' },
+      { f: 'np', bobot: 6, ket: 'wg d',
+        nilai: {
+          20: 4, 28: 4, 39: 6, 63: -6, 90: 6, 91: 6, 98: 6, 113: -6, 114: 6, 147: 6,
+          155: -6, 173: 6, 181: 4, 201: 6,
+        } },
+      { f: 'wuku', bobot: 6, ket: 'wg w',
+        nilai: {
+          1: 4, 2: -4, 3: 4, 4: -4, 5: 4, 6: 4, 8: 4, 10: 4, 12: -4, 13: 4,
+          14: 4, 20: 4, 21: 4, 26: 4, 28: 4, 30: 6,
+        } },
+    ],
+  },
+
+  umum: {
+    kriteria: [
+      { f: 'np', bobot: 6, ket: 'wgd',
+        nilai: {
+          1: 8, 2: 8, 3: -4, 4: 8, 6: -4, 7: -4, 8: 10, 9: 8, 10: 8, 11: -4,
+          12: -4, 13: 8, 14: -4, 15: 8, 16: 8, 17: 8, 18: 8, 19: 8, 20: 8, 21: -4,
+          22: -4, 23: -4, 24: -4, 25: 10, 26: -4, 27: -4, 28: 8, 29: -4, 30: 8, 31: -4,
+          32: 8, 33: 8, 34: 10, 35: 8, 36: -4, 37: -4, 38: -4, 39: 8, 40: 10, 41: 8,
+          42: 8, 43: -4, 44: 8, 45: 8, 46: 8, 47: -4, 48: 8, 50: 8, 51: 8, 52: 8,
+          53: 8, 54: -4, 55: 8, 56: 8, 57: -4, 58: 8, 59: -4, 61: 8, 62: 8, 63: -4,
+          65: 4, 66: -4, 67: 8, 68: 8, 69: 8, 70: -6, 71: -4, 72: 8, 74: 8, 76: 6,
+          78: 8, 79: 8, 80: 8, 82: -4, 83: -4, 84: 8, 85: 8, 86: 8, 87: 8, 88: 8,
+          89: 8, 90: 8, 91: 8, 92: -4, 93: 8, 94: -4, 95: 8, 96: 8, 97: 8, 98: 6,
+          99: 8, 100: 8, 101: 8, 102: 8, 103: -4, 104: -4, 105: 8, 106: -4, 107: -4, 108: -4,
+          109: 8, 110: 8, 111: -6, 112: 8, 114: 8, 115: -4, 116: -4, 117: 8, 118: 8, 119: -4,
+          120: 8, 121: 8, 122: -4, 123: 8, 124: 8, 126: 8, 127: -4, 128: 8, 129: 8, 130: -4,
+          131: 8, 132: 8, 133: 8, 134: -4, 135: 8, 136: 4, 137: -4, 138: 8, 139: -4, 140: 4,
+          141: -4, 143: -4, 144: 8, 145: 8, 146: -4, 147: 8, 148: 8, 149: -4, 150: 8, 151: 8,
+          152: 8, 153: 10, 154: 8, 156: 8, 157: -4, 158: 8, 159: -4, 160: 8, 161: 8, 163: 8,
+          164: -4, 166: -4, 167: -4, 168: 10, 169: 8, 170: 8, 172: 8, 173: 4, 174: -4, 175: 8,
+          176: -4, 177: 8, 178: 8, 179: -6, 180: 4, 181: 8, 182: 8, 183: 4, 184: -4, 185: -8,
+          186: 4, 187: 8, 188: -4, 189: -4, 190: 8, 191: 8, 192: -4, 193: -4, 194: -6, 195: 8,
+          196: 8, 197: 8, 198: 8, 199: -4, 200: 8, 201: 8, 202: 8, 203: -4, 204: 8, 205: 10,
+          206: -4, 207: -4, 208: 8, 209: 4, 210: 8,
+        } },
+    ],
+  },
+
+  samubarang_gawe: {
+    kriteria: [
+      { f: 'np', bobot: 6, ket: 'wgd',
+        nilai: {
+          1: 4, 7: -4, 8: 6, 9: 4, 11: -4, 12: -4, 16: 4, 17: 4, 18: 4, 19: 4,
+          22: -4, 23: -4, 24: -4, 25: 4, 26: -4, 27: -4, 28: 8, 31: -4, 32: 4, 36: -4,
+          40: 6, 41: 4, 42: 4, 46: 4, 50: 4, 53: 4, 55: 4, 57: -4, 63: -4, 67: 4,
+          70: -6, 71: -4, 74: 4, 83: -4, 101: 6, 102: 4, 103: -4, 109: 4, 119: -4, 121: 4,
+          133: 4, 137: -4, 138: 4, 145: 8, 161: 4, 173: 4, 183: 4, 186: 4, 187: 8, 189: -4,
+          196: 8, 199: -4, 201: 4, 203: -4, 210: 4,
+        } },
+      { f: 'wuku', bobot: 6, nilai: { 6: -4, 9: -4 }, ket: 'wgw' },
+    ],
+  },
+
+  wiwit_asesawah: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 109: 4 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 1: -4, 14: -4, 15: -4, 16: -4, 27: -4 }, ket: 'wgw' },
+      { f: 'np', bobot: 4, ket: 'wgw umum <0',
+        nilai: {
+          3: -4, 6: -4, 7: -4, 11: -4, 12: -4, 14: -4, 21: -4, 22: -4, 23: -4, 24: -4,
+          26: -4, 27: -4, 29: -4, 31: -4, 36: -4, 37: -4, 38: -4, 43: -4, 47: -4, 54: -4,
+          57: -4, 59: -4, 63: -4, 66: -4, 70: -6, 71: -4, 82: -4, 83: -4, 92: -4, 94: -4,
+          103: -4, 104: -4, 106: -4, 107: -4, 108: -4, 111: -6, 115: -4, 116: -4, 119: -4, 122: -4,
+          127: -4, 130: -4, 134: -4, 137: -4, 139: -4, 141: -4, 143: -4, 146: -4, 149: -4, 157: -4,
+          159: -4, 164: -4, 166: -4, 167: -4, 174: -4, 176: -4, 179: -6, 184: -4, 185: -8, 188: -4,
+          189: -4, 192: -4, 193: -4, 194: -6, 199: -4, 203: -4, 206: -4, 207: -4,
+        } },
+    ],
+  },
+
+  maluku_sawah: {
+    kriteria: [
+      { f: 'w6', bobot: 2, nilai: { 6: 4 }, ket: 'w6' },
+      { f: 'w8', bobot: 2, nilai: { 6: 4 }, ket: 'w8' },
+      { f: 'w9', bobot: 2, nilai: { 8: 4 }, ket: 'w9' },
+      { f: 'tahunTetanen', bobot: 4, nilai: 4, ket: 'tahun, PDj p. 29' },
+      { f: 'np', bobot: 4, ket: 'wgw umum <0',
+        nilai: {
+          3: -4, 6: -4, 7: -4, 11: -4, 12: -4, 14: -4, 21: -4, 22: -4, 23: -4, 24: -4,
+          26: -4, 27: -4, 29: -4, 31: -4, 36: -4, 37: -4, 38: -4, 43: -4, 47: -4, 54: -4,
+          57: -4, 59: -4, 63: -4, 66: -4, 70: -6, 71: -4, 82: -4, 83: -4, 92: -4, 94: -4,
+          103: -4, 104: -4, 106: -4, 107: -4, 108: -4, 111: -6, 115: -4, 116: -4, 119: -4, 122: -4,
+          127: -4, 130: -4, 134: -4, 137: -4, 139: -4, 141: -4, 143: -4, 146: -4, 149: -4, 157: -4,
+          159: -4, 164: -4, 166: -4, 167: -4, 174: -4, 176: -4, 179: -6, 184: -4, 185: -8, 188: -4,
+          189: -4, 192: -4, 193: -4, 194: -6, 199: -4, 203: -4, 206: -4, 207: -4,
+        } },
+    ],
+  },
+
+  masang_welah: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 3: 4, 89: 6, 119: 4 }, ket: 'wgd' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 3: 4 }, ket: 'PDj p. 32 Sri-naga' },
+      { f: 'np', bobot: 4, ket: 'wgw umum <0',
+        nilai: {
+          3: -4, 6: -4, 7: -4, 11: -4, 12: -4, 14: -4, 21: -4, 22: -4, 23: -4, 24: -4,
+          26: -4, 27: -4, 29: -4, 31: -4, 36: -4, 37: -4, 38: -4, 43: -4, 47: -4, 54: -4,
+          57: -4, 59: -4, 63: -4, 66: -4, 70: -6, 71: -4, 82: -4, 83: -4, 92: -4, 94: -4,
+          103: -4, 104: -4, 106: -4, 107: -4, 108: -4, 111: -6, 115: -4, 116: -4, 119: -4, 122: -4,
+          127: -4, 130: -4, 134: -4, 137: -4, 139: -4, 141: -4, 143: -4, 146: -4, 149: -4, 157: -4,
+          159: -4, 164: -4, 166: -4, 167: -4, 174: -4, 176: -4, 179: -6, 184: -4, 185: -8, 188: -4,
+          189: -4, 192: -4, 193: -4, 194: -6, 199: -4, 203: -4, 206: -4, 207: -4,
+        } },
+    ],
+  },
+
+  nyebar_winih: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 131: 6, 178: 6, 202: 6, 205: 4 }, ket: 'wgd' },
+      { f: 'w6', bobot: 4, nilai: { 6: -4 }, ket: 'w6' },
+      { f: 'tahunTetanen', bobot: 4, nilai: 4, ket: 'tahun, PDj p. 29' },
+    ],
+  },
+
+  ngunggah_pari: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 15: 4, 75: 4, 105: 6, 135: 6, 165: 6 }, ket: 'wgd' },
+      { f: 'w7', bobot: 2, nilai: { 5: 4 }, ket: 'w7' },
+    ],
+  },
+
+  nenandur: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 158: 6, 161: 6, 180: 6, 195: 4 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 5: 4, 8: 4, 9: 4, 10: 4, 12: -4, 13: 4, 16: 4, 18: 4, 22: 4, 30: 4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 2, nilai: { 4: 4 }, ket: 'w7' },
+    ],
+  },
+
+  nandur_wit: {
+    kriteria: [
+      { f: 'neptu_mod4', bobot: 6, nilai: { 2: 4 }, ket: 'n mod 4' },
+      { f: 'w7', bobot: 4, nilai: { 1: 4 }, ket: 'w7' },
+      { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 12: -4 }, ket: 'wgw <0' },
+      { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
+    ],
+  },
+
+  nandur_godhong: {
+    kriteria: [
+      { f: 'neptu_mod4', bobot: 6, nilai: { 3: 4 }, ket: 'n mod 4' },
+      { f: 'w7', bobot: 4, nilai: { 2: 4 }, ket: 'w7' },
+      { f: 'pancaWuku', bobot: 4, nilai: { 16: 4, 30: 4 }, ket: 'pancawuku PDj p. 31' },
+      { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 12: -4 }, ket: 'wgw <0' },
+      { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
+    ],
+  },
+
+  nandur_kembang: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 156: 6 }, ket: 'wgd' },
+      { f: 'w7', bobot: 4, nilai: { 3: 4 }, ket: 'w7' },
+      { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 12: -4 }, ket: 'wgw <0' },
+      { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
+    ],
+  },
+
+  nandur_pentil: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 4: 4 }, ket: 'w7' },
+      { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 12: -4 }, ket: 'wgw <0' },
+      { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
+    ],
+  },
+
+  nandur_woh: {
+    // CATATAN: data lama punya 10 bobot untuk 9 kriteria; bobot ke-10 (= 6) tidak punya kriteria dan tidak dipakai.
+    kriteria: [
+      { f: 'neptu_mod4', bobot: 6, nilai: { 4: 4 }, ket: 'KPBA 303' },
+      { f: 'w7', bobot: 4, nilai: { 5: 4 }, ket: 'KPBA 304' },
+      { f: 'w6', bobot: 4, nilai: { 6: -4 }, ket: 'KPBA 174' },
+      { f: 'w5', bobot: 4, nilai: { 1: 4 }, ket: 'PDj p. 31' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 1: 4 }, ket: 'PDj p. 32 Sri-naga' },
+      { f: 'np', bobot: 4, nilai: { 60: 6, 85: 4, 129: 6, 202: 6, 205: 4 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 6: -4, 15: 4, 19: 4, 24: -4, 29: 4 }, ket: 'wgw' },
+      { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 12: -4 }, ket: 'wgw <0' },
+      { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
+    ],
+  },
+
+  nandur_oyod: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 28: 4, 29: 6, 89: 4, 119: 4, 149: 6, 209: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 26: 4 }, ket: 'wgw' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 1: 4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 6: 6 }, ket: 'w7' },
+      { f: 'w5', bobot: 0, nilai: { 5: 4 }, ket: 'w5' }, // TODO: bobot belum ada di data lama (dihitung 0 = tidak berpengaruh). Isi bobot yang benar.
+    ],
+  },
+
+  nandur_dhangkel: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 7: 4 }, ket: 'w7' },
+    ],
+  },
+
+  ngandhangake_sikil_papat: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 197: 4, 204: 6 }, ket: 'wgd' },
+      { f: 'dinaTaliwangke', bobot: 4, nilai: -6, ket: 'dina taliwangke' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 1: -4, 2: -4, 3: -4, 4: 4, 5: 4 }, ket: 'KPBA 302, n mod 5' },
+    ],
+  },
+
+  tuku_pitik_iwen: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 38: 4, 190: 4 }, ket: 'wgd' },
+      { f: 'w6', bobot: 4, nilai: { 4: -4 }, ket: 'w6' },
+      { f: 'neptu_mod4', bobot: 4, nilai: { 1: 4 }, ket: 'n mod 4 KSP 44' },
+    ],
+  },
+
+  njamoni_sikil_papat: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 1: 4 }, ket: 'w7  KSP 33' },
+      { f: 'wuku', bobot: 6, nilai: { 1: 4, 17: -4 }, ket: 'wgw' },
+    ],
+  },
+
+  njamoni_sikil_loro: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 1: 4 }, ket: 'w7  KSP 33' },
+      { f: 'wuku', bobot: 6, nilai: { 1: 4, 17: -4 }, ket: 'wgw' },
+      { f: 'neptu_mod4', bobot: 4, nilai: { 1: 4 }, ket: 'n mod 4 KSP 44' },
+      { f: 'ringkelWuku', bobot: 6, nilai: { 4: -4 }, ket: 'ringkel wuku' },
+      { f: 'w6', bobot: 6, nilai: { 5: -4 }, ket: 'w6' },
+    ],
+  },
+
+  golek_iwak: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 28: 4, 66: 6, 73: 6, 171: 4 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 2: -4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 4: 4 }, ket: 'w7' },
+      { f: 'w6', bobot: 6, nilai: { 5: 4 }, ket: 'w6' },
+      { f: 'ringkelWuku', bobot: 6, nilai: { 3: 4 }, ket: 'ringkel wuku' },
+    ],
+  },
+
+  mikat_manuk: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 6: 6, 66: 6, 73: 6, 110: 6, 155: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 22: 4 }, ket: 'wgw' },
+      { f: 'neptu_mod4', bobot: 4, nilai: { 1: 4 }, ket: 'n mod 4 KSP 44' },
+      { f: 'w6', bobot: 6, nilai: { 4: 4 }, ket: 'w6' },
+      { f: 'ringkelWuku', bobot: 6, nilai: { 4: 4 }, ket: 'ringkel wuku' },
+    ],
+  },
+
+  ngebiri_jago: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 4: 4 }, ket: 'w7' },
+    ],
+  },
+
+  gawe_kurungan_manuk: {
+    kriteria: [
+      { f: 'neptu_mod4', bobot: 4, nilai: { 1: 4 }, ket: 'n mod 4 KSP 44' },
+      { f: 'w6', bobot: 6, nilai: { 4: -4 }, ket: 'w6 PPDP 9' },
+      { f: 'ringkelWuku', bobot: 6, nilai: { 4: -4 }, ket: 'ringkel wuku' },
+    ],
+  },
+
+  milala_ingon_ingon: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 8: -4, 15: 4 }, ket: 'wgw' },
+    ],
+  },
+
+  masang_tarub: {
+    kriteria: [
+      { f: 'neptu_kurang6_mod6', bobot: 4, nilai: { 1: 4, 2: -4, 3: -4, 4: 4, 5: -4, 6: -6 }, ket: 'KPBA 39' },
+      { f: 'tanggal_mod5', bobot: 4, nilai: { 1: -6, 2: -4, 3: -4, 4: 6, 5: -8 }, ket: 'KPBA 40' },
+      { f: 'tanggal_mod7', bobot: 4, nilai: { 1: -6, 2: -4, 3: -4, 4: 8, 5: 8, 6: -8, 7: -8 }, ket: 'KPBA 41' },
+    ],
+  },
+
+  lelungan: {
+    kriteria: [
+      { f: 'neptu_mod4', bobot: 4, nilai: { 1: -4, 2: 6, 3: -4, 4: 6 }, ket: 'KPBA 138' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 1: -4, 2: -6, 3: 4, 4: -6, 5: 4 }, ket: 'KPBA 141' },
+      { f: 'tanggal', bobot: 4, ket: 'KSP 47',
+        nilai: {
+          1: -4, 2: 6, 3: -4, 4: -6, 5: 6, 6: 2, 7: 8, 8: -6, 9: -8, 10: 8,
+          11: 6, 12: -4, 13: -6, 14: 6, 15: 8, 16: -4, 17: 8, 18: 6, 19: 8, 20: -6,
+          21: -6, 22: 6, 23: -4, 24: 4, 25: -4, 26: -8, 27: -4, 28: 6, 29: 6, 30: -6,
+        } },
+      { f: 'dinaAla', bobot: 4, nilai: -4, ket: 'dina ala' },
+      { f: 'dinaTanpaTanggal', bobot: 4, nilai: -6, ket: 'dina tanpa tanggal' },
+      { f: 'sasiRahayu', bobot: 3, nilai: 6, ket: 'sasi rahayu' },
+      { f: 'sasiSarju', bobot: 3, nilai: 4, ket: 'sasi sarju' },
+      { f: 'np', bobot: 6, ket: 'wariga gemet dina',
+        nilai: {
+          3: -6, 4: 4, 7: -6, 10: 6, 11: -6, 14: -6, 17: 6, 19: 6, 21: -8, 23: -6,
+          24: -10, 26: -8, 27: -10, 29: -6, 31: -6, 36: -6, 37: -6, 40: 6, 41: 6, 47: -6,
+          48: 4, 55: 6, 57: -4, 59: -8, 64: -6, 67: 4, 68: 6, 74: 4, 75: -6, 76: 6,
+          86: 6, 87: 6, 92: -6, 101: 6, 103: -6, 104: -4, 106: -6, 107: -4, 108: -6, 111: -6,
+          115: -6, 116: -4, 122: -6, 123: -6, 126: 6, 127: -6, 128: 6, 130: -6, 132: 6, 138: 6,
+          141: -6, 143: -6, 145: -6, 146: -6, 149: -6, 152: 6, 156: 6, 157: -4, 159: -4, 160: 6,
+          162: -6, 164: -6, 166: -6, 167: -6, 168: 6, 170: 8, 172: 6, 174: -6, 175: 6, 176: -6,
+          177: 8, 181: 6, 182: 4, 184: -6, 185: -8, 186: -4, 188: -6, 192: -6, 193: -6, 196: 6,
+          199: -6, 204: -4, 206: -6, 207: -6, 208: 6, 209: -6,
+        } },
+      { f: 'wuku', bobot: 6, ket: 'wariga gemet wuku',
+        nilai: {
+          5: -4, 6: -4, 7: -4, 8: -4, 9: -4, 10: -4, 11: -4, 13: 4, 14: -4, 16: -4,
+          17: -4, 19: 4, 20: 4, 21: -4, 22: -4, 23: 4, 24: -4, 26: 4, 28: -4, 30: 4,
+        } },
+    ],
+  },
+
+  masang_tumbal: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 61: 4, 65: 6, 71: 4, 83: 6, 113: 4, 118: 4, 134: 4, 136: 4, 187: 4, 189: 4 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 1: 4, 3: -4, 18: 4 }, ket: 'wgw' },
+      { f: 'w8', bobot: 4, nilai: { 3: 4 }, ket: 'w8 PPDP 10' },
+    ],
+  },
+
+  sowan_wong_agung: {
+    kriteria: [
+      { f: 'tanggal_mod4', bobot: 4, nilai: { 1: 6, 2: 4, 3: -4, 4: -4 }, ket: 'KPBA 39' },
+    ],
+  },
+
+  perang: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 98: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 7: -4, 10: -4, 19: -4, 27: -4 }, ket: 'wgw' },
+      { f: 'neptu_mod4', bobot: 4, nilai: { 1: -6, 2: -4, 3: 6, 4: -6 }, ket: 'KPBA 206' },
+    ],
+  },
+
+  njumenengake_priyayi: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 11: -4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 2: 4, 5: 4 }, ket: 'w7 KSP 33' },
+      { f: 'w9', bobot: 4, nilai: { 4: 4 }, ket: 'w9 PPDP 11' },
+      { f: 'pancasudaPawukon', bobot: 4, nilai: { 5: 4 }, ket: 'psp PPDP 15' },
+    ],
+  },
+
+  niksa_priyayi: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 5: 4 }, ket: 'w7' },
+    ],
+  },
+
+  njamoni_wong: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 35: 6, 112: 6, 124: 6, 190: 6, 191: 8 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 1: 4, 3: -4, 5: 4, 11: -4, 13: 4, 14: 4, 16: 4, 17: -4, 23: 4, 24: -4, 28: 4, 29: 4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 1: 4, 4: 4 }, ket: 'w7 KSP 33' },
+      { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
+      { f: 'ringkelWuku', bobot: 6, nilai: { 1: -4 }, ket: 'ringkel' },
+    ],
+  },
+
+  ngalih_omah: {
+    kriteria: [
+      { f: 'rakam', bobot: 4, nilai: { 1: -4, 2: -6, 3: 6, 4: 6, 5: -6, 6: -6 }, ket: 'KPBA 151' },
+      { f: 'bulanMangsa', bobot: 4, nilai: { 1: 8, 2: -6, 3: -6, 4: 8, 5: -6, 6: -6, 7: 6, 8: 2, 9: -6, 10: 6, 11: -8, 12: -6 }, ket: 'KPBA 175' },
+      { f: 'bulanJawa', bobot: 4, nilai: { 1: -6, 2: 4, 3: -8, 4: 6, 5: -6, 6: -6, 7: 6, 8: 6, 9: 6, 10: -8, 11: 2, 12: 6 }, ket: 'KPBA 174' },
+      { f: 'nilai7w_neptu5w_mod4', bobot: 4, nilai: { 1: 8, 2: 6, 3: -6, 4: -6 }, ket: 'KPBA 176' },
+      { f: 'neptu_mod4', bobot: 4, nilai: { 1: 4, 2: 6, 3: -6, 4: -4 }, ket: 'KPBA 179' },
+      { f: 'np', bobot: 6, nilai: { 51: 4, 95: 4, 117: 4, 121: 4, 140: 8, 182: 4, 200: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 5: 4, 8: -4, 9: -4, 10: 4, 18: -4, 21: -4, 28: -4 }, ket: 'wgw' },
+    ],
+  },
+
+  ngadegake_omah: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 51: 4, 95: 4, 117: 4, 121: 4, 140: 8, 182: 4, 200: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 3: -4, 6: -4, 8: 4, 9: -4, 11: -4, 20: 4, 24: 4 }, ket: 'wgw' },
+      { f: 'bulanJawa', bobot: 4, nilai: { 1: -6, 2: 2, 3: -8, 4: 10, 5: -6, 6: 2, 7: -2, 8: 2, 9: 6, 10: -6, 11: 6, 12: 8 }, ket: 'KPBA 174' },
+      { f: 'bulanMangsa', bobot: 4, nilai: { 1: 4, 2: -4, 3: -8, 4: 6, 5: 4, 6: 4, 7: -4, 8: -4, 9: -4, 10: 4, 11: -8, 12: -4 }, ket: 'KPBA 175' },
+      { f: 'kertaaji_mod4', bobot: 4, nilai: { 1: 8, 2: 6, 3: -6, 4: -6 }, ket: 'KPBA 176' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 1: 6, 2: 6, 3: 8, 4: -6, 5: -4 }, ket: 'KPBA 177' },
+      { f: 'neptu_mod6', bobot: 4, nilai: { 1: 4, 2: 6, 3: 6, 4: 4, 5: -6, 6: -8 }, ket: 'KPBA 178' },
+      { f: 'w7', bobot: 4, nilai: { 1: 4, 2: 4 }, ket: 'KPBA 181, KSP 33' },
+      { f: 'neptu_mod4', bobot: 4, nilai: { 1: 8, 2: -6, 3: -8, 4: -8 }, ket: 'KSP 41' },
+      { f: 'naasingParaNabi', bobot: 6, nilai: -4, ket: 'naas nabi' },
+      { f: 'sangaringWarsa', bobot: 6, nilai: -4, ket: 'sangar tahun' },
+      { f: 'sangaringTanggal', bobot: 6, nilai: -4, ket: 'sangar sasi' },
+      { f: 'w6', bobot: 4, nilai: { 2: -4 }, ket: 'w6 PPDP 9-10' },
+      { f: 'pancasudaPawukon', bobot: 4, nilai: { 3: 4 }, ket: 'psp PPDP 15' },
+      { f: 'ringkelWuku', bobot: 4, nilai: { 1: -4 }, ket: 'ringkel wuku' },
+      { f: 'bulanMangsa', bobot: 4, nilai: { 1: 8, 2: -4, 3: -6, 4: 8, 5: -4, 6: -6, 7: 8, 8: 8, 9: -6, 10: 6, 11: -8, 12: 4 }, ket: 'PJ 41' },
+      { f: 'bulanJawa', bobot: 4, nilai: { 1: -6, 2: -4, 3: -8, 4: 6, 5: -4, 6: 6, 7: -6, 8: 8, 9: -6, 10: -8, 11: 2, 12: 6 }, ket: 'PJ 7' },
+    ],
+  },
 };
