@@ -1443,56 +1443,150 @@ function subscript(text)
 }
 
 
+// ============================================================================
+// PENCARIAN HARI BAIK DENGAN METODE SAW
+// Nilai penentu (cN_nilai) dan bobot di hariBaik.js TIDAK diubah oleh fungsi ini.
+// ============================================================================
+
+// "dinamis" : skor = 0,5 + poin / (2 × M)
+//             M = potensi poin terbesar (sisi positif atau negatif) kegunaan itu,
+//             dihitung dari data aturan. Tidak ada nilai yang terpotong dan 0,5
+//             tetap berarti netral.
+// "lama"    : skor = (poin + 4×Σbobot) / (8×Σbobot), dipotong ke 0..1.
+//             Perilaku sebelumnya, mengandaikan nilai terbesar hanya 4.
+const NORMALISASI_SAW = "dinamis";
+
+const _saw_cacheBatas = {};
+const _saw_peringatan = new Set();
+
+function _saw_peringatSekali(kunci, pesan) {
+    if (_saw_peringatan.has(kunci)) return;
+    _saw_peringatan.add(kunci);
+    console.warn(pesan);
+}
+
+// Mengambil larik nilai (cN_nilai) sesuai urutan keluaran hitungKriteria,
+// sehingga indeks ke-i larik ini berpasangan dengan bobot[i].
+// Mengembalikan null kalau pola kode tidak dikenali.
+function _saw_petaKriteria(aturan) {
+    const src = Function.prototype.toString.call(aturan.hitungKriteria);
+    const peta = {};
+    for (const m of src.matchAll(/(?:const|let|var)\s+(v\d+)\s*=\s*this\.(c\d+_nilai)\s*\[/g)) {
+        peta[m[1]] = m[2];
+    }
+    const semuaReturn = [...src.matchAll(/return\s*\[([^\]]*)\]/g)];
+    if (semuaReturn.length === 0) return null;
+    const urutan = semuaReturn[semuaReturn.length - 1][1]
+        .split(",").map(s => s.trim()).filter(Boolean);
+    const larik = urutan.map(v => (peta[v] ? aturan[peta[v]] : null));
+    return larik.every(Array.isArray) ? larik : null;
+}
+
+// Potensi poin terbesar yang mungkin dicapai satu kegunaan (positif atau negatif).
+// Hasil dicache karena hanya bergantung pada data aturan.
+function _saw_batasPoin(kegunaan, aturan) {
+    if (kegunaan in _saw_cacheBatas) return _saw_cacheBatas[kegunaan];
+
+    let batas = null;
+    const larik = _saw_petaKriteria(aturan);
+    if (larik) {
+        if (aturan.bobot.length !== larik.length) {
+            const akibat = aturan.bobot.length > larik.length
+                ? "bobot berlebih diabaikan"
+                : "kriteria tanpa bobot dihitung 0 (tidak berpengaruh)";
+            _saw_peringatSekali(
+                "bobot:" + kegunaan,
+                `[SAW] "${kegunaan}": jumlah bobot (${aturan.bobot.length}) tidak sama dengan jumlah kriteria (${larik.length}); ${akibat}. Periksa hariBaik.js.`
+            );
+        }
+        let positif = 0, negatif = 0;
+        larik.forEach((arr, i) => {
+            const b = aturan.bobot[i] ?? 0;
+            positif += b * Math.max(0, ...arr);
+            negatif += b * Math.max(0, ...arr.map(x => -x));
+        });
+        batas = Math.max(positif, negatif);
+    } else {
+        _saw_peringatSekali(
+            "peta:" + kegunaan,
+            `[SAW] "${kegunaan}": pola hitungKriteria tidak dikenali; memakai normalisasi lama.`
+        );
+    }
+    _saw_cacheBatas[kegunaan] = batas;
+    return batas;
+}
+
+/**
+ * @param {string} kegunaan     kunci di ATURAN_KEGUNAAN
+ * @param {number} JD_awal
+ * @param {number} JD_akhir
+ * @param {number} batas_nilai  ambang skor minimal (0..1)
+ * @returns {Array} [jd, skor, peringkat, rincian]
+ *   rincian = daftar [nomorKriteria, nilai, bobot, poin] untuk kriteria yang bernilai ≠ 0.
+ *   Elemen ke-4 bersifat tambahan, kode lama yang hanya memakai 3 elemen pertama tetap jalan.
+ *
+ * Opsional di aturan: larangan: [nomor kriteria, ...]  (nomor = urutan dalam keluaran
+ * hitungKriteria, mulai dari 1). Hari yang kriteria larangannya bernilai negatif
+ * dikeluarkan dari hasil, berapa pun skornya. Bila tidak diisi, tidak ada yang berubah.
+ */
 function cariHariBaik_SAW(kegunaan, JD_awal, JD_akhir, batas_nilai) {
     const aturan = ATURAN_KEGUNAAN[kegunaan];
     if (!aturan) {
-        console.error(`Kegunaan "${kegunaan}" belum terdaftar.`);
+        _saw_peringatSekali(
+            "aturan:" + kegunaan,
+            `[SAW] Kegunaan "${kegunaan}" belum terdaftar di ATURAN_KEGUNAAN; tidak ada hasil.`
+        );
         return [];
     }
 
     const totalHari = Math.abs(JD_akhir - JD_awal) + 1;
-    
-    // Hitung total keseluruhan bobot kriteria yang ada di aturan ini
-    const total_bobot = aturan.bobot.reduce((a, b) => a + b, 0); 
-    
-    // Tentukan batas poin mutlak untuk normalisasi ke 0-1
-    const poin_maksimal = 4 * total_bobot; // Asumsi nilai primbon maksimal adalah 10
+    const larangan = Array.isArray(aturan.larangan) ? aturan.larangan : [];
 
-    let hasil_SAW = [];
+    // Penyebut normalisasi
+    const totalBobotLama = aturan.bobot.reduce((a, b) => a + b, 0);
+    const poinMaksimalLama = 4 * totalBobotLama;
+    const batasDinamis = NORMALISASI_SAW === "lama" ? null : _saw_batasPoin(kegunaan, aturan);
 
-    // Lakukan perulangan untuk setiap hari dalam rentang Julian Day
+    const hasil_SAW = [];
+
     for (let i = 0; i < totalHari; i++) {
-        let jd_sekarang = JD_awal + i;
-        let nilai_kriteria = aturan.hitungKriteria(jd_sekarang);
-        
-        let total_poin = 0;
+        const jd_sekarang = JD_awal + i;
+        const nilai_kriteria = aturan.hitungKriteria(jd_sekarang);
 
-        // 1. Hitung Total Poin Mentah (Abaikan kriteria bernilai 0)
+        // Hari terlarang (hanya bila aturan mendefinisikan `larangan`)
+        if (larangan.some(n => nilai_kriteria[n - 1] < 0)) continue;
+
+        let total_poin = 0;
+        const rincian = [];
         nilai_kriteria.forEach((val, index) => {
-            if (val !== 0) { 
-                let bobot = aturan.bobot[index];
-                total_poin += (val * bobot); 
+            if (val !== 0) {
+                const bobot = aturan.bobot[index] ?? 0;
+                const poin = val * bobot;
+                total_poin += poin;
+                rincian.push([index + 1, val, bobot, poin]);
             }
         });
 
-        // 2. Normalisasi Hasil Akhir ke Rentang 0 s.d 1
-        // Rumus: (Poin + Poin Maksimal) / (2 * Poin Maksimal)
-        // Jika total_poin = 0 (Netral), maka hasilnya akan pas 0.5
-        let nilai_akhir = (total_poin + poin_maksimal) / (2 * poin_maksimal);
+        let nilai_akhir;
+        if (batasDinamis !== null && batasDinamis > 0) {
+            nilai_akhir = 0.5 + total_poin / (2 * batasDinamis);
+        } else if (batasDinamis === 0) {
+            nilai_akhir = 0.5; // semua nilai 0: tidak ada informasi
+        } else {
+            nilai_akhir = (total_poin + poinMaksimalLama) / (2 * poinMaksimalLama);
+        }
         nilai_akhir = Math.max(0, Math.min(1, nilai_akhir));
 
-        // Filter berdasarkan batas minimal nilai alternatif (misal: 0.55)
         if (nilai_akhir >= batas_nilai) {
             hasil_SAW.push({
                 jd: jd_sekarang,
-                total: parseFloat(nilai_akhir.toFixed(3)) // Pembulatan 3 desimal
+                total: parseFloat(nilai_akhir.toFixed(3)),
+                rincian
             });
         }
     }
 
-    // Urutkan berdasarkan total skor terbesar (Descending)
     hasil_SAW.sort((a, b) => b.total - a.total);
 
-    // Format output: [jd, total, peringkat]
-    return hasil_SAW.map((item, index) => [item.jd, item.total, index + 1]);
+    return hasil_SAW.map((item, index) => [item.jd, item.total, index + 1, item.rincian]);
 }

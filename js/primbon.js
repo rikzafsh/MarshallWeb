@@ -1825,6 +1825,7 @@ function taliwangkeSasi(jd, mode = "") {
     const infoJawa = jd2jawa(jd);
     const bulanJawa = infoJawa.bulanJawa;
     const w7 = jd2w7(jd);
+    const w5 = jd2w5(jd);
 
     const masterRules = [
         {
