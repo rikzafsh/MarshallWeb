@@ -73,106 +73,93 @@ function dinaAla(jd, mode = "") {
     };
 }
 
-function dinaAlaBanget(jd, mode = "") {
+// SEPERTINYA INI HANYA BERLAKU PADA KURUP ABOGE. VERSI DIPERBAIKI GUNAKAN FUNGSI dinaTanpaTanggal()
+// function dinaAlaBanget(jd, mode = "") {
 
-    const info = {
-        name: "dinå ålå baṅĕt",
-        desc: "ora kĕna kaṅgo lĕluṅan lan liya-liyané",
-        source: "KPBA 4"
-    };
+//     const info = {
+//         name: "dinå ålå baṅĕt",
+//         desc: "ora kĕna kaṅgo lĕluṅan lan liya-liyané",
+//         source: "KPBA 4"
+//     };
 
-    if (mode === "info") {
-        return info;
+//     if (mode === "info") {
+//         return info;
+//     }
+
+//     const w7 = jd2w7(jd);
+//     const w5 = jd2w5(jd);
+
+//     const data = [
+//         [4, 1, "rĕbo lĕgi"],
+//         [1, 2, "akad pahiṅ"],
+//         [5, 3, "kĕmis pon"],
+//         [3, 4, "slåså wagĕ"],
+//         [7, 5, "sĕtu kliwon"]
+//     ];
+
+//     const trig = data
+//         .filter(([a, b]) => w7 === a && w5 === b)
+//         .map(([, , nama]) => nama);
+
+//     return {
+//         result: trig.length > 0,
+//         trig: trig,
+//         ...info
+//     };
+// }
+
+function dinaTanpaTanggal(jd, mode = "") {
+    // 1. Cari 1 Sura Alip di kurup/windu ini
+    let jdAlip = jd;
+    while (jd2noTahunJawa(jdAlip) !== 1) {
+        jdAlip -= 354; // Mundur mencari tahun ke-1
     }
+    const jd1SuraAlip = jd2hariAwalTahunJawa(jdAlip);
 
-    const w7 = jd2w7(jd);
-    const w5 = jd2w5(jd);
+    // 2. Jarak tetap (offset) Dina Tanpa Tanggal dari 1 Sura Alip
+    const offsetTanpaTanggal = [7, 18, 20, 29, 31];
 
-    const data = [
-        [4, 1, "rĕbo lĕgi"],
-        [1, 2, "akad pahiṅ"],
-        [5, 3, "kĕmis pon"],
-        [3, 4, "slåså wagĕ"],
-        [7, 5, "sĕtu kliwon"]
-    ];
+    // 3. Cek apakah jarak weton hari ini cocok dengan salah satu offset
+    const wetonAwal = jd1SuraAlip % 35;
+    const wetonHariIni = jd % 35;
 
-    const trig = data
-        .filter(([a, b]) => w7 === a && w5 === b)
-        .map(([, , nama]) => nama);
-
-    return {
-        result: trig.length > 0,
-        trig: trig,
-        ...info
-    };
-}
-
-function dinaAlaBanget(jd, mode = "") {
-
-    const w7 = jd2w7(jd);
-    const w5 = jd2w5(jd);
-
-    const data = [
-        {
-            w7: 4,
-            w5: 1,
-            trig: "rĕbo lĕgi",
-            name: "dinå ålå baṅĕt",
-            desc: "ora kĕna kaṅgo lĕluṅan lan liya-liyané",
-            source: "KPBA 4"
-        },
-        {
-            w7: 1,
-            w5: 2,
-            trig: "akad pahiṅ",
-            name: "dinå ålå baṅĕt",
-            desc: "ora kĕna kaṅgo lĕluṅan lan liya-liyané",
-            source: "KPBA 4"
-        },
-        {
-            w7: 5,
-            w5: 3,
-            trig: "kĕmis pon",
-            name: "dinå ålå baṅĕt",
-            desc: "ora kĕna kaṅgo lĕluṅan lan liya-liyané",
-            source: "KPBA 4"
-        },
-        {
-            w7: 3,
-            w5: 4,
-            trig: "slåså wagĕ",
-            name: "dinå ålå baṅĕt",
-            desc: "ora kĕna kaṅgo lĕluṅan lan liya-liyané",
-            source: "KPBA 4"
-        },
-        {
-            w7: 7,
-            w5: 5,
-            trig: "sĕtu kliwon",
-            name: "dinå ålå baṅĕt",
-            desc: "ora kĕna kaṅgo lĕluṅan lan liya-liyané",
-            source: "KPBA 4"
-        }
-    ];
-
-    const hasil = data.filter(
-        item => item.w7 === w7 && item.w5 === w5
+    // Cek apakah weton hari ini merupakan hasil dari weton awal + offset
+    const isTanpaTanggal = offsetTanpaTanggal.some(
+        offset => (wetonAwal + offset) % 35 === wetonHariIni
     );
 
+    if (!isTanpaTanggal) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    const kurup = `a${daftar_saptawara_kurup[jd2w7(jd2hariAwalKurupJawa(jd))]}${daftar_pancawara_kurup[jd2w5(jd2hariAwalKurupJawa(jd))]}`;
+    const w7 = daftar_saptawara[jd2w7(jd)];
+    const w5 = daftar_pancawara[jd2w5(jd)];
+    const trigOtomatis = `${w7} ${w5} kurup ${kurup}`;
+
+    // 4. Output jika terdeteksi sebagai Dina Tanpa Tanggal
+    const hasilData = [{
+        trig: trigOtomatis,
+        name: "dinå tanpå taṅgal",
+        desc: "dinå ålå baṅĕt, ora kĕna kaṅgo lĕluṅan lan liya-liyané",
+        source: ""
+    }];
+
     if (mode === "info") {
-        return hasil.map(({ name, desc, source, trig }) => ({
-            trig,
-            name,
-            desc,
-            source
-        }));
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
     }
 
     return {
-        result: hasil.length > 0,
-        data: hasil
+        result: true,
+        data: hasilData
     };
 }
+
 
 function dinaTaliwangke(jd, mode = "") {
 
@@ -312,169 +299,238 @@ function dinaSamparwangke(jd, mode = "") {
 }
 
 function kunarpaningWarsa(jd, mode = "") {
-
-    const noTahunJawa = jd2noTahunJawa(jd);
     const jdPungkasanTahun = jd2hariAkhirTahunJawa(jd);
 
-    const data = [
-        {
-            noTahunJawa: 1,
-            trig: "dinå puṅkasan tahun alip",
-            name: "kunarpaniṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 7"
-        },
-        {
-            noTahunJawa: 2,
-            trig: "dinå puṅkasan tahun éhé",
-            name: "kunarpaniṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 7"
-        },
-        {
-            noTahunJawa: 3,
-            trig: "dinå puṅkasan tahun jimawal",
-            name: "kunarpaniṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 7"
-        },
-        {
-            noTahunJawa: 4,
-            trig: "dinå puṅkasan tahun jé",
-            name: "kunarpaniṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 7"
-        },
-        {
-            noTahunJawa: 5,
-            trig: "dinå puṅkasan tahun dal",
-            name: "kunarpaniṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 7"
-        },
-        {
-            noTahunJawa: 6,
-            trig: "dinå puṅkasan tahun bé",
-            name: "kunarpaniṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 7"
-        },
-        {
-            noTahunJawa: 7,
-            trig: "dinå puṅkasan tahun wawu",
-            name: "kunarpaniṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 7"
-        },
-        {
-            noTahunJawa: 8,
-            trig: "dinå puṅkasan tahun jimakir",
-            name: "kunarpaniṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 7"
-        }
-        
-    ];
+    // 1. Cek kesamaan weton (w7 dan w5) menggunakan modulo 35
+    // Jika sisa bagi 35-nya berbeda, berarti hari dan pasarannya tidak sama (Early Exit)
+    if ((jd % 35) !== (jdPungkasanTahun % 35)) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
 
-    const hasil = data.filter(
-        item => item.noTahunJawa === noTahunJawa && jd === jdPungkasanTahun
-    );
+    // 2. Jika sama, ambil nomor tahun dan petakan ke nama tahunnya
+    const noTahunJawa = jd2noTahunJawa(jd);
 
+    const hasilData = [{
+        noTahunJawa,
+        trig: `dinå pasarané påḍå kaliyan puṅkasan tahun ${daftar_tahunJawa[noTahunJawa]}`,
+        name: "kunarpaniṅ warṣå",
+        desc: "ora kĕna kaṅgo mantu lan sapaḍané",
+        source: "KPBA 7"
+    }];
+
+    // 3. Output sesuai mode
     if (mode === "info") {
-        return hasil.map(({ name, desc, source, trig }) => ({
-            trig,
-            name,
-            desc,
-            source
-        }));
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
     }
 
     return {
-        result: hasil.length > 0,
-        data: hasil
+        result: true,
+        data: hasilData
     };
 }
 
 function sangaringWarsa(jd, mode = "") {
+    const jd3Sura = jd2hariAwalTahunJawa(jd) + 2;
 
+    // 1. Cek kesamaan weton (w7 dan w5) menggunakan modulo 35
+    // Jika sisa bagi 35-nya berbeda, berarti hari dan pasarannya tidak sama (Early Exit)
+    if ((jd % 35) !== (jd3Sura % 35)) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    // 2. Jika sama, ambil nomor tahun dan petakan ke nama tahunnya
     const noTahunJawa = jd2noTahunJawa(jd);
-    const jdSura3 = jd2hariAwalTahunJawa(jd) + 2;
 
-    const data = [
-        {
-            noTahunJawa: 1,
-            trig: "3 surå alip",
-            name: "saṅariṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 8"
-        },
-        {
-            noTahunJawa: 2,
-            trig: "3 surå éhé",
-            name: "saṅariṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 8"
-        },
-        {
-            noTahunJawa: 3,
-            trig: "3 surå jimawal",
-            name: "saṅariṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 8"
-        },
-        {
-            noTahunJawa: 4,
-            trig: "3 surå jé",
-            name: "saṅariṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 8"
-        },
-        {
-            noTahunJawa: 5,
-            trig: "3 surå dal",
-            name: "saṅariṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 8"
-        },
-        {
-            noTahunJawa: 5,
-            trig: "3 surå bé",
-            name: "saṅariṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 8"
-        },
-        {
-            noTahunJawa: 6,
-            trig: "3 surå wawu",
-            name: "saṅariṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 8"
-        },
-        {
-            noTahunJawa: 7,
-            trig: "3 surå jimakir",
-            name: "saṅariṅ warså",
-            desc: "ora kĕna kaṅgo mantu lan sapaḍané",
-            source: "KPBA 8"
-        },
-    ];
+    const hasilData = [{
+        noTahunJawa,
+        trig: `dinå pasarané påḍå kaliyan nalikå 3 surå ${daftar_tahunJawa[noTahunJawa]}`,
+        name: "saṅariṅ warṣå",
+        desc: "ora kĕna kaṅgo mantu lan sapaḍané",
+        source: "KPBA 8"
+    }];
 
-    const hasil = data.filter(
-        item => item.noTahunJawa === noTahunJawa && jd === jdSura3
-    );
-
+    // 3. Output sesuai mode
     if (mode === "info") {
-        return hasil.map(({ name, desc, source, trig }) => ({
-            trig,
-            name,
-            desc,
-            source
-        }));
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
     }
 
     return {
-        result: hasil.length > 0,
-        data: hasil
+        result: true,
+        data: hasilData
+    };
+}
+
+function supitWarsa(jd, mode = "") {
+    const jdHariSebelumWarsa = jd2hariAwalTahunJawa(jd) - 1;
+
+    // 1. Cek kesamaan weton (w7 dan w5) menggunakan modulo 35
+    // Jika sisa bagi 35-nya berbeda, berarti hari dan pasarannya tidak sama (Early Exit)
+    if ((jd % 35) !== (jdHariSebelumWarsa % 35)) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    // 2. Jika sama, ambil nomor tahun dan petakan ke nama tahunnya
+    const noTahunJawa = jd2noTahunJawa(jd);
+
+    const hasilData = [{
+        noTahunJawa,
+        trig: `dinå pasarané påḍå kaliyan dina saduruṅé 1 surå ${daftar_tahunJawa[noTahunJawa]}`,
+        name: "supit warṣå",
+        desc: "ora kĕna kaṅgo mantu lan sapaḍané",
+        source: "https://www.youtube.com/watch?v=KQs1jZErs8E"
+    }];
+
+    // 3. Output sesuai mode
+    if (mode === "info") {
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
+    }
+
+    return {
+        result: true,
+        data: hasilData
+    };
+}
+
+function telasanWarsa(jd, mode = "") {
+    const n75wAwalTahun = jd2neptu75w(jd2hariAwalTahunJawa(jd));
+    const jdTelasan = jd2hariAwalTahunJawa(jd) + n75wAwalTahun -1;
+
+    // 1. Cek kesamaan weton (w7 dan w5) menggunakan modulo 35
+    // Jika sisa bagi 35-nya berbeda, berarti hari dan pasarannya tidak sama (Early Exit)
+    if ((jd % 35) !== (jdTelasan % 35)) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    // 2. Jika sama, ambil nomor tahun dan petakan ke nama tahunnya
+    const noTahunJawa = jd2noTahunJawa(jd);
+
+    const hasilData = [{
+        noTahunJawa,
+        trig: `dinå pasarané påḍå kaliyan tĕlasan`,
+        name: "tĕlasan warṣå",
+        desc: "ora kĕna kaṅgo mantu lan sapaḍané",
+        source: "https://www.youtube.com/watch?v=KQs1jZErs8E"
+    }];
+
+    // 3. Output sesuai mode
+    if (mode === "info") {
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
+    }
+
+    return {
+        result: true,
+        data: hasilData
+    };
+}
+
+function taliwangkeWarsa(jd, mode = "") {
+    // 1. Dapatkan JD untuk 1 Sura pada tahun berjalan
+    const jd1Sura = jd2hariAwalTahunJawa(jd);
+    const wetonHariIni = jd % 35;
+
+    // 2. Daftar target tanggal di bulan Sura beserta offset-nya dari tanggal 1
+    const targetTanggal = [
+        { tgl: 1, offset: 0 },
+        { tgl: 3, offset: 2 },
+        { tgl: 5, offset: 4 },
+        { tgl: 7, offset: 6 },
+        { tgl: 15, offset: 14 }
+    ];
+
+    let matchedTanggal = null;
+
+    // 3. Cek apakah weton hari ini sama dengan salah satu target
+    for (const target of targetTanggal) {
+        const wetonTarget = (jd1Sura + target.offset) % 35;
+        if (wetonHariIni === wetonTarget) {
+            matchedTanggal = target.tgl;
+            break; // Jika ketemu, hentikan pencarian
+        }
+    }
+
+    // 4. Early Exit: Jika tidak ada yang cocok, kembalikan kosong
+    if (!matchedTanggal) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    // 5. Susun data hasil
+    const hasilData = [{
+        trig: `dinå pasarané påḍå kaliyan nalika taṅgal ${matchedTanggal} surå`,
+        name: "taliwaṅké warṣå",
+        desc: "", // Kosongkan sementara, bisa diisi nanti
+        source: "" 
+    }];
+
+    // 6. Output sesuai mode
+    if (mode === "info") {
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
+    }
+
+    return {
+        result: true,
+        data: hasilData
+    };
+}
+
+
+function purwaningWarsa(jd, mode = "") {
+    const jd1Sura = jd2hariAwalTahunJawa(jd) + 2;
+
+    // 1. Cek kesamaan weton (w7 dan w5) menggunakan modulo 35
+    // Jika sisa bagi 35-nya berbeda, berarti hari dan pasarannya tidak sama (Early Exit)
+    if ((jd % 35) !== (jd1Sura % 35)) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    // 2. Jika sama, ambil nomor tahun dan petakan ke nama tahunnya
+    const noTahunJawa = jd2noTahunJawa(jd);
+
+    const hasilData = [{
+        noTahunJawa,
+        trig: `dinå pasarané påḍå kaliyan 1 surå ${daftar_tahunJawa[noTahunJawa]}`,
+        name: "purwaniṅ warṣå",
+        desc: "",
+        source: ""
+    }];
+
+    // 3. Output sesuai mode
+    if (mode === "info") {
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
+    }
+
+    return {
+        result: true,
+        data: hasilData
     };
 }
 
@@ -869,541 +925,66 @@ function sasiSarju(jd, mode = "") {
 }
 
 function patiUripingSasi(jd, mode = "") {
-
+    // 1. Ambil data bulan dan tahun
     const bulanJawa = jd2jawa(jd).bulanJawa;
     const noTahunJawa = jd2noTahunJawa(jd);
 
-    const data = [
-        {
-            noTahunJawa: 1,
-            bulanJawa: 1,
-            trig: "surå alip",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 1,
-            bulanJawa: 9,
-            trig: "påså alip",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 1,
-            bulanJawa: 11,
-            trig: "sĕlå alip",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 2,
-            bulanJawa: 1,
-            trig: "surå éhé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 2,
-            bulanJawa: 2,
-            trig: "sapar éhé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 2,
-            bulanJawa: 3,
-            trig: "mulud éhé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 2,
-            bulanJawa: 6,
-            trig: "jumadilakir éhé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 2,
-            bulanJawa: 7,
-            trig: "rĕjĕb éhé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 2,
-            bulanJawa: 8,
-            trig: "ruwah éhé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 2,
-            bulanJawa: 10,
-            trig: "sawal éhé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 2,
-            bulanJawa: 4,
-            trig: "bakdåmulud éhé",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 2,
-            bulanJawa: 9,
-            trig: "påså éhé",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 2,
-            bulanJawa: 11,
-            trig: "sĕlå éhé",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 2,
-            bulanJawa: 12,
-            trig: "bĕsar éhé",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 3,
-            bulanJawa: 7,
-            trig: "rĕjĕb jimawal",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 3,
-            bulanJawa: 8,
-            trig: "ruwah jimawal",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 3,
-            bulanJawa: 10,
-            trig: "sawal jimawal",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 3,
-            bulanJawa: 1,
-            trig: "surå jimawal",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 3,
-            bulanJawa: 2,
-            trig: "sapar jimawal",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 3,
-            bulanJawa: 3,
-            trig: "mulud jimawal",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 3,
-            bulanJawa: 5,
-            trig: "jumadilakir jimawal",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 3,
-            bulanJawa: 12,
-            trig: "bĕsar jimawal",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 4,
-            bulanJawa: 4,
-            trig: "bakdåmulud jé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 4,
-            bulanJawa: 5,
-            trig: "jumadilawal jé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 4,
-            bulanJawa: 6,
-            trig: "jumadilakir jé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 4,
-            bulanJawa: 7,
-            trig: "rĕjĕb jé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 4,
-            bulanJawa: 8,
-            trig: "ruwah jé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 4,
-            bulanJawa: 9,
-            trig: "påså jé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 4,
-            bulanJawa: 12,
-            trig: "bĕsar jé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 4,
-            bulanJawa: 1,
-            trig: "surå jé",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 4,
-            bulanJawa: 2,
-            trig: "sapar jé",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 4,
-            bulanJawa: 3,
-            trig: "mulud jé",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 4,
-            bulanJawa: 10,
-            trig: "sawal jé",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 4,
-            bulanJawa: 11,
-            trig: "sĕlå jé",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 5,
-            bulanJawa: 6,
-            trig: "jumadilakir dal",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 5,
-            bulanJawa: 7,
-            trig: "rĕjĕb dal",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 5,
-            bulanJawa: 9,
-            trig: "påså dal",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 5,
-            bulanJawa: 10,
-            trig: "sawal dal",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 5,
-            bulanJawa: 2,
-            trig: "sapar dal",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 5,
-            bulanJawa: 3,
-            trig: "mulud dal",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 5,
-            bulanJawa: 8,
-            trig: "ruwah dal",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 5,
-            bulanJawa: 11,
-            trig: "sĕlå dal",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 6,
-            bulanJawa: 6,
-            trig: "jumadilakir bé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 6,
-            bulanJawa: 12,
-            trig: "bĕsar bé",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 6,
-            bulanJawa: 1,
-            trig: "surå bé",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 6,
-            bulanJawa: 2,
-            trig: "sapar bé",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 6,
-            bulanJawa: 7,
-            trig: "rĕjĕb bé",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 7,
-            bulanJawa: 2,
-            trig: "sapar wawu",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 7,
-            bulanJawa: 3,
-            trig: "mulud wawu",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 7,
-            bulanJawa: 4,
-            trig: "bakdåmulud wawu",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 7,
-            bulanJawa: 5,
-            trig: "jumadilawal wawu",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 7,
-            bulanJawa: 9,
-            trig: "påså wawu",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 7,
-            bulanJawa: 1,
-            trig: "surå wawu",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 7,
-            bulanJawa: 10,
-            trig: "sawal wawu",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 7,
-            bulanJawa: 11,
-            trig: "sĕlå wawu",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 7,
-            bulanJawa: 12,
-            trig: "bĕsar wawu",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 8,
-            bulanJawa: 3,
-            trig: "mulud jimakir",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 8,
-            bulanJawa: 5,
-            trig: "jumadilawal jimakir",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 8,
-            bulanJawa: 7,
-            trig: "rĕjĕb jimakir",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 8,
-            bulanJawa: 8,
-            trig: "ruwah jimakir",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 8,
-            bulanJawa: 10,
-            trig: "sawal jimakir",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 8,
-            bulanJawa: 12,
-            trig: "bĕsar jimakir",
-            name: "sasi kaṅ bĕcik",
-            desc: "bĕcik kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 8,
-            bulanJawa: 1,
-            trig: "surå jimakir",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-        {
-            noTahunJawa: 8,
-            bulanJawa: 11,
-            trig: "sĕlå jimakir",
-            name: "sasi kaṅ ålå",
-            desc: "ålå kaṅgo duwé gawé mantu lan sapaḍané",
-            source: "KPBA 11"
-        },
-    ];
+    // 2. Peta kategori bulan becik dan ala per nomor tahun (1=Alip, ..., 8=Jimakir)
+    const petaPatiUrip = {
+        1: { becik: [1], ala: [9, 11] },
+        2: { becik: [1, 2, 3, 6, 7, 8, 10], ala: [4, 9, 11, 12] },
+        3: { becik: [7, 8, 10], ala: [1, 2, 3, 5, 12] },
+        4: { becik: [4, 5, 6, 7, 8, 9, 12], ala: [1, 2, 3, 10, 11] },
+        5: { becik: [6, 7, 9, 10], ala: [2, 3, 8, 11] },
+        6: { becik: [6, 12], ala: [1, 2, 7] },
+        7: { becik: [2, 3, 4, 5, 9], ala: [1, 10, 11, 12] },
+        8: { becik: [3, 5, 7, 8, 10, 12], ala: [1, 11] }
+    };
 
-    const hasil = data.filter(
-        item => item.bulanJawa === bulanJawa && item.noTahunJawa === noTahunJawa
-    );
+    const tahunData = petaPatiUrip[noTahunJawa];
 
+    // Early Exit: Jika data tahun tidak valid, kembalikan kosong
+    if (!tahunData) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    let name = "";
+    let desc = "";
+
+    // 3. Cek apakah bulan ini termasuk becik atau ala di tahun tersebut
+    if (tahunData.becik.includes(bulanJawa)) {
+        name = "sasi kaṅ bĕcik";
+        desc = "bĕcik kaṅgo duwé gawé mantu lan sapaḍané";
+    } else if (tahunData.ala.includes(bulanJawa)) {
+        name = "sasi kaṅ ålå";
+        desc = "ålå kaṅgo duwé gawé mantu lan sapaḍané";
+    } else {
+        // Early Exit: Jika tidak termasuk keduanya (netral), kembalikan kosong
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    // 4. Susun hasil data
+    // Menggunakan array daftar_bulanJawa dan daftar_tahunJawa yang sudah ada di environment Anda
+    const hasilData = [{
+        trig: `${daftar_bulanJawa[bulanJawa]} ${daftar_tahunJawa[noTahunJawa]}`,
+        name: name,
+        desc: desc,
+        source: "KPBA 11"
+    }];
+
+    // 5. Output sesuai mode
     if (mode === "info") {
-        return hasil.map(({ name, desc, source, trig }) => ({
-            trig,
-            name,
-            desc,
-            source
-        }));
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
     }
 
     return {
-        result: hasil.length > 0,
-        data: hasil
+        result: true,
+        data: hasilData
     };
 }
 
@@ -1810,7 +1391,7 @@ function dinaAla2(jd, mode = "") {
     };
 }
 
-function dinaSangaringSasi(jd, mode = "") {
+function sangaringSasi(jd, mode = "") {
     const infoJawa = jd2jawa(jd);
     const bulanJawa = infoJawa.bulanJawa;
     const w7 = jd2w7(jd);
@@ -1851,7 +1432,7 @@ function dinaSangaringSasi(jd, mode = "") {
         bulanJawa,
         w7,
         trig: trigOtomatis,
-        name: "dinå saṅariṅ sasi",
+        name: "saṅariṅ sasi",
         desc: "ora kĕnå kaṅgo mantu lan sapaḍané",
         source: "KPBA 27"
     }];
@@ -1880,36 +1461,43 @@ function naasingParaNabi(jd, mode = "") {
         {
             bulan: 1,
             tanggal: [13],
+            name: "naasiṅ nabi Ibrahim",
             symb: "nabi ibrahim kaoboṅ råjå namrud"
         },
         {
             bulan: 3,
             tanggal: [3],
+            name: "naasiṅ nabi Adam",
             symb: "nabi adam katurunaké iṅ doñå"
         },
         {
             bulan: 4,
             tanggal: [16],
-            symb: "nabi yusup kacĕmpluṅaké sumur"
+            name: "naasiṅ nabi Yusuf",
+            symb: "nabi Yusuf kacĕmpluṅaké sumur"
         },
         {
             bulan: 5,
             tanggal: [5],
+            name: "naasiṅ nabi Nuh",
             symb: "nabi nuh kinĕlĕm"
         },
         {
             bulan: 9,
             tanggal: [12, 21],
+            name: "naasiṅ nabi Musa",
             symb: "nabi musa pĕraṅ lan råjå firaun"
         },
         {
             bulan: 11,
             tanggal: [24],
+            name: "naasiṅ nabi Yunus",
             symb: "nabi yunus diuntal iwak nus"
         },
         {
             bulan: 12,
             tanggal: [25],
+            name: "naasiṅ nabi Muhammad",
             symb: "nabi muhammad lumĕbu guwå"
         },
         
@@ -1933,7 +1521,7 @@ function naasingParaNabi(jd, mode = "") {
         bulanJawa,
         tanggalJawa,
         trig: trigOtomatis,
-        name: "naasiṅ pårå nabi",
+        name: match.name,
         desc: "ora kĕnå kaṅgo mantu lan sapaḍané",
         symb: match.symb,
         source: "KPBA 28"
@@ -2274,7 +1862,7 @@ function taliwangkeSasi(jd, mode = "") {
 
     
     const match = masterRules.find(item => 
-        item.bulan.includes(tanggalJawa) && 
+        item.bulan.includes(bulanJawa) && 
         item.w7 === w7 &&
         item.w5 === w5
     );
@@ -2550,7 +2138,7 @@ function ringkelJalma(jd, mode = "") {
     }
 
     // Kondisi 2: Perhitungan modulus Wuku
-    if ((wuku % 6) + 1 === 1) {
+    if (((wuku-1) % 6) + 1 === 1) {
         hasilData.push({
             wuku,
             trig: "riṅkĕl jalmå",
@@ -2583,7 +2171,7 @@ function tangiseDewiSinta(jd, mode = "") {
         trig: trigOtomatis,
         name: "taṅisé dèwi sintå",
         desc: "",
-        source: "Kalender Pawukon v2.4.3"
+        source: "Kalender Pawukon v2.4.3, Pawukon Pasemon Dalah Perdikane p. 12"
     }];
 
     if (mode === "info") {
@@ -2622,6 +2210,306 @@ function anggaraKasih(jd, mode = "") {
         name: "aṅgårå kasih",
         desc: "",
         source: "Kalender Pawukon v2.4.3"
+    }];
+
+    if (mode === "info") {
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
+    }
+
+    return {
+        result: true,
+        data: hasilData
+    };
+}
+
+function dinaGotong(jd, mode = ""){
+    // 1. Hitung neptu hari sebelum dan hari sesudah (masing-masing cukup panggil 1 kali)
+    const n75before = jd2neptu75w(jd - 1);
+    const n75after = jd2neptu75w(jd + 1);
+    
+    // 2. Cek apakah hari ini diapit oleh neptu yang sama
+    const match = n75before === n75after;
+
+    if (!match) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    const trigOtomatis = `dina kaapit nĕptu ${n75before}`;
+    const hasilData = [{
+        n75before,
+        trig: trigOtomatis,
+        name: "dina gotoṅ",
+        desc: "kurang bĕcik kaṅgo hajatan, ṅadĕgaké omah, lan liyané",
+        source: ""
+    }];
+
+    // 3. Output sesuai mode yang dipilih
+    if (mode === "info") {
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
+    }
+
+    return {
+        result: true,
+        data: hasilData
+    };
+}
+
+function dinaRenteng(jd, mode = "") {
+    // 1. Ambil nilai neptu untuk rentang 5 hari (H-2 sampai H+2)
+    const n_m2 = jd2neptu75w(jd - 2);
+    const n_m1 = jd2neptu75w(jd - 1);
+    const n_0  = jd2neptu75w(jd);
+    const n_p1 = jd2neptu75w(jd + 1);
+    const n_p2 = jd2neptu75w(jd + 2);
+
+    // 2. Cek apakah hari ini (n_0) termasuk dalam deret 3 hari berturut-turut
+    // Ada 3 kemungkinan posisi hari ini dalam deret tersebut:
+    const diAkhir  = (n_m2 === n_m1 && n_m1 === n_0); // Selumbari, kemarin, dan hari ini
+    const diTengah = (n_m1 === n_0 && n_0 === n_p1);  // Kemarin, hari ini, dan besok
+    const diAwal   = (n_0 === n_p1 && n_p1 === n_p2); // Hari ini, besok, dan lusa
+
+    const match = diAkhir || diTengah || diAwal;
+
+    if (!match) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    const trigOtomatis = `nĕptu ${n_0} rèntèṅ tĕluṅ dina`;
+    const hasilData = [{
+        neptu: n_0,
+        trig: trigOtomatis,
+        name: "dina rèntèṅ",
+        desc: "kurang bĕcik kaṅgo hajatan, ṅadĕgaké omah, lan liyané",
+        source: ""
+    }];
+
+    // 3. Output sesuai mode
+    if (mode === "info") {
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
+    }
+
+    return {
+        result: true,
+        data: hasilData
+    };
+}
+
+function dinaKubur(jd, mode = "") {
+    const npValue = jd2np(jd);
+    
+    const hitungan = ((npValue - 1) % 8) + 1;
+    
+    const match = hitungan === 7;
+
+    if (!match) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    const trigOtomatis = `dina kubur`;
+    const hasilData = [{
+        npValue,
+        trig: trigOtomatis,
+        name: "dina kubur",
+        desc: "kurang bĕcik kaṅgo hajatan, mbaṅun omah lan piṇḍah omah",
+        source: ""
+    }];
+
+    // 4. Output sesuai mode
+    if (mode === "info") {
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
+    }
+
+    return {
+        result: true,
+        data: hasilData
+    };
+}
+
+function rembulanPurnama(jd, mode = "") {
+    const tanggal = jd2tanggalJawa(jd);
+
+    if (tanggal !== 13 && tanggal !== 14 && tanggal !== 15) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    const hasilData = [{
+        trig: `taṅgal ${tanggal}`,
+        name: "rĕmbulan purṇåmå",
+        desc: "",
+        source: "PDj p. 61"
+    }];
+
+    if (mode === "info") {
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
+    }
+
+    return {
+        result: true,
+        data: hasilData
+    };
+}
+
+function rembulanPeteng(jd, mode = "") {
+    const tanggal = jd2tanggalJawa(jd);
+
+    const isTanggal1Setelah29 = (tanggal === 1) && (jd2tanggalJawa(jd - 1) === 29);
+
+    if (tanggal !== 28 && tanggal !== 29 && tanggal !== 30 && !isTanggal1Setelah29) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    const hasilData = [{
+        trig: `taṅgal ${tanggal}`,
+        name: "rĕmbulan pĕtĕṅ",
+        desc: "",
+        source: "PDj p. 60"
+    }];
+
+    if (mode === "info") {
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
+    }
+
+    return {
+        result: true,
+        data: hasilData
+    };
+}
+
+function dinaIjabah(jd, mode = "") {
+    const bulan = jd2bulanJawa(jd);
+    const tanggal = jd2tanggalJawa(jd);
+
+    const targetIjabah = {
+        1: [9, 10],
+        3: [12],
+        7: [27],
+        8: [15],
+        9: [21, 23, 25, 27, 29],
+        10: [8, 9]
+    };
+
+    if (!targetIjabah[bulan] || !targetIjabah[bulan].includes(tanggal)) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    const hasilData = [{
+        trig: `taṅgal ${tanggal} bulan ${daftar_bulanJawa[bulan]}`,
+        name: "dinå ijabah",
+        desc: "",
+        source: "PDj p. 61"
+    }];
+
+    if (mode === "info") {
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
+    }
+
+    return {
+        result: true,
+        data: hasilData
+    };
+}
+
+function laelatulkadri(jd, mode = "") {
+    const bulan = jd2bulanJawa(jd);
+    const tanggal = jd2tanggalJawa(jd);
+
+    if (bulan !== 9) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    const jd1Pasa = jd - (tanggal - 1);
+    
+    const w7Tanggal1 = jd2w7(jd1Pasa);
+
+    const targetLaelatulkadri = {
+        0: 27, // Ahad (1)
+        1: 29, // Senen (2)
+        2: 25, // Slasa (3)
+        3: 27, // Rabu (4)
+        4: 23, // Kemis (5)
+        5: 29, // Jemuwah (6)
+        6: 29  // Setu (7)
+    };
+
+    const tanggalTarget = targetLaelatulkadri[w7Tanggal1];
+    
+    if (tanggal !== tanggalTarget) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    const hasilData = [{
+        trig: `taṅgal 1 påså marĕṅi dinå ${daftar_saptawara[w7Tanggal1]}`,
+        name: "laélatulkadri tumurun",
+        desc: "",
+        source: "PDj p.62"
+    }];
+
+    if (mode === "info") {
+        return [{
+            trig: hasilData[0].trig,
+            name: hasilData[0].name,
+            desc: hasilData[0].desc,
+            source: hasilData[0].source
+        }];
+    }
+
+    return {
+        result: true,
+        data: hasilData
+    };
+}
+
+function reboWekasan(jd, mode = "") {
+    const bulan = jd2bulanJawa(jd);
+
+    if (bulan !== 2 || jd2w7(jd) !== 4) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    if (jd2bulanJawa(jd + 7) === 2) {
+        return mode === "info" ? [] : { result: false, data: [] };
+    }
+
+    const hasilData = [{
+        trig: "dinå rĕbo wĕkasan sasi sapar",
+        name: "rĕbo wĕkasan",
+        desc: "",
+        source: "PDj, p. 57"
     }];
 
     if (mode === "info") {

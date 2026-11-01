@@ -161,15 +161,19 @@ function np2w6(np){
 }
 
 function np2w8(np){
-  return (np === 71 || np === 72 || np === 73) ? 7 : (np % 8) + 1;
+  return (np === 71 || np === 72 || np === 73) ? 7 : ((np-1) % 8) + 1;
 }
 
 function np2w9(np){
   return (np < 4) ? 1 : ((np - 4) % 9) + 1;
 }
 
-function np2w10(np){
+function np2w10Bali(np){
   return (np2neptu75w(np) % 10) + 1;
+}
+
+function np2w10Jawa(np){
+  return ((np-1)%10)+1;
 }
 
 function np2pancasudaAsli(np){
@@ -223,9 +227,20 @@ function jd2w9(jd){
   return w9;
 }
 
-function jd2w10(jd){
+function jd2w10Bali(jd){
   const w10 = np2w10(jd2np(jd));
   return w10;
+}
+
+function jd2w10Jawa(jd){
+  const np = jd2np(jd);
+  const w10 = ((np-1)%10)+1;
+  return w10;
+}
+
+function jd2pancaWuku(jd){
+  const np = jd2np(jd);
+  return ((np-1)%35)+1;
 }
 
 function jd2pancasudaAsli(jd){
@@ -296,13 +311,24 @@ function isOdd(number) {
   return number % 2 !== 0;
 }
 
-function jd2w1(jd){
+function jd2w1Jawa(jd){
+  const w1 = jd/jd;
+  return w1;
+}
+
+function jd2w1Bali(jd){
   const w1 = isOdd(jd2neptu75w(jd)) ? 1 : 2;
   return w1;
 }
 
-function jd2w2(jd){
-  const w2 = isOdd(jd2neptu75w(jd)) ? 1 : 2;
+function jd2w2Jawa(jd){
+  const np = jd2np(jd);
+  const w2 = ((np-1)%2)+1;
+  return w2;
+}
+
+function jd2w2Bali(jd){
+  const w2 = isOdd(jd2neptu75w(jd)) ? 2 : 1;
   return w2;
 }
 
@@ -376,6 +402,18 @@ function jd2jawa(jd) {
     };
 }
 
+function jd2tanggalJawa(jd){
+  return jd2jawa(jd).tanggalJawa;
+}
+
+function jd2bulanJawa(jd){
+  return jd2jawa(jd).bulanJawa;
+}
+
+function jd2tahunJawa(jd){
+  return jd2jawa(jd).tahunJawa;
+}
+
 function tahunJawa2noTahunJawa(tahunJawa){
   const noTahunJawa = ((tahunJawa-3)%8)+1;
   return noTahunJawa;
@@ -439,6 +477,73 @@ function jd2windu6Jawa(jd){
   return ((Math.floor((tahunJawa - 75) / 8) - 2) % 10) + 1;
 }
 
+function jd2jamanWindu10Jawa(jd) {
+    const tahunJawa = jd2tahunJawa(jd);
+
+    let siklus100 = (tahunJawa - 1) % 100;
+    if (siklus100 < 0) siklus100 += 100; // Mencegah hasil negatif jika tahun Jawa di bawah 1
+
+    const windu = Math.floor(siklus100 / 10) + 1;
+    const tahun = (siklus100 % 10) + 1;
+    return { tahun, windu };
+}
+
+function jd2jamanSakur4Jawa(jd) {
+    const tahunJawa = jd2tahunJawa(jd);
+
+    let siklus400 = (tahunJawa - 1) % 400;
+    if (siklus400 < 0) siklus400 += 400; // Mencegah hasil negatif jika tahun < 1
+
+    const sakur = Math.floor(siklus400 / 100) + 1;
+    const tahun = (siklus400 % 100) + 1;
+
+    return { tahun, sakur };
+}
+
+function jd2jamanYoga4Jawa(jd) {
+    const tahunJawa = jd2tahunJawa(jd);
+
+    let siklus4000 = (tahunJawa - 1) % 4000;
+    if (siklus4000 < 0) siklus4000 += 4000; // Mencegah hasil negatif jika tahun < 1
+
+    const yoga = Math.floor(siklus4000 / 1000) + 1;
+    const tahun = (siklus4000 % 1000) + 1;
+
+    return { tahun, yoga };
+}
+
+function jd2jamanKala6Jawa(jd) {
+    const tahunJawa = jd2tahunJawa(jd);
+
+    let siklus6000 = (tahunJawa - 1) % 6000;
+    if (siklus6000 < 0) siklus6000 += 6000; // Mencegah hasil negatif jika tahun < 1
+
+    const kala = Math.floor(siklus6000 / 1000) + 1;
+    const tahun = (siklus6000 % 1000) + 1;
+
+    return { tahun, kala };
+}
+
+function jd2jamanKali3Jawa(jd) {
+    const tahunJawa = jd2tahunJawa(jd);
+
+    let siklus300k = (tahunJawa - 1) % 300000;
+    if (siklus300k < 0) siklus300k += 300000; // Mencegah hasil negatif jika tahun < 1
+
+    const kali = Math.floor(siklus300k / 100000) + 1;
+    const tahun = (siklus300k % 100000) + 1;
+
+    return { tahun, kali };
+}
+
+function jd2jaman100Jawa(jd) {
+    const tahunJawa = jd2tahunJawa(jd);
+    const offset = tahunJawa - 1;
+    const jaman = Math.floor(offset / 100) + 1;
+    const tahun = ((offset % 100) + 100) % 100 + 1;
+    return { tahun, jaman };
+}
+
 function jd2hariAkhirTahunJawa(jd){
   tahunJawa = jd2jawa(jd).tahunJawa;
   return jawa2jd(1,1,tahunJawa+1) - 1;
@@ -486,6 +591,50 @@ function jd2kurupJawa(jd){
   };
 }
 
+function tahunJawa2siklus5(tahun){
+  siklus5 = ( (tahun-3)%5 )+1
+  return siklus5;
+}
+
+function tahunJawa2siklus7(tahun){
+  siklus7 = ( (tahun-7)%7 )+1
+  return siklus7;
+}
+
+function tahunJawa2siklus12(tahun){
+  siklus12 = ( (tahun-7)%12 )+1
+  return siklus12;
+}
+
+function tahunJawa2siklus20(tahun){
+  siklus20 = ( (tahun-0)%20 )+1
+  return siklus20;
+}
+
+function tahunJawa2siklus32(tahun){
+  siklus32 = ( (tahun-11)%32 )+1
+  return siklus32;
+}
+
+function tahunJawa2siklus60(tahun){
+  siklus60 = ( (tahun-34)%60 )+1
+  return siklus60;
+}
+
+function tahunJawa2siklus64(tahun){
+  siklus64 = ( (tahun-51)%64 )+1
+  return siklus64;
+}
+
+function tahunJawa2siklus120(tahun){
+  siklus120 = ( (tahun-67)%120 )+1
+  return siklus120;
+}
+
+function tahunJawa2kaliSengara(tahun){
+  return tahun - 524;
+}
+
 
 
 function jd2hariAkhirBulanJawa(jd){
@@ -506,6 +655,20 @@ function jd2hariAwalBulanJawa(jd){
   tahunJawa = jd2jawa(jd).tahunJawa;
   return jawa2jd(1,bulanJawa,tahunJawa);
 }
+
+const naga_sasi = ["", "W", "W", "N", "N", "N", "E", "E", "E", "S", "S", "S", "W"];
+const naga_tahun = ["", "N", "N", "E", "E", "E", "S", "S", "S", "W", "W", "W", "N"];
+const naga_jatingarang = ["", "E", "E", "E", "S", "S", "S", "W", "W", "W", "N", "N", "N"];
+const sirah_naga = ["", "E", "E", "E", "N", "N", "N", "W", "W", "W", "S", "S", "S"];
+const buntut_naga = ["", "W", "W", "W", "S", "S", "S", "E", "E", "E", "N", "N", "N"];
+const geger_naga = ["", "N", "N", "N", "W", "W", "W", "S", "S", "S", "E", "E", "E"];
+const weteng_naga = ["", "S", "S", "S", "E", "E", "E", "N", "N", "N", "W", "W", "W"];
+const naga_dina = ["", "S", "SW", "W", "NW", "N", "E", "SE"]
+const naga_rijalolah = ["", "S", "SE", "E", "NE", "N", "W", "SW"]
+const naga_pasaran = ["", "E", "S", "W", "N", "C"]
+const naga_neptu = ["", "NE", "NW", "SW", "SE", "E", "NE", "NW", "SW", "SE", "E", "NE", "E"]
+const masalah_rijalullah = ["", "U", "D", "W", "SW", "S", "W", "E", "NE", "N", "NW"]
+const kala_neptu = ["", "SW", "SW", "NW", "NE", "E", "SE", "SW", "NW", "E", "E", "SE", "SW"]
 
 function cekPrimbon(jd) {
 
@@ -844,38 +1007,29 @@ function formatUTC7(date)
 //===    KALENDER JAWA KUNO      ===
 //==================================
 
+const J2000 = 2451545.0; // Konstanta global
+
+// ---------------------------------------------------------
+// 1. FUNGSI ASTRONOMI DASAR (TIDAK BERUBAH)
+// ---------------------------------------------------------
 function getLahiriAyanamsa(jd, useTrueLahiri = true) {
-  // T adalah abad Julian dari epoch J2000.0 (JD 2451545.0)
   const T = (jd - 2451545.0) / 36525;
-  
-  // 1. Hitung Mean Lahiri Ayanamsa Standar Resmi N.C. Lahiri
   let ayanamsa = 23.85678861 + (1.39662778 * T) + (0.00030833 * T * T);
   
-  // 2. Tambahkan koreksi Nutasi untuk mendapatkan True Lahiri
   if (useTrueLahiri) {
-    // Hitung bujur rata-rata Moon's Ascending Node (Omega)
     const omega = 125.04452 - (1934.136261 * T);
     const omegaRad = (omega * Math.PI) / 180;
-    
-    // Komponen utama Nutation in Longitude dalam detik busur (arcseconds)
     const deltaPsi = -17.201 * Math.sin(omegaRad);
-    
-    // Konversi detik busur ke derajat lalu tambahkan ke ayanamsa
     ayanamsa += deltaPsi / 3600;
   }
-  
   return ayanamsa;
 }
 
 function getSiderealLongitude(body, time_obj, ayanamsa) {
-    // 1. Dapatkan vektor geosentris di frame J2000 Equatorial
     const vecJ2000 = Astronomy.GeoVector(body, time_obj, true);
     const jd = time_obj.ut;
-    
-    // Julian centuries sejak epoch J2000.0
     const T = (jd - 2451545.0) / 36525.0;
 
-    // --- PRECESION: J2000 ke Equatorial of Date (IAU 2000) ---
     const zeta = (2306.2181 * T + 0.30188 * T * T) * Math.PI / (180 * 3600);
     const z = (2306.2181 * T + 1.09468 * T * T) * Math.PI / (180 * 3600);
     const theta = (2004.3109 * T - 0.42665 * T * T) * Math.PI / (180 * 3600);
@@ -884,7 +1038,6 @@ function getSiderealLongitude(body, time_obj, ayanamsa) {
     const cz = Math.cos(z), sz = Math.sin(z);
     const ct = Math.cos(theta), st = Math.sin(theta);
 
-    // Elemen Matriks Rotasi Presesi
     const r11 = cx * ct * cz - sx * sz;
     const r12 = -sx * ct * cz - cx * sz;
     const r13 = -st * cz;
@@ -895,511 +1048,302 @@ function getSiderealLongitude(body, time_obj, ayanamsa) {
     const r32 = -sx * st;
     const r33 = ct;
 
-    // Vektor Equatorial of Date
     const x_date = r11 * vecJ2000.x + r12 * vecJ2000.y + r13 * vecJ2000.z;
     const y_date = r21 * vecJ2000.x + r22 * vecJ2000.y + r23 * vecJ2000.z;
     const z_date = r31 * vecJ2000.x + r32 * vecJ2000.y + r33 * vecJ2000.z;
 
-    // --- NUTASI & KEMIRINGAN EKLIPTIKA ---
     const omega = 125.04452 - 1934.136261 * T;
     const omegaRad = omega * Math.PI / 180;
     
-    const deltaPsi = (-17.20 * Math.sin(omegaRad)) / 3600; // Nutasi bujur (derajat)
-    const deltaEps = (9.20 * Math.cos(omegaRad)) / 3600;   // Nutasi kemiringan (derajat)
+    const deltaPsi = (-17.20 * Math.sin(omegaRad)) / 3600;
+    const deltaEps = (9.20 * Math.cos(omegaRad)) / 3600; 
 
-    // Obliquity (Kemiringan Ekliptika) Sesungguhnya
     const eps0 = 23.43929111 - 0.013004167 * T;
     const eps = (eps0 + deltaEps) * Math.PI / 180;
 
     const cosEps = Math.cos(eps);
     const sinEps = Math.sin(eps);
 
-    // Putar ke bidang Ekliptika (Ecliptic of Date)
     const x_ecl = x_date;
     const y_ecl = y_date * cosEps + z_date * sinEps;
 
-    // 2. Hitung Bujur Tropis (Sayana) dalam derajat
     let lonTropical = Math.atan2(y_ecl, x_ecl) * 180 / Math.PI;
-    
-    // Tambahkan koreksi Nutasi untuk mendapatkan True Tropical Longitude
     lonTropical += deltaPsi;
 
-    // 3. Konversi ke Bujur Sidereal (Nirayana) dengan mengurangi Ayanamsa
     let lonSidereal = (lonTropical - ayanamsa) % 360;
     if (lonSidereal < 0) lonSidereal += 360;
 
     return lonSidereal;
 }
 
-function jd2tithi(jd, lat, long, elev, timezone){
-    const J2000 = 2451545.0; // Konstanta konversi ke Julian Date Penuh
+// ---------------------------------------------------------
+// 2. FUNGSI UTILITAS BARU (PEMECAHAN REDUNDANSI)
+// ---------------------------------------------------------
+
+// A. Mencari Waktu Terbit Matahari (Hari ini & Esok)
+function getSunriseDataHindu(jd, lat, long, elev) {
     const jsDate = new Date((jd - 2440587.5) * 86400000);
-    
     const startJsDate = new Date(Date.UTC(
-      jsDate.getUTCFullYear(), 
-      jsDate.getUTCMonth(), 
-      jsDate.getUTCDate() - 1, 
-      12, 0, 0
+      jsDate.getUTCFullYear(), jsDate.getUTCMonth(), jsDate.getUTCDate() - 1, 12, 0, 0
     ));
-    
     const observer = new Astronomy.Observer(lat, long, elev);
     
-    // 1. Matahari terbit hari ini (Gunakan awalan 'ut_' untuk menandakan J2000 Days)
-    const calc_sunrise_obj = Astronomy.SearchRiseSet(Astronomy.Body.Sun, observer, +1, startJsDate, 1);
-    if (!calc_sunrise_obj) {
-      console.error("Matahari terbit tidak ditemukan.");
-      return null;
-    }
-    const ut_sunrise = calc_sunrise_obj.ut; // KEMBALI SEPERTI GAMBAR 1 (9722.44)
+    // KRITERIA HINDU: Pusat Geometris = 0° (Tanpa Refraksi).
+    // Karena Astronomy Engine memakai Apparent Altitude (dengan refraksi),
+    // maka saat pusat geometris murni = 0, posisi tampak (apparent)-nya adalah +0.5667 derajat (34 arcminutes)
+    const targetAltHindu = 34 / 60; // Hasilnya ~ 0.566667 derajat
     
-    // 2. Matahari terbit esok hari (J2000 Days)
+    const calc_sunrise_obj = Astronomy.SearchAltitude(Astronomy.Body.Sun, observer, +1, startJsDate, 1, targetAltHindu);
+    if (!calc_sunrise_obj) return null;
+    
+    const nextJsDate = new Date(startJsDate.getTime() + 86400000);
+    const next_sunrise_obj = Astronomy.SearchAltitude(Astronomy.Body.Sun, observer, +1, nextJsDate, 1, targetAltHindu);
+    
+    return {
+        calc_sunrise_obj,
+        ut_sunrise: calc_sunrise_obj.ut,
+        ut_sunrise_next: next_sunrise_obj ? next_sunrise_obj.ut : (calc_sunrise_obj.ut + 1.0)
+    };
+}
+
+function getSunriseDataAstronomical(jd, lat, long, elev) {
+    const jsDate = new Date((jd - 2440587.5) * 86400000);
+    const startJsDate = new Date(Date.UTC(
+      jsDate.getUTCFullYear(), jsDate.getUTCMonth(), jsDate.getUTCDate() - 1, 12, 0, 0
+    ));
+    const observer = new Astronomy.Observer(lat, long, elev);
+    
+    // SearchRiseSet otomatis menggunakan target elevasi ~ -0.833 derajat
+    const calc_sunrise_obj = Astronomy.SearchRiseSet(Astronomy.Body.Sun, observer, +1, startJsDate, 1);
+    if (!calc_sunrise_obj) return null;
+    
     const nextJsDate = new Date(startJsDate.getTime() + 86400000);
     const next_sunrise_obj = Astronomy.SearchRiseSet(Astronomy.Body.Sun, observer, +1, nextJsDate, 1);
-    const ut_sunrise_next = next_sunrise_obj ? next_sunrise_obj.ut : (ut_sunrise + 1.0);
-  
-    // 3. Hitung Ayanamsa & Bujur Sidereal (Nilai kembali normal & akurat!)
-    const ayanamsa = getLahiriAyanamsa(ut_sunrise); 
-    const sun_long = getSiderealLongitude(Astronomy.Body.Sun, calc_sunrise_obj, ayanamsa);
-    const moon_long = getSiderealLongitude(Astronomy.Body.Moon, calc_sunrise_obj, ayanamsa);
     
-    let diff = moon_long - sun_long;
-    while (diff < 0) { diff += 360; }
-    diff = diff % 360;
+    return {
+        calc_sunrise_obj,
+        ut_sunrise: calc_sunrise_obj.ut,
+        ut_sunrise_next: next_sunrise_obj ? next_sunrise_obj.ut : (calc_sunrise_obj.ut + 1.0)
+    };
+}
+
+// B. Menghitung Bujur Matahari, Bulan, Selisih, dan Jumlahnya
+function getAstroPositions(time_val) {
+    const time_obj = typeof time_val === 'number' ? new Astronomy.AstroTime(time_val) : time_val;
+    const ayanamsa = getLahiriAyanamsa(time_obj.ut);
+    const sun_long = getSiderealLongitude(Astronomy.Body.Sun, time_obj, ayanamsa);
+    const moon_long = getSiderealLongitude(Astronomy.Body.Moon, time_obj, ayanamsa);
     
-    // --- HITUNG TITHI 1 ---
-    const lunarDay1 = Math.floor(diff / 12) + 1;
+    let diff = (moon_long - sun_long) % 360;
+    if (diff < 0) diff += 360;
+    
+    let sum = (sun_long + moon_long) % 360;
+    if (sum < 0) sum += 360;
+
+    return { ayanamsa, sun_long, moon_long, diff, sum };
+}
+
+// C. Iterasi Pencari Presisi Waktu (Menggantikan loop for 3x)
+function findExactEndTime(ut_est, targetValue, mode, speed) {
+    let ut_end = ut_est;
+    for (let i = 0; i < 3; i++) {
+        let pos = getAstroPositions(ut_end);
+        let currentVal = mode === 'diff' ? pos.diff :
+                         mode === 'moon' ? pos.moon_long :
+                         mode === 'sum' ? pos.sum : 0;
+        
+        let error = targetValue - currentVal;
+        if (error < -180) error += 360;
+        if (error > 180) error -= 360;
+        ut_end += (error / speed);
+    }
+    return ut_end;
+}
+
+// D. Generator Variabel Legacy (A, B, jd2, format timezone)
+function getLegacyOutputs(jd, ut_sunrise, timezone) {
+    const calc_sunrise = ut_sunrise + J2000;
+    const jd2 = jd - 0.5;
+    const A = jd2 - 2415018 + (timezone / 24);
+    const B = calc_sunrise - (timezone / 24) - 2415018;
+    return { calc_sunrise, jd2, A, B };
+}
+
+// ---------------------------------------------------------
+// 3. FUNGSI UTAMA KALENDER (SUDAH DIREFACTOR)
+// ---------------------------------------------------------
+
+function jd2tithi(jd, lat, long, elev, timezone) {
+    const sunrise = getSunriseDataHindu(jd, lat, long, elev);
+    if (!sunrise) return null;
+    
+    const pos = getAstroPositions(sunrise.calc_sunrise_obj);
+    const speed = 12.190749;
+
+    const lunarDay1 = Math.floor(pos.diff / 12) + 1;
     const tithi1 = (lunarDay1 % 15 === 0) ? 15 : (lunarDay1 % 15);
     const paksa1 = lunarDay1 <= 15 ? 1 : 2;
-  
-    // --- HITUNG WAKTU BERAKHIRNYA TITHI 1 (Internal loop memakai J2000 Days)
-    const targetDiff1 = lunarDay1 * 12; 
-    let sisaDerajat1 = targetDiff1 - diff; 
-    let ut_end1 = ut_sunrise + (sisaDerajat1 / 12.190749);
-    
-    for (let i = 0; i < 3; i++) {
-        let timeEnd = new Astronomy.AstroTime(ut_end1); // AstroTime menerima J2000 Days murni
-        let sunE = getSiderealLongitude(Astronomy.Body.Sun, timeEnd, getLahiriAyanamsa(ut_end1));
-        let moonE = getSiderealLongitude(Astronomy.Body.Moon, timeEnd, getLahiriAyanamsa(ut_end1));
-        let diffE = (moonE - sunE) % 360;
-        if (diffE < 0) diffE += 360;
-        let errorDerajat = targetDiff1 - diffE;
-        if (errorDerajat < -180) errorDerajat += 360;
-        if (errorDerajat > 180) errorDerajat -= 360;
-        ut_end1 += (errorDerajat / 12.190749);
-    }
 
-    // --- DETEKSI & HITUNG TITHI 2 (KSAYA TITHI) ---
-    let tithi2 = null;
-    let paksa2 = null;
-    let ut_end2 = null;
-    
-    if (ut_end1 < ut_sunrise_next) {
+    const targetDiff1 = lunarDay1 * 12; 
+    let ut_end1_est = sunrise.ut_sunrise + ((targetDiff1 - pos.diff) / speed);
+    let ut_end1 = findExactEndTime(ut_end1_est, targetDiff1, 'diff', speed);
+
+    let tithi2 = null, paksa2 = null, ut_end2 = null;
+    if (ut_end1 < sunrise.ut_sunrise_next) {
         let lunarDay2 = lunarDay1 + 1;
         if (lunarDay2 > 30) lunarDay2 -= 30;
         
         let targetDiff2 = lunarDay2 * 12;
-        let ut_end2_est = ut_end1 + (12 / 12.190749);
+        let ut_end2_est = ut_end1 + (12 / speed);
+        let ut_end2_exact = findExactEndTime(ut_end2_est, targetDiff2, 'diff', speed);
         
-        for (let i = 0; i < 3; i++) {
-            let timeEnd2 = new Astronomy.AstroTime(ut_end2_est);
-            let sunE2 = getSiderealLongitude(Astronomy.Body.Sun, timeEnd2, getLahiriAyanamsa(ut_end2_est));
-            let moonE2 = getSiderealLongitude(Astronomy.Body.Moon, timeEnd2, getLahiriAyanamsa(ut_end2_est));
-            let diffE2 = (moonE2 - sunE2) % 360;
-            if (diffE2 < 0) diffE2 += 360;
-            let errorDerajat2 = targetDiff2 - diffE2;
-            if (errorDerajat2 < -180) errorDerajat2 += 360;
-            if (errorDerajat2 > 180) errorDerajat2 -= 360;
-            ut_end2_est += (errorDerajat2 / 12.190749);
-        }
-        
-        if (ut_end2_est < ut_sunrise_next) {
+        if (ut_end2_exact < sunrise.ut_sunrise_next) {
             tithi2 = (lunarDay2 % 15 === 0) ? 15 : (lunarDay2 % 15);
             paksa2 = lunarDay2 <= 15 ? 1 : 2;
-            ut_end2 = ut_end2_est;
+            ut_end2 = ut_end2_exact;
         }
     }
-  
-    // ====================================================================
-    // KONVERSI KE FULL JULIAN DATE KHAS UNTUK OUTPUT (2461267.xxxx)
-    // ====================================================================
-    const calc_sunrise = ut_sunrise + J2000; 
-    const tithi1_end = ut_end1 + J2000;
-    const tithi2_end = ut_end2 ? (ut_end2 + J2000) : null;
-    const jd_sunrise_next = ut_sunrise_next + J2000;
 
-    // Pemformatan string memanfaatkan nilai Full JD yang sudah rapi
-    const tithi1_end_str = format_end_jyotisa(tithi1_end, calc_sunrise, jd_sunrise_next, timezone);
-    const tithi2_end_str = ut_end2 ? format_end_jyotisa(tithi2_end, calc_sunrise, jd_sunrise_next, timezone) : "";
-
-    // Rumusan bawaan kalender lama Anda aman & berjalan normal kembali
-    let jd2 = jd - 0.5;
-    let A = jd2 - 2415018 + (timezone / 24);
-    const B = calc_sunrise - (timezone / 24) - 2415018; 
-  
+    const legacy = getLegacyOutputs(jd, sunrise.ut_sunrise, timezone);
+    const jd_sunrise_next = sunrise.ut_sunrise_next + J2000;
+    
     return {
-      sun_long, moon_long, ayanamsa, calc_sunrise, jd2, A, B,
-      tithi1, paksa1, tithi1_end, tithi1_end_str,
-      tithi2, paksa2, tithi2_end, tithi2_end_str
+      sun_long: pos.sun_long, moon_long: pos.moon_long, ayanamsa: pos.ayanamsa, 
+      calc_sunrise: legacy.calc_sunrise, jd2: legacy.jd2, A: legacy.A, B: legacy.B,
+      tithi1, paksa1, tithi1_end: ut_end1 + J2000, 
+      tithi1_end_str: format_end_jyotisa(ut_end1 + J2000, legacy.calc_sunrise, jd_sunrise_next, timezone),
+      tithi2, paksa2, tithi2_end: ut_end2 ? ut_end2 + J2000 : null, 
+      tithi2_end_str: ut_end2 ? format_end_jyotisa(ut_end2 + J2000, legacy.calc_sunrise, jd_sunrise_next, timezone) : ""
     };
 }
 
-function jd2naksatra(jd, lat, long, elev, timezone){
-    const J2000 = 2451545.0; // Konstanta konversi ke Julian Date Penuh
-    const nakshatraSpan = 360 / 27; // 13.333333 derajat per Nakshatra
-    const moonSpeed = 13.176358;   // Rata-rata kecepatan gerak Bulan per hari
+function jd2naksatra(jd, lat, long, elev, timezone) {
+    const sunrise = getSunriseDataHindu(jd, lat, long, elev);
+    if (!sunrise) return null;
     
-    const jsDate = new Date((jd - 2440587.5) * 86400000);
-    const startJsDate = new Date(Date.UTC(
-      jsDate.getUTCFullYear(), 
-      jsDate.getUTCMonth(), 
-      jsDate.getUTCDate() - 1, 
-      12, 0, 0
-    ));
-    
-    const observer = new Astronomy.Observer(lat, long, elev);
-    
-    // 1. Matahari terbit hari ini (J2000 Days)
-    const calc_sunrise_obj = Astronomy.SearchRiseSet(Astronomy.Body.Sun, observer, +1, startJsDate, 1);
-    if (!calc_sunrise_obj) {
-      console.error("Matahari terbit tidak ditemukan.");
-      return null;
-    }
-    const ut_sunrise = calc_sunrise_obj.ut; 
-    
-    // 2. Matahari terbit esok hari (J2000 Days)
-    const nextJsDate = new Date(startJsDate.getTime() + 86400000);
-    const next_sunrise_obj = Astronomy.SearchRiseSet(Astronomy.Body.Sun, observer, +1, nextJsDate, 1);
-    const ut_sunrise_next = next_sunrise_obj ? next_sunrise_obj.ut : (ut_sunrise + 1.0);
-  
-    // 3. Hitung Ayanamsa & Bujur Sidereal Bulan saat Sunrise
-    const ayanamsa = getLahiriAyanamsa(ut_sunrise); 
-    const moon_long = getSiderealLongitude(Astronomy.Body.Moon, calc_sunrise_obj, ayanamsa);
-    
-    // --- HITUNG NAKSHATRA 1 ---
-    const naksatra1 = Math.floor(moon_long / nakshatraSpan) + 1;
-  
-    // --- HITUNG WAKTU BERAKHIRNYA NAKSHATRA 1 ---
-    const targetLong1 = naksatra1 * nakshatraSpan; 
-    let sisaDerajat1 = targetLong1 - moon_long; 
+    const pos = getAstroPositions(sunrise.calc_sunrise_obj);
+    const span = 360 / 27; // 13.333333
+    const speed = 13.176358; 
+
+    const naksatra1 = Math.floor(pos.moon_long / span) + 1;
+    let sisaDerajat1 = (naksatra1 * span) - pos.moon_long; 
     if (sisaDerajat1 < 0) sisaDerajat1 += 360;
     
-    let ut_end1 = ut_sunrise + (sisaDerajat1 / moonSpeed);
-    
-    for (let i = 0; i < 3; i++) {
-        let timeEnd = new Astronomy.AstroTime(ut_end1);
-        let moonE = getSiderealLongitude(Astronomy.Body.Moon, timeEnd, getLahiriAyanamsa(ut_end1));
-        let errorDerajat = targetLong1 - moonE;
-        if (errorDerajat < -180) errorDerajat += 360;
-        if (errorDerajat > 180) errorDerajat -= 360;
-        ut_end1 += (errorDerajat / moonSpeed);
-    }
+    let ut_end1_est = sunrise.ut_sunrise + (sisaDerajat1 / speed);
+    let ut_end1 = findExactEndTime(ut_end1_est, naksatra1 * span, 'moon', speed);
 
-    // --- DETEKSI & HITUNG NAKSHATRA 2 (KSAYA NAKSHATRA) ---
-    let naksatra2 = null;
-    let ut_end2 = null;
-    
-    if (ut_end1 < ut_sunrise_next) {
-        let naksatra2_idx = naksatra1 + 1;
-        if (naksatra2_idx > 27) naksatra2_idx -= 27;
+    let naksatra2 = null, ut_end2 = null;
+    if (ut_end1 < sunrise.ut_sunrise_next) {
+        let naksatra2_idx = naksatra1 + 1 > 27 ? (naksatra1 + 1) - 27 : naksatra1 + 1;
+        let ut_end2_est = ut_end1 + (span / speed);
+        let ut_end2_exact = findExactEndTime(ut_end2_est, naksatra2_idx * span, 'moon', speed);
         
-        let targetLong2 = naksatra2_idx * nakshatraSpan;
-        let ut_end2_est = ut_end1 + (nakshatraSpan / moonSpeed);
-        
-        for (let i = 0; i < 3; i++) {
-            let timeEnd2 = new Astronomy.AstroTime(ut_end2_est);
-            let moonE2 = getSiderealLongitude(Astronomy.Body.Moon, timeEnd2, getLahiriAyanamsa(ut_end2_est));
-            let errorDerajat2 = targetLong2 - moonE2;
-            if (errorDerajat2 < -180) errorDerajat2 += 360;
-            if (errorDerajat2 > 180) errorDerajat2 -= 360;
-            ut_end2_est += (errorDerajat2 / moonSpeed);
-        }
-        
-        // Logika Ksaya: Jika Nakshatra kedua juga berakhir SEBELUM matahari terbit esok hari
-        if (ut_end2_est < ut_sunrise_next) {
+        if (ut_end2_exact < sunrise.ut_sunrise_next) {
             naksatra2 = naksatra2_idx;
-            ut_end2 = ut_end2_est;
+            ut_end2 = ut_end2_exact;
         }
     }
-  
-    // ====================================================================
-    // KONVERSI KE FULL JULIAN DATE UNTUK OUTPUT (2461267.xxxx)
-    // ====================================================================
-    const calc_sunrise = ut_sunrise + J2000; 
-    const naksatra1_end = ut_end1 + J2000;
-    const naksatra2_end = ut_end2 ? (ut_end2 + J2000) : null;
-    const jd_sunrise_next = ut_sunrise_next + J2000;
 
-    // Pemformatan jam menggunakan fungsi format_end_jyotisa yang sama
-    const naksatra1_end_str = format_end_jyotisa(naksatra1_end, calc_sunrise, jd_sunrise_next, timezone);
-    const naksatra2_end_str = ut_end2 ? format_end_jyotisa(naksatra2_end, calc_sunrise, jd_sunrise_next, timezone) : "";
+    const legacy = getLegacyOutputs(jd, sunrise.ut_sunrise, timezone);
+    const jd_sunrise_next = sunrise.ut_sunrise_next + J2000;
 
-    // Rumusan penyeimbang variabel legacy kalender Anda
-    let jd2 = jd - 0.5;
-    let A = jd2 - 2415018 + (timezone / 24);
-    const B = calc_sunrise - (timezone / 24) - 2415018; 
-  
     return {
-      moon_long, ayanamsa, calc_sunrise, jd2, A, B,
-      // Data Nakshatra Utama
-      naksatra1, naksatra1_end, naksatra1_end_str,
-      // Data Nakshatra Kedua (Hanya terisi jika terjadi Ksaya Nakshatra)
-      naksatra2, naksatra2_end, naksatra2_end_str
+      moon_long: pos.moon_long, ayanamsa: pos.ayanamsa, 
+      calc_sunrise: legacy.calc_sunrise, jd2: legacy.jd2, A: legacy.A, B: legacy.B,
+      naksatra1, naksatra1_end: ut_end1 + J2000, 
+      naksatra1_end_str: format_end_jyotisa(ut_end1 + J2000, legacy.calc_sunrise, jd_sunrise_next, timezone),
+      naksatra2, naksatra2_end: ut_end2 ? ut_end2 + J2000 : null, 
+      naksatra2_end_str: ut_end2 ? format_end_jyotisa(ut_end2 + J2000, legacy.calc_sunrise, jd_sunrise_next, timezone) : ""
     };
 }
 
-function jd2yoga(jd, lat, long, elev, timezone){
-    const J2000 = 2451545.0; // Konstanta konversi ke Julian Date Penuh
-    const yogaSpan = 360 / 27; // 13.333333 derajat per Yoga
-    const yogaSpeed = 14.167; // Estimasi kecepatan gabungan Matahari + Bulan per hari
+function jd2yoga(jd, lat, long, elev, timezone) {
+    const sunrise = getSunriseDataHindu(jd, lat, long, elev);
+    if (!sunrise) return null;
     
-    const jsDate = new Date((jd - 2440587.5) * 86400000);
-    const startJsDate = new Date(Date.UTC(
-      jsDate.getUTCFullYear(), 
-      jsDate.getUTCMonth(), 
-      jsDate.getUTCDate() - 1, 
-      12, 0, 0
-    ));
-    
-    const observer = new Astronomy.Observer(lat, long, elev);
-    
-    // 1. Matahari terbit hari ini (J2000 Days)
-    const calc_sunrise_obj = Astronomy.SearchRiseSet(Astronomy.Body.Sun, observer, +1, startJsDate, 1);
-    if (!calc_sunrise_obj) {
-      console.error("Matahari terbit tidak ditemukan.");
-      return null;
-    }
-    const ut_sunrise = calc_sunrise_obj.ut; 
-    
-    // 2. Matahari terbit esok hari (J2000 Days)
-    const nextJsDate = new Date(startJsDate.getTime() + 86400000);
-    const next_sunrise_obj = Astronomy.SearchRiseSet(Astronomy.Body.Sun, observer, +1, nextJsDate, 1);
-    const ut_sunrise_next = next_sunrise_obj ? next_sunrise_obj.ut : (ut_sunrise + 1.0);
-  
-    // 3. Hitung Ayanamsa & Bujur Sidereal Matahari dan Bulan saat Sunrise
-    const ayanamsa = getLahiriAyanamsa(ut_sunrise); 
-    const sun_long = getSiderealLongitude(Astronomy.Body.Sun, calc_sunrise_obj, ayanamsa);
-    const moon_long = getSiderealLongitude(Astronomy.Body.Moon, calc_sunrise_obj, ayanamsa);
-    
-    // Menghitung titik awal Yoga
-    let sumLong = (sun_long + moon_long) % 360;
-    
-    // --- HITUNG YOGA 1 ---
-    const yoga1 = Math.floor(sumLong / yogaSpan) + 1;
-  
-    // --- HITUNG WAKTU BERAKHIRNYA YOGA 1 ---
-    const targetLong1 = yoga1 * yogaSpan; 
-    let sisaDerajat1 = targetLong1 - sumLong; 
+    const pos = getAstroPositions(sunrise.calc_sunrise_obj);
+    const span = 360 / 27; 
+    const speed = 14.167; 
+
+    const yoga1 = Math.floor(pos.sum / span) + 1;
+    let sisaDerajat1 = (yoga1 * span) - pos.sum; 
     if (sisaDerajat1 < 0) sisaDerajat1 += 360;
     
-    let ut_end1 = ut_sunrise + (sisaDerajat1 / yogaSpeed);
-    
-    for (let i = 0; i < 3; i++) {
-        let timeEnd = new Astronomy.AstroTime(ut_end1);
-        let currentAyanamsa = getLahiriAyanamsa(ut_end1);
-        let sunE = getSiderealLongitude(Astronomy.Body.Sun, timeEnd, currentAyanamsa);
-        let moonE = getSiderealLongitude(Astronomy.Body.Moon, timeEnd, currentAyanamsa);
-        
-        let sumE = (sunE + moonE) % 360;
-        let errorDerajat = targetLong1 - sumE;
-        
-        // Koreksi batas putaran 360 derajat
-        if (errorDerajat < -180) errorDerajat += 360;
-        if (errorDerajat > 180) errorDerajat -= 360;
-        
-        ut_end1 += (errorDerajat / yogaSpeed);
-    }
+    let ut_end1_est = sunrise.ut_sunrise + (sisaDerajat1 / speed);
+    let ut_end1 = findExactEndTime(ut_end1_est, yoga1 * span, 'sum', speed);
 
-    // --- DETEKSI & HITUNG YOGA 2 (KSAYA YOGA) ---
-    let yoga2 = null;
-    let ut_end2 = null;
-    
-    // Jika Yoga 1 berakhir SEBELUM fajar esok hari, potensi ada Yoga 2
-    if (ut_end1 < ut_sunrise_next) {
-        let yoga2_idx = yoga1 + 1;
-        if (yoga2_idx > 27) yoga2_idx -= 27;
+    let yoga2 = null, ut_end2 = null;
+    if (ut_end1 < sunrise.ut_sunrise_next) {
+        let yoga2_idx = yoga1 + 1 > 27 ? (yoga1 + 1) - 27 : yoga1 + 1;
+        let ut_end2_est = ut_end1 + (span / speed);
+        let ut_end2_exact = findExactEndTime(ut_end2_est, yoga2_idx * span, 'sum', speed);
         
-        let targetLong2 = yoga2_idx * yogaSpan;
-        let ut_end2_est = ut_end1 + (yogaSpan / yogaSpeed);
-        
-        for (let i = 0; i < 3; i++) {
-            let timeEnd2 = new Astronomy.AstroTime(ut_end2_est);
-            let currentAyanamsa2 = getLahiriAyanamsa(ut_end2_est);
-            let sunE2 = getSiderealLongitude(Astronomy.Body.Sun, timeEnd2, currentAyanamsa2);
-            let moonE2 = getSiderealLongitude(Astronomy.Body.Moon, timeEnd2, currentAyanamsa2);
-            
-            let sumE2 = (sunE2 + moonE2) % 360;
-            let errorDerajat2 = targetLong2 - sumE2;
-            
-            if (errorDerajat2 < -180) errorDerajat2 += 360;
-            if (errorDerajat2 > 180) errorDerajat2 -= 360;
-            
-            ut_end2_est += (errorDerajat2 / yogaSpeed);
-        }
-        
-        // Logika Ksaya: Jika Yoga kedua juga berakhir SEBELUM matahari terbit esok hari
-        if (ut_end2_est < ut_sunrise_next) {
+        if (ut_end2_exact < sunrise.ut_sunrise_next) {
             yoga2 = yoga2_idx;
-            ut_end2 = ut_end2_est;
+            ut_end2 = ut_end2_exact;
         }
     }
-  
-    // ====================================================================
-    // KONVERSI KE FULL JULIAN DATE UNTUK OUTPUT (2461267.xxxx)
-    // ====================================================================
-    const calc_sunrise = ut_sunrise + J2000; 
-    const yoga1_end = ut_end1 + J2000;
-    const yoga2_end = ut_end2 ? (ut_end2 + J2000) : null;
-    const jd_sunrise_next = ut_sunrise_next + J2000;
 
-    // Gunakan fungsi format_end_jyotisa yang sama
-    const yoga1_end_str = format_end_jyotisa(yoga1_end, calc_sunrise, jd_sunrise_next, timezone);
-    const yoga2_end_str = ut_end2 ? format_end_jyotisa(yoga2_end, calc_sunrise, jd_sunrise_next, timezone) : "";
+    const legacy = getLegacyOutputs(jd, sunrise.ut_sunrise, timezone);
+    const jd_sunrise_next = sunrise.ut_sunrise_next + J2000;
 
-    // Rumus bawaan lama (kalau masih butuh)
-    let jd2 = jd - 0.5;
-    let A = jd2 - 2415018 + (timezone / 24);
-    const B = calc_sunrise - (timezone / 24) - 2415018; 
-  
     return {
-      sun_long, moon_long, sumLong, ayanamsa, calc_sunrise, jd2, A, B,
-      // Data Yoga Utama
-      yoga1, yoga1_end, yoga1_end_str,
-      // Data Yoga Kedua (Ksaya Yoga)
-      yoga2, yoga2_end, yoga2_end_str
+      sun_long: pos.sun_long, moon_long: pos.moon_long, sumLong: pos.sum, ayanamsa: pos.ayanamsa, 
+      calc_sunrise: legacy.calc_sunrise, jd2: legacy.jd2, A: legacy.A, B: legacy.B,
+      yoga1, yoga1_end: ut_end1 + J2000, 
+      yoga1_end_str: format_end_jyotisa(ut_end1 + J2000, legacy.calc_sunrise, jd_sunrise_next, timezone),
+      yoga2, yoga2_end: ut_end2 ? ut_end2 + J2000 : null, 
+      yoga2_end_str: ut_end2 ? format_end_jyotisa(ut_end2 + J2000, legacy.calc_sunrise, jd_sunrise_next, timezone) : ""
     };
 }
 
-function jd2karana(jd, lat, long, elev, timezone){
-    const J2000 = 2451545.0; 
-    const karanaSpan = 6;    
-    const moonSpeed = 12.190749; 
+function jd2karana(jd, lat, long, elev, timezone) {
+    const sunrise = getSunriseDataHindu(jd, lat, long, elev);
+    if (!sunrise) return null;
     
-    const jsDate = new Date((jd - 2440587.5) * 86400000);
-    const startJsDate = new Date(Date.UTC(
-      jsDate.getUTCFullYear(), 
-      jsDate.getUTCMonth(), 
-      jsDate.getUTCDate() - 1, 
-      12, 0, 0
-    ));
-    
-    const observer = new Astronomy.Observer(lat, long, elev);
-    
-    // 1 & 2. Sunrise
-    const calc_sunrise_obj = Astronomy.SearchRiseSet(Astronomy.Body.Sun, observer, +1, startJsDate, 1);
-    if (!calc_sunrise_obj) return null;
-    const ut_sunrise = calc_sunrise_obj.ut; 
-    
-    const nextJsDate = new Date(startJsDate.getTime() + 86400000);
-    const next_sunrise_obj = Astronomy.SearchRiseSet(Astronomy.Body.Sun, observer, +1, nextJsDate, 1);
-    const ut_sunrise_next = next_sunrise_obj ? next_sunrise_obj.ut : (ut_sunrise + 1.0);
-  
-    // 3. Ayanamsa & Posisi
-    const ayanamsa = getLahiriAyanamsa(ut_sunrise); 
-    const sun_long = getSiderealLongitude(Astronomy.Body.Sun, calc_sunrise_obj, ayanamsa);
-    const moon_long = getSiderealLongitude(Astronomy.Body.Moon, calc_sunrise_obj, ayanamsa);
-    
-    let diff = moon_long - sun_long;
-    while (diff < 0) { diff += 360; }
-    diff = diff % 360;
-    
-    const current_karana_seq = Math.floor(diff / karanaSpan) + 1;
-    
-    // ====================================================================
-    // --- HITUNG KARANA 1 ---
-    // ====================================================================
-    const karana1 = ((current_karana_seq - 1) % 60) + 1;
-    let targetDiff1 = current_karana_seq * karanaSpan; 
-    let sisaDerajat1 = targetDiff1 - diff; 
-    let ut_end1 = ut_sunrise + (sisaDerajat1 / moonSpeed);
-    
-    for (let i = 0; i < 3; i++) {
-        let timeEnd = new Astronomy.AstroTime(ut_end1);
-        let sunE = getSiderealLongitude(Astronomy.Body.Sun, timeEnd, getLahiriAyanamsa(ut_end1));
-        let moonE = getSiderealLongitude(Astronomy.Body.Moon, timeEnd, getLahiriAyanamsa(ut_end1));
-        let diffE = (moonE - sunE) % 360;
-        if (diffE < 0) diffE += 360;
-        let errorDerajat = targetDiff1 - diffE;
-        if (errorDerajat < -180) errorDerajat += 360;
-        if (errorDerajat > 180) errorDerajat -= 360;
-        ut_end1 += (errorDerajat / moonSpeed);
-    }
+    const pos = getAstroPositions(sunrise.calc_sunrise_obj);
+    const span = 6;    
+    const speed = 12.190749; 
 
-    // ====================================================================
-    // --- HITUNG KARANA 2 ---
-    // ====================================================================
-    let seq2 = current_karana_seq + 1;
+    const current_seq = Math.floor(pos.diff / span) + 1;
+    
+    // Karana 1
+    const karana1 = ((current_seq - 1) % 60) + 1;
+    let target1 = current_seq * span; 
+    let ut_end1_est = sunrise.ut_sunrise + ((target1 - pos.diff) / speed);
+    let ut_end1 = findExactEndTime(ut_end1_est, target1, 'diff', speed);
+
+    // Karana 2
+    let seq2 = current_seq + 1;
     const karana2 = ((seq2 - 1) % 60) + 1;
-    let targetDiff2 = seq2 * karanaSpan;
-    let ut_end2 = ut_end1 + (karanaSpan / moonSpeed);
-    
-    for (let i = 0; i < 3; i++) {
-        let timeEnd2 = new Astronomy.AstroTime(ut_end2);
-        let sunE2 = getSiderealLongitude(Astronomy.Body.Sun, timeEnd2, getLahiriAyanamsa(ut_end2));
-        let moonE2 = getSiderealLongitude(Astronomy.Body.Moon, timeEnd2, getLahiriAyanamsa(ut_end2));
-        let diffE2 = (moonE2 - sunE2) % 360;
-        if (diffE2 < 0) diffE2 += 360;
-        let errorDerajat2 = targetDiff2 - diffE2;
-        if (errorDerajat2 < -180) errorDerajat2 += 360;
-        if (errorDerajat2 > 180) errorDerajat2 -= 360;
-        ut_end2 += (errorDerajat2 / moonSpeed);
-    }
+    let ut_end2_est = ut_end1 + (span / speed);
+    let ut_end2 = findExactEndTime(ut_end2_est, seq2 * span, 'diff', speed);
 
-    // ====================================================================
-    // --- HITUNG KARANA 3 ---
-    // ====================================================================
-    let karana3 = null;
-    let ut_end3 = null;
-    
-    // Syarat awal: Karana 2 harus selesai sebelum fajar esok hari
-    if (ut_end2 < ut_sunrise_next) {
-        let seq3 = current_karana_seq + 2;
-        let targetDiff3 = seq3 * karanaSpan;
-        let ut_end3_est = ut_end2 + (karanaSpan / moonSpeed);
+    // Karana 3
+    let karana3 = null, ut_end3 = null;
+    if (ut_end2 < sunrise.ut_sunrise_next) {
+        let seq3 = current_seq + 2;
+        let ut_end3_est = ut_end2 + (span / speed);
+        let ut_end3_exact = findExactEndTime(ut_end3_est, seq3 * span, 'diff', speed);
         
-        for (let i = 0; i < 3; i++) {
-            let timeEnd3 = new Astronomy.AstroTime(ut_end3_est);
-            let sunE3 = getSiderealLongitude(Astronomy.Body.Sun, timeEnd3, getLahiriAyanamsa(ut_end3_est));
-            let moonE3 = getSiderealLongitude(Astronomy.Body.Moon, timeEnd3, getLahiriAyanamsa(ut_end3_est));
-            let diffE3 = (moonE3 - sunE3) % 360;
-            if (diffE3 < 0) diffE3 += 360;
-            let errorDerajat3 = targetDiff3 - diffE3;
-            if (errorDerajat3 < -180) errorDerajat3 += 360;
-            if (errorDerajat3 > 180) errorDerajat3 -= 360;
-            ut_end3_est += (errorDerajat3 / moonSpeed);
-        }
-        
-        // REVISI DI SINI:
-        // Karana 3 HANYA diakui jika berakhir SEBELUM fajar esok hari.
-        // Jika melewati fajar, ia akan menjadi Karana 1 di esok hari.
-        if (ut_end3_est < ut_sunrise_next) {
+        if (ut_end3_exact < sunrise.ut_sunrise_next) {
             karana3 = ((seq3 - 1) % 60) + 1;
-            ut_end3 = ut_end3_est;
+            ut_end3 = ut_end3_exact;
         }
     }
-  
-    // ====================================================================
-    // KONVERSI KE FULL JULIAN DATE
-    // ====================================================================
-    const calc_sunrise = ut_sunrise + J2000; 
-    const jd_sunrise_next = ut_sunrise_next + J2000;
-    
-    const karana1_end = ut_end1 + J2000;
-    const karana2_end = ut_end2 + J2000;
-    const karana3_end = ut_end3 ? (ut_end3 + J2000) : null;
 
-    const karana1_end_str = format_end_jyotisa(karana1_end, calc_sunrise, jd_sunrise_next, timezone);
-    const karana2_end_str = format_end_jyotisa(karana2_end, calc_sunrise, jd_sunrise_next, timezone);
-    const karana3_end_str = ut_end3 ? format_end_jyotisa(karana3_end, calc_sunrise, jd_sunrise_next, timezone) : "";
+    const legacy = getLegacyOutputs(jd, sunrise.ut_sunrise, timezone);
+    const jd_sunrise_next = sunrise.ut_sunrise_next + J2000;
 
-    let jd2 = jd - 0.5;
-    let A = jd2 - 2415018 + (timezone / 24);
-    const B = calc_sunrise - (timezone / 24) - 2415018; 
-  
     return {
-      sun_long, moon_long, ayanamsa, calc_sunrise, jd2, A, B,
-      karana1, karana1_end, karana1_end_str,
-      karana2, karana2_end, karana2_end_str,
-      karana3, karana3_end, karana3_end_str
+      sun_long: pos.sun_long, moon_long: pos.moon_long, ayanamsa: pos.ayanamsa, 
+      calc_sunrise: legacy.calc_sunrise, jd2: legacy.jd2, A: legacy.A, B: legacy.B,
+      karana1, karana1_end: ut_end1 + J2000, 
+      karana1_end_str: format_end_jyotisa(ut_end1 + J2000, legacy.calc_sunrise, jd_sunrise_next, timezone),
+      karana2, karana2_end: ut_end2 + J2000, 
+      karana2_end_str: format_end_jyotisa(ut_end2 + J2000, legacy.calc_sunrise, jd_sunrise_next, timezone),
+      karana3, karana3_end: ut_end3 ? ut_end3 + J2000 : null, 
+      karana3_end_str: ut_end3 ? format_end_jyotisa(ut_end3 + J2000, legacy.calc_sunrise, jd_sunrise_next, timezone) : ""
     };
 }
 
@@ -1496,4 +1440,59 @@ function subscript(text)
     return [...text]
         .map(char => map[char] || char)
         .join("");
+}
+
+
+function cariHariBaik_SAW(kegunaan, JD_awal, JD_akhir, batas_nilai) {
+    const aturan = ATURAN_KEGUNAAN[kegunaan];
+    if (!aturan) {
+        console.error(`Kegunaan "${kegunaan}" belum terdaftar.`);
+        return [];
+    }
+
+    const totalHari = Math.abs(JD_akhir - JD_awal) + 1;
+    
+    // Hitung total keseluruhan bobot kriteria yang ada di aturan ini
+    const total_bobot = aturan.bobot.reduce((a, b) => a + b, 0); 
+    
+    // Tentukan batas poin mutlak untuk normalisasi ke 0-1
+    const poin_maksimal = 4 * total_bobot; // Asumsi nilai primbon maksimal adalah 10
+
+    let hasil_SAW = [];
+
+    // Lakukan perulangan untuk setiap hari dalam rentang Julian Day
+    for (let i = 0; i < totalHari; i++) {
+        let jd_sekarang = JD_awal + i;
+        let nilai_kriteria = aturan.hitungKriteria(jd_sekarang);
+        
+        let total_poin = 0;
+
+        // 1. Hitung Total Poin Mentah (Abaikan kriteria bernilai 0)
+        nilai_kriteria.forEach((val, index) => {
+            if (val !== 0) { 
+                let bobot = aturan.bobot[index];
+                total_poin += (val * bobot); 
+            }
+        });
+
+        // 2. Normalisasi Hasil Akhir ke Rentang 0 s.d 1
+        // Rumus: (Poin + Poin Maksimal) / (2 * Poin Maksimal)
+        // Jika total_poin = 0 (Netral), maka hasilnya akan pas 0.5
+        let nilai_akhir = (total_poin + poin_maksimal) / (2 * poin_maksimal);
+        nilai_akhir = Math.max(0, Math.min(1, nilai_akhir));
+
+        // Filter berdasarkan batas minimal nilai alternatif (misal: 0.55)
+        if (nilai_akhir >= batas_nilai) {
+            hasil_SAW.push({
+                jd: jd_sekarang,
+                total: parseFloat(nilai_akhir.toFixed(3)) // Pembulatan 3 desimal
+            });
+        }
+    }
+
+    // Urutkan berdasarkan total skor terbesar (Descending)
+    hasil_SAW.sort((a, b) => b.total - a.total);
+
+    // Format output: [jd, total, peringkat]
+    return hasil_SAW.map((item, index) => [item.jd, item.total, index + 1]);
 }
