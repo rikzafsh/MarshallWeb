@@ -670,38 +670,6 @@ const naga_neptu = ["", "NE", "NW", "SW", "SE", "E", "NE", "NW", "SW", "SE", "E"
 const masalah_rijalullah = ["", "U", "D", "W", "SW", "S", "W", "E", "NE", "N", "NW"]
 const kala_neptu = ["", "SW", "SW", "NW", "NE", "E", "SE", "SW", "NW", "E", "E", "SE", "SW"]
 
-function cekPrimbon(jd) {
-
-    return Object.values(window)
-        .filter(fn =>
-            typeof fn === "function" &&
-            fn.name &&
-            fn.name !== "cekPrimbon"
-        )
-        .map(fn => {
-
-            try {
-                return {
-                    fungsi: fn.name,
-                    hasil: fn(jd)
-                };
-            } catch {
-                return null;
-            }
-
-        })
-        .filter(item =>
-            item &&
-            item.hasil &&
-            item.hasil.result === true
-        )
-        .flatMap(item =>
-            item.hasil.data.map(data => ({
-                fungsi: item.fungsi,
-                ...data
-            }))
-        );
-}
 
 function jd2masaWuku(jd){
   const nomorMasaWuku = ((jd-238.5)%420)+1;
