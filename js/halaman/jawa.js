@@ -520,4 +520,14 @@ function renderKalender(bulanJawa, tahunJawa) {
     renderBlokTeks(ctx);
 }
 
-pasangFormBulan({ render: renderKalender });
+// Bulan Jawa yang sedang berjalan (menurut tanggal sipil di komputer pengguna)
+function bulanJawaHariIni() {
+    const { bulanJawa, tahunJawa } = jd2jawa(jdHariIni());
+    return { bulan: bulanJawa, tahun: tahunJawa };
+}
+
+// Tahun terkecil yang bisa dipilih: awal kalender Jawa Sultan Agung (1 Sura 1555 J
+// = 8 Juli 1633 M). Perhitungan unsur-unsur halaman belum lengkap sebelum ~1502 J.
+const TAHUN_JAWA_MIN = 1555;
+
+pasangFormBulan({ render: renderKalender, awal: bulanJawaHariIni, tahunMin: TAHUN_JAWA_MIN });

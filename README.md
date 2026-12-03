@@ -84,12 +84,20 @@ Contoh: kalender Bali di `bali.html`.
        });
    }
 
-   pasangFormBulan({ render: renderKalender });
+   pasangFormBulan({
+       render: renderKalender,
+       awal: () => ({ bulan: /* bulan hari ini */, tahun: /* … */ }),   // dibuka saat dimuat
+       tahunMin: 1,                  // batas bawah tahun
+       jumlahBulan: tahun => 12,     // bila jumlah bulan per tahun bisa berbeda
+   });
    ```
 
 4. **Halaman** → `bali.html`: salin kerangka `jawa.html` (navbar, form,
    `#outer-calendar`), muat `css/dasar.css`, `css/kalender.css`, dan gaya
    khususnya. Muat hanya skrip yang dibutuhkan, dengan urutan di atas.
+   Tombol turun/naik cukup diberi atribut `data-geser="bulan:-1"`,
+   `"bulan:1"`, `"tahun:-1"`, atau `"tahun:1"`; tombol kembali ke bulan
+   berjalan diberi `data-kini`. `pasangFormBulan` memasang semuanya.
 5. **Uji** → tambahkan `"bali.html"` ke `HALAMAN` di `tests/uji-struktur.js`.
 
 ## Menambah fungsi primbon

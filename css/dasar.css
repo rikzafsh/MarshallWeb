@@ -70,8 +70,26 @@ td {
     position: static;
 }
 
-#select-bulan { width: 180px; }
-#input-tahun  { width: 100px; }
+#select-bulan { width: 160px; flex: 0 0 auto; }
+#input-tahun  { width: 80px;  flex: 0 0 auto; }
+
+/* tombol turun/naik di kiri-kanan pemilih bulan & tahun */
+.pemilih .btn {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+    background-color: #fff;
+    font-size: 1.15rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* panah bawaan input angka disembunyikan; sudah ada tombol turun/naik */
+#input-tahun::-webkit-outer-spin-button,
+#input-tahun::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+#input-tahun { -moz-appearance: textfield; appearance: textfield; }
 
 /* ---------- 4. Tipografi (utilitas) ---------- */
 .light    { font-weight: 300; }

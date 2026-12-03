@@ -128,3 +128,9 @@ function jd2midnight(jd) {
 function jd2hariPekan(jd) {
   return ((Math.floor(jd + 1.5) % 7) + 7) % 7;
 }
+
+// JD tengah malam untuk tanggal sipil hari ini menurut jam komputer pengguna
+// (bisa juga diberi objek Date lain)
+function jdHariIni(tanggal = new Date()) {
+  return greg2JD(tanggal.getFullYear(), tanggal.getMonth() + 1, tanggal.getDate());
+}
