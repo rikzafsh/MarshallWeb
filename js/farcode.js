@@ -345,60 +345,56 @@ function jd2w4(jd){
 }
 
 //KALENDER JAWA
-  const ambalJawa = 2587;
-  const kurupHijri = 3031;
-  const kurupHijriHari = (((kurupHijri-1)/30)*10631)+1;
-  const ambalWindu = (kurupHijri-1)/30;
-  const ambalTahun = ambalJawa-427;
-  const ambalKurup = ambalTahun/120;
-  const ambalHari = (((ambalJawa-427)/120)*42524)+1;
+// Satu set konstanta dipakai bersama oleh jawa2jd() dan jd2jawa() supaya keduanya
+// selalu saling membalik (round-trip). Struktur siklus:
+//   ambal  = 2160 tahun = 18 kurup + 1 hari  = 765433 hari
+//   kurup  =  120 tahun = 15 windu − 1 hari  =  42524 hari
+//   windu  =    8 tahun                      =   2835 hari
+//   tahun  : awal tahun ke-D dalam windu = round(D × 354,35)
+//            → tahun wuntu (355 hari): Ehe, Dal, Jimakir
+//   bulan  : awal bulan ke-E dalam tahun = round(E × 29,5)
+//            → Sura 30, Sapar 29, ..., Besar 29 (30 pada tahun wuntu)
+// Titik acuan: 1 Sura 427 = JD 1917963,5.
+const JAWA_EPOCH_JD = 1917962.5;   // JD sehari sebelum 1 Sura 427
+const JAWA_TAHUN_AWAL = 427;
+const JAWA_TAHUN_AMBAL = 2160;
+const JAWA_HARI_AMBAL = 765433;
+const JAWA_HARI_KURUP = 42524;
+const JAWA_HARI_WINDU = 2835;
+const JAWA_RATA_TAHUN = 354.35;
+const JAWA_RATA_BULAN = 29.5;
 
+// Hari ke-n (dimulai 0) sejak awal satuan, untuk urutan ke-i (dimulai 0)
+const _awalTahunDalamWindu = D => Math.round(D * JAWA_RATA_TAHUN);
+const _awalBulanDalamTahun = E => Math.round(E * JAWA_RATA_BULAN);
 
 function jd2jawa(jd) {
-    // A: =INT(jd_midnight(jd)-1917963.5)
-    // Asumsi fungsi jd2midnight(jd) sudah ada di farcode.js. Jika tidak, pakai: Math.floor(jd) + 0.5;
-    const A = jd2midnight(jd) - 1917963.5; 
-    
-    // B: =INT(A33/ambalHari)
-    const B = Math.floor(A / ambalHari);
-    
-    // C: =A33-(B33*ambalHari)
-    const C = A - (B * ambalHari);
-    
-    // D: =INT(C33/42524) - INT(C33/42524/ambalKurup)
-    const D = Math.floor(C / 42524) - Math.floor(C / 42524 / ambalKurup);
-    
-    // E: =C33-(D33*42524) ---> INI PERBAIKAN FATAL DARI KODE LAMA!
-    const E = C - (D * 42524);
-    
-    // F: =INT(E33/2835)
-    const F = Math.floor(E / 2835);
-    
-    // G: =E33-(2835*F33)
-    const G = E - (2835 * F);
-    
-    // H: =INT(((G33-INT(G33/2834))/354.36667)+0.0013) ---> PERBAIKAN KONSTANTA 354.36667
-    const H = Math.floor(((G - Math.floor(G / 2834)) / 354.36667) + 0.0013);
-    
-    // I: =G33-ROUND(H33*354.36667, 0) ---> PERBAIKAN KONSTANTA 354.36667
-    const I = G - Math.round(H * 354.36667);
-    
-    // J: =INT((I33-INT(I33/354))/29.5)
-    const J = Math.floor((I - Math.floor(I / 354)) / 29.5);
-    
-    // Tanggal (K33): =I33-ROUND(J33*29.5, 0)+1
-    const tanggalJawa = I - Math.round(J * 29.5) + 1;
-    
-    // Bulan (L33): =J33+1
-    const bulanJawa = J + 1;
-    
-    // Tahun (M33): =(B33*ambalTahun)+(D33*120)+(F33*8)+H33+427
-    const tahunJawa = (B * ambalTahun) + (D * 120) + (F * 8) + H + 427;
+    // jumlah hari sejak 1 Sura 427 (0 = 1 Sura 427)
+    const n = jd2midnight(jd) - (JAWA_EPOCH_JD + 1);
+
+    const A = Math.floor(n / JAWA_HARI_AMBAL);
+    let sisa = n - A * JAWA_HARI_AMBAL;
+
+    // hari tambahan di ujung ambal masuk ke kurup terakhir (B maks 17)
+    const B = Math.min(Math.floor(sisa / JAWA_HARI_KURUP), JAWA_TAHUN_AMBAL / 120 - 1);
+    sisa -= B * JAWA_HARI_KURUP;
+
+    // kurup kurang sehari dari 15 windu, jadi C tidak pernah melebihi 14
+    const C = Math.min(Math.floor(sisa / JAWA_HARI_WINDU), 14);
+    sisa -= C * JAWA_HARI_WINDU;
+
+    let D = 7;
+    while (D > 0 && _awalTahunDalamWindu(D) > sisa) D--;
+    sisa -= _awalTahunDalamWindu(D);
+
+    let E = 11;
+    while (E > 0 && _awalBulanDalamTahun(E) > sisa) E--;
+    sisa -= _awalBulanDalamTahun(E);
 
     return {
-        tahunJawa,
-        bulanJawa,
-        tanggalJawa
+        tahunJawa: JAWA_TAHUN_AWAL + A * JAWA_TAHUN_AMBAL + B * 120 + C * 8 + D,
+        bulanJawa: E + 1,
+        tanggalJawa: sisa + 1,
     };
 }
 
@@ -420,24 +416,20 @@ function tahunJawa2noTahunJawa(tahunJawa){
 }
 
 function jawa2jd(tanggal_jv, bulan_jv, tahun_jv) {
-  const ambalhari = 765433;
-  const ambalkrp = 18;
-  const ambalthn = 2160;
-
-  const A = Math.floor((tahun_jv - 427) / ambalthn);
-  const B = Math.floor(((tahun_jv - 427) - (A * ambalthn)) / 120);
-  const C = Math.floor(((tahun_jv - 427) - ((A * ambalthn) + (B * 120))) / 8);
-  const D = (tahun_jv - 427) - (A * ambalthn) - (B * 120) - (C * 8);
+  const t = tahun_jv - JAWA_TAHUN_AWAL;
+  const A = Math.floor(t / JAWA_TAHUN_AMBAL);
+  const B = Math.floor((t - A * JAWA_TAHUN_AMBAL) / 120);
+  const C = Math.floor((t - A * JAWA_TAHUN_AMBAL - B * 120) / 8);
+  const D = t - A * JAWA_TAHUN_AMBAL - B * 120 - C * 8;
   const E = bulan_jv - 1;
 
-  const jd = 1917962.5
-           + (A * ambalhari)
-           + (B * 42524)
-           + (C * 2835)
-           + Math.round(D * 354.35)
-           + Math.round(E * 29.5)
-            + tanggal_jv;
-  return jd;
+  return JAWA_EPOCH_JD
+       + A * JAWA_HARI_AMBAL
+       + B * JAWA_HARI_KURUP
+       + C * JAWA_HARI_WINDU
+       + _awalTahunDalamWindu(D)
+       + _awalBulanDalamTahun(E)
+       + tanggal_jv;
 }
 
 function jd2noTahunJawa(jd){
