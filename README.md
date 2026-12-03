@@ -32,6 +32,7 @@ js/
   ui/                     komponen tampilan umum
     halaman.js            isiElemen, pasangFormBulan
     grid-bulan.js         renderGridBulan, htmlKoran
+    pas-teks.js           pasTeks, pasTinggi: sel berukuran tetap, teks dipersempit/dikecilkan
   halaman/
     jawa.js               penyusun jawa.html (hanya bagian khusus Jawa)
   vendor/

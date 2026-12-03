@@ -79,23 +79,35 @@
 }
 
 /* ---------- 3. Sel kalender ---------- */
+/* Ukuran sel tetap: lebar kolom dari <colgroup>, tiap baris satu baris saja.
+   Teks yang tidak muat dipersempit/dikecilkan oleh ui/pas-teks.js. */
 .inner-table {
     font-size: inherit;
+    table-layout: fixed;
 }
 
 .inner-table td {
     border: none;
     padding: 0 2px;
     margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    line-height: 1.35;
 }
 
+.inner-table .pas {
+    display: inline-block;
+}
+
+.kol-kiri   { width: 24%; }
+.kol-tengah { width: 33%; }
+.kol-kanan  { width: 43%; }
+
 .kolom-kiri {
-    width: 25% !important;
     text-align: left;
 }
 
 .kolom-kanan {
-    width: 70% !important;
     text-align: right;
 }
 
@@ -104,7 +116,6 @@
     font-weight: bold;
     text-align: center;
     vertical-align: middle;
-    width: 15%;
 }
 
 /* Sehari sebelum dan sesudah bulan ini: dipudarkan */

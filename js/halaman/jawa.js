@@ -207,61 +207,53 @@ function dataHari(jd) {
 
 // Isi satu sel: tabel dalam 3 kolom x 8 baris.
 //   f : nilai tiap petak.  k : kelas tambahan per petak (kondensasi font untuk teks panjang)
-function htmlTabelHari(f, k = {}, gregTebal = true) {
-    const kls = nama => k[nama] || "";
+function htmlTabelHari(f, gregTebal = true) {
+    // Lebar kolom tetap (colgroup + table-layout: fixed) dan tiap baris satu
+    // baris saja; teks yang terlalu panjang dipaskan oleh ui/pas-teks.js.
+    const p = isi => `<span class="pas">${isi ?? ""}</span>`;
     return `
     <table class="inner-table text-center align-middle table-borderless m-0 w-100 h-100">
+        <colgroup><col class="kol-kiri"><col class="kol-tengah"><col class="kol-kanan"></colgroup>
         <tr>
-            <td class="kolom-kiri">${f.ekawara}</td>
+            <td class="kolom-kiri">${p(f.ekawara)}</td>
             <td rowspan="3" class="angka-besar">${f.num}</td>
-            <td class="kolom-kanan ${kls("kanan1")}">${f.pancasudaAsli}</td>
+            <td class="kolom-kanan">${p(f.pancasudaAsli)}</td>
         </tr>
         <tr>
-            <td class="kolom-kiri">${f.dwiwara}</td>
-            <td class="kolom-kanan ${kls("kanan2")}">${f.pancasudaPawukon}</td>
+            <td class="kolom-kiri">${p(f.dwiwara)}</td>
+            <td class="kolom-kanan">${p(f.pancasudaPawukon)}</td>
         </tr>
         <tr>
-            <td class="kolom-kiri">${f.triwara}</td>
-            <td class="kolom-kanan ${kls("kanan3")}">${f.rakam}</td>
+            <td class="kolom-kiri">${p(f.triwara)}</td>
+            <td class="kolom-kanan">${p(f.rakam)}</td>
         </tr>
         <tr>
-            <td class="kolom-kiri">${f.caturwara}</td>
-            <td>${f.pancawara}</td>
-            <td class="kolom-kanan">${f.paarasan}</td>
+            <td class="kolom-kiri">${p(f.caturwara)}</td>
+            <td>${p(f.pancawara)}</td>
+            <td class="kolom-kanan">${p(f.paarasan)}</td>
         </tr>
         <tr>
-            <td class="kolom-kiri ${kls("kiri5")}">${f.sadwara}</td>
-            <td>${f.hijriah}</td>
-            <td class="kolom-kanan">${f.masaWuku}</td>
+            <td class="kolom-kiri">${p(f.sadwara)}</td>
+            <td>${p(f.hijriah)}</td>
+            <td class="kolom-kanan">${p(f.masaWuku)}</td>
         </tr>
         <tr>
-            <td class="kolom-kiri">${f.astawara}</td>
-            <td>${gregTebal ? `<b>${f.greg}</b>` : f.greg}</td>
-            <td class="kolom-kanan ${kls("kanan6")}">${f.pranataMangsa}</td>
+            <td class="kolom-kiri">${p(f.astawara)}</td>
+            <td>${p(gregTebal ? `<b>${f.greg}</b>` : f.greg)}</td>
+            <td class="kolom-kanan">${p(f.pranataMangsa)}</td>
         </tr>
         <tr>
-            <td class="kolom-kiri">${f.sangawara}</td>
-            <td>${f.lintang}</td>
+            <td class="kolom-kiri">${p(f.sangawara)}</td>
+            <td>${p(f.lintang)}</td>
             <td class="kolom-kanan"></td>
         </tr>
         <tr>
-            <td class="kolom-kiri ${kls("kiri8")}">${f.dasawara}</td>
-            <td class="${kls("tengah8")}">${f.watakTanggal}</td>
+            <td class="kolom-kiri">${p(f.dasawara)}</td>
+            <td>${p(f.watakTanggal)}</td>
             <td class="kolom-kanan"></td>
         </tr>
     </table>
     `;
-}
-
-// Teks panjang dikondensasi agar muat di kolomnya
-function kelasKondensasi(d) {
-    return {
-        kanan1: d.pancasudaAsli.length > 9 ? "cond" : "",
-        kanan2: d.pancasudaPawukon.length > 9 ? "cond" : "",
-        kanan3: d.rakam.length > 9 ? "smcond" : "",
-        kiri5: d.sadwara.length > 5 ? "smcond" : "",
-        tengah8: d.watakTanggal.length > 9 ? "smcond" : "",
-    };
 }
 
 // Legenda: contoh sel yang memberi nama tiap petak
@@ -274,8 +266,7 @@ function htmlLegenda() {
         greg: "grégorian", pranataMangsa: "pranåtåmåṅså", lintang: "lintaṅ",
         watakTanggal: "w. taṅgal",
     };
-    const kelas = { kanan1: "cond", kanan2: "smcond", kanan6: "cond", kiri8: "cond", tengah8: "cond" };
-    return htmlTabelHari(nama, kelas, false);
+    return htmlTabelHari(nama, false);
 }
 
 // Kolom wuku di kiri tiap baris: nama wuku + ringkel, ditulis vertikal
@@ -380,7 +371,7 @@ function blokKeterangan(ctx) {
 // Isi satu sel hari (dipanggil oleh renderGridBulan)
 function htmlSelHari(jd) {
     const d = dataHari(jd);
-    return htmlTabelHari(d, kelasKondensasi(d));
+    return htmlTabelHari(d);
 }
 
 // Judul kolom: Ahad..Sabtu dengan nomor dan neptu
@@ -516,9 +507,24 @@ function renderKalender(bulanJawa, tahunJawa) {
         blokInfo: blokKeterangan(ctx),
     });
 
+    pasSelKalender();
+
     // 3. Blok teks
     renderBlokTeks(ctx);
 }
+
+// Ukuran sel kalender tetap (dijalankan ulang otomatis saat ukuran berubah):
+//   1. teks sel hari dipaskan ke lebar kolomnya;
+//   2. blok keterangan di sel kosong dikecilkan bila lebih tinggi dari sel hari,
+//      supaya tinggi baris kalender tidak bertambah.
+const pasSelKalender = pasangPasTeks(() => {
+    const kalender = document.getElementById("outer-calendar");
+    if (!kalender) return;
+    pasTeks(kalender);
+    const contohSel = kalender.querySelector("td.kolom-harian:not(.sel-info) .inner-table");
+    const blok = kalender.querySelectorAll("td.sel-info .sel-info-isi > *");
+    pasTinggi(blok, contohSel ? contohSel.getBoundingClientRect().height : 0);
+});
 
 // Bulan Jawa yang sedang berjalan (menurut tanggal sipil di komputer pengguna)
 function bulanJawaHariIni() {
