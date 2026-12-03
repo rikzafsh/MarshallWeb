@@ -145,25 +145,22 @@ function htmlKolomMasaWuku(jdAwal, jdAkhir) {
 
 // Kolom 5: saṅgråhå, pali, dan purwå måså
 function htmlKolomMasa(jdAwal, jdAkhir) {
-    // nomorSiklus / indeksNama: tahun di-modulo-kan secara terpisah untuk angka dan nama
-    const masa = (m, daftarBulan, daftarSiklus, modAngka, modNama) => `${m.tanggal}
+    // siklus: panjang siklus nama tahun (= jumlah nama di daftarSiklus)
+    const masa = (m, daftarBulan, daftarSiklus, siklus) => `${m.tanggal}
         ${bernomor(daftarBulan, m.bulan)}
-        ${superscript((m.tahun - 1) % modAngka + 1)}${daftarSiklus[(m.tahun - 1) % modNama + 1]}
+        ${bernomor(daftarSiklus, (m.tahun - 1) % siklus + 1)}
         ${m.tahun}`;
 
-    const rentang = (judul, fn, daftarBulan, daftarSiklus, modAngka, modNama) => `<b>${judul}</b> ${
-        masa(fn(jdAwal), daftarBulan, daftarSiklus, modAngka, modNama)}
+    const rentang = (judul, fn, daftarBulan, daftarSiklus, siklus) => `<b>${judul}</b> ${
+        masa(fn(jdAwal), daftarBulan, daftarSiklus, siklus)}
         &ndash;
-        ${masa(fn(jdAkhir), daftarBulan, daftarSiklus, modAngka, modNama)},
+        ${masa(fn(jdAkhir), daftarBulan, daftarSiklus, siklus)},
 `;
 
-    // CATATAN: untuk pali, angka siklus memakai %60 tetapi nama memakai %12, padahal
-    // daftar_paliWarsa berisi 60 nama. Perilaku lama dipertahankan; periksa apakah
-    // seharusnya %60 di keduanya.
     return `
-        ${rentang("saṅgråhå måså:", jd2sanggrahaMasa, daftar_sanggrahaMasa, daftar_prawaWarsa, 12, 12)}
-        ${rentang("pali måså:",     jd2paliMasa,      daftar_paliMasa,      daftar_paliWarsa,  60, 12)}
-        ${rentang("purwå måså:",    jd2purwaMasa,     daftar_paliMasa,      daftar_purwaWarsa, 12, 12)}
+        ${rentang("saṅgråhå måså:", jd2sanggrahaMasa, daftar_sanggrahaMasa, daftar_prawaWarsa, 12)}
+        ${rentang("pali måså:",     jd2paliMasa,      daftar_paliMasa,      daftar_paliWarsa,  60)}
+        ${rentang("purwå måså:",    jd2purwaMasa,     daftar_paliMasa,      daftar_purwaWarsa, 12)}
     `;
 }
 
