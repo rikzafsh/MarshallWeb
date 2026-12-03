@@ -228,7 +228,7 @@ function jd2w9(jd){
 }
 
 function jd2w10Bali(jd){
-  const w10 = np2w10(jd2np(jd));
+  const w10 = np2w10Bali(jd2np(jd));
   return w10;
 }
 
@@ -437,35 +437,35 @@ function jd2noTahunJawa(jd){
 }
 
 function jd2windu2Jawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const tahunJawa = jd2jawa(jd).tahunJawa;
   return ((Math.floor((tahunJawa - 75) / 8) - 0) % 2) + 1;
 }
 function jd2windu3Jawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const tahunJawa = jd2jawa(jd).tahunJawa;
   return ((Math.floor((tahunJawa - 75) / 8) - 0) % 3) + 1;
 }
 function jd2windu4Jawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const tahunJawa = jd2jawa(jd).tahunJawa;
   return ((Math.floor((tahunJawa - 75) / 8) - 0) % 4) + 1;
 }
 function jd2windu5Jawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const tahunJawa = jd2jawa(jd).tahunJawa;
   return ((Math.floor((tahunJawa - 75) / 8) - 2) % 5) + 1;
 }
 function jd2windu6Jawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const tahunJawa = jd2jawa(jd).tahunJawa;
   return ((Math.floor((tahunJawa - 75) / 8) - 3) % 6) + 1;
 }function jd2windu7Jawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const tahunJawa = jd2jawa(jd).tahunJawa;
   return ((Math.floor((tahunJawa - 75) / 8) - 0) % 7) + 1;
 }function jd2windu8Jawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const tahunJawa = jd2jawa(jd).tahunJawa;
   return ((Math.floor((tahunJawa - 75) / 8) - 0) % 8) + 1;
 }function jd2windu9Jawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const tahunJawa = jd2jawa(jd).tahunJawa;
   return ((Math.floor((tahunJawa - 75) / 8) - 0) % 9) + 1;
 }function jd2windu10Jawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const tahunJawa = jd2jawa(jd).tahunJawa;
   return ((Math.floor((tahunJawa - 75) / 8) - 2) % 10) + 1;
 }
 
@@ -537,12 +537,12 @@ function jd2jaman100Jawa(jd) {
 }
 
 function jd2hariAkhirTahunJawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const tahunJawa = jd2jawa(jd).tahunJawa;
   return jawa2jd(1,1,tahunJawa+1) - 1;
 }
 
 function jd2hariAwalTahunJawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const tahunJawa = jd2jawa(jd).tahunJawa;
   return jawa2jd(1,1,tahunJawa);
 }
 
@@ -555,13 +555,13 @@ function jd2hariAwalKurupJawa(jd){
 }
 
 function jd2tahunAwalWinduJawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
-  noTahunJawa = tahunJawa2noTahunJawa(tahunJawa);
+  const tahunJawa = jd2jawa(jd).tahunJawa;
+  const noTahunJawa = tahunJawa2noTahunJawa(tahunJawa);
   return tahunJawa-noTahunJawa+1;
 }
 
 function jd2tahunAwalKurupJawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const tahunJawa = jd2jawa(jd).tahunJawa;
   return Math.floor((tahunJawa - 67) / 120) * 120 + 67;
 }
 
@@ -574,52 +574,52 @@ function jd2urutanWinduDalamKurupJawa(jd){
 }
 
 function jd2kurupJawa(jd){
-  jdAwalKurup = jd2hariAwalKurupJawa(jd);
-  w7 = jd2w7(jdAwalKurup);
-  w5 = jd2w5(jdAwalKurup);
-  wuku = jd2wuku(jdAwalKurup);
+  const jdAwalKurup = jd2hariAwalKurupJawa(jd);
+  const w7 = jd2w7(jdAwalKurup);
+  const w5 = jd2w5(jdAwalKurup);
+  const wuku = jd2wuku(jdAwalKurup);
   return {
     w7, w5, wuku
   };
 }
 
 function tahunJawa2siklus5(tahun){
-  siklus5 = ( (tahun-3)%5 )+1
+  const siklus5 = ( (tahun-3)%5 )+1
   return siklus5;
 }
 
 function tahunJawa2siklus7(tahun){
-  siklus7 = ( (tahun-7)%7 )+1
+  const siklus7 = ( (tahun-7)%7 )+1
   return siklus7;
 }
 
 function tahunJawa2siklus12(tahun){
-  siklus12 = ( (tahun-7)%12 )+1
+  const siklus12 = ( (tahun-7)%12 )+1
   return siklus12;
 }
 
 function tahunJawa2siklus20(tahun){
-  siklus20 = ( (tahun-0)%20 )+1
+  const siklus20 = ( (tahun-0)%20 )+1
   return siklus20;
 }
 
 function tahunJawa2siklus32(tahun){
-  siklus32 = ( (tahun-11)%32 )+1
+  const siklus32 = ( (tahun-11)%32 )+1
   return siklus32;
 }
 
 function tahunJawa2siklus60(tahun){
-  siklus60 = ( (tahun-34)%60 )+1
+  const siklus60 = ( (tahun-34)%60 )+1
   return siklus60;
 }
 
 function tahunJawa2siklus64(tahun){
-  siklus64 = ( (tahun-51)%64 )+1
+  const siklus64 = ( (tahun-51)%64 )+1
   return siklus64;
 }
 
 function tahunJawa2siklus120(tahun){
-  siklus120 = ( (tahun-67)%120 )+1
+  const siklus120 = ( (tahun-67)%120 )+1
   return siklus120;
 }
 
@@ -630,21 +630,14 @@ function tahunJawa2kaliSengara(tahun){
 
 
 function jd2hariAkhirBulanJawa(jd){
-  tahunJawa = jd2jawa(jd).tahunJawa;
-  bulanJawa = jd2jawa(jd).bulanJawa;
-  if(bulanJawa == 12){
-    bulanJawaBerikut = 1;
-    tahunJawaBerikut = tahunJawa+1;
-  } else {
-    bulanJawaBerikut = bulanJawa+1;
-    tahunJawaBerikut = tahunJawa;
-  }
+  const { tahunJawa, bulanJawa } = jd2jawa(jd);
+  const bulanJawaBerikut = bulanJawa === 12 ? 1 : bulanJawa + 1;
+  const tahunJawaBerikut = bulanJawa === 12 ? tahunJawa + 1 : tahunJawa;
   return jawa2jd(1,bulanJawaBerikut,tahunJawaBerikut) - 1;
 }
 
 function jd2hariAwalBulanJawa(jd){
-  bulanJawa = jd2jawa(jd).bulanJawa;
-  tahunJawa = jd2jawa(jd).tahunJawa;
+  const { tahunJawa, bulanJawa } = jd2jawa(jd);
   return jawa2jd(1,bulanJawa,tahunJawa);
 }
 
