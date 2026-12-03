@@ -17,8 +17,9 @@ function jd2masaWuku(jd){
 }
 
 function jd2pranataMangsa(jd) {
-    // 1. Ekstraksi ke Gregorian
-    const greg = jd2greg(jd);
+    // 1. Ekstraksi ke Gregorian proleptik (juga sebelum 1582), supaya sejalan
+    //    dengan greg2JD di langkah 6 dan dengan aturan kabisat Gregorian di langkah 4
+    const greg = jd2greg(jd, true);
     const tg = greg.day;
     const bl = greg.month;
     const th = greg.year;

@@ -12,6 +12,12 @@ function isOdd(number) {
   return number % 2 !== 0;
 }
 
+// Sisa bagi yang selalu 0..n-1, juga untuk bilangan negatif
+// (operator % JavaScript memberi -3 % 8 = -3; modulo(-3, 8) = 5)
+function modulo(a, n) {
+  return ((a % n) + n) % n;
+}
+
 
 function superscript(text)
 {

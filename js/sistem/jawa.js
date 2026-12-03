@@ -1,7 +1,7 @@
 // =============================================================================
 // sistem/jawa.js - kalender Jawa (Sultan Agung): konversi tanggal, windu,
 // kurup, jaman, siklus tahun, dan arah naga.
-// Butuh: inti/tanggal.js (jd2midnight), sistem/pawukon.js
+// Butuh: inti/format.js (modulo), inti/tanggal.js (jd2midnight), sistem/pawukon.js
 // =============================================================================
 
 // Neptu dan kurup bulan/tahun/windu Jawa
@@ -80,7 +80,7 @@ function jd2tahunJawa(jd){
 }
 
 function tahunJawa2noTahunJawa(tahunJawa){
-  const noTahunJawa = ((tahunJawa-3)%8)+1;
+  const noTahunJawa = modulo(tahunJawa - 3, 8) + 1;
   return noTahunJawa;
 }
 
@@ -107,35 +107,35 @@ function jd2noTahunJawa(jd){
 
 function jd2windu2Jawa(jd){
   const tahunJawa = jd2jawa(jd).tahunJawa;
-  return ((Math.floor((tahunJawa - 75) / 8) - 0) % 2) + 1;
+  return modulo(Math.floor((tahunJawa - 75) / 8) - 0, 2) + 1;
 }
 function jd2windu3Jawa(jd){
   const tahunJawa = jd2jawa(jd).tahunJawa;
-  return ((Math.floor((tahunJawa - 75) / 8) - 0) % 3) + 1;
+  return modulo(Math.floor((tahunJawa - 75) / 8) - 0, 3) + 1;
 }
 function jd2windu4Jawa(jd){
   const tahunJawa = jd2jawa(jd).tahunJawa;
-  return ((Math.floor((tahunJawa - 75) / 8) - 0) % 4) + 1;
+  return modulo(Math.floor((tahunJawa - 75) / 8) - 0, 4) + 1;
 }
 function jd2windu5Jawa(jd){
   const tahunJawa = jd2jawa(jd).tahunJawa;
-  return ((Math.floor((tahunJawa - 75) / 8) - 2) % 5) + 1;
+  return modulo(Math.floor((tahunJawa - 75) / 8) - 2, 5) + 1;
 }
 function jd2windu6Jawa(jd){
   const tahunJawa = jd2jawa(jd).tahunJawa;
-  return ((Math.floor((tahunJawa - 75) / 8) - 3) % 6) + 1;
+  return modulo(Math.floor((tahunJawa - 75) / 8) - 3, 6) + 1;
 }function jd2windu7Jawa(jd){
   const tahunJawa = jd2jawa(jd).tahunJawa;
-  return ((Math.floor((tahunJawa - 75) / 8) - 0) % 7) + 1;
+  return modulo(Math.floor((tahunJawa - 75) / 8) - 0, 7) + 1;
 }function jd2windu8Jawa(jd){
   const tahunJawa = jd2jawa(jd).tahunJawa;
-  return ((Math.floor((tahunJawa - 75) / 8) - 0) % 8) + 1;
+  return modulo(Math.floor((tahunJawa - 75) / 8) - 0, 8) + 1;
 }function jd2windu9Jawa(jd){
   const tahunJawa = jd2jawa(jd).tahunJawa;
-  return ((Math.floor((tahunJawa - 75) / 8) - 0) % 9) + 1;
+  return modulo(Math.floor((tahunJawa - 75) / 8) - 0, 9) + 1;
 }function jd2windu10Jawa(jd){
   const tahunJawa = jd2jawa(jd).tahunJawa;
-  return ((Math.floor((tahunJawa - 75) / 8) - 2) % 10) + 1;
+  return modulo(Math.floor((tahunJawa - 75) / 8) - 2, 10) + 1;
 }
 
 function jd2jamanWindu10Jawa(jd) {
@@ -253,42 +253,42 @@ function jd2kurupJawa(jd){
 }
 
 function tahunJawa2siklus5(tahun){
-  const siklus5 = ( (tahun-3)%5 )+1
+  const siklus5 = modulo(tahun - 3, 5) + 1;
   return siklus5;
 }
 
 function tahunJawa2siklus7(tahun){
-  const siklus7 = ( (tahun-7)%7 )+1
+  const siklus7 = modulo(tahun - 7, 7) + 1;
   return siklus7;
 }
 
 function tahunJawa2siklus12(tahun){
-  const siklus12 = ( (tahun-7)%12 )+1
+  const siklus12 = modulo(tahun - 7, 12) + 1;
   return siklus12;
 }
 
 function tahunJawa2siklus20(tahun){
-  const siklus20 = ( (tahun-0)%20 )+1
+  const siklus20 = modulo(tahun - 0, 20) + 1;
   return siklus20;
 }
 
 function tahunJawa2siklus32(tahun){
-  const siklus32 = ( (tahun-11)%32 )+1
+  const siklus32 = modulo(tahun - 11, 32) + 1;
   return siklus32;
 }
 
 function tahunJawa2siklus60(tahun){
-  const siklus60 = ( (tahun-34)%60 )+1
+  const siklus60 = modulo(tahun - 34, 60) + 1;
   return siklus60;
 }
 
 function tahunJawa2siklus64(tahun){
-  const siklus64 = ( (tahun-51)%64 )+1
+  const siklus64 = modulo(tahun - 51, 64) + 1;
   return siklus64;
 }
 
 function tahunJawa2siklus120(tahun){
-  const siklus120 = ( (tahun-67)%120 )+1
+  const siklus120 = modulo(tahun - 67, 120) + 1;
   return siklus120;
 }
 

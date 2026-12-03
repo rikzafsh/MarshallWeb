@@ -22,12 +22,15 @@ function greg2JD(year, month, day, hour = 0, minute = 0, second = 0) {
   return jd;
 }
 
-function jd2greg(jd) {
+// JD -> {year, month, day, hour, minute, second}.
+// Bawaan: kalender Julian sebelum 15-10-1582 dan Gregorian sesudahnya (tanggal
+// sejarah). proleptik = true: selalu Gregorian, pasangan bolak-balik greg2JD.
+function jd2greg(jd, proleptik = false) {
   const Z = Math.floor(jd + 0.5);
   const F = jd + 0.5 - Z;
 
   let A = Z;
-  if (Z >= 2299161) {
+  if (proleptik || Z >= 2299161) {
     const alpha = Math.floor((Z - 1867216.25) / 36524.25);
     A += 1 + alpha - Math.floor(alpha / 4);
   }

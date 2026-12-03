@@ -148,7 +148,7 @@ function htmlKolomMasa(jdAwal, jdAkhir) {
     // siklus: panjang siklus nama tahun (= jumlah nama di daftarSiklus)
     const masa = (m, daftarBulan, daftarSiklus, siklus) => `${m.tanggal}
         ${bernomor(daftarBulan, m.bulan)}
-        ${bernomor(daftarSiklus, (m.tahun - 1) % siklus + 1)}
+        ${bernomor(daftarSiklus, modulo(m.tahun - 1, siklus) + 1)}
         ${m.tahun}`;
 
     const rentang = (judul, fn, daftarBulan, daftarSiklus, siklus) => `<b>${judul}</b> ${
@@ -526,8 +526,8 @@ function bulanJawaHariIni() {
     return { bulan: bulanJawa, tahun: tahunJawa };
 }
 
-// Tahun terkecil yang bisa dipilih: awal kalender Jawa Sultan Agung (1 Sura 1555 J
-// = 8 Juli 1633 M). Perhitungan unsur-unsur halaman belum lengkap sebelum ~1502 J.
-const TAHUN_JAWA_MIN = 1555;
+// Tahun terkecil yang bisa dipilih. Kalender Jawa Sultan Agung baru berlaku sejak
+// 1 Sura 1555 J (8 Juli 1633 M); tahun sebelumnya dihitung mundur (proleptik).
+const TAHUN_JAWA_MIN = 1;
 
 pasangFormBulan({ render: renderKalender, awal: bulanJawaHariIni, tahunMin: TAHUN_JAWA_MIN });

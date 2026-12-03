@@ -61,10 +61,52 @@ function cek(nama, kondisi, info = "") {
     }
 }
 
-// 4. Gregorian <-> JD
+// 4. Tahun-tahun awal: nomor tahun windu dan siklus tidak boleh negatif
+{
+    const { tahunJawa2noTahunJawa, tahunJawa2siklus5, tahunJawa2siklus60, jd2windu10Jawa } = ctx;
+    let salah = [];
+    for (let t = -100; t <= 3000; t++) {
+        const n8 = tahunJawa2noTahunJawa(t), s5 = tahunJawa2siklus5(t), s60 = tahunJawa2siklus60(t);
+        const w10 = jd2windu10Jawa(jawa2jd(1, 1, t));
+        if (!(n8 >= 1 && n8 <= 8 && s5 >= 1 && s5 <= 5 && s60 >= 1 && s60 <= 60 && w10 >= 1 && w10 <= 10)) salah.push(t);
+    }
+    cek("nomor tahun windu & siklus dalam rentang (-100..3000 J)", salah.length === 0, salah.slice(0, 5).join());
+    cek("tahun 427 = Alip, 1959 = Dal", tahunJawa2noTahunJawa(427) === 1 && tahunJawa2noTahunJawa(1959) === 5);
+}
+
+// 5. Pranåtå måṅså bersambung dan 1 Kasa selalu 22 Juni, juga sebelum 1582
+{
+    const { jd2pranataMangsa } = ctx;
+    let janggal = 0;
+    let sblm = jd2pranataMangsa(greg2JD(100, 1, 1) - 1);
+    for (let jd = greg2JD(100, 1, 1); jd < greg2JD(2500, 1, 1); jd++) {
+        const m = jd2pranataMangsa(jd);
+        const lanjut = (m.bulanMangsa === sblm.bulanMangsa && m.tanggalMangsa === sblm.tanggalMangsa + 1)
+            || (m.tanggalMangsa === 1 && m.bulanMangsa === sblm.bulanMangsa % 12 + 1);
+        if (!lanjut || m.bulanMangsa < 1 || m.bulanMangsa > 12) janggal++;
+        sblm = m;
+    }
+    cek("pranåtå måṅså bersambung (100..2500 M)", janggal === 0, `(${janggal} hari)`);
+    let bukanKasa = 0;
+    for (let y = 100; y < 2500; y++) {
+        const m = jd2pranataMangsa(greg2JD(y, 6, 22));
+        if (m.bulanMangsa !== 1 || m.tanggalMangsa !== 1) bukanKasa++;
+    }
+    cek("22 Juni = 1 Kasa (100..2500 M)", bukanKasa === 0, `(${bukanKasa} tahun)`);
+}
+
+// 6. Gregorian <-> JD
 {
     const g = jd2greg(greg2JD(2026, 12, 3));
     cek("greg2JD/jd2greg 3-12-2026", g.year === 2026 && g.month === 12 && g.day === 3);
+    let selisih = 0;
+    for (let jd = greg2JD(1, 1, 1); jd < greg2JD(3000, 1, 1); jd += 7) {
+        const p = jd2greg(jd, true);
+        if (greg2JD(p.year, p.month, p.day) !== jd) selisih++;
+    }
+    cek("jd2greg(jd, true) kebalikan greg2JD (1..3000 M)", selisih === 0, `(${selisih})`);
+    const j = jd2greg(greg2JD(1582, 10, 15) - 1);
+    cek("sehari sebelum 15-10-1582 Gregorian = 4-10-1582 Julian", j.year === 1582 && j.month === 10 && j.day === 4);
 }
 
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
