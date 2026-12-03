@@ -13,10 +13,7 @@
 // ----------------------------------------------------------------------------
 // Konfigurasi
 // ----------------------------------------------------------------------------
-const LOKASI = { lat: -7.770734277952403, long: 110.3872430854764, elev: 98 };   // Yogyakarta
-
 const TAMPILKAN_SKOR_HARI_BAIK = false;   // true: tampilkan skor di samping tanggal (untuk uji)
-const J2000_OFFSET = 2451545.0;           // JD -> format J2000.0 milik Astronomy
 const BARIS_GRID = 6;
 const KOLOM_GRID = 7;
 
@@ -194,50 +191,11 @@ function htmlKolomMasa(jdAwal, jdAkhir) {
 
 
 // ----------------------------------------------------------------------------
-// Gerhana dalam satu bulan (teks, dipakai di salah satu sel kosong grid)
-// ----------------------------------------------------------------------------
-function teksGerhana(jdAwal, jumlahHari, bulanJawa) {
-    const awal = new Astronomy.AstroTime(jdAwal - J2000_OFFSET);
-    const akhir = new Astronomy.AstroTime(jdAwal + jumlahHari - J2000_OFFSET);
-    const alamat = (typeof alamat_gerhana !== "undefined" && alamat_gerhana[bulanJawa])
-        ? `<b>ṅalamaté:</b> ${alamat_gerhana[bulanJawa]}` : "";
-
-    const JENIS_MATAHARI = { 1: "sĕparo", 2: "cincin", 3: "total", 4: "hibriḍa" };
-    const JENIS_BULAN = { 0: "pĕnumbral", 1: "sĕparo", 2: "total" };
-
-    let teks = "";
-    const kumpulkan = (cari, namaGerhana, jenisPerKind) => {
-        let waktu = awal;
-        while (true) {
-            const gerhana = cari(waktu);
-            if (!gerhana || gerhana.peak.ut > akhir.ut) break;
-
-            const jenis = jenisPerKind[gerhana.kind] ?? "";
-            const jdPuncak = gerhana.peak.ut + J2000_OFFSET;
-            const jawa = jd2jawa(jdPuncak);
-            const tglJawa = `${jawa.tanggalJawa} ${daftar_bulanJawa[jawa.bulanJawa]}`;
-            const tglGreg = formatGreg(jd2greg(jdPuncak));
-            const jam = formatUTC7(gerhana.peak.date);
-
-            teks += `<b>grahånå ${namaGerhana} ${jenis}</b> ${tglJawa} (${tglGreg}), puñcak jam ${jam} WIB, ${alamat}. `;
-
-            // lompat 5 hari agar gerhana yang sama tidak terpindai lagi
-            waktu = new Astronomy.AstroTime(gerhana.peak.ut + 5);
-        }
-    };
-
-    kumpulkan(Astronomy.SearchGlobalSolarEclipse, "srĕṅéṅé", JENIS_MATAHARI);
-    kumpulkan(Astronomy.SearchLunarEclipse, "rĕmbulan", JENIS_BULAN);
-    return teks;
-}
-
-
-// ----------------------------------------------------------------------------
 // 2. GRID KALENDER
 // ----------------------------------------------------------------------------
 
 // Semua nilai yang tampil di satu sel hari.
-function dataHari(jd, pengamat) {
+function dataHari(jd) {
     const greg = jd2greg(jd);
     const tanggalJawa = jd2jawa(jd).tanggalJawa;
     const w5 = jd2w5(jd);
@@ -251,10 +209,6 @@ function dataHari(jd, pengamat) {
     } catch {
         hijriah = "-";
     }
-
-    const mulai = new Astronomy.AstroTime(jd).date;
-    const terbit = Astronomy.SearchRiseSet(Astronomy.Body.Sun, pengamat, +1, mulai, 1);
-    const terbenam = Astronomy.SearchRiseSet(Astronomy.Body.Sun, pengamat, -1, mulai, 1);
 
     return {
         num: tanggalJawa,
@@ -277,8 +231,6 @@ function dataHari(jd, pengamat) {
         pranataMangsa: `${mangsa.tanggalMangsa} ${daftar_masaWuku[mangsa.bulanMangsa]}`,
         greg: formatGreg(greg),
         hijriah,
-        terbit: terbit ? formatUTC7(terbit.date) : "-",
-        terbenam: terbenam ? formatUTC7(terbenam.date) : "-",
     };
 }
 
@@ -319,12 +271,12 @@ function htmlTabelHari(f, k = {}, gregTebal = true) {
         <tr>
             <td class="kolom-kiri">${f.sangawara}</td>
             <td>${f.lintang}</td>
-            <td class="kolom-kanan">${f.terbit}</td>
+            <td class="kolom-kanan"></td>
         </tr>
         <tr>
             <td class="kolom-kiri ${kls("kiri8")}">${f.dasawara}</td>
             <td class="${kls("tengah8")}">${f.watakTanggal}</td>
-            <td class="kolom-kanan">${f.terbenam}</td>
+            <td class="kolom-kanan"></td>
         </tr>
     </table>
     `;
@@ -348,8 +300,8 @@ function htmlLegenda() {
         sadwara: "pariṅkĕlan", astawara: "padéwan", sangawara: "padaṅon", dasawara: "dåsåwårå",
         num: "t", pancasudaAsli: "påñcåsudå asli", pancasudaPawukon: "p.s. pawukon", rakam: "rakam",
         pancawara: "pasaran", paarasan: "paarasan", hijriah: "hijriah", masaWuku: "måså wuku",
-        greg: "grégorian", pranataMangsa: "pranåtåmåṅså", lintang: "lintaṅ", terbit: "tĕrbit",
-        watakTanggal: "w. taṅgal", terbenam: "tĕrbĕnam",
+        greg: "grégorian", pranataMangsa: "pranåtåmåṅså", lintang: "lintaṅ",
+        watakTanggal: "w. taṅgal",
     };
     const kelas = { kanan1: "cond", kanan2: "smcond", kanan6: "cond", kiri8: "cond", tengah8: "cond" };
     return htmlTabelHari(nama, kelas, false);
@@ -373,7 +325,7 @@ function htmlKolomWuku(jd) {
 
 // Blok keterangan yang mengisi sel-sel di luar bulan, berurutan dari sel kosong pertama.
 function blokKeterangan(ctx) {
-    const { bulanJawa, tahunJawa, jdAwal, jumlahHari } = ctx;
+    const { tahunJawa, jdAwal } = ctx;
 
     // siklus tahun
     const s5 = tahunJawa2siklus5(tahunJawa);
@@ -451,11 +403,6 @@ function blokKeterangan(ctx) {
         </div>`,
     ];
 
-    // keterangan gerhana (bila ada) disisipkan sesudah logo
-    const gerhana = teksGerhana(jdAwal, jumlahHari, bulanJawa);
-    if (gerhana !== "") {
-        blok.splice(1, 0, `<div class="blok-info blok-info-tengah"><div>${gerhana}</div></div>`);
-    }
     return blok;
 }
 
@@ -463,7 +410,6 @@ function renderGrid(ctx) {
     const { jdAwal, jumlahHari } = ctx;
     const header = document.querySelector("#header-kalender");
     const isi = document.querySelector("#outer-calendar tbody");
-    const pengamat = new Astronomy.Observer(LOKASI.lat, LOKASI.long, LOKASI.elev);
 
     header.innerHTML = "";
     isi.innerHTML = "";
@@ -496,7 +442,7 @@ function renderGrid(ctx) {
             const tepiBulan = nomorSel === selKosongAwal || nomorSel === nomorSelTerakhir + 1;   // sehari sebelum / sesudah
 
             if (bulanIni || tepiBulan) {
-                const d = dataHari(jdAwal - selKosongAwal + nomorSel - 1, pengamat);
+                const d = dataHari(jdAwal - selKosongAwal + nomorSel - 1);
                 const sel = htmlTabelHari(d, kelasKondensasi(d));
                 html += `<td class="kolom-harian p-0">${bulanIni ? sel : `<div class="sel-pudar">${sel}</div>`}</td>`;
             } else {
