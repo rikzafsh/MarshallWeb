@@ -1,0 +1,93 @@
+/* =============================================================================
+   Gaya dasar semua halaman (dimuat setelah Bootstrap 5, sebelum gaya lain)
+   Isi: 1. font  2. dasar  3. navbar & form  4. tipografi  5. cetak
+   ============================================================================= */
+
+/* ---------- 1. Font ---------- */
+@font-face {
+    font-family: "Junicode";
+    src: url("../fonts/JunicodeVF-Roman.ttf") format("truetype");
+    font-weight: 300 700;
+    font-stretch: 75% 125%;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Junicode";
+    src: url("../fonts/JunicodeVF-Italic.ttf") format("truetype");
+    font-weight: 300 700;
+    font-stretch: 75% 125%;
+    font-style: italic;
+}
+
+/* ---------- 2. Dasar ---------- */
+body {
+    font-family: "Junicode", serif;
+    background-color: #fff;
+}
+
+.table {
+    width: 100%;
+    font-size: 12px;
+}
+
+td {
+    padding: 2px 6px;
+    vertical-align: middle;
+}
+
+.fw-bold {
+    font-weight: bold !important;
+}
+
+.container {
+    max-width: 95%; /* lepas batas maksimum Bootstrap */
+    padding: 0 5px;
+}
+
+/* ---------- 3. Navbar & form ---------- */
+.bg-lavender  { background-color: #cdcff6; }
+.bg-royalBlue { background-color: #3942df; }
+
+.navbar {
+    height: 90px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.navbar-brand {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar-logo {
+    height: 70px;
+    width: auto;
+    display: block;
+    position: static;
+}
+
+#select-bulan { width: 180px; }
+#input-tahun  { width: 100px; }
+
+/* ---------- 4. Tipografi (utilitas) ---------- */
+.light    { font-weight: 300; }
+.normal   { font-weight: 400; }
+.semibold { font-weight: 600; }
+.bold     { font-weight: 700; }
+.italic   { font-style: italic; }
+
+.smcond { font-stretch: semi-condensed; }
+.cond   { font-stretch: ultra-condensed !important; }
+.exp    { font-stretch: expanded; }
+
+/* ---------- 5. Cetak ---------- */
+@media print {
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

@@ -122,3 +122,9 @@ function jd2dominicalLetter(jd) {
 function jd2midnight(jd) {
   return Math.floor(jd + 0.5) - 0.5;
 }
+
+// Hari dalam pekan untuk sebuah JD: 0 = Ahad, 1 = Senin, ..., 6 = Sabtu.
+// Sama dengan jd2w7(jd) - 1, tetapi tidak bergantung pada pawukon.
+function jd2hariPekan(jd) {
+  return ((Math.floor(jd + 1.5) % 7) + 7) % 7;
+}

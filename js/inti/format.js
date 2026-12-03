@@ -84,3 +84,10 @@ function capFirst(str) {
   if (!str) return ""; // Handle empty strings safely
   return str.charAt(0).toUpperCase() + str.slice(1);
 }
+
+// Tanggal {day, month, year} -> "d/m/y"; null/undefined -> ""
+const formatGreg = g => `${g.day}/${g.month}/${g.year}`;
+const formatHijri = h => (h ? `${h.day}/${h.month}/${h.year}` : "");
+
+// "²sadånå": nomor kecil di atas, lalu nama dari daftar
+const bernomor = (daftar, nomor) => `${superscript(nomor)}${daftar[nomor]}`;

@@ -1,45 +1,26 @@
 "use strict";
 
 // =============================================================================
-// KALENDER JAWA MATARAM - penyusun halaman jawa.html
+// halaman/jawa.js - penyusun halaman jawa.html (Kalender Jawa Mataraman)
 //
-// Urutan berkas:  renderKalender(bulan, tahun)
+// Berkas ini hanya berisi hal yang khusus kalender Jawa. Bagian umum ada di:
+//   ui/grid-bulan.js  grid bulan + blok koran     ui/halaman.js  form & DOM
+//   sistem/*          perhitungan kalender         primbon/*      primbon & hari baik
+//
+// Alur: renderKalender(bulan, tahun)
 //   1. tabel periode (5 kolom di atas)   -> htmlKolom*()
-//   2. grid kalender 7 kolom + wuku      -> dataHari() / htmlTabelHari()
-//   3. blok teks 4 kolom (primbon, hari baik)
-// Tampilan diatur di css/style.css, tidak ada gaya sebaris di sini.
+//   2. grid kalender                     -> renderGridBulan() + htmlSelHari()
+//   3. blok teks bergaya koran           -> renderBlokTeks()
+// Tampilan diatur di css/, tidak ada gaya sebaris di sini.
 // =============================================================================
 
 // ----------------------------------------------------------------------------
 // Konfigurasi
 // ----------------------------------------------------------------------------
 const TAMPILKAN_SKOR_HARI_BAIK = false;   // true: tampilkan skor di samping tanggal (untuk uji)
-const BARIS_GRID = 6;
-const KOLOM_GRID = 7;
 
 
-// ----------------------------------------------------------------------------
-// Utilitas kecil (pad2 tersedia dari inti/format.js)
-// ----------------------------------------------------------------------------
-const formatGreg = g => `${g.day}/${g.month}/${g.year}`;
-const formatHijri = h => (h ? `${h.day}/${h.month}/${h.year}` : "");
-
-// "²sadånå": nomor di atas baris, lalu nama dari daftar
-const bernomor = (daftar, nomor) => `${superscript(nomor)}${daftar[nomor]}`;
-
-function isiElemen(id, html) {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = html;
-}
-
-// Hijriah KHGT untuk satu tanggal Gregorian; null bila tidak ditemukan
-function hijriahKhgt(greg) {
-    const hasil = KHGT.getKhgtHijriByGregorian(`${greg.year}-${pad2(greg.month)}-${pad2(greg.day)}`);
-    return hasil && hasil.hijriKhgt ? hasil.hijriKhgt : null;
-}
-
-// Mengumpulkan hasil semua fungsi primbon untuk satu hari.
-// DAFTAR_PRIMBON ada di akhir primbon/primbon.js.
+// Mengumpulkan hasil semua fungsi primbon (DAFTAR_PRIMBON) untuk satu hari.
 function kumpulkanPrimbon(jd) {
     return DAFTAR_PRIMBON.flatMap(fn => {
         try {
@@ -60,14 +41,11 @@ function kumpulkanPrimbon(jd) {
 
 // Kolom 1a: rentang Hijriah
 function ujungHijriah(jd) {
-    try {
-        const h = hijriahKhgt(jd2greg(jd));
-        if (h) {
-            const nama = (typeof daftar_bulanHijriah !== "undefined" && daftar_bulanHijriah[h.month])
-                ? daftar_bulanHijriah[h.month] : h.month;
-            return { teks: `${h.day} ${superscript(h.month)}${nama} ${h.year}`, tahunWindu: (h.year - 17) % 30 + 1 };
-        }
-    } catch { /* jatuh ke nilai kosong */ }
+    const h = jd2hijriahKhgt(jd);
+    if (h) {
+        const nama = daftar_bulanHijriah[h.month] ?? h.month;
+        return { teks: `${h.day} ${superscript(h.month)}${nama} ${h.year}`, tahunWindu: (h.year - 17) % 30 + 1 };
+    }
     return { teks: "-", tahunWindu: "-" };
 }
 
@@ -92,7 +70,7 @@ function htmlKolomHijriah(jdAwal, jdAkhir) {
 function ujungGreg(jd) {
     try {
         const g = jd2greg(jd);
-        const nama = (typeof daftar_bulanGreg !== "undefined" && daftar_bulanGreg[g.month]) ? daftar_bulanGreg[g.month] : g.month;
+        const nama = daftar_bulanGreg[g.month] ?? g.month;
         return `${g.day} ${superscript(g.month)}${nama} ${g.year}${superscript(jd2dominicalLetter(jd).hurufTahun)}`;
     } catch {
         return "-";
@@ -203,12 +181,8 @@ function dataHari(jd) {
     const masaWuku = jd2masaWuku(jd);
     const mangsa = jd2pranataMangsa(jd);
 
-    let hijriah;
-    try {
-        hijriah = formatHijri(hijriahKhgt(greg));
-    } catch {
-        hijriah = "-";
-    }
+    const h = jd2hijriahKhgt(jd);
+    const hijriah = h ? formatHijri(h) : "-";    // "-" di luar jangkauan tabel KHGT
 
     return {
         num: tanggalJawa,
@@ -406,52 +380,16 @@ function blokKeterangan(ctx) {
     return blok;
 }
 
-function renderGrid(ctx) {
-    const { jdAwal, jumlahHari } = ctx;
-    const header = document.querySelector("#header-kalender");
-    const isi = document.querySelector("#outer-calendar tbody");
+// Isi satu sel hari (dipanggil oleh renderGridBulan)
+function htmlSelHari(jd) {
+    const d = dataHari(jd);
+    return htmlTabelHari(d, kelasKondensasi(d));
+}
 
-    header.innerHTML = "";
-    isi.innerHTML = "";
-
-    // Baris nama hari: kolom kosong untuk wuku, lalu Ahad..Sabtu
-    const trHeader = document.createElement("tr");
-    trHeader.className = "header-hari";
-    trHeader.innerHTML = `<th class="kolom-mingguan"></th>` + Array.from({ length: 7 }, (_, i) =>
-        `<th class="kolom-harian">${superscript(i + 1)}${daftar_saptawara[i + 1]}${subscript(neptu_saptawara[i + 1])}</th>`
-    ).join("");
-    header.appendChild(trHeader);
-
-    const selKosongAwal = jd2w7(jdAwal) - 1;                      // sel kosong sebelum tanggal 1
-    const nomorSelTerakhir = selKosongAwal + jumlahHari;          // nomor sel hari terakhir bulan ini
-    const keterangan = blokKeterangan(ctx);
-    let urutKeterangan = 0;
-
-    for (let baris = 1; baris <= BARIS_GRID; baris++) {
-        const selPertama = (baris - 1) * KOLOM_GRID + 1;
-
-        // baris ke-6 yang hanya berisi keterangan tidak ditampilkan
-        if (baris === BARIS_GRID && selPertama > nomorSelTerakhir + 1) continue;
-
-        const tr = document.createElement("tr");
-        let html = `<td class="kolom-mingguan">${htmlKolomWuku(jdAwal - selKosongAwal + selPertama - 1)}</td>`;
-
-        for (let kolom = 1; kolom <= KOLOM_GRID; kolom++) {
-            const nomorSel = (baris - 1) * KOLOM_GRID + kolom;
-            const bulanIni = nomorSel > selKosongAwal && nomorSel <= nomorSelTerakhir;
-            const tepiBulan = nomorSel === selKosongAwal || nomorSel === nomorSelTerakhir + 1;   // sehari sebelum / sesudah
-
-            if (bulanIni || tepiBulan) {
-                const d = dataHari(jdAwal - selKosongAwal + nomorSel - 1);
-                const sel = htmlTabelHari(d, kelasKondensasi(d));
-                html += `<td class="kolom-harian p-0">${bulanIni ? sel : `<div class="sel-pudar">${sel}</div>`}</td>`;
-            } else {
-                html += `<td class="kolom-harian p-0 sel-info"><div class="sel-info-isi p-0">${keterangan[urutKeterangan++] || ""}</div></td>`;
-            }
-        }
-        tr.innerHTML = html;
-        isi.appendChild(tr);
-    }
+// Judul kolom: Ahad..Sabtu dengan nomor dan neptu
+function judulHariJawa() {
+    return Array.from({ length: 7 }, (_, i) =>
+        `${superscript(i + 1)}${daftar_saptawara[i + 1]}${subscript(neptu_saptawara[i + 1])}`);
 }
 
 
@@ -526,20 +464,12 @@ function htmlHariBaik(jdAwal, jdAkhir) {
         if (isiGrup !== "") baris += `<div><b>${grup.kategori}</b></div>\n${isiGrup}`;
     }
 
-    return `
-            <div class="koran-blok lh-sm">
-                <div class="koran-judul">
-                    <b>pamilihan dinå kaṅ bĕcik kaṅgo samubaraṅ gawé</b>
-                </div>
-
-                ${baris}
-
-            </div>
-            `;
+    return `<div class="koran-judul"><b>pamilihan dinå kaṅ bĕcik kaṅgo samubaraṅ gawé</b></div>
+        ${baris}`;
 }
 
 function renderBlokTeks(ctx) {
-    const { jdAwal, jdAkhir, jumlahHari } = ctx;
+    const { bulanJawa, jdAwal, jdAkhir, jumlahHari } = ctx;
     const wadah = document.getElementById("primbon-flow-container");
     if (!wadah) return;
 
@@ -549,22 +479,13 @@ function renderBlokTeks(ctx) {
         return;
     }
 
-    const bulanJawaAwal = jd2jawa(jdAwal).bulanJawa;
-    const daftarButir = butir.map((teks, i) => `
-                <div class="koran-blok lh-sm">
-                    ${i + 1}. ${teks}
-                </div>
-                `).join("");
-
-    wadah.innerHTML = `<div class="koran">
-                <div class="koran-blok lh-sm">${htmlNagaSasi(bulanJawaAwal)}</div>
-                <div class="koran-blok lh-sm">
-            ${htmlWarigaWuku(jdAwal, jdAkhir)}
-                </div>
-                <div class="koran-blok koran-tengah">
-                    <b>wawalĕr sĕṅkĕr, wariga gĕmĕt (ᴡɢ), lsp. sabĕn taṅgal</b>
-                </div>
-            ${daftarButir}${htmlHariBaik(jdAwal, jdAkhir)}</div>`;
+    wadah.innerHTML = htmlKoran([
+        htmlNagaSasi(bulanJawa),
+        htmlWarigaWuku(jdAwal, jdAkhir),
+        { kelas: "koran-tengah", html: "<b>wawalĕr sĕṅkĕr, wariga gĕmĕt (ᴡɢ), lsp. sabĕn taṅgal</b>" },
+        ...butir.map((teks, i) => `${i + 1}. ${teks}`),
+        htmlHariBaik(jdAwal, jdAkhir),
+    ]);
 }
 
 
@@ -578,7 +499,7 @@ function renderKalender(bulanJawa, tahunJawa) {
     const jdAkhir = jawa2jd(1, bulanBerikut, tahunBerikut) - 1;
     const ctx = { bulanJawa, tahunJawa, jdAwal, jdAkhir, jumlahHari: jdAkhir - jdAwal + 1 };
 
-    // Tabel periode
+    // 1. Tabel periode
     isiElemen("jawa-range", htmlKolomJawa(bulanJawa, tahunJawa));
     isiElemen("kolom3-range", htmlKolomWindu(jdAwal));
     isiElemen("kolom4-range", htmlKolomMasaWuku(jdAwal, jdAkhir));
@@ -586,25 +507,20 @@ function renderKalender(bulanJawa, tahunJawa) {
     isiElemen("hijriah-range", htmlKolomHijriah(jdAwal, jdAkhir));
     isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
 
-    renderGrid(ctx);
+    // 2. Grid
+    renderGridBulan({
+        thead: document.querySelector("#header-kalender"),
+        tbody: document.querySelector("#outer-calendar tbody"),
+        jdAwal: ctx.jdAwal,
+        jumlahHari: ctx.jumlahHari,
+        judulHari: judulHariJawa(),
+        kolomKiri: htmlKolomWuku,
+        htmlSel: htmlSelHari,
+        blokInfo: blokKeterangan(ctx),
+    });
+
+    // 3. Blok teks
     renderBlokTeks(ctx);
 }
 
-
-// ----------------------------------------------------------------------------
-// Form pilihan bulan dan tahun
-// ----------------------------------------------------------------------------
-document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("form-filter");
-    const pilihBulan = document.getElementById("select-bulan");
-    const isiTahun = document.getElementById("input-tahun");
-
-    renderKalender(parseInt(pilihBulan.value), parseInt(isiTahun.value));
-
-    form.addEventListener("submit", e => {
-        e.preventDefault();
-        const bulan = parseInt(pilihBulan.value);
-        const tahun = parseInt(isiTahun.value);
-        if (bulan && tahun) renderKalender(bulan, tahun);
-    });
-});
+pasangFormBulan({ render: renderKalender });
