@@ -2,7 +2,7 @@
 // DAFTAR KEGIATAN UNTUK "PAMILIHAN DINÅ KAṄ BĔCIK"
 //
 // Dipakai jawa.js untuk menampilkan hari baik per kegiatan. Aturan penilaiannya
-// ada di hariBaik.js (ATURAN_KEGUNAAN); `id` di sini harus sama dengan kuncinya.
+// ada di hari-baik-aturan.js (ATURAN_KEGUNAAN); `id` di sini harus sama dengan kuncinya.
 //
 // Menambah kegiatan: tambahkan satu baris { id, label } pada kategori yang sesuai.
 // Ambang skor bawaan 0,6 dapat diubah per kegiatan dengan menambah  batas: 0.7

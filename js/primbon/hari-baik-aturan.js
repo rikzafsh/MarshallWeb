@@ -18,7 +18,7 @@
 //
 // Menambah faktor baru: tambahkan satu baris di FAKTOR, lalu pakai namanya di 'f'.
 // Kesalahan penulisan (nama faktor salah, bobot hilang, dsb.) dilaporkan di console
-// oleh validator di farcode.js, bukan menghasilkan skor yang salah secara diam-diam.
+// oleh validator di hari-baik-mesin.js, bukan menghasilkan skor yang salah secara diam-diam.
 // Nilai dan bobot di bawah ini dikonversi otomatis dari berkas versi lama tanpa diubah.
 // =============================================================================
 

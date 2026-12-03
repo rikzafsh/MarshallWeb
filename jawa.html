@@ -91,25 +91,20 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<script src="js/farcode.js"></script>
-<script src="js/hariBaik.js"></script>
-<script src="js/namaUnsurKalender.js"></script>
-<script src="js/khgt-browser.js"></script>
-
-<!-- Daftar fungsi primbon = semua fungsi global yang BARU muncul setelah primbon.js dimuat.
-     Dua skrip kecil ini harus mengapit primbon.js, dan jawa.js harus dimuat sesudahnya
-     supaya fungsi-fungsi milik jawa.js tidak ikut terdaftar. -->
-<script>const _globalSebelumPrimbon = new Set(Object.keys(window));</script>
-<script src="js/primbon.js"></script>
-<script>
-    const FUNGSI_PRIMBON = Object.keys(window)
-        .filter(nama => !_globalSebelumPrimbon.has(nama))
-        .map(nama => window[nama])
-        .filter(fn => typeof fn === "function");
-</script>
-
-<script src="js/daftarKegiatan.js"></script>
-<script src="js/jawa.js"></script>
+<!-- Urutan: inti -> sistem -> data -> primbon -> ui -> halaman.
+     Berkas hanya boleh memakai berkas yang dimuat sebelumnya. -->
+<script src="js/inti/format.js"></script>
+<script src="js/inti/tanggal.js"></script>
+<script src="js/sistem/pawukon.js"></script>
+<script src="js/sistem/jawa.js"></script>
+<script src="js/sistem/masa.js"></script>
+<script src="js/vendor/khgt-browser.js"></script>
+<script src="js/data/nama-jawa.js"></script>
+<script src="js/primbon/hari-baik-aturan.js"></script>
+<script src="js/primbon/hari-baik-mesin.js"></script>
+<script src="js/primbon/daftar-kegiatan.js"></script>
+<script src="js/primbon/primbon.js"></script>
+<script src="js/halaman/jawa.js"></script>
 
 </body>
 </html>

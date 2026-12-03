@@ -1,0 +1,168 @@
+// =============================================================================
+// primbon/hari-baik-mesin.js - mesin penilaian hari baik (metode SAW)
+// Butuh: primbon/hari-baik-aturan.js (FAKTOR, ATURAN_KEGUNAAN)
+// =============================================================================
+
+// ============================================================================
+// PENCARIAN HARI BAIK DENGAN METODE SAW
+// Data aturan: FAKTOR dan ATURAN_KEGUNAAN di hari-baik-aturan.js (format dijelaskan di sana).
+// ============================================================================
+
+// "dinamis" : skor = 0,5 + poin / (2 × M)
+//             M = potensi poin terbesar (sisi positif atau negatif) tiap kegunaan,
+//             dihitung dari data aturan. Tidak ada nilai yang terpotong dan 0,5
+//             tetap berarti netral.
+// "lama"    : skor = (poin + 4×Σbobot) / (8×Σbobot), dipotong ke 0..1.
+//             Perilaku sebelumnya, mengandaikan nilai terbesar hanya 4.
+const NORMALISASI_SAW = "dinamis";
+
+const _saw_cacheFaktor = new Map();   // jd -> { namaFaktor: nilai }
+const _saw_cacheAturan = {};          // kegunaan -> aturan yang sudah divalidasi, atau null
+const _saw_peringatan = new Set();
+
+function _saw_lapor(kunci, tingkat, pesan) {
+    if (_saw_peringatan.has(kunci)) return;
+    _saw_peringatan.add(kunci);
+    console[tingkat](pesan);
+}
+
+// Nilai satu faktor pada satu hari. Dihitung sekali per (hari, faktor) lalu dipakai
+// bersama oleh semua kegunaan. Faktor kalender hanya bergantung pada JD.
+function _saw_nilaiFaktor(jd, nama) {
+    let hari = _saw_cacheFaktor.get(jd);
+    if (!hari) {
+        if (_saw_cacheFaktor.size >= 4000) _saw_cacheFaktor.clear();
+        hari = {};
+        _saw_cacheFaktor.set(jd, hari);
+    }
+    if (!(nama in hari)) {
+        const v = FAKTOR[nama](jd);
+        hari[nama] = typeof v === "boolean" ? (v ? 1 : 0) : v;
+    }
+    return hari[nama];
+}
+
+function bersihkanCacheFaktor() {
+    _saw_cacheFaktor.clear();
+}
+
+// Memeriksa satu kegunaan dan menyiapkan bentuk siap-hitung.
+// Mengembalikan null (dan melapor sekali di console) bila ada kesalahan yang membuat
+// hasil tidak bisa dipercaya.
+function _saw_siapkan(kegunaan) {
+    if (kegunaan in _saw_cacheAturan) return _saw_cacheAturan[kegunaan];
+
+    const sumber = ATURAN_KEGUNAAN[kegunaan];
+    if (!sumber) {
+        _saw_lapor("tidak-ada:" + kegunaan, "warn",
+            `[SAW] Kegunaan "${kegunaan}" belum terdaftar di ATURAN_KEGUNAAN; tidak ada hasil.`);
+        return (_saw_cacheAturan[kegunaan] = null);
+    }
+    if (!Array.isArray(sumber.kriteria) || sumber.kriteria.length === 0) {
+        _saw_lapor("kosong:" + kegunaan, "error",
+            `[SAW] "${kegunaan}": 'kriteria' harus berupa daftar yang tidak kosong.`);
+        return (_saw_cacheAturan[kegunaan] = null);
+    }
+
+    const masalah = [];
+    const kriteria = sumber.kriteria.map((k, i) => {
+        const no = i + 1;
+        if (typeof k.f !== "string" || typeof FAKTOR[k.f] !== "function")
+            masalah.push(`kriteria ke-${no}: faktor '${k.f}' tidak ada di FAKTOR`);
+        if (typeof k.bobot !== "number" || !Number.isFinite(k.bobot))
+            masalah.push(`kriteria ke-${no} (${k.f}): bobot belum diisi atau bukan angka`);
+
+        // nilai skalar = nilai saat faktor bernilai 1 (faktor ya/tidak)
+        const tabel = typeof k.nilai === "number" ? { 1: k.nilai } : (k.nilai || {});
+        for (const [idx, v] of Object.entries(tabel)) {
+            if (!Number.isInteger(Number(idx)) || typeof v !== "number" || !Number.isFinite(v))
+                masalah.push(`kriteria ke-${no} (${k.f}): nilai '${idx}: ${v}' tidak valid`);
+        }
+        if (k.bobot === 0 && Object.values(tabel).some(v => v !== 0))
+            _saw_lapor(`bobot0:${kegunaan}:${no}`, "warn",
+                `[SAW] "${kegunaan}" kriteria ke-${no} (${k.f}) berbobot 0, jadi tidak berpengaruh. Periksa apakah bobotnya belum diisi.`);
+        return { f: k.f, bobot: k.bobot, tabel, ket: k.ket || "", larangan: !!k.larangan };
+    });
+
+    if (masalah.length) {
+        _saw_lapor("salah:" + kegunaan, "error",
+            `[SAW] "${kegunaan}" tidak dipakai karena data aturan bermasalah:\n  - ` + masalah.join("\n  - "));
+        return (_saw_cacheAturan[kegunaan] = null);
+    }
+
+    let positif = 0, negatif = 0, totalBobot = 0;
+    for (const k of kriteria) {
+        const nilai = Object.values(k.tabel);
+        positif += k.bobot * Math.max(0, ...nilai);
+        negatif += k.bobot * Math.max(0, ...nilai.map(v => -v));
+        totalBobot += k.bobot;
+    }
+    return (_saw_cacheAturan[kegunaan] = {
+        kriteria,
+        batasDinamis: Math.max(positif, negatif),
+        poinMaksimalLama: 4 * totalBobot
+    });
+}
+
+/**
+ * @param {string} kegunaan     kunci di ATURAN_KEGUNAAN
+ * @param {number} JD_awal
+ * @param {number} JD_akhir
+ * @param {number} batas_nilai  ambang skor minimal (0..1)
+ * @returns {Array} [jd, skor, peringkat, rincian]
+ *   rincian = daftar [nomorKriteria, nilai, bobot, poin, faktor, ket] untuk kriteria yang
+ *   bernilai ≠ 0 pada hari itu. Elemen ke-4 dan seterusnya bersifat tambahan; kode yang
+ *   hanya memakai 3 elemen pertama tetap berjalan.
+ */
+function cariHariBaik_SAW(kegunaan, JD_awal, JD_akhir, batas_nilai) {
+    const aturan = _saw_siapkan(kegunaan);
+    if (!aturan) return [];
+
+    const totalHari = Math.abs(JD_akhir - JD_awal) + 1;
+    const hasil_SAW = [];
+
+    for (let i = 0; i < totalHari; i++) {
+        const jd_sekarang = JD_awal + i;
+
+        let total_poin = 0;
+        let terlarang = false;
+        const rincian = [];
+
+        for (let n = 0; n < aturan.kriteria.length; n++) {
+            const k = aturan.kriteria[n];
+            const nilai = k.tabel[_saw_nilaiFaktor(jd_sekarang, k.f)] ?? 0;   // tidak ada aturan = 0
+            if (nilai === 0) continue;
+
+            if (k.larangan && nilai < 0) { terlarang = true; break; }
+
+            const poin = nilai * k.bobot;
+            total_poin += poin;
+            rincian.push([n + 1, nilai, k.bobot, poin, k.f, k.ket]);
+        }
+        if (terlarang) continue;
+
+        let nilai_akhir;
+        if (NORMALISASI_SAW === "lama") {
+            nilai_akhir = aturan.poinMaksimalLama > 0
+                ? (total_poin + aturan.poinMaksimalLama) / (2 * aturan.poinMaksimalLama)
+                : 0.5;
+        } else {
+            nilai_akhir = aturan.batasDinamis > 0
+                ? 0.5 + total_poin / (2 * aturan.batasDinamis)
+                : 0.5;   // semua nilai 0: tidak ada informasi
+        }
+        nilai_akhir = Math.max(0, Math.min(1, nilai_akhir));
+
+        if (nilai_akhir >= batas_nilai) {
+            hasil_SAW.push({
+                jd: jd_sekarang,
+                total: parseFloat(nilai_akhir.toFixed(3)),
+                rincian
+            });
+        }
+    }
+
+    hasil_SAW.sort((a, b) => b.total - a.total);
+
+    return hasil_SAW.map((item, index) => [item.jd, item.total, index + 1, item.rincian]);
+}

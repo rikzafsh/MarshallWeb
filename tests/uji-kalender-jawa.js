@@ -2,17 +2,9 @@
 //     node tests/uji-kalender-jawa.js
 // Tidak butuh dependensi; berkas js/ dimuat ke sandbox seperti di browser.
 "use strict";
-const vm = require("vm");
-const fs = require("fs");
-const path = require("path");
+const { muatHalaman } = require("./muat");
 
-const AKAR = path.join(__dirname, "..");
-const ctx = { console };
-ctx.window = ctx;
-vm.createContext(ctx);
-for (const f of ["js/farcode.js", "js/namaUnsurKalender.js"]) {
-    vm.runInContext(fs.readFileSync(path.join(AKAR, f), "utf8"), ctx, { filename: f });
-}
+const { ctx } = muatHalaman("jawa.html");
 const { jawa2jd, jd2jawa, jd2greg, greg2JD, jd2w5, jd2w7 } = ctx;
 
 let gagal = 0;

@@ -19,7 +19,7 @@ const KOLOM_GRID = 7;
 
 
 // ----------------------------------------------------------------------------
-// Utilitas kecil (pad2 tersedia dari farcode.js)
+// Utilitas kecil (pad2 tersedia dari inti/format.js)
 // ----------------------------------------------------------------------------
 const formatGreg = g => `${g.day}/${g.month}/${g.year}`;
 const formatHijri = h => (h ? `${h.day}/${h.month}/${h.year}` : "");
@@ -39,9 +39,9 @@ function hijriahKhgt(greg) {
 }
 
 // Mengumpulkan hasil semua fungsi primbon untuk satu hari.
-// FUNGSI_PRIMBON disusun di jawa.html (semua fungsi global baru setelah primbon.js dimuat).
+// DAFTAR_PRIMBON ada di akhir primbon/primbon.js.
 function kumpulkanPrimbon(jd) {
-    return FUNGSI_PRIMBON.flatMap(fn => {
+    return DAFTAR_PRIMBON.flatMap(fn => {
         try {
             const hasil = fn(jd);
             if (!hasil || typeof hasil !== "object") return [];
@@ -509,7 +509,7 @@ function ringkasanPrimbonHarian(jdAwal, jumlahHari) {
     return butir;
 }
 
-// Hari baik tiap kegiatan (daftar di daftarKegiatan.js, aturan di hariBaik.js)
+// Hari baik tiap kegiatan (daftar di primbon/daftar-kegiatan.js, aturan di primbon/hari-baik-aturan.js)
 function htmlHariBaik(jdAwal, jdAkhir) {
     let baris = "";
 

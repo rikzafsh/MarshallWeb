@@ -2527,3 +2527,20 @@ function reboWekasan(jd, mode = "") {
         data: hasilData
     };
 }
+
+// =============================================================================
+// DAFTAR PRIMBON
+// Semua fungsi primbon yang dijalankan halaman, sesuai urutan tampilnya.
+// Setiap fungsi dipanggil fn(jd) dan mengembalikan
+//   { result: boolean, data: [{ name, desc, source, trig }] }.
+// Fungsi baru harus ditambahkan di sini supaya ikut tampil.
+// =============================================================================
+const DAFTAR_PRIMBON = [
+    dinaAla, dinaTanpaTanggal, dinaTaliwangke, dinaSamparwangke, kunarpaningWarsa,
+    sangaringWarsa, supitWarsa, telasanWarsa, taliwangkeWarsa, purwaningWarsa, sasiRahayu,
+    sasiSarju, patiUripingSasi, sasiSunya, laranganSasi, sangaringTanggal, dinaAla2,
+    sangaringSasi, naasingParaNabi, naasingTanggal, bangasPadewan, taliwangkeSasi, sarikAgung,
+    kalaDite, sengkanTurunan, dhendhanKukudan, ringkelJalma, tangiseDewiSinta, anggaraKasih,
+    dinaGotong, dinaRenteng, dinaKubur, rembulanPurnama, rembulanPeteng, dinaIjabah,
+    laelatulkadri, reboWekasan
+];

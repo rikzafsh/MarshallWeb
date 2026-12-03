@@ -1,3 +1,9 @@
+// =============================================================================
+// data/nama-jawa.js - daftar nama unsur kalender Jawa (wara, wuku, bulan,
+// windu, måså, dst.), teks wariga gĕmĕt, dan alamat (naga, gempa, gerhana).
+// Konvensi: indeks 0 dikosongkan supaya nomor unsur = indeks larik.
+// =============================================================================
+
 const daftar_ekawara = ["ékåwårå", "luwaṅ", ""];
 const daftar_dwiwara = ["dwiwårå", "mĕṅå", "pĕpĕt"];
 const daftar_triwara = ["triwårå", "dorå", "wåyå", "byantårå"];
@@ -63,14 +69,6 @@ const daftar_bulanHijriah = ["", "Muharam", "Safar", "Rabiulawal", "Rabiulakhir"
 const daftar_bulanGreg = ["", "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
 
 
-const daftar_bulanJawaKuno = ["", "cꜽtꭉa", "wꜽšāꝁa", "jỿéṣṭa", "äsađa", "šꭉawaṇa", "ƀadꭉawāda", "äsuji", "kar̀t͟tika", "mār̀g͟gašira", "puṣā", "māǥa", "ꝑalguṇa"];
-const daftar_tithi = ["", "pꭉaŧama", "dwitīya", "tr̥tīya", "catur̀ŧī", "pañcamī", "ṣaṣṭī", "saptamī", "äṣṭamī", "nawamī", "dašamī", "ë́kādašī", "dwādašī", "tꭉayodašī", "catur̀dašī", "pañcadašī"]
-const daftar_naksatra = ["", "äšwini", "ƀaraṇī", "kr̥t͟tikā", "rohiṇī", "mr̥gašīr̀ṣa", "ǟr̀dꭉā", "punar̀wasu", "puṣỿa", "ǟšléṣā", "maǥā", "pūr̀w͟wa⹝ꝑalguṇī", "üttara⹝ꝑalguṇī", "hasta", "citꭉā", "swāti", "wišāꝁā", "änurāđā", "jỿéṣŧ̣ā", "mūla", "pūr̀w͟wa⹝ǟṣāđ̣ā", "üttara⹝ǟṣāđ̣ā", "šꭉāwaṇa", "đaniṣŧ̣ā", "šataƀiṣā", "pūr̀w͟wa⹝ƀādꭉapada", "üttara⹝ƀādꭉapada", "réwatī"]
-const daftar_paksa = ["", "šukla", "kr̥ṣṇa"]
-const daftar_dewata = ["", "äšwini", "yama", "ägnī", "bꭉahmā", "candꭉa", "šiwa", "ǟditỿa", "br̥haspati", "nāga", "pitara", "ƀagā", "ǟr̀y⃭ỿamana", "ǟditỿa", "wiswakaṙmma", "wayu", "ïndrâgni", "mitꭉa", "ïndꭉa", "nꜽr̥̈̄ti", "jala", "wišwadéwā", "wiṣṇu", "äṣṭawasu", "warūṇa", "äjꜽkapāda", "ähir̀buđnỿa", "pūṣā"]
-const daftar_yoga = ["", "wiṣkamƀa", "pꭉīti", "ǟyuṣmāna", "sꜷƀāgỿa", "šoƀana", "ätigaṇḍa ", "sukar̀m͟mā ", "đr̥ti ", "šūla ", "gaṇḍa ", "wr̥dđi ", "đꭉuwa ", "wỿāǥāta", "har̀ṣaṇa", "wajꭉa", "sidđi", "wỿatipāta", "warīyas⸝", "pariǥa", "šiwa", "sidđa", "sāđỿa", "šuƀa", "šukla", "bꭉahma", "mahe̋ndꭉa", "wꜽđr̥ti"]
-const daftar_mandala = ["", "bāyabỿa", "ǟgnéya", "ǟgnéya", "mahe̋ndꭉa", "bāyabỿa", "bāruṇỿa", "bāyabỿa", "ǟgnéya", "bāruṇỿa", "ǟgnéya", "ǟgnéya", "bāyabỿa", "bāyabỿa", "bāyabỿa", "bāyabỿa", "ǟgnéya", "mahe̋ndꭉa", "mahe̋ndꭉa", "bāruṇỿa", "bāruṇỿa", "mahe̋ndꭉa", "mahe̋ndꭉa", "mahe̋ndꭉa", "bāruṇỿa", "mahe̋ndꭉa", "bāruṇỿa", "bāruṇỿa"]
-const daftar_karana = ["", "kimtuǥna", "wawa", "walawa", "kolawa", "tꜽŧila", "garadi", "waṇija", "wiṣṭi", "wawa", "walawa", "kolawa", "tꜽŧila", "garadi", "waṇija", "wiṣṭi", "wawa", "walawa", "kolawa", "tꜽŧila", "garadi", "waṇija", "wiṣṭi", "wawa", "walawa", "kolawa", "tꜽŧila", "garadi", "waṇija", "wiṣṭi", "wawa", "walawa", "kolawa", "tꜽŧila", "garadi", "waṇija", "wiṣṭi", "wawa", "walawa", "kolawa", "tꜽŧila", "garadi", "waṇija", "wiṣṭi", "wawa", "walawa", "kolawa", "tꜽŧila", "garadi", "waṇija", "wiṣṭi", "wawa", "walawa", "kolawa", "tꜽŧila", "garadi", "waṇija", "wiṣṭi", "sakuni", "catuṣpāda"]
 
 
 
@@ -325,24 +323,3 @@ const alamat_gerhana = ["ṅalamaté grahånå", "akèh rĕrĕtu, woṅ påḍå
 const alamat_gempabumi_siang = ["ṅalamaté liṇḍu wayah awan", "akèh lĕlara lan prihatin", "akèh woṅ påḍå ṅalih paṅgonan", "akèh woṅ pitĕnahan", "akèh woṅ pasulayan lan papati", "woṅ padésan akèh pasulayan, pitĕnah lan kadurjanan", "akèh maksiyat, katigå dåwå", "pagĕbluk råjå kåyå", "akèh lĕlara lan laraṅ paṅan", "woṅ padésan akèh påḍå tukaran", "woṅ padésan påḍå prihatin", "akèh supatané woṅ tuwå, woṅ aguṅ påḍå sulåyå, woṅ padésan akèh påḍå lali mariṅ woṅ tuwané", "ånå pagĕblug, akèh dukåciptå"];
 const alamat_gempabumi_malam = ["ṅalamaté liṇḍu wayah bĕṅi", "laraṅ paṅan", "woṅ påḍå kapénak, kéwan ora kuraṅ rarambanan", "akèh udan aṅin", "akèh prahårå, udan aṅin, woṅ akèh nikmat", "pålå gumantuṅ påḍå gogrog, katigå dåwå, panas baṅĕt", "woṅ påḍå tĕntrĕm atiné", "iṅ padésan akèh durjånå, bañjur påḍå ṅalih paṅgonan", "akèh woṅ sĕnĕṅ lan murah saṇḍaṅ paṅan", "woṅ padésan akèh påḍå ṅalih paṅgonan", "woṅ padésan påḍå tukaran, akèh kaṅ mbaṅkaṅ préntah", "akèh woṅ mati lan ṅalih nagårå", "akèh udan sartå nĕmu raharjå, sukå slamĕt sakabèhé"];
 const rijalullah_amanggung = ["", "gĕlap", "någå", "macan", "lĕmbu", "kuldi", "warak", "gajah", "gĕni", "gĕni", "aṅin"]
-
-function namaArah(arah) {
-    const petaArah = {
-        'E': 'wétan',
-        'SE': 'kidul wétan',
-        'S': 'kidul',
-        'SW': 'kidul kulon',
-        'W': 'kulon',
-        'NW': 'lor kulon',
-        'N': 'lor',
-        'NE': 'lor wétan',
-        'C': 'tĕṅah',
-        'U': 'laṅit',
-        'D': 'bumi'
-    };
-    return petaArah[arah] || arah;
-}
-function capFirst(str) {
-  if (!str) return ""; // Handle empty strings safely
-  return str.charAt(0).toUpperCase() + str.slice(1);
-}
