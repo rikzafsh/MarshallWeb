@@ -1206,7 +1206,9 @@ function laranganSasi(jd, mode = "") {
     };
 }
 
-function sangaringTanggal(jd, mode = "") {
+// Saṅariṅ taṅgal menurut KPBA 14: tanggal, hari, dan pasaran harus cocok sekaligus.
+// (Versi KPBA 30 ada di bawah dengan nama sangaringTanggal.)
+function sangaringTanggal2(jd, mode = "") {
     const infoJawa = jd2jawa(jd);
     const bulanJawa = infoJawa.bulanJawa;
     const tanggalJawa = infoJawa.tanggalJawa;
@@ -1637,6 +1639,7 @@ function naasingTanggal(jd, mode = "") {
     };
 }
 
+// Saṅariṅ taṅgal menurut KPBA 30: hanya tanggal (dipakai juga oleh faktor hari baik).
 function sangaringTanggal(jd, mode = "") {
     const infoJawa = jd2jawa(jd);
     const bulanJawa = infoJawa.bulanJawa;
@@ -2538,7 +2541,7 @@ function reboWekasan(jd, mode = "") {
 const DAFTAR_PRIMBON = [
     dinaAla, dinaTanpaTanggal, dinaTaliwangke, dinaSamparwangke, kunarpaningWarsa,
     sangaringWarsa, supitWarsa, telasanWarsa, taliwangkeWarsa, purwaningWarsa, sasiRahayu,
-    sasiSarju, patiUripingSasi, sasiSunya, laranganSasi, sangaringTanggal, dinaAla2,
+    sasiSarju, patiUripingSasi, sasiSunya, laranganSasi, sangaringTanggal, sangaringTanggal2, dinaAla2,
     sangaringSasi, naasingParaNabi, naasingTanggal, bangasPadewan, taliwangkeSasi, sarikAgung,
     kalaDite, sengkanTurunan, dhendhanKukudan, ringkelJalma, tangiseDewiSinta, anggaraKasih,
     dinaGotong, dinaRenteng, dinaKubur, rembulanPurnama, rembulanPeteng, dinaIjabah,
