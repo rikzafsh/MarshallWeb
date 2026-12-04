@@ -36,3 +36,8 @@ const daftar_bilangAsera = ["bilaṅ aséra",
     "maṅasĕtti punnai", "marummamĕṅ takaui", "paniroṅ mamalai", "palélé mutamai", "panorĕṅ uṅaé cawai"],
   ["bisaka", "poṅ alé karaja", "paténrĕ méwakabaṅi", "goari tĕnri oloi", "tĕssisumpala wajui",
     "maṅasĕtti pujai", "marummamĕṅ tunru bélai", "paniroṅ céṅai", "palélé tĕnri sui i", "panorĕṅ mattérui"]];
+
+// Bulan Bugis (bilaṅ tauṅ), mulai sarawanai pada 16 Mei. Lihat sistem/bugis.js.
+const daftar_bulanBugis = ["bulan",
+  "sarawanai", "padawaranai", "sujiari", "paciṅkai", "pasiyai", "maṅasirai",
+  "maṅaséttiwi", "maṅalompai", "nagai", "palagunai", "bĕsakai", "jĕttai"];

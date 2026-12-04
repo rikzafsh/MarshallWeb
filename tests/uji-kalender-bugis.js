@@ -1,4 +1,4 @@
-// Uji siklus hari Bugis (bilaṅ). Jalankan dari akar proyek:
+// Uji kalender Bugis: siklus hari (bilaṅ) dan tanggal (bilaṅ tauṅ). Jalankan dari akar proyek:
 //     node tests/uji-kalender-bugis.js
 "use strict";
 const vm = require("vm");
@@ -9,7 +9,7 @@ const AKAR = path.join(__dirname, "..");
 const ctx = { console };
 ctx.window = ctx;
 vm.createContext(ctx);
-for (const f of ["js/inti/format.js", "js/inti/tanggal.js", "js/data/nama-bugis.js", "js/sistem/bilang-bugis.js"]) {
+for (const f of ["js/inti/format.js", "js/inti/tanggal.js", "js/data/nama-bugis.js", "js/sistem/bilang-bugis.js", "js/sistem/bugis.js"]) {
     vm.runInContext(fs.readFileSync(path.join(AKAR, f), "utf8"), ctx, { filename: f });
 }
 const ambil = nama => vm.runInContext(nama, ctx);
@@ -93,6 +93,55 @@ cek("sehari sebelum acuan = tumpakalé bisaka", nama(acuan - 1) === "tumpakalé 
         if (c.putaranBilang2nb(c.nb2putaranBilang(nb), c.nb2bilangDuappulo(nb)) !== nb) bolak++;
     }
     cek("putaranBilang2nb kebalikan nb2putaranBilang/nb2bilangDuappulo", bolak === 0);
+}
+
+// 6. Kalender Bugis: tahun, bulan, tanggal
+{
+    const BLN = ambil("daftar_bulanBugis");
+    const tgl = (d, m, y) => { const b = c.jd2bugis(c.greg2JD(y, m, d)); return `${b.tanggalBugis} ${BLN[b.bulanBugis]} ${b.tahunBugis}`; };
+    const awal = [[5, 16], [6, 15], [7, 15], [8, 14], [9, 14], [10, 15], [11, 16], [12, 16], [1, 16], [2, 15], [3, 17], [4, 16]];
+    let salahAwal = 0;
+    for (let th = 1900; th <= 2100; th++) {
+        awal.forEach(([m, d], i) => {
+            const y = th + (i >= 8 ? 1 : 0);
+            const b = c.jd2bugis(c.greg2JD(y, m, d));
+            if (b.bulanBugis !== i + 1 || b.tanggalBugis !== 1 || b.tahunBugis !== th - 78) salahAwal++;
+        });
+    }
+    cek("awal bulan Bugis pada tanggal Masehi yang tetap (1900-2100)", salahAwal === 0, `(${salahAwal})`);
+    cek("16-5-2026 = 1 sarawanai 1948", tgl(16, 5, 2026) === "1 sarawanai 1948", tgl(16, 5, 2026));
+    cek("15-5-2026 = 30 jĕttai 1947", tgl(15, 5, 2026) === "30 jĕttai 1947", tgl(15, 5, 2026));
+    cek("4-12-2026 = 19 maṅaséttiwi 1948", tgl(4, 12, 2026) === "19 maṅaséttiwi 1948", tgl(4, 12, 2026));
+    cek("24-4-1780 = 9 jĕttai 1701", tgl(24, 4, 1780) === "9 jĕttai 1701", tgl(24, 4, 1780));
+    cek("16-5-79 = 1 sarawanai 1", tgl(16, 5, 79) === "1 sarawanai 1", tgl(16, 5, 79));
+
+    const panjang = Array.from({ length: 12 }, (_, i) => c.panjangBulanBugis(i + 1, 1946)).join(",");
+    cek("panjang bulan 1946 (palagunai Feb 2025)", panjang === "30,30,30,31,31,32,30,31,30,30,30,30", panjang);
+    cek("palagunai 1947 (Feb 2026) = 30, palagunai 1949 (Feb 2028) = 31",
+        c.panjangBulanBugis(10, 1947) === 30 && c.panjangBulanBugis(10, 1949) === 31);
+    cek("29-2-2028 = 15 palagunai 1949", tgl(29, 2, 2028) === "15 palagunai 1949", tgl(29, 2, 2028));
+    cek("palagunai 2021 (Feb 2100, bukan kabisat) = 30", c.panjangBulanBugis(10, 2021) === 30 && !c.isKabisatBugis(2021));
+    cek("palagunai 1921 (Feb 2000, kabisat) = 31", c.panjangBulanBugis(10, 1921) === 31 && c.isKabisatBugis(1921));
+
+    let salah = 0;
+    for (let th = -200; th <= 3000; th++) {
+        const pj = c.panjangTahunBugis(th);
+        if (pj !== (c.isKabisatBugis(th) ? 366 : 365)) salah++;
+    }
+    cek("panjang tahun = 365/366 sesuai isKabisatBugis", salah === 0, `(${salah})`);
+
+    let bolak = 0, sblm = c.jd2bugis(c.greg2JD(1, 1, 1) - 1);
+    for (let jd = c.greg2JD(1, 1, 1); jd < c.greg2JD(3000, 1, 1); jd++) {
+        const b = c.jd2bugis(jd);
+        if (c.bugis2jd(b.tanggalBugis, b.bulanBugis, b.tahunBugis) !== jd) bolak++;
+        const lanjut = (b.tanggalBugis === sblm.tanggalBugis + 1 && b.bulanBugis === sblm.bulanBugis && b.tahunBugis === sblm.tahunBugis)
+            || (b.tanggalBugis === 1 && sblm.tanggalBugis === c.panjangBulanBugis(sblm.bulanBugis, sblm.tahunBugis)
+                && (b.bulanBugis === sblm.bulanBugis + 1 ? b.tahunBugis === sblm.tahunBugis
+                    : b.bulanBugis === 1 && sblm.bulanBugis === 12 && b.tahunBugis === sblm.tahunBugis + 1));
+        if (!lanjut) bolak++;
+        sblm = b;
+    }
+    cek("bugis2jd kebalikan jd2bugis dan tanggal bersambung (1-3000 M)", bolak === 0, `(${bolak})`);
 }
 
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
