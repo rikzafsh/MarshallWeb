@@ -26,30 +26,21 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <form id="form-filter" class="d-flex flex-wrap gap-3 ms-auto align-items-center text-black py-2 py-lg-0">
                 <div class="d-flex align-items-center gap-2">
-                    <label for="select-bulan" class="form-label text-nowrap mb-0">Bulan Bugis:</label>
+                    <label for="select-kalender" class="form-label text-nowrap mb-0">Kalender utama:</label>
+                    <select id="select-kalender" class="form-select form-select-sm w-auto"></select>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <label id="label-bulan" for="select-bulan" class="form-label text-nowrap mb-0">Bulan Bugis:</label>
                     <div class="input-group input-group-sm flex-nowrap pemilih">
                         <button type="button" class="btn btn-outline-secondary" data-geser="bulan:-1"
                                 title="Bulan sebelumnya" aria-label="Bulan sebelumnya">&lsaquo;</button>
-                        <select id="select-bulan" class="form-select form-select-sm">
-                            <option value="1">1. sarawanai</option>
-                            <option value="2">2. padawaranai</option>
-                            <option value="3">3. sujiari</option>
-                            <option value="4">4. paciṅkai</option>
-                            <option value="5">5. pasiyai</option>
-                            <option value="6">6. maṅasirai</option>
-                            <option value="7">7. maṅaséttiwi</option>
-                            <option value="8">8. maṅalompai</option>
-                            <option value="9">9. nagai</option>
-                            <option value="10">10. palagunai</option>
-                            <option value="11">11. bĕsakai</option>
-                            <option value="12">12. jĕttai</option>
-                        </select>
+                        <select id="select-bulan" class="form-select form-select-sm"></select>
                         <button type="button" class="btn btn-outline-secondary" data-geser="bulan:1"
                                 title="Bulan berikutnya" aria-label="Bulan berikutnya">&rsaquo;</button>
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <label for="input-tahun" class="form-label text-nowrap mb-0">Tahun Bugis:</label>
+                    <label id="label-tahun" for="input-tahun" class="form-label text-nowrap mb-0">Tahun Bugis:</label>
                     <div class="input-group input-group-sm flex-nowrap pemilih">
                         <button type="button" class="btn btn-outline-secondary" data-geser="tahun:-1"
                                 title="Tahun sebelumnya" aria-label="Tahun sebelumnya">&lsaquo;</button>

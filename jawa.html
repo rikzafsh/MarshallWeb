@@ -26,30 +26,21 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <form id="form-filter" class="d-flex flex-wrap gap-3 ms-auto align-items-center text-black py-2 py-lg-0">
                 <div class="d-flex align-items-center gap-2">
-                    <label for="select-bulan" class="form-label text-nowrap mb-0">Bulan Jawa:</label>
+                    <label for="select-kalender" class="form-label text-nowrap mb-0">Kalender utama:</label>
+                    <select id="select-kalender" class="form-select form-select-sm w-auto"></select>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <label id="label-bulan" for="select-bulan" class="form-label text-nowrap mb-0">Bulan Jawa:</label>
                     <div class="input-group input-group-sm flex-nowrap pemilih">
                         <button type="button" class="btn btn-outline-secondary" data-geser="bulan:-1"
                                 title="Bulan sebelumnya" aria-label="Bulan sebelumnya">&lsaquo;</button>
-                        <select id="select-bulan" class="form-select form-select-sm">
-                            <option value="1">1. Sura</option>
-                            <option value="2">2. Sapar</option>
-                            <option value="3">3. Mulud</option>
-                            <option value="4">4. Bakdamulud</option>
-                            <option value="5">5. Jumadilawal</option>
-                            <option value="6">6. Jumadilakhir</option>
-                            <option value="7">7. Rajab</option>
-                            <option value="8">8. Ruwah</option>
-                            <option value="9">9. Pasa</option>
-                            <option value="10">10. Sawal</option>
-                            <option value="11">11. Sela</option>
-                            <option value="12">12. Besar</option>
-                        </select>
+                        <select id="select-bulan" class="form-select form-select-sm"></select>
                         <button type="button" class="btn btn-outline-secondary" data-geser="bulan:1"
                                 title="Bulan berikutnya" aria-label="Bulan berikutnya">&rsaquo;</button>
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
-                    <label for="input-tahun" class="form-label text-nowrap mb-0">Tahun Jawa:</label>
+                    <label id="label-tahun" for="input-tahun" class="form-label text-nowrap mb-0">Tahun Jawa:</label>
                     <div class="input-group input-group-sm flex-nowrap pemilih">
                         <button type="button" class="btn btn-outline-secondary" data-geser="tahun:-1"
                                 title="Tahun sebelumnya" aria-label="Tahun sebelumnya">&lsaquo;</button>

@@ -7,8 +7,11 @@
 //   ui/grid-bulan.js  grid bulan + blok koran     ui/halaman.js  form & DOM
 //   ui/pas-teks.js    ukuran sel tetap             sistem/*       perhitungan kalender
 //
-// Alur: renderKalender(bulan, tahun)
-//   1. tabel periode (4 kolom di atas)   -> htmlKolom*()
+// Kalender utama (dasar grid) dapat dipilih: Bugis atau Gregorian
+// (KALENDER_UTAMA di akhir berkas).
+//
+// Alur: renderKalender({ utama, jdAwal, jdAkhir })
+//   1. tabel periode (5 kolom di atas)   -> htmlKolom*()
 //   2. grid kalender                     -> renderGridBulan() + htmlSelHari()
 //   3. blok teks bergaya koran           -> renderBlokTeks()
 //
@@ -38,13 +41,29 @@ function ujungJawa(jd) {
     return `${tanggalJawa} ${superscript(bulanJawa)}${daftar_bulanJawa[bulanJawa]} ${tahunJawa}`;
 }
 
-// Kolom 2: bulan dan tahun Bugis
-function htmlKolomBugis(bulan, tahun) {
-    const panjangTahun = panjangTahunBugis(tahun);
+// Kolom 2: bulan dan tahun Bugis (sebagai rentang bila bulan tampilan melintasi
+// dua bulan Bugis, yaitu saat kalender utamanya Gregorian)
+function htmlKolomBugis(jdAwal, jdAkhir) {
+    const a = jd2bugis(jdAwal), b = jd2bugis(jdAkhir);
+    const bulan = x => bernomor(daftar_bulanBugis, x.bulanBugis);
+    const panjangTahun = t => `${panjangTahunBugis(t)} hari${isKabisatBugis(t) ? " (kabisat)" : ""}`;
+
+    if (a.bulanBugis === b.bulanBugis && a.tahunBugis === b.tahunBugis) {
+        return `
+        <span class="judul-bugis bold">${bulan(a)} ${a.tahunBugis}</span><br>
+        ${panjangBulanBugis(a.bulanBugis, a.tahunBugis)} hari;
+        tahun ${panjangTahun(a.tahunBugis)}
+    `;
+    }
+    const judul = a.tahunBugis === b.tahunBugis
+        ? `${bulan(a)} &ndash; ${bulan(b)} ${a.tahunBugis}`
+        : `${bulan(a)} ${a.tahunBugis} &ndash; ${bulan(b)} ${b.tahunBugis}`;
+    const tahun = a.tahunBugis === b.tahunBugis
+        ? `tahun ${panjangTahun(a.tahunBugis)}`
+        : `tahun ${a.tahunBugis}: ${panjangTahun(a.tahunBugis)}; ${b.tahunBugis}: ${panjangTahun(b.tahunBugis)}`;
     return `
-        <span class="judul-bugis bold">${bernomor(daftar_bulanBugis, bulan)} ${tahun}</span><br>
-        ${panjangBulanBugis(bulan, tahun)} hari;
-        tahun ${panjangTahun} hari${isKabisatBugis(tahun) ? " (kabisat)" : ""}
+        <span class="judul-bugis bold">${judul}</span><br>
+        ${tahun}
     `;
 }
 
@@ -90,12 +109,14 @@ function htmlKolomJawa(jdAwal, jdAkhir) {
     `;
 }
 
-// Kolom 5: daur bilaṅ (60 hari) di awal dan akhir bulan, dan tanggal awal tiap putaran
-function htmlKolomBilang(jdAwal, jdAkhir) {
+// Kolom 5: daur bilaṅ (60 hari) di awal dan akhir bulan, dan tanggal awal tiap
+// putaran (tanggal menurut kalender utama)
+function htmlKolomBilang(jdAwal, jdAkhir, utama) {
+    const tanggal = jd => utama === "gregorian" ? gregBugis(jd).day : jd2tanggalBugis(jd);
     const namaHari = jd => `${daftar_bilangDuappulo[jd2bilangDuappulo(jd)]} ${daftar_putaranBilang[jd2putaranBilang(jd)]}`;
     const awalPutaran = [];
     for (let jd = jdAwal; jd <= jdAkhir; jd++) {
-        if (jd2bilangDuappulo(jd) === 1) awalPutaran.push(`${daftar_putaranBilang[jd2putaranBilang(jd)]} ${jd2tanggalBugis(jd)}`);
+        if (jd2bilangDuappulo(jd) === 1) awalPutaran.push(`${daftar_putaranBilang[jd2putaranBilang(jd)]} ${tanggal(jd)}`);
     }
     return `
         <b>bilaṅ:</b> ${namaHari(jdAwal)} &ndash; ${namaHari(jdAkhir)}<br>
@@ -108,15 +129,19 @@ function htmlKolomBilang(jdAwal, jdAkhir) {
 // 2. GRID KALENDER
 // ----------------------------------------------------------------------------
 
-// Semua nilai yang tampil di satu sel hari.
-function dataHari(jd) {
+// Semua nilai yang tampil di satu sel hari. Angka besar adalah tanggal kalender
+// utama; petak "lain" berisi tanggal kalender yang satunya (Gregorian atau Bugis).
+function dataHari(jd, utama = "bugis") {
+    const utamaGreg = utama === "gregorian";
+    const g = gregBugis(jd);
+    const bugis = jd2bugis(jd);
     const nb = jd2nb(jd);
     const d20 = nb2bilangDuappulo(nb);
     const { tanggalJawa, bulanJawa } = jd2jawa(jd);
     const hb = jd2hijriahBugis(jd);
     const h = jd2hijriahKhgt(jd);
     return {
-        num: jd2tanggalBugis(jd),
+        num: utamaGreg ? g.day : bugis.tanggalBugis,
         duappulo: `<b>${bernomor(daftar_bilangDuappulo, d20)}</b>`,
         putaran: daftar_putaranBilang[nb2putaranBilang(nb)],
         eppa: daftar_bilangEppa[nb2bilangEppa(nb)],
@@ -126,16 +151,16 @@ function dataHari(jd) {
         asera: nb2namaBilangAsera(nb),
         jawa: `${tanggalJawa} ${daftar_bulanJawa[bulanJawa]}`,
         pasaran: `${daftar_saptawara[jd2w7(jd)]} ${daftar_pancawara[jd2w5(jd)]}`,
-        greg: formatGreg(gregBugis(jd)),
+        lain: utamaGreg ? `${bugis.tanggalBugis}/${bugis.bulanBugis}/${bugis.tahunBugis}` : formatGreg(g),
         hijriah: h ? formatHijri(h) : "-",
         hijriahBugis: `${hb.tanggalHijriahBugis} ${daftar_bulanHijriahBugis[hb.bulanHijriahBugis]}`,
     };
 }
 
 // Isi satu sel: tabel 3 kolom x 5 baris; teks dipaskan oleh ui/pas-teks.js.
-//   kiri  : siklus bilaṅ yang pendek      tengah: tanggal Bugis, Masehi, Hijriah
+//   kiri  : siklus bilaṅ yang pendek      tengah: tanggal utama, tanggal lain, Hijriah
 //   kanan : bilaṅ tĕllu, bilaṅ aséra, tanggal Jawa, hari + pasaran, tanggal Hijriah Bugis
-function htmlTabelHari(f, gregTebal = true) {
+function htmlTabelHari(f, lainTebal = true) {
     const p = isi => `<span class="pas">${isi ?? ""}</span>`;
     return `
     <table class="inner-table text-center align-middle table-borderless m-0 w-100 h-100">
@@ -155,7 +180,7 @@ function htmlTabelHari(f, gregTebal = true) {
         </tr>
         <tr>
             <td class="kolom-kiri">${p(f.lima)}</td>
-            <td>${p(gregTebal ? `<b>${f.greg}</b>` : f.greg)}</td>
+            <td>${p(lainTebal ? `<b>${f.lain}</b>` : f.lain)}</td>
             <td class="kolom-kanan">${p(f.pasaran)}</td>
         </tr>
         <tr>
@@ -168,16 +193,16 @@ function htmlTabelHari(f, gregTebal = true) {
 }
 
 // Legenda: contoh sel yang memberi nama tiap petak
-function htmlLegenda() {
+function htmlLegenda(utama = "bugis") {
     return htmlTabelHari({
         duappulo: "bilaṅ duappulo", putaran: "putaran", eppa: "bilaṅ ĕppa", lima: "bilaṅ lima",
         nb: "daur 60", num: "t", tellu: "bilaṅ tĕllu", asera: "bilaṅ aséra",
-        jawa: "taṅgal Jawa", pasaran: "dinå pasaran", greg: "grégorian", hijriah: "hijriah", hijriahBugis: "hijriah Bugis",
+        jawa: "taṅgal Jawa", pasaran: "dinå pasaran", lain: utama === "gregorian" ? "bugis" : "grégorian", hijriah: "hijriah", hijriahBugis: "hijriah Bugis",
     }, false);
 }
 
 // Blok keterangan yang mengisi sel-sel di luar bulan, berurutan dari sel kosong pertama.
-function blokKeterangan({ tahun }) {
+function blokKeterangan({ tahun, utama }) {
     const awalTahun = bugis2jd(1, 1, tahun);
     const akhirTahun = bugis2jd(1, 1, tahun + 1) - 1;
     return [
@@ -188,7 +213,7 @@ function blokKeterangan({ tahun }) {
                 Donasi untuk pengembangan: <i>karyakarsa.com/rikzafsh</i> atau hubungi <i>rikzafsh@gmail.com</i>
             </div>
         </div>`,
-        htmlLegenda(),
+        htmlLegenda(utama),
         `<div class="blok-info blok-info-tengah">
             <div>
                 <b>TAHUN BUGIS ${tahun}</b><br>
@@ -202,8 +227,8 @@ function blokKeterangan({ tahun }) {
     ];
 }
 
-function htmlSelHari(jd) {
-    return htmlTabelHari(dataHari(jd));
+function htmlSelHari(jd, utama) {
+    return htmlTabelHari(dataHari(jd, utama));
 }
 
 // Judul kolom Ahad..Sabtu
@@ -216,13 +241,14 @@ function judulHariBugis() {
 // 3. BLOK TEKS
 // ----------------------------------------------------------------------------
 
-// Dua belas bulan dalam tahun ini beserta awal Masehi dan panjangnya
+// Dua belas bulan dalam tahun ini beserta awal Masehi dan panjangnya; bulan
+// yang tampil di grid (bulanAktif: daftar nomor) ditebalkan.
 // (satu blok per bulan supaya bisa mengalir ke semua kolom)
 function blokDaftarBulan(tahun, bulanAktif) {
     const blok = [`<b>bilaṅ tauṅ ${tahun}</b>`];
     for (let b = 1; b <= 12; b++) {
         const teks = `${bernomor(daftar_bulanBugis, b)}: ${formatGreg(gregBugis(bugis2jd(1, b, tahun)))}, ${panjangBulanBugis(b, tahun)} hari`;
-        blok.push(b === bulanAktif ? `<b>${teks}</b>` : teks);
+        blok.push(bulanAktif.includes(b) ? `<b>${teks}</b>` : teks);
     }
     return blok;
 }
@@ -239,11 +265,11 @@ function blokPutaranBulan(jdAwal, jdAkhir) {
 }
 
 function renderBlokTeks(ctx) {
-    const { bulan, tahun, jdAwal, jdAkhir } = ctx;
+    const { bulanAktif, tahun, jdAwal, jdAkhir } = ctx;
     const wadah = document.getElementById("primbon-flow-container");
     if (!wadah) return;
     wadah.innerHTML = htmlKoran([
-        ...blokDaftarBulan(tahun, bulan),
+        ...blokDaftarBulan(tahun, bulanAktif),
         ...blokPutaranBulan(jdAwal, jdAkhir),
     ]);
 }
@@ -252,19 +278,24 @@ function renderBlokTeks(ctx) {
 // ----------------------------------------------------------------------------
 // RENDER UTAMA
 // ----------------------------------------------------------------------------
-function renderKalender(bulan, tahun) {
-    const jdAwal = bugis2jd(1, bulan, tahun);
-    const jumlahHari = panjangBulanBugis(bulan, tahun);
-    const jdAkhir = jdAwal + jumlahHari - 1;
-    const ctx = { bulan, tahun, jdAwal, jdAkhir, jumlahHari };
+function renderKalender({ utama, jdAwal, jdAkhir }) {
+    const jumlahHari = jdAkhir - jdAwal + 1;
+    const tahun = jd2tahunBugis(jdAwal);
+    // bulan-bulan Bugis tahun itu yang tampil di grid
+    const bulanAktif = [];
+    for (let jd = jdAwal; jd <= jdAkhir; jd++) {
+        const b = jd2bugis(jd);
+        if (b.tahunBugis === tahun && !bulanAktif.includes(b.bulanBugis)) bulanAktif.push(b.bulanBugis);
+    }
+    const ctx = { utama, tahun, bulanAktif, jdAwal, jdAkhir, jumlahHari };
 
     // 1. Tabel periode
     isiElemen("hijriah-range", `${ujungHijriah(jdAwal)} &ndash; ${ujungHijriah(jdAkhir)}`);
     isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
-    isiElemen("bugis-range", htmlKolomBugis(bulan, tahun));
+    isiElemen("bugis-range", htmlKolomBugis(jdAwal, jdAkhir));
     isiElemen("hijriah-bugis-range", htmlKolomHijriahBugis(jdAwal, jdAkhir));
     isiElemen("jawa-range", htmlKolomJawa(jdAwal, jdAkhir));
-    isiElemen("bilang-range", htmlKolomBilang(jdAwal, jdAkhir));
+    isiElemen("bilang-range", htmlKolomBilang(jdAwal, jdAkhir, utama));
 
     // 2. Grid
     renderGridBulan({
@@ -273,7 +304,7 @@ function renderKalender(bulan, tahun) {
         jdAwal,
         jumlahHari,
         judulHari: judulHariBugis(),
-        htmlSel: htmlSelHari,
+        htmlSel: jd => htmlSelHari(jd, utama),
         blokInfo: blokKeterangan(ctx),
     });
     pasSelKalender();
@@ -284,12 +315,33 @@ function renderKalender(bulan, tahun) {
 
 const pasSelKalender = pasangPasGrid("outer-calendar");
 
-// Bulan Bugis yang sedang berjalan (menurut tanggal sipil di komputer pengguna)
-function bulanBugisHariIni() {
-    const { bulanBugis, tahunBugis } = jd2bugis(jdHariIni());
-    return { bulan: bulanBugis, tahun: tahunBugis };
-}
-
 const TAHUN_BUGIS_MIN = 1;
 
-pasangFormBulan({ render: renderKalender, awal: bulanBugisHariIni, tahunMin: TAHUN_BUGIS_MIN });
+// Kalender utama yang bisa dipilih (lihat pasangFormKalender di ui/halaman.js)
+const KALENDER_UTAMA = {
+    bugis: {
+        nama: "Bugis",
+        label: "Bugis",
+        namaBulan: daftar_bulanBugis.slice(1),
+        awalBulan: (bulan, tahun) => bugis2jd(1, bulan, tahun),
+        jd2bulan: jd => {
+            const { bulanBugis, tahunBugis } = jd2bugis(jd);
+            return { bulan: bulanBugis, tahun: tahunBugis };
+        },
+        tahunMin: TAHUN_BUGIS_MIN,
+    },
+    gregorian: {
+        nama: "Gregorian",
+        label: "Gregorian",
+        namaBulan: daftar_bulanGreg.slice(1),
+        awalBulan: (bulan, tahun) => greg2JD(tahun, bulan, 1),   // proleptik, seperti seluruh halaman ini
+        jd2bulan: jd => {
+            const g = gregBugis(jd);
+            return { bulan: g.month, tahun: g.year };
+        },
+        // tahun Gregorian penuh pertama sesudah awal tahun Bugis terkecil
+        tahunMin: gregBugis(bugis2jd(1, 1, TAHUN_BUGIS_MIN)).year + 1,
+    },
+};
+
+pasangFormKalender({ kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.bugis.kalenderUtama" });

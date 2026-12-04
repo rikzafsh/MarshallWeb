@@ -7,7 +7,11 @@
 //   ui/grid-bulan.js  grid bulan + blok koran     ui/halaman.js  form & DOM
 //   sistem/*          perhitungan kalender         primbon/*      primbon & hari baik
 //
-// Alur: renderKalender(bulan, tahun)
+// Kalender utama (dasar grid) dapat dipilih: Jawa Mataraman atau Gregorian
+// (KALENDER_UTAMA di akhir berkas). Gregorian di halaman ini adalah tanggal
+// Masehi sejarah: Julian sebelum 15-10-1582.
+//
+// Alur: renderKalender({ utama, jdAwal, jdAkhir })
 //   1. tabel periode (5 kolom di atas)   -> htmlKolom*()
 //   2. grid kalender                     -> renderGridBulan() + htmlSelHari()
 //   3. blok teks bergaya koran           -> renderBlokTeks()
@@ -77,14 +81,22 @@ function ujungGreg(jd) {
     }
 }
 
-// Kolom 2: bulan dan tahun Jawa
-function htmlKolomJawa(bulanJawa, tahunJawa) {
-    const noTahun = tahunJawa2noTahunJawa(tahunJawa);
+// Kolom 2: bulan dan tahun Jawa (sebagai rentang bila bulan tampilan melintasi
+// lebih dari satu bulan/tahun Jawa, yaitu saat kalender utamanya bukan Jawa)
+function htmlKolomJawa(jdAwal, jdAkhir) {
+    const a = jd2jawa(jdAwal), b = jd2jawa(jdAkhir);
+    const bulan = m =>
+        `${superscript(m)}${daftar_bulanJawa[m]}${subscript(neptu_bulanJawa[m])}₍${subscript(kurup_bulanJawa[m])}₎`;
+    const tahun = t => {
+        const no = tahunJawa2noTahunJawa(t);
+        return `${superscript(no)}${daftar_tahunJawa[no]}${subscript(neptu_tahunJawa[no])}₍${subscript(kurup_tahunJawa[no])}₎
+          ${t} ${t >= 1555 ? "₍" + subscript(t - 1554) + "₎" : ``}`;
+    };
+    const rentang = (x, y) => x === y ? x : `${x} &ndash; ${y}`;
     return `
         <span class="judul-jawa bold">
-          ${superscript(bulanJawa)}${daftar_bulanJawa[bulanJawa]}${subscript(neptu_bulanJawa[bulanJawa])}₍${subscript(kurup_bulanJawa[bulanJawa])}₎<br>
-          ${superscript(noTahun)}${daftar_tahunJawa[noTahun]}${subscript(neptu_tahunJawa[noTahun])}₍${subscript(kurup_tahunJawa[noTahun])}₎
-          ${tahunJawa} ${tahunJawa >= 1555 ? "₍" + subscript(tahunJawa - 1554) + "₎" : ``}
+          ${rentang(bulan(a.bulanJawa), bulan(b.bulanJawa))}<br>
+          ${rentang(tahun(a.tahunJawa), tahun(b.tahunJawa))}
           <br>
         </span>
       `;
@@ -169,10 +181,12 @@ function htmlKolomMasa(jdAwal, jdAkhir) {
 // 2. GRID KALENDER
 // ----------------------------------------------------------------------------
 
-// Semua nilai yang tampil di satu sel hari.
-function dataHari(jd) {
+// Semua nilai yang tampil di satu sel hari. Angka besar adalah tanggal kalender
+// utama; petak "lain" berisi tanggal kalender yang satunya (Gregorian atau Jawa).
+function dataHari(jd, utama = "jawa") {
     const greg = jd2greg(jd);
-    const tanggalJawa = jd2jawa(jd).tanggalJawa;
+    const { tanggalJawa, bulanJawa, tahunJawa } = jd2jawa(jd);
+    const utamaGreg = utama === "gregorian";
     const w5 = jd2w5(jd);
     const neptu75 = jd2neptu75w(jd);
     const masaWuku = jd2masaWuku(jd);
@@ -182,7 +196,7 @@ function dataHari(jd) {
     const hijriah = h ? formatHijri(h) : "-";    // "-" di luar jangkauan tabel KHGT
 
     return {
-        num: tanggalJawa,
+        num: utamaGreg ? greg.day : tanggalJawa,
         ekawara: daftar_ekawara[jd2w1Jawa(jd)] || "",
         dwiwara: daftar_dwiwara[jd2w2Jawa(jd)] || "",
         triwara: daftar_triwara[jd2w3(jd)] || "",
@@ -200,14 +214,14 @@ function dataHari(jd) {
         lintang: `${superscript(neptu75)}${daftar_lintang[neptu75 - 6]}`,
         masaWuku: `${masaWuku.tanggalMasaWuku} ${daftar_masaWuku[masaWuku.masaWuku]}`,
         pranataMangsa: `${mangsa.tanggalMangsa} ${daftar_masaWuku[mangsa.bulanMangsa]}`,
-        greg: formatGreg(greg),
+        lain: utamaGreg ? `${tanggalJawa}/${bulanJawa}/${tahunJawa}` : formatGreg(greg),
         hijriah,
     };
 }
 
 // Isi satu sel: tabel dalam 3 kolom x 8 baris.
 //   f : nilai tiap petak.  k : kelas tambahan per petak (kondensasi font untuk teks panjang)
-function htmlTabelHari(f, gregTebal = true) {
+function htmlTabelHari(f, lainTebal = true) {
     // Lebar kolom tetap (colgroup + table-layout: fixed) dan tiap baris satu
     // baris saja; teks yang terlalu panjang dipaskan oleh ui/pas-teks.js.
     const p = isi => `<span class="pas">${isi ?? ""}</span>`;
@@ -239,7 +253,7 @@ function htmlTabelHari(f, gregTebal = true) {
         </tr>
         <tr>
             <td class="kolom-kiri">${p(f.astawara)}</td>
-            <td>${p(gregTebal ? `<b>${f.greg}</b>` : f.greg)}</td>
+            <td>${p(lainTebal ? `<b>${f.lain}</b>` : f.lain)}</td>
             <td class="kolom-kanan">${p(f.pranataMangsa)}</td>
         </tr>
         <tr>
@@ -257,13 +271,13 @@ function htmlTabelHari(f, gregTebal = true) {
 }
 
 // Legenda: contoh sel yang memberi nama tiap petak
-function htmlLegenda() {
+function htmlLegenda(utama = "jawa") {
     const nama = {
         ekawara: "ékåwårå", dwiwara: "dwiwårå", triwara: "triwårå", caturwara: "caturwårå",
         sadwara: "pariṅkĕlan", astawara: "padéwan", sangawara: "padaṅon", dasawara: "dåsåwårå",
         num: "t", pancasudaAsli: "påñcåsudå asli", pancasudaPawukon: "p.s. pawukon", rakam: "rakam",
         pancawara: "pasaran", paarasan: "paarasan", hijriah: "hijriah", masaWuku: "måså wuku",
-        greg: "grégorian", pranataMangsa: "pranåtåmåṅså", lintang: "lintaṅ",
+        lain: utama === "gregorian" ? "jåwå" : "grégorian", pranataMangsa: "pranåtåmåṅså", lintang: "lintaṅ",
         watakTanggal: "w. taṅgal",
     };
     return htmlTabelHari(nama, false);
@@ -287,7 +301,7 @@ function htmlKolomWuku(jd) {
 
 // Blok keterangan yang mengisi sel-sel di luar bulan, berurutan dari sel kosong pertama.
 function blokKeterangan(ctx) {
-    const { tahunJawa, jdAwal } = ctx;
+    const { tahunJawa, jdAwal, utama } = ctx;
 
     // siklus tahun
     const s5 = tahunJawa2siklus5(tahunJawa);
@@ -323,7 +337,7 @@ function blokKeterangan(ctx) {
         </div>`,
 
         // legenda
-        htmlLegenda(),
+        htmlLegenda(utama),
 
         // siklus tahun
         `<div class="blok-info blok-info-tengah">
@@ -369,9 +383,8 @@ function blokKeterangan(ctx) {
 }
 
 // Isi satu sel hari (dipanggil oleh renderGridBulan)
-function htmlSelHari(jd) {
-    const d = dataHari(jd);
-    return htmlTabelHari(d);
+function htmlSelHari(jd, utama) {
+    return htmlTabelHari(dataHari(jd, utama));
 }
 
 // Judul kolom: Ahad..Sabtu dengan nomor dan neptu
@@ -438,7 +451,8 @@ function ringkasanPrimbonHarian(jdAwal, jumlahHari) {
 // Hari baik tiap kegiatan (daftar di primbon/daftar-kegiatan.js, aturan di primbon/hari-baik-aturan.js)
 // Hari baik per kegiatan sebagai larik blok koran: judul, judul kategori, lalu
 // satu blok per kegiatan, supaya daftar yang panjang bisa mengalir ke semua kolom.
-function blokHariBaik(jdAwal, jdAkhir) {
+// tanggal(jd): angka tanggal yang ditulis (bawaan tanggal Jawa).
+function blokHariBaik(jdAwal, jdAkhir, tanggal = jd2tanggalJawa) {
     const blok = [];
 
     for (const grup of DAFTAR_KEGIATAN) {
@@ -446,7 +460,7 @@ function blokHariBaik(jdAwal, jdAkhir) {
         for (const kegiatan of grup.items) {
             const hari = cariHariBaik_SAW(kegiatan.id, jdAwal, jdAkhir, kegiatan.batas ?? BATAS_HARI_BAIK_DEFAULT);
             const teks = hari
-                .map(([jd, skor]) => TAMPILKAN_SKOR_HARI_BAIK ? `${jd2tanggalJawa(jd)} (${skor})` : jd2tanggalJawa(jd))
+                .map(([jd, skor]) => TAMPILKAN_SKOR_HARI_BAIK ? `${tanggal(jd)} (${skor})` : tanggal(jd))
                 .join(", ");
             if (teks !== "") isiGrup.push(`${kegiatan.label}: ${teks}.`);
         }
@@ -459,7 +473,9 @@ function blokHariBaik(jdAwal, jdAkhir) {
 }
 
 function renderBlokTeks(ctx) {
-    const { bulanJawa, jdAwal, jdAkhir, jumlahHari } = ctx;
+    const { utama, jdAwal, jdAkhir, jumlahHari } = ctx;
+    // tanggal yang ditulis di daftar hari baik mengikuti kalender utama
+    const tanggal = utama === "gregorian" ? jd => jd2greg(jd).day : jd2tanggalJawa;
     const wadah = document.getElementById("primbon-flow-container");
     if (!wadah) return;
 
@@ -470,11 +486,11 @@ function renderBlokTeks(ctx) {
     }
 
     wadah.innerHTML = htmlKoran([
-        htmlNagaSasi(bulanJawa),
+        ...bulanJawaDalam(jdAwal, jdAkhir).map(htmlNagaSasi),
         htmlWarigaWuku(jdAwal, jdAkhir),
         { kelas: "koran-tengah", html: "<b>wawalĕr sĕṅkĕr, wariga gĕmĕt (ᴡɢ), lsp. sabĕn taṅgal</b>" },
         ...butir.map((teks, i) => `${i + 1}. ${teks}`),
-        ...blokHariBaik(jdAwal, jdAkhir),
+        ...blokHariBaik(jdAwal, jdAkhir, tanggal),
     ]);
 }
 
@@ -482,15 +498,22 @@ function renderBlokTeks(ctx) {
 // ----------------------------------------------------------------------------
 // RENDER UTAMA
 // ----------------------------------------------------------------------------
-function renderKalender(bulanJawa, tahunJawa) {
-    const bulanBerikut = bulanJawa === 12 ? 1 : bulanJawa + 1;
-    const tahunBerikut = bulanJawa === 12 ? tahunJawa + 1 : tahunJawa;
-    const jdAwal = jawa2jd(1, bulanJawa, tahunJawa);
-    const jdAkhir = jawa2jd(1, bulanBerikut, tahunBerikut) - 1;
-    const ctx = { bulanJawa, tahunJawa, jdAwal, jdAkhir, jumlahHari: jdAkhir - jdAwal + 1 };
+// Bulan-bulan Jawa (nomor) yang dilalui rentang hari, berurutan tanpa ulang
+function bulanJawaDalam(jdAwal, jdAkhir) {
+    const daftar = [];
+    for (let jd = jdAwal; jd <= jdAkhir; jd++) {
+        const b = jd2jawa(jd).bulanJawa;
+        if (daftar[daftar.length - 1] !== b) daftar.push(b);
+    }
+    return daftar;
+}
+
+function renderKalender({ utama, jdAwal, jdAkhir }) {
+    const tahunJawa = jd2jawa(jdAwal).tahunJawa;
+    const ctx = { utama, tahunJawa, jdAwal, jdAkhir, jumlahHari: jdAkhir - jdAwal + 1 };
 
     // 1. Tabel periode
-    isiElemen("jawa-range", htmlKolomJawa(bulanJawa, tahunJawa));
+    isiElemen("jawa-range", htmlKolomJawa(jdAwal, jdAkhir));
     isiElemen("kolom3-range", htmlKolomWindu(jdAwal));
     isiElemen("kolom4-range", htmlKolomMasaWuku(jdAwal, jdAkhir));
     isiElemen("kolom5-range", htmlKolomMasa(jdAwal, jdAkhir));
@@ -505,7 +528,7 @@ function renderKalender(bulanJawa, tahunJawa) {
         jumlahHari: ctx.jumlahHari,
         judulHari: judulHariJawa(),
         kolomKiri: htmlKolomWuku,
-        htmlSel: htmlSelHari,
+        htmlSel: jd => htmlSelHari(jd, utama),
         blokInfo: blokKeterangan(ctx),
     });
 
@@ -518,14 +541,36 @@ function renderKalender(bulanJawa, tahunJawa) {
 // Ukuran sel kalender tetap (lihat ui/pas-teks.js)
 const pasSelKalender = pasangPasGrid("outer-calendar");
 
-// Bulan Jawa yang sedang berjalan (menurut tanggal sipil di komputer pengguna)
-function bulanJawaHariIni() {
-    const { bulanJawa, tahunJawa } = jd2jawa(jdHariIni());
-    return { bulan: bulanJawa, tahun: tahunJawa };
-}
-
 // Tahun terkecil yang bisa dipilih. Kalender Jawa Sultan Agung baru berlaku sejak
 // 1 Sura 1555 J (8 Juli 1633 M); tahun sebelumnya dihitung mundur (proleptik).
 const TAHUN_JAWA_MIN = 1;
 
-pasangFormBulan({ render: renderKalender, awal: bulanJawaHariIni, tahunMin: TAHUN_JAWA_MIN });
+// Kalender utama yang bisa dipilih (lihat pasangFormKalender di ui/halaman.js)
+const KALENDER_UTAMA = {
+    jawa: {
+        nama: "Jawa Mataraman",
+        label: "Jawa",
+        namaBulan: ["Sura", "Sapar", "Mulud", "Bakdamulud", "Jumadilawal", "Jumadilakhir",
+                    "Rajab", "Ruwah", "Pasa", "Sawal", "Sela", "Besar"],
+        awalBulan: (bulan, tahun) => jawa2jd(1, bulan, tahun),
+        jd2bulan: jd => {
+            const { bulanJawa, tahunJawa } = jd2jawa(jd);
+            return { bulan: bulanJawa, tahun: tahunJawa };
+        },
+        tahunMin: TAHUN_JAWA_MIN,
+    },
+    gregorian: {
+        nama: "Gregorian",
+        label: "Gregorian",
+        namaBulan: daftar_bulanGreg.slice(1),
+        awalBulan: (bulan, tahun) => masehi2JD(tahun, bulan, 1),   // Julian sebelum 15-10-1582
+        jd2bulan: jd => {
+            const g = jd2greg(jd);
+            return { bulan: g.month, tahun: g.year };
+        },
+        // tahun Masehi penuh pertama sesudah 1 Sura tahun Jawa terkecil
+        tahunMin: jd2greg(jawa2jd(1, 1, TAHUN_JAWA_MIN)).year + 1,
+    },
+};
+
+pasangFormKalender({ kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.jawa.kalenderUtama" });

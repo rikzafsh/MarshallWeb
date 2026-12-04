@@ -7,22 +7,28 @@ dari disk (`file://`) maupun lewat server.
 
 ```
 jawa.html                 halaman Kalender Jawa Mataraman
+bugis.html                halaman Kalender Bugis
 index.html                halaman statis lama (Juli 2025)
 css/
   dasar.css               font, navbar & form, tipografi — semua halaman
   kalender.css            tabel periode, grid bulan, sel, blok koran
   kalender-jawa.css       khusus jawa.html
+  kalender-bugis.css      khusus bugis.html
 js/
   inti/                   tidak bergantung pada apa pun
     format.js             pad2, superscript, subscript, bernomor, formatGreg, namaArah, …
-    tanggal.js            JD <-> Gregorian, jd2midnight, jd2hariPekan, huruf dominikal
+    tanggal.js            JD <-> Gregorian/Julian (masehi2JD), jd2midnight, jd2hariPekan, huruf dominikal
   sistem/                 perhitungan kalender (tanpa DOM)
     pawukon.js            nomor pawukon, wuku, wara 1–10, pancasuda, rakam, neptu
     jawa.js               jawa2jd/jd2jawa, windu, kurup, jaman, siklus tahun, naga
     masa.js               måså wuku, pranåtå måṅså, saṅgråhå, pali, purwå måså
     hijriah.js            Hijriah dari tabel KHGT
+    bilang-bugis.js       siklus hari Bugis (bilaṅ 3, 4, 5, 9, 20, 60)
+    bugis.js              kalender Bugis (bilaṅ tauṅ): bugis2jd/jd2bugis
+    hijriah-bugis.js      kalender Hijriah Bugis (sipariyama, taqwīm)
   data/                   daftar nama dan teks (tanpa logika)
     nama-jawa.js          nama unsur kalender Jawa, wariga gĕmĕt, alamat
+    nama-bugis.js         nama unsur kalender Bugis
     nama-jyotisa.js       nama Jawa Kuno/jyotisa — belum dimuat (untuk modul astronomi)
   primbon/
     primbon.js            fungsi primbon + DAFTAR_PRIMBON
@@ -30,11 +36,12 @@ js/
     hari-baik-mesin.js    penilaian hari baik (SAW)
     daftar-kegiatan.js    kegiatan yang ditampilkan
   ui/                     komponen tampilan umum
-    halaman.js            isiElemen, pasangFormBulan
+    halaman.js            isiElemen, pasangFormKalender
     grid-bulan.js         renderGridBulan, htmlKoran
-    pas-teks.js           pasTeks, pasTinggi: sel berukuran tetap, teks dipersempit/dikecilkan
+    pas-teks.js           pasTeks, pasTinggi, pasangPasGrid: sel berukuran tetap, teks dipersempit/dikecilkan
   halaman/
     jawa.js               penyusun jawa.html (hanya bagian khusus Jawa)
+    bugis.js              penyusun bugis.html (hanya bagian khusus Bugis)
   vendor/
     khgt-browser.js       tabel KHGT (26-6-2025 s.d. 10-7-2317)
 tests/                    uji Node tanpa dependensi
@@ -66,39 +73,54 @@ Contoh: kalender Bali di `bali.html`.
    ```js
    "use strict";
 
-   function htmlSelHari(jd) { /* isi satu sel */ }
+   // utama: kode kalender utama yang dipilih ("bali" atau "gregorian")
+   function htmlSelHari(jd, utama) { /* isi satu sel; angka besar = tanggal kalender utama */ }
 
-   function renderKalender(bulan, tahun) {
-       const jdAwal = bali2jd(1, bulan, tahun);
-       const jumlahHari = /* … */;
-
+   // Semua bagian halaman dihitung dari rentang hari jdAwal..jdAkhir, karena
+   // bulan yang tampil bisa bulan Bali atau bulan Gregorian.
+   function renderKalender({ utama, jdAwal, jdAkhir }) {
        isiElemen("judul-periode", /* … */);
 
        renderGridBulan({
            thead: document.querySelector("#header-kalender"),
            tbody: document.querySelector("#outer-calendar tbody"),
-           jdAwal, jumlahHari,
+           jdAwal, jumlahHari: jdAkhir - jdAwal + 1,
            judulHari: ["Redité", "Soma", "Anggara", "Buda", "Wraspati", "Sukra", "Saniscara"],
-           htmlSel: htmlSelHari,
+           htmlSel: jd => htmlSelHari(jd, utama),
            kolomKiri: null,        // atau fungsi(jd) untuk kolom di kiri tiap baris
            blokInfo: [],           // HTML untuk sel kosong
        });
    }
 
-   pasangFormBulan({
+   // Kalender utama yang bisa dipilih; yang pertama adalah bawaan.
+   pasangFormKalender({
+       kalender: {
+           bali: {
+               nama: "Bali", label: "Bali",
+               namaBulan: [/* 12 nama bulan */],
+               awalBulan: (bulan, tahun) => bali2jd(1, bulan, tahun),
+               jd2bulan: jd => ({ bulan: /* … */, tahun: /* … */ }),
+               tahunMin: 1,
+           },
+           gregorian: {
+               nama: "Gregorian", label: "Gregorian",
+               namaBulan: daftar_bulanGreg.slice(1),
+               awalBulan: (bulan, tahun) => masehi2JD(tahun, bulan, 1),
+               jd2bulan: jd => { const g = jd2greg(jd); return { bulan: g.month, tahun: g.year }; },
+           },
+       },
        render: renderKalender,
-       awal: () => ({ bulan: /* bulan hari ini */, tahun: /* … */ }),   // dibuka saat dimuat
-       tahunMin: 1,                  // batas bawah tahun
-       jumlahBulan: tahun => 12,     // bila jumlah bulan per tahun bisa berbeda
+       kunciSimpan: "marshall.bali.kalenderUtama",   // pilihan terakhir diingat di localStorage
    });
    ```
 
-4. **Halaman** → `bali.html`: salin kerangka `jawa.html` (navbar, form,
-   `#outer-calendar`), muat `css/dasar.css`, `css/kalender.css`, dan gaya
+4. **Halaman** → `bali.html`: salin kerangka `jawa.html` (navbar, form
+   dengan `#select-kalender`, `#label-bulan`, `#select-bulan` kosong,
+   `#label-tahun`, `#input-tahun`, dan `#outer-calendar`), muat `css/dasar.css`, `css/kalender.css`, dan gaya
    khususnya. Muat hanya skrip yang dibutuhkan, dengan urutan di atas.
    Tombol turun/naik cukup diberi atribut `data-geser="bulan:-1"`,
    `"bulan:1"`, `"tahun:-1"`, atau `"tahun:1"`; tombol kembali ke bulan
-   berjalan diberi `data-kini`. `pasangFormBulan` memasang semuanya.
+   berjalan diberi `data-kini`. `pasangFormKalender` memasang semuanya.
 5. **Uji** → tambahkan `"bali.html"` ke `HALAMAN` di `tests/uji-struktur.js`.
 
 ## Menambah fungsi primbon

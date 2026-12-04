@@ -109,5 +109,18 @@ function cek(nama, kondisi, info = "") {
     cek("sehari sebelum 15-10-1582 Gregorian = 4-10-1582 Julian", j.year === 1582 && j.month === 10 && j.day === 4);
 }
 
+// masehi2JD: pasangan jd2greg (Julian sebelum 15-10-1582)
+{
+    const { masehi2JD, julian2JD } = ctx;
+    let salah = 0;
+    for (let jd = greg2JD(-500, 1, 1); jd < greg2JD(2500, 1, 1); jd++) {
+        const g = jd2greg(jd);
+        if (masehi2JD(g.year, g.month, g.day) !== jd) salah++;
+    }
+    cek("masehi2JD kebalikan jd2greg (-500..2500)", salah === 0, `(${salah})`);
+    cek("4-10-1582 Julian + 1 hari = 15-10-1582 Gregorian", masehi2JD(1582, 10, 4) + 1 === masehi2JD(1582, 10, 15)
+        && julian2JD(1582, 10, 5) === greg2JD(1582, 10, 15));
+}
+
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
 process.exit(gagal === 0 ? 0 : 1);

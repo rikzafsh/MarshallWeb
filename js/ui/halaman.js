@@ -1,5 +1,7 @@
 // =============================================================================
 // ui/halaman.js - pembantu DOM umum untuk halaman kalender
+//
+// Butuh: inti/tanggal.js (jdHariIni)
 // =============================================================================
 
 // Isi innerHTML elemen ber-id tertentu; diam saja bila elemen tidak ada
@@ -8,45 +10,87 @@ function isiElemen(id, html) {
     if (el) el.innerHTML = html;
 }
 
-// Pasang form pilihan bulan + tahun.
-//   opsi = {
-//     render(bulan, tahun)  wajib: menggambar halaman
-//     awal()                (opsional) -> { bulan, tahun } yang dibuka saat halaman
-//                           dimuat dan saat tombol [data-kini] ditekan
-//     jumlahBulan(tahun)    (opsional) banyak bulan dalam setahun, bawaan 12
-//     tahunMin              (opsional) tahun terkecil yang boleh, bawaan 1
-//     form, pilihBulan, isiTahun   id elemen, bawaan form-filter/select-bulan/input-tahun
+// Pasang form pilihan kalender utama + bulan + tahun.
+//
+// Kalender utama menentukan satuan "bulan" yang digambar (bulan Jawa, bulan
+// Gregorian, …). Tiap kalender didefinisikan oleh halaman:
+//   kalender = {
+//     kode: {
+//       nama            teks pada pilihan kalender utama, mis. "Jawa Mataraman"
+//       label           teks label form, mis. "Jawa" -> "Bulan Jawa:", "Tahun Jawa:"
+//       namaBulan       nama bulan ke-1..n untuk pilihan bulan
+//       awalBulan(bulan, tahun) -> JD hari pertama bulan itu
+//       jd2bulan(jd)    -> { bulan, tahun } tempat JD itu berada
+//       tahunMin        (opsional) tahun terkecil, bawaan 1
+//     }, …
 //   }
+// Kalender pertama adalah bawaan. Pilihan terakhir pengguna diingat di
+// localStorage (kunciSimpan) bila peramban mengizinkan.
+//
+//   render({ utama, bulan, tahun, jdAwal, jdAkhir })   menggambar halaman;
+//     utama = kode kalender aktif, jdAwal..jdAkhir = hari-hari bulan itu
+//
 // Tombol di dalam form:
 //   data-geser="bulan:-1" | "bulan:1" | "tahun:-1" | "tahun:1"   turun/naik
-//   data-kini                                                     kembali ke awal()
-// Halaman digambar ulang setiap kali bulan/tahun berubah.
-function pasangFormBulan({ render, awal = null, jumlahBulan = () => 12, tahunMin = 1,
-                           form = "form-filter", pilihBulan = "select-bulan", isiTahun = "input-tahun" }) {
+//   data-kini                                                     bulan yang sedang berjalan
+// Saat kalender utama diganti, halaman pindah ke bulan kalender baru yang
+// memuat hari ini (bila sedang tampil) atau pertengahan bulan yang tampil.
+function pasangFormKalender({ kalender, render, kunciSimpan = null,
+                              form = "form-filter", pilihKalender = "select-kalender",
+                              pilihBulan = "select-bulan", isiTahun = "input-tahun",
+                              labelBulan = "label-bulan", labelTahun = "label-tahun" }) {
     document.addEventListener("DOMContentLoaded", () => {
         const elForm = document.getElementById(form);
+        const elKalender = document.getElementById(pilihKalender);
         const elBulan = document.getElementById(pilihBulan);
         const elTahun = document.getElementById(isiTahun);
+        const kodeKalender = Object.keys(kalender);
+
+        const simpanan = {
+            baca() { try { return kunciSimpan && localStorage.getItem(kunciSimpan); } catch { return null; } },
+            tulis(kode) { try { if (kunciSimpan) localStorage.setItem(kunciSimpan, kode); } catch { /* abaikan */ } },
+        };
+
+        let aktif = kodeKalender.includes(simpanan.baca()) ? simpanan.baca() : kodeKalender[0];
+        const def = () => kalender[aktif];
+        const tahunMin = () => def().tahunMin ?? 1;
+        const jumlahBulan = () => def().namaBulan.length;
 
         const baca = () => [parseInt(elBulan.value), parseInt(elTahun.value)];
         const valid = (bulan, tahun) => Number.isInteger(bulan) && Number.isInteger(tahun)
-            && tahun >= tahunMin && bulan >= 1 && bulan <= jumlahBulan(tahun);
+            && tahun >= tahunMin() && bulan >= 1 && bulan <= jumlahBulan();
         const tulis = (bulan, tahun) => {
             elBulan.value = String(bulan);
             elTahun.value = String(tahun);
         };
+        const jangkauan = (bulan, tahun) => {
+            const { awalBulan } = def();
+            const jdAwal = awalBulan(bulan, tahun);
+            const jdBerikut = bulan < jumlahBulan() ? awalBulan(bulan + 1, tahun) : awalBulan(1, tahun + 1);
+            return { jdAwal, jdAkhir: jdBerikut - 1 };
+        };
+        const gambar = (bulan, tahun) => render({ utama: aktif, bulan, tahun, ...jangkauan(bulan, tahun) });
+
+        // isi pilihan bulan dan label sesuai kalender aktif
+        const siapkanForm = () => {
+            const { namaBulan, label } = def();
+            elBulan.innerHTML = namaBulan.map((nama, i) => `<option value="${i + 1}">${i + 1}. ${nama}</option>`).join("");
+            isiElemen(labelBulan, `Bulan ${label}:`);
+            isiElemen(labelTahun, `Tahun ${label}:`);
+            elTahun.min = String(tahunMin());
+        };
+        const keJd = jd => {
+            const { bulan, tahun } = def().jd2bulan(jd);
+            tulis(bulan, Math.max(tahun, tahunMin()));
+        };
+
         const tampilkan = () => {
             let [bulan, tahun] = baca();
-            if (Number.isInteger(tahun) && tahun < tahunMin) {   // tahun terlalu kecil: pakai batas bawah
-                tahun = tahunMin;
+            if (Number.isInteger(tahun) && tahun < tahunMin()) {   // tahun terlalu kecil: pakai batas bawah
+                tahun = tahunMin();
                 tulis(bulan, tahun);
             }
-            if (valid(bulan, tahun)) render(bulan, tahun);
-        };
-        const keAwal = () => {
-            if (!awal) return;
-            const { bulan, tahun } = awal();
-            tulis(bulan, Math.max(tahun, tahunMin));
+            if (valid(bulan, tahun)) gambar(bulan, tahun);
         };
 
         // satuan "bulan" melewati batas tahun; satuan "tahun" mempertahankan bulan
@@ -57,20 +101,39 @@ function pasangFormBulan({ render, awal = null, jumlahBulan = () => 12, tahunMin
                 tahun += arah;
             } else {
                 bulan += arah;
-                if (bulan > jumlahBulan(tahun)) { bulan = 1; tahun += 1; }
-                else if (bulan < 1) { tahun -= 1; bulan = jumlahBulan(tahun); }
+                if (bulan > jumlahBulan()) { bulan = 1; tahun += 1; }
+                else if (bulan < 1) { tahun -= 1; bulan = jumlahBulan(); }
             }
-            bulan = Math.min(bulan, jumlahBulan(tahun));
             if (!valid(bulan, tahun)) return;
             tulis(bulan, tahun);
-            render(bulan, tahun);
+            gambar(bulan, tahun);
         };
 
-        elTahun.min = String(tahunMin);
-        keAwal();
+        const gantiKalender = kode => {
+            const [bulan, tahun] = baca();
+            // hari ini bila sedang tampil, selain itu pertengahan bulan yang tampil
+            const kini = jdHariIni();
+            let jdTengah = kini;
+            if (valid(bulan, tahun)) {
+                const { jdAwal, jdAkhir } = jangkauan(bulan, tahun);
+                if (kini < jdAwal || kini > jdAkhir) jdTengah = Math.floor((jdAwal + jdAkhir) / 2) + 0.5;
+            }
+            aktif = kode;
+            simpanan.tulis(kode);
+            siapkanForm();
+            keJd(jdTengah);
+            tampilkan();
+        };
+
+        elKalender.innerHTML = kodeKalender
+            .map(kode => `<option value="${kode}">${kalender[kode].nama}</option>`).join("");
+        elKalender.value = aktif;
+        siapkanForm();
+        keJd(jdHariIni());
         tampilkan();
 
         elForm.addEventListener("submit", e => { e.preventDefault(); tampilkan(); });
+        elKalender.addEventListener("change", () => gantiKalender(elKalender.value));
         elBulan.addEventListener("change", tampilkan);
         elTahun.addEventListener("change", tampilkan);
         elTahun.addEventListener("keydown", e => {
@@ -81,7 +144,7 @@ function pasangFormBulan({ render, awal = null, jumlahBulan = () => 12, tahunMin
             tombol.addEventListener("click", () => geser(satuan, Number(arah)));
         });
         elForm.querySelectorAll("[data-kini]").forEach(tombol => {
-            tombol.addEventListener("click", () => { keAwal(); tampilkan(); });
+            tombol.addEventListener("click", () => { keJd(jdHariIni()); tampilkan(); });
         });
     });
 }

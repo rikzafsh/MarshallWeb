@@ -1,5 +1,5 @@
 // =============================================================================
-// inti/tanggal.js - Julian Day (JD) <-> kalender Gregorian
+// inti/tanggal.js - Julian Day (JD) <-> kalender Gregorian dan Julian
 // JD dipakai sebagai "mata uang" bersama oleh semua sistem kalender.
 // Tidak bergantung pada berkas lain.
 // =============================================================================
@@ -20,6 +20,22 @@ function greg2JD(year, month, day, hour = 0, minute = 0, second = 0) {
             day + B - 1524.5 + fractionOfDay;
 
   return jd;
+}
+
+// Tanggal kalender Julian -> JD tengah malam
+function julian2JD(year, month, day) {
+  if (month <= 2) {
+    year -= 1;
+    month += 12;
+  }
+  return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day - 1524.5;
+}
+
+// Tanggal Masehi sejarah -> JD tengah malam: Julian sebelum 15-10-1582,
+// Gregorian sesudahnya (pasangan bolak-balik jd2greg tanpa proleptik)
+function masehi2JD(year, month, day) {
+  const gregorian = year > 1582 || (year === 1582 && (month > 10 || (month === 10 && day >= 15)));
+  return gregorian ? greg2JD(year, month, day) : julian2JD(year, month, day);
 }
 
 // JD -> {year, month, day, hour, minute, second}.
