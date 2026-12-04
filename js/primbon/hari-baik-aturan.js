@@ -87,6 +87,9 @@ const FAKTOR = {
   })(),
   neptu_mod6: jd => ((jd2neptu75w(jd)-1)%6)+1,
   neptu_mod3: jd => ((jd2neptu75w(jd)-1)%3)+1,   // DJG p. 171
+  neptu_mod7: jd => ((jd2neptu75w(jd)-1)%7)+1,   // BP p. 6, DJG 17 (neptu 5437869 + 59748)
+  neptu_kurang6_mod5: jd => modulo(jd2neptu75w(jd) - 1 - 6, 5) + 1,   // (neptu - 6) mod 5, DJG 19
+  anggaraKasih: jd => anggaraKasih(jd).result ? 1 : 0,   // PPDP 27
   dhendhanKukudan: jd => dhendhanKukudan(jd).result ? 1 : 0,   // duṅulan, PPDP 27
   // Sĕṅkan turunan (PPDP 26), urutan seperti di Wariga_Gemet.xlsx:
   // 1-2 srigati, 3-4 asu ajag, 5-6 sapi gumaraṅ, 7-8 cèlèṅ dumaluṅ (tĕmbaluṅ), 9-10 kuṭilå pas;
@@ -515,6 +518,555 @@ const ATURAN_KEGUNAAN = {
       { f: 'bulanMangsa', bobot: 4, nilai: { 1: 8, 2: -4, 3: -6, 4: 8, 5: -4, 6: -6, 7: 8, 8: 8, 9: -6, 10: 6, 11: -8, 12: 4 }, ket: 'PJ 41' },
       { f: 'bulanJawa', bobot: 4, nilai: { 1: -6, 2: -4, 3: -8, 4: 6, 5: -4, 6: 6, 7: -6, 8: 8, 9: -6, 10: -8, 11: 2, 12: 6 }, ket: 'PJ 7' },
       { f: 'sengkanTurunan', bobot: 4, nilai: { 5: 4 }, ket: 'sĕṅkan turunan PPDP 26' },
+    ],
+  },
+
+  // ===========================================================================
+  // Kegiatan berikut disusun otomatis dari Sheet1 Wariga_Gemet.xlsx
+  // (satu kriteria per blok sumber; bobot 6 untuk wariga gĕmĕt/larangan, 4 lainnya)
+  // ===========================================================================
+
+  nandur_pari: {
+    induk: 'nenandur',
+    kriteria: [
+      { f: 'w8', bobot: 4, nilai: { 1: 4 }, ket: 'w8 PPDP 10' },
+      { f: 'sengkanTurunan', bobot: 4, nilai: { 1: 4, 4: -6 }, ket: 'sĕṅkan turunan PPDP 26' },
+    ],
+  },
+
+  nandur_pring: {
+    induk: 'nenandur',
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 11: -4 }, ket: 'wgw' },
+    ],
+  },
+
+  ngundhuh_pala_kirna: {
+    induk: 'umum',
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 5: -4 }, ket: 'wgw' },
+    ],
+  },
+
+  negor_kitri: {
+    induk: 'umum',
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 10: -4 }, ket: 'wgw' },
+    ],
+  },
+
+  ngingu_iwak: {
+    kriteria: [
+      { f: 'w6', bobot: 6, nilai: { 5: -4 }, ket: 'w6 PPDP 9-10' },
+    ],
+  },
+
+  nggunani_wong: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 3: 4 }, ket: 'KSP 33' },
+    ],
+  },
+
+  nambani_mata_lara: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 5: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 3: -4, 5: 4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 7: 4 }, ket: 'KSP 33' },
+    ],
+  },
+
+  nambani_wong_edan: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 38: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 3: -4, 5: 4 }, ket: 'wgw' },
+    ],
+  },
+
+  gawe_keris: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 50: 4, 52: 4 }, ket: 'wgd' },
+      { f: 'w7', bobot: 4, nilai: { 3: 4 }, ket: 'KSP 33' },
+      { f: 'w9', bobot: 4, nilai: { 6: 4 }, ket: 'w9 PPDP 11' },
+    ],
+  },
+
+  ngupakara_gegaman: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 50: 4, 52: 4, 136: 4 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 13: 4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 3: 4 }, ket: 'KSP 33' },
+      { f: 'anggaraKasih', bobot: 4, nilai: 6, ket: 'PPDP 27 aṅgara kasih' },
+    ],
+  },
+
+  gawe_praboting_prang: {
+    kriteria: [
+      { f: 'w9', bobot: 4, nilai: { 6: 4 }, ket: 'w9 PPDP 11' },
+    ],
+  },
+
+  nganyari_barang_wesi: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 5: 4 }, ket: 'KSP 33' },
+    ],
+  },
+
+  maguru_mulang_lare: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 44: 4 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 1: -4, 8: 4, 9: 4, 19: -4, 25: -4, 27: 4, 29: -4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 5: 4, 6: 4 }, ket: 'KSP 33' },
+      { f: 'w8', bobot: 4, nilai: { 2: 4 }, ket: 'w8 PPDP 10' },
+    ],
+  },
+
+  gawe_prau: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 6: 4 }, ket: 'KSP 33' },
+    ],
+  },
+
+  gawe_upas_racun: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 139: 6, 153: 4 }, ket: 'wgd' },
+      { f: 'w6', bobot: 4, nilai: { 2: 4 }, ket: 'w6 PPDP 9-10' },
+      { f: 'dinaSamparwangke', bobot: 4, nilai: 4, ket: 'PPDP 27 samparwaṅké' },
+    ],
+  },
+
+  mbeburu: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 2: 6, 9: 8, 13: 6, 23: 4, 43: 6, 66: 6, 72: 6, 73: 6 }, ket: 'wgd' },
+      { f: 'w6', bobot: 4, nilai: { 3: 4 }, ket: 'w6 PPDP 9-10' },
+      { f: 'pancasudaPawukon', bobot: 4, nilai: { 7: 4 }, ket: 'psp PPDP 15' },
+    ],
+  },
+
+  mbabad_alas: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 28: -4 }, ket: 'wgw' },
+      { f: 'w6', bobot: 6, nilai: { 3: -4 }, ket: 'w6 PPDP 9-10' },
+      { f: 'w8', bobot: 4, nilai: { 6: 4 }, ket: 'w8 PPDP 10' },
+      { f: 'w9', bobot: 4, nilai: { 8: 4 }, ket: 'w9 PPDP 11' },
+    ],
+  },
+
+  gawe_jaring: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 11: 4, 93: 4, 125: 4, 151: 4 }, ket: 'wgd' },
+      { f: 'w6', bobot: 4, nilai: { 5: 4 }, ket: 'w6 PPDP 9-10' },
+    ],
+  },
+
+  adagang: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 19: 4 }, ket: 'wgw' },
+      { f: 'w8', bobot: 4, nilai: { 4: 4 }, ket: 'w8 PPDP 10' },
+      { f: 'w9', bobot: 4, nilai: { 5: 4 }, ket: 'w9 PPDP 11' },
+      { f: 'sengkanTurunan', bobot: 4, nilai: { 1: 4 }, ket: 'sĕṅkan turunan PPDP 26' },
+      { f: 'neptu_kurang6_mod5', bobot: 4, nilai: { 1: 6, 2: -4, 3: -6, 4: -6, 5: 6 }, ket: 'DJG 19 p. 180' },
+    ],
+  },
+
+  nagih_potang: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 62: 6, 80: 6, 84: 6 }, ket: 'wgd' },
+      { f: 'neptu_kurang6_mod4', bobot: 4, nilai: { 1: -6, 2: -6, 3: 6, 4: -6 }, ket: 'KPBA 206' },
+      { f: 'w9', bobot: 4, nilai: { 3: 4 }, ket: 'w9 PPDP 11' },
+      { f: 'sengkanTurunan', bobot: 6, nilai: { 1: -6 }, ket: 'sĕṅkan turunan PPDP 26' },
+    ],
+  },
+
+  utang: {
+    kriteria: [
+      { f: 'neptu_kurang6_mod4', bobot: 4, nilai: { 1: -6, 2: -6, 3: 6, 4: -6 }, ket: 'KPBA 206' },
+      { f: 'w9', bobot: 4, nilai: { 3: 4 }, ket: 'w9 PPDP 11' },
+      { f: 'sengkanTurunan', bobot: 6, nilai: { 1: -6 }, ket: 'sĕṅkan turunan PPDP 26' },
+    ],
+  },
+
+  nyekel_wong_ala: {
+    kriteria: [
+      { f: 'pancasudaPawukon', bobot: 4, nilai: { 5: 4 }, ket: 'psp PPDP 15' },
+    ],
+  },
+
+  gawe_gamelan: {
+    kriteria: [
+      { f: 'sengkanTurunan', bobot: 4, nilai: { 3: 4 }, ket: 'sĕṅkan turunan PPDP 26' },
+    ],
+  },
+
+  nglaras_gamelan: {
+    kriteria: [
+      { f: 'sengkanTurunan', bobot: 4, nilai: { 9: 5 }, ket: 'sĕṅkan turunan PPDP 26' },
+    ],
+  },
+
+  gawe_tetali: {
+    kriteria: [
+      { f: 'dinaTaliwangke', bobot: 4, nilai: 6, ket: 'PPDP 27 taliwaṅké' },
+    ],
+  },
+
+  suwita: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 5: 6, 56: 6 }, ket: 'wgd' },
+    ],
+  },
+
+  ngupaya_wong_wadon: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 8: 6, 22: 6, 100: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 4: 6, 16: 4, 29: 4 }, ket: 'wgw' },
+    ],
+  },
+
+  nglairake_bayi: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 19: 6, 21: 4, 69: 6, 78: 6, 86: 6, 87: 6, 148: 4, 163: 6, 198: 6, 208: 6, 209: -6 }, ket: 'wgd' },
+    ],
+  },
+
+  ngupaya_sandang_pangan: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 25: 6, 42: 6, 79: 6, 158: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 10: 4, 14: -4, 15: 4, 16: -4, 19: 4, 20: 4, 22: 4, 24: -4, 26: 4, 27: 4, 29: -4 }, ket: 'wgw' },
+    ],
+  },
+
+  anjaluk: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 33: 6, 44: 6, 51: 6, 95: 6, 96: 6, 124: 6, 140: 6 }, ket: 'wgd' },
+    ],
+  },
+
+  memitran: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 99: 6, 193: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 3: 4, 4: -6, 14: 4, 25: 4, 26: -4, 28: 4, 30: 6 }, ket: 'wgw' },
+    ],
+  },
+
+  memundhut: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 182: 4, 200: 6 }, ket: 'wgd' },
+    ],
+  },
+
+  dandan_dandan: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 3: 4, 17: -4, 21: 4, 25: -4, 29: 4 }, ket: 'wgw' },
+    ],
+  },
+
+  nglumpukake_wong: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 4: -6, 21: 4, 25: 4 }, ket: 'wgw' },
+    ],
+  },
+
+  tindik: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 3: 4 }, ket: 'KSP 33' },
+    ],
+  },
+
+  sunat: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 3: 4 }, ket: 'KSP 33' },
+    ],
+  },
+
+  sacumbana: {
+    kriteria: [
+      { f: 'dinaSamparwangke', bobot: 6, nilai: -6, ket: 'PPDP 27 samparwaṅké' },
+    ],
+  },
+
+  tepung_prasanakan: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 7: 4, 10: 4, 12: 4, 25: 4 }, ket: 'wgw' },
+    ],
+  },
+
+  memule_leluhur: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 7: 4, 22: 4 }, ket: 'wgw' },
+    ],
+  },
+
+  ambubak_lemah: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 9: 4 }, ket: 'wgw' },
+    ],
+  },
+
+  memenek: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 10: -4 }, ket: 'wgw' },
+    ],
+  },
+
+  mitulungi_wong: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 79: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 12: 4 }, ket: 'wgw' },
+    ],
+  },
+
+  ngulat_wong_minggat: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 77: 6, 81: 6, 169: 6 }, ket: 'wgd' },
+    ],
+  },
+
+  simpen_ngamal: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 117: 4 }, ket: 'wgd' },
+    ],
+  },
+
+  ngrancang_omah: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 17: 4 }, ket: 'wgw' },
+    ],
+  },
+
+  mayu_omah: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 3: 4, 18: 4, 26: 4 }, ket: 'wgw' },
+      { f: 'bulanJawa', bobot: 4, nilai: { 1: -6, 2: 4, 3: -8, 4: 8, 5: 2, 6: -6, 7: -4, 8: 2, 9: 6, 10: -6, 11: -6, 12: 6 }, ket: 'KPBA 174' },
+      { f: 'bulanMangsa', bobot: 4, nilai: { 1: 6, 2: -6, 3: -6, 4: 6, 5: 8, 6: 6, 7: 6, 8: -6, 9: -6, 10: 6, 11: -8, 12: -6 }, ket: 'KPBA 175' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 1: 6, 2: 6, 3: 8, 4: -6, 5: -4 }, ket: 'KPBA 177' },
+      { f: 'neptu_mod6', bobot: 4, nilai: { 1: 4, 2: 6, 3: 6, 4: 4, 5: -6, 6: -8 }, ket: 'KPBA 178' },
+      { f: 'w7', bobot: 4, nilai: { 1: 4 }, ket: 'KPBA 181' },
+      { f: 'bulanMangsa', bobot: 4, nilai: { 1: 6, 2: -6, 3: -6, 4: 6, 5: 6, 6: 6, 9: -6, 10: 6, 11: -8, 12: -6 }, ket: 'PJ 42' },
+    ],
+  },
+
+  ambubrah_omah: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 44: 4 }, ket: 'wgd' },
+    ],
+  },
+
+  gawe_sumur: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 9: 6, 10: 8, 12: 4, 16: -6, 45: 6, 50: 6, 53: 6, 173: 6, 181: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 14: -4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 7: 4 }, ket: 'KSP 33' },
+      { f: 'w8', bobot: 4, nilai: { 5: 4 }, ket: 'w8 PPDP 10' },
+      { f: 'w9', bobot: 4, nilai: { 7: 4 }, ket: 'w9 PPDP 11' },
+      { f: 'pancasudaPawukon', bobot: 4, nilai: { 4: 4 }, ket: 'psp PPDP 15' },
+    ],
+  },
+
+  gawe_bango: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 9: -4 }, ket: 'wgw' },
+      { f: 'neptu_mod6', bobot: 4, nilai: { 1: 4 }, ket: 'KPBA 180' },
+    ],
+  },
+
+  gawe_kandhang: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 9: -4 }, ket: 'wgw' },
+      { f: 'neptu_mod6', bobot: 4, nilai: { 2: 4 }, ket: 'KPBA 180' },
+      { f: 'w7', bobot: 4, nilai: { 4: 4 }, ket: 'KPBA 181' },
+      { f: 'w7', bobot: 4, nilai: { 2: 4, 7: 4 }, ket: 'KSP 33' },
+      { f: 'w7', bobot: 4, nilai: { 1: 4 }, ket: 'BP p. 6' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 4: 4 }, ket: 'DJG p. 167 (n mod 5)' },
+    ],
+  },
+
+  gawe_langgar: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 9: -4 }, ket: 'wgw' },
+      { f: 'neptu_mod6', bobot: 4, nilai: { 3: 4 }, ket: 'KPBA 180' },
+      { f: 'w7', bobot: 4, nilai: { 6: 4 }, ket: 'KPBA 181' },
+      { f: 'rakam', bobot: 4, nilai: { 3: 4 }, ket: 'rakam PPDP 16' },
+    ],
+  },
+
+  gawe_omah_mburi: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 9: -4 }, ket: 'wgw' },
+      { f: 'neptu_mod6', bobot: 4, nilai: { 4: 4 }, ket: 'KPBA 180' },
+      { f: 'rakam', bobot: 4, nilai: { 4: 4 }, ket: 'rakam PPDP 16' },
+      { f: 'neptu_mod7', bobot: 4, nilai: { 4: 4 }, ket: 'BP p. 6, DJG 17 p.179' },
+      { f: 'w7', bobot: 4, nilai: { 2: 4 }, ket: 'BP p. 6' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 2: 4 }, ket: 'DJG p. 167 (n mod 5)' },
+    ],
+  },
+
+  gawe_omah_ngarep: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 9: -4 }, ket: 'wgw' },
+      { f: 'neptu_mod6', bobot: 4, nilai: { 5: 4 }, ket: 'KPBA 180' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 3: 4 }, ket: 'DJG p. 167 (n mod 5)' },
+    ],
+  },
+
+  gawe_pager: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 2: -4, 30: -4 }, ket: 'wgw' },
+      { f: 'neptu_mod6', bobot: 4, nilai: { 6: 4 }, ket: 'KPBA 180' },
+      { f: 'w7', bobot: 4, nilai: { 4: 4 }, ket: 'KSP 33' },
+      { f: 'w8', bobot: 4, nilai: { 8: 4 }, ket: 'w8 PPDP 10' },
+      { f: 'w9', bobot: 4, nilai: { 2: 4 }, ket: 'w9 PPDP 11' },
+      { f: 'rakam', bobot: 4, nilai: { 6: 4 }, ket: 'rakam PPDP 16' },
+      { f: 'dinaTaliwangke', bobot: 4, nilai: 6, ket: 'PPDP 27 taliwaṅké' },
+      { f: 'w7', bobot: 4, nilai: { 5: 4 }, ket: 'BP p. 6' },
+    ],
+  },
+
+  gawe_pawon: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 9: -4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 2: 4 }, ket: 'KPBA 181' },
+      { f: 'w7', bobot: 4, nilai: { 1: 4, 4: 4 }, ket: 'KSP 33' },
+      { f: 'rakam', bobot: 4, nilai: { 1: 4, 2: 4 }, ket: 'rakam PPDP 16' },
+      { f: 'neptu_mod7', bobot: 4, nilai: { 1: 4 }, ket: 'BP p. 6, DJG 17 p.179' },
+      { f: 'w7', bobot: 4, nilai: { 7: 4 }, ket: 'BP p. 6' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 5: 4 }, ket: 'DJG p. 167 (n mod 5)' },
+    ],
+  },
+
+  gawe_lesung: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 3: 4 }, ket: 'KPBA 181' },
+    ],
+  },
+
+  gawe_pandhapa: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 9: -4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 5: 4 }, ket: 'KPBA 181' },
+      { f: 'w7', bobot: 4, nilai: { 2: 4 }, ket: 'KSP 33' },
+      { f: 'rakam', bobot: 4, nilai: { 5: 4 }, ket: 'rakam PPDP 16' },
+      { f: 'neptu_mod7', bobot: 4, nilai: { 5: 4 }, ket: 'BP p. 6, DJG 17 p.179' },
+      { f: 'w7', bobot: 4, nilai: { 4: 4 }, ket: 'BP p. 6' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 3: 4 }, ket: 'DJG p. 167 (n mod 5)' },
+    ],
+  },
+
+  gawe_pringgitan: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 7: 4 }, ket: 'KPBA 181' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 1: 4 }, ket: 'DJG p. 167 (n mod 5)' },
+    ],
+  },
+
+  gawe_lawang: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 4: 4, 6: 4 }, ket: 'KSP 33' },
+      { f: 'neptu_mod7', bobot: 4, nilai: { 6: 4 }, ket: 'BP p. 6, DJG 17 p.179' },
+      { f: 'w7', bobot: 4, nilai: { 3: 4 }, ket: 'BP p. 6' },
+    ],
+  },
+
+  gawe_pepacak: {
+    kriteria: [
+      { f: 'w8', bobot: 4, nilai: { 7: 4 }, ket: 'w8 PPDP 10' },
+    ],
+  },
+
+  gawe_tugu: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 9: -4 }, ket: 'wgw' },
+      { f: 'w9', bobot: 4, nilai: { 1: 4 }, ket: 'w9 PPDP 11' },
+    ],
+  },
+
+  gawe_jumbleng: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 9: -4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 4: 4 }, ket: 'KSP 33' },
+      { f: 'pancasudaPawukon', bobot: 4, nilai: { 6: 4 }, ket: 'psp PPDP 15' },
+    ],
+  },
+
+  gawe_lumbung: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 9: -4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 5: 4, 7: 4 }, ket: 'KSP 33' },
+      { f: 'neptu_mod7', bobot: 4, nilai: { 2: 4 }, ket: 'BP p. 6, DJG 17 p.179' },
+      { f: 'w7', bobot: 4, nilai: { 6: 4 }, ket: 'BP p. 6' },
+      { f: 'neptu_mod5', bobot: 4, nilai: { 4: 4 }, ket: 'DJG p. 167 (n mod 5)' },
+    ],
+  },
+
+  adeging_cagak: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 19: 4 }, ket: 'wgw' },
+      { f: 'pancasudaPawukon', bobot: 4, nilai: { 6: 4 }, ket: 'psp PPDP 15' },
+    ],
+  },
+
+  masang_lawang_gandhok: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 4: 4 }, ket: 'KPBA 190' },
+      { f: 'w7', bobot: 4, nilai: { 5: 4 }, ket: 'KSP 33' },
+    ],
+  },
+
+  masang_lawang_regol: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 5: 4 }, ket: 'KPBA 190' },
+      { f: 'w7', bobot: 4, nilai: { 7: 4 }, ket: 'KSP 33' },
+      { f: 'w9', bobot: 4, nilai: { 2: 4 }, ket: 'w9 PPDP 11' },
+      { f: 'rakam', bobot: 4, nilai: { 5: 4 }, ket: 'rakam PPDP 16' },
+    ],
+  },
+
+  masang_lawang_omah: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 6: 4 }, ket: 'KPBA 190' },
+    ],
+  },
+
+  masang_lawang_butulan: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 7: 4 }, ket: 'KPBA 190' },
+      { f: 'w7', bobot: 4, nilai: { 7: 4 }, ket: 'KSP 33' },
+    ],
+  },
+
+  ngobong_bata: {
+    kriteria: [
+      { f: 'w7', bobot: 4, nilai: { 1: 4 }, ket: 'KSP 33' },
+    ],
+  },
+
+  ambendung_kali: {
+    kriteria: [
+      { f: 'np', bobot: 6, nilai: { 97: 6 }, ket: 'wgd' },
+      { f: 'wuku', bobot: 6, nilai: { 23: 4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 1: 4 }, ket: 'KSP 33' },
+    ],
+  },
+
+  ngilekake_susukan: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 7: 4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 1: 4 }, ket: 'KSP 33' },
+      { f: 'w8', bobot: 4, nilai: { 5: 4 }, ket: 'w8 PPDP 10' },
+      { f: 'w9', bobot: 4, nilai: { 7: 4 }, ket: 'w9 PPDP 11' },
+    ],
+  },
+
+  nganyari_masjid: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 3: 4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 5: 4, 6: 4 }, ket: 'KSP 33' },
+      { f: 'rakam', bobot: 4, nilai: { 3: 4 }, ket: 'rakam PPDP 16' },
+    ],
+  },
+
+  bebakal_kuburan: {
+    kriteria: [
+      { f: 'wuku', bobot: 6, nilai: { 23: 4 }, ket: 'wgw' },
     ],
   },
 };
