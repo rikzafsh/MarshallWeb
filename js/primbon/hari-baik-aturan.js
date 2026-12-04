@@ -65,6 +65,7 @@ const FAKTOR = {
   taliwangkeSasi: jd => taliwangkeSasi(jd).result ? 1 : 0,
   pancaWuku: jd => jd2pancaWuku(jd),
   neptu_kurang6_mod6: jd => ((jd2neptu75w(jd)-1-6)%6)+1,
+  neptu_kurang6_mod4: jd => modulo(jd2neptu75w(jd) - 1 - 6, 4) + 1,   // (neptu - 6) mod 4, KPBA 206
   tanggal_mod5: jd => ((jd2tanggalJawa(jd)-1)%5)+1,
   tanggal_mod7: jd => ((jd2tanggalJawa(jd)-1)%7)+1,
   tanggal: jd => jd2tanggalJawa(jd),
@@ -257,6 +258,7 @@ const ATURAN_KEGUNAAN = {
       { f: 'pancaWuku', bobot: 4, nilai: { 16: 4, 30: 4 }, ket: 'pancawuku PDj p. 31' },
       { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 12: -4 }, ket: 'wgw <0' },
       { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
+      { f: 'w6', bobot: 4, nilai: { 1: -4 }, ket: 'w6 PPDP 9-10' },
     ],
   },
 
@@ -294,10 +296,10 @@ const ATURAN_KEGUNAAN = {
 
   nandur_oyod: {
     kriteria: [
-      { f: 'np', bobot: 6, nilai: { 28: 4, 29: 6, 89: 4, 119: 4, 149: 6, 209: 6 }, ket: 'wgd' },
+      { f: 'np', bobot: 6, nilai: { 29: 4, 30: 6, 90: 4, 120: 4, 150: 6, 210: 6 }, ket: 'wgd' },
       { f: 'wuku', bobot: 6, nilai: { 26: 4 }, ket: 'wgw' },
       { f: 'neptu_mod5', bobot: 4, nilai: { 1: 4 }, ket: 'wgw' },
-      { f: 'w7', bobot: 4, nilai: { 6: 6 }, ket: 'w7' },
+      { f: 'w7', bobot: 4, nilai: { 6: 4 }, ket: 'KPBA 304' },
       { f: 'w5', bobot: 0, nilai: { 5: 4 }, ket: 'w5' }, // TODO: bobot belum ada di data lama (dihitung 0 = tidak berpengaruh). Isi bobot yang benar.
     ],
   },
@@ -441,7 +443,7 @@ const ATURAN_KEGUNAAN = {
     kriteria: [
       { f: 'np', bobot: 6, nilai: { 98: 6 }, ket: 'wgd' },
       { f: 'wuku', bobot: 6, nilai: { 7: -4, 10: -4, 19: -4, 27: -4 }, ket: 'wgw' },
-      { f: 'neptu_mod4', bobot: 4, nilai: { 1: -6, 2: -4, 3: 6, 4: -6 }, ket: 'KPBA 206' },
+      { f: 'neptu_kurang6_mod4', bobot: 4, nilai: { 1: -6, 2: -4, 3: 6, 4: -6 }, ket: 'KPBA 206' },
     ],
   },
 
@@ -450,7 +452,7 @@ const ATURAN_KEGUNAAN = {
       { f: 'wuku', bobot: 6, nilai: { 11: -4 }, ket: 'wgw' },
       { f: 'w7', bobot: 4, nilai: { 2: 4, 5: 4 }, ket: 'w7 KSP 33' },
       { f: 'w9', bobot: 4, nilai: { 4: 4 }, ket: 'w9 PPDP 11' },
-      { f: 'pancasudaPawukon', bobot: 4, nilai: { 5: 4 }, ket: 'psp PPDP 15' },
+      { f: 'pancasudaPawukon', bobot: 4, nilai: { 2: 4 }, ket: 'psp PPDP 15' },
     ],
   },
 
@@ -472,7 +474,7 @@ const ATURAN_KEGUNAAN = {
 
   ngalih_omah: {
     kriteria: [
-      { f: 'rakam', bobot: 4, nilai: { 1: -4, 2: -6, 3: 6, 4: 6, 5: -6, 6: -6 }, ket: 'KPBA 151' },
+      { f: 'rakam', bobot: 4, nilai: { 1: 4, 2: -6, 3: 6, 4: 6, 5: -6, 6: -6 }, ket: 'KPBA 151' },
       { f: 'bulanMangsa', bobot: 4, nilai: { 1: 8, 2: -6, 3: -6, 4: 8, 5: -6, 6: -6, 7: 6, 8: 2, 9: -6, 10: 6, 11: -8, 12: -6 }, ket: 'KPBA 175' },
       { f: 'bulanJawa', bobot: 4, nilai: { 1: -6, 2: 4, 3: -8, 4: 6, 5: -6, 6: -6, 7: 6, 8: 6, 9: 6, 10: -8, 11: 2, 12: 6 }, ket: 'KPBA 174' },
       { f: 'nilai7w_neptu5w_mod4', bobot: 4, nilai: { 1: 8, 2: 6, 3: -6, 4: -6 }, ket: 'KPBA 176' },
