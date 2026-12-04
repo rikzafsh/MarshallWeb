@@ -48,19 +48,45 @@ function htmlKolomBugis(bulan, tahun) {
     `;
 }
 
-// Kolom 3: Hijriah Bugis (sipariyama): rentang tanggal, nama tahun, kurup
+// Nilai yang sama di awal dan akhir bulan ditulis sekali, selain itu sebagai rentang
+const rentangNilai = (a, b) => a === b ? a : `${a} &ndash; ${b}`;
+
+// Kolom 3: Hijriah Bugis (sipariyama): rentang tanggal, nama tahun, taqwīm
 function htmlKolomHijriahBugis(jdAwal, jdAkhir) {
     const ujung = jd => {
         const h = jd2hijriahBugis(jd);
         return `${h.tanggalHijriahBugis} ${bernomor(daftar_bulanHijriahBugis, h.bulanHijriahBugis)} ${h.tahunHijriahBugis}`;
     };
-    const tahunAwal = jd2tahunHijriahBugis(jdAwal), tahunAkhir = jd2tahunHijriahBugis(jdAkhir);
-    const namaTahun = t => `${bernomor(daftar_tahunSipariyama, tahunHijriahBugis2sipariyama(t))} (${panjangTahunHijriahBugis(t)} hari)`;
-    const kurup = tahunHijriahBugis2awalKurup(tahunAkhir);
+    const namaTahun = jd => {
+        const t = jd2tahunHijriahBugis(jd);
+        return `${bernomor(daftar_tahunSipariyama, tahunHijriahBugis2sipariyama(t))} (${panjangTahunHijriahBugis(t)} hari)`;
+    };
+    const taqwim = jd => {
+        const no = jd2taqwimHijriahBugis(jd);
+        return daftar_taqwimHijriahBugis[no] || `taqwīm ${daftar_hariPekanBugis[no]}`;
+    };
     return `
         ${ujung(jdAwal)} &ndash; ${ujung(jdAkhir)}<br>
-        <b>tahun:</b> ${tahunAwal === tahunAkhir ? namaTahun(tahunAkhir) : `${namaTahun(tahunAwal)} &ndash; ${namaTahun(tahunAkhir)}`}<br>
-        <b>kurup:</b> ${kurup}&ndash;${kurup + 119}
+        <b>tahun:</b> ${rentangNilai(namaTahun(jdAwal), namaTahun(jdAkhir))}<br>
+        <b>taqwīm:</b> ${rentangNilai(taqwim(jdAwal), taqwim(jdAkhir))}
+    `;
+}
+
+// Kolom 4: Jawa Mataraman: rentang tanggal, nama tahun, kurup
+function htmlKolomJawa(jdAwal, jdAkhir) {
+    const namaTahun = jd => {
+        const t = jd2tahunJawa(jd);
+        return `${bernomor(daftar_tahunJawa, tahunJawa2noTahunJawa(t))} (${jawa2jd(1, 1, t + 1) - jawa2jd(1, 1, t)} hari)`;
+    };
+    const kurup = jd => {
+        const { w7, w5 } = jd2kurupJawa(jd);
+        return `alip ${daftar_saptawara_kurup_lengkap[w7]} ${daftar_pancawara[w5]}
+            (a${daftar_saptawara_kurup[w7]}${daftar_pancawara_kurup[w5]})`;
+    };
+    return `
+        ${ujungJawa(jdAwal)} &ndash; ${ujungJawa(jdAkhir)}<br>
+        <b>tahun:</b> ${rentangNilai(namaTahun(jdAwal), namaTahun(jdAkhir))}<br>
+        <b>kurup:</b> ${rentangNilai(kurup(jdAwal), kurup(jdAkhir))}
     `;
 }
 
@@ -237,7 +263,7 @@ function renderKalender(bulan, tahun) {
     isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
     isiElemen("bugis-range", htmlKolomBugis(bulan, tahun));
     isiElemen("hijriah-bugis-range", htmlKolomHijriahBugis(jdAwal, jdAkhir));
-    isiElemen("jawa-range", `${ujungJawa(jdAwal)} &ndash; ${ujungJawa(jdAkhir)}`);
+    isiElemen("jawa-range", htmlKolomJawa(jdAwal, jdAkhir));
     isiElemen("bilang-range", htmlKolomBilang(jdAwal, jdAkhir));
 
     // 2. Grid

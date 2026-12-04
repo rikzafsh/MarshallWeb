@@ -42,9 +42,8 @@ const daftar_bulanBugis = ["bulan",
   "sarawanai", "padawaranai", "sujiari", "paciṅkai", "pasiyai", "maṅasirai",
   "maṅaséttiwi", "maṅalompai", "nagai", "palagunai", "bĕsakai", "jĕttai"];
 
-// Nama hari sepekan (Ahad..Sabtu) untuk judul kolom kalender.
-// Sementara memakai nama Indonesia; ganti dengan nama Bugis bila sudah ada sumbernya.
-const daftar_hariPekanBugis = ["hari", "Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+// Nama hari sepekan (saptawara), Ahad..Sabtu
+const daftar_hariPekanBugis = ["hari", "aha'", "sénéṅ", "sĕlasa", "rabaṅ", "kammisi", "juma", "sattu"];
 
 // Kalender Hijriah Bugis (sipariyama). Lihat sistem/hijriah-bugis.js.
 // Nama tahun dalam daur 8 tahun; tahun panjang: ha, dalen riolo, wawu.
@@ -54,3 +53,8 @@ const daftar_tahunSipariyama = ["sipariyama",
 const daftar_bulanHijriahBugis = ["bulan",
   "muharraṅ", "saparĕṅ", "rabiulĕ awali", "rabiulĕ ahiri", "jumadilĕ awali", "jumadilĕ ahiri",
   "rajja'", "sabaṅ", "ramalaṅ", "sawwalĕṅ", "sulĕkaéda", "sulĕhajji"];
+
+// Taqwīm (120 tahun), menurut hari 1 muharraṅ tahun alépu' (indeks = hari sepekan,
+// 1 = aha'). Yang kosong belum diketahui namanya.
+const daftar_taqwimHijriahBugis = ["taqwīm",
+  "", "", "ṡalāṡiyyaḧ", "arbaʿiyyaḧ", "ḵamsiyyaḧ", "", ""];

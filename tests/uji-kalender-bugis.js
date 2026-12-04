@@ -149,27 +149,38 @@ cek("sehari sebelum acuan = tumpakalé bisaka", nama(acuan - 1) === "tumpakalé 
     const THN = ambil("daftar_tahunSipariyama"), BLN = ambil("daftar_bulanHijriahBugis");
     const hb = jd => { const h = c.jd2hijriahBugis(jd); return `${h.tanggalHijriahBugis} ${BLN[h.bulanHijriahBugis]} ${h.tahunHijriahBugis}`; };
     cek("4-12-2026 = 23 jumadilĕ ahiri 1448", hb(c.greg2JD(2026, 12, 4)) === "23 jumadilĕ ahiri 1448", hb(c.greg2JD(2026, 12, 4)));
-    cek("1 muharraṅ 1355 = 1 Sura 1867 J (awal kurup)", c.hijriahBugis2jd(1, 1, 1355) === c.jawa2jd(1, 1, 1867));
+    cek("1 muharraṅ 1355 = 1 Sura 1867 J (awal taqwīm)", c.hijriahBugis2jd(1, 1, 1355) === c.jawa2jd(1, 1, 1867));
     cek("nama tahun = (H - 2) mod 8: 1447 dalen riolo, 1448 ba, 1450 dalen rimonri, 1451 alépu'",
         [1447, 1448, 1450, 1451].map(t => THN[c.tahunHijriahBugis2sipariyama(t)]).join("|") === "dalen riolo|ba|dalen rimonri|alépu'");
-    cek("awal kurup 1355 dan 1475 = alépu'", c.tahunHijriahBugis2sipariyama(1355) === 1 && c.tahunHijriahBugis2sipariyama(1475) === 1);
+    cek("awal taqwīm 1355 dan 1475 = alépu'", c.tahunHijriahBugis2sipariyama(1355) === 1 && c.tahunHijriahBugis2sipariyama(1475) === 1);
 
-    // panjang tahun: panjang pada ha, dalen riolo, wawu; wawu windu terakhir kurup 354
+    // panjang tahun: panjang pada ha, dalen riolo, wawu; wawu windu terakhir taqwīm 354
     let salah = 0;
     for (let t = -85; t < -85 + 2160 * 2; t++) {
         const no = c.tahunHijriahBugis2sipariyama(t);
-        const posKurup = c.modulo(t + 85, 120), kurupKe = c.modulo(Math.floor((t + 85) / 120), 18);
-        const pendek = no === 7 && posKurup >= 112 && kurupKe < 17;
+        const posTaqwim = c.modulo(t + 85, 120), taqwimKe = c.modulo(Math.floor((t + 85) / 120), 18);
+        const pendek = no === 7 && posTaqwim >= 112 && taqwimKe < 17;
         const harap = [2, 5, 7].includes(no) && !pendek ? 355 : 354;
         if (c.panjangTahunHijriahBugis(t) !== harap) salah++;
         const pjBulan = Array.from({ length: 12 }, (_, i) => c.panjangBulanHijriahBugis(i + 1, t));
         if (pjBulan.slice(0, 11).some((p, i) => p !== (i % 2 ? 29 : 30)) || pjBulan[11] !== harap - 325) salah++;
     }
-    cek("tahun panjang ke-2, 5, 7; wawu windu terakhir kurup 354; bulan 30/29", salah === 0, `(${salah})`);
-    cek("windu 2835, kurup 42524, ambal 765433 hari",
+    cek("tahun panjang ke-2, 5, 7; wawu windu terakhir taqwīm 354; bulan 30/29", salah === 0, `(${salah})`);
+    cek("windu 2835, taqwīm 42524, ambal 765433 hari",
         c.hijriahBugis2jd(1, 1, 1363) - c.hijriahBugis2jd(1, 1, 1355) === 2835
         && c.hijriahBugis2jd(1, 1, 1475) - c.hijriahBugis2jd(1, 1, 1355) === 42524
         && c.hijriahBugis2jd(1, 1, 2075) - c.hijriahBugis2jd(1, 1, -85) === 765433);
+    const TQ = ambil("daftar_taqwimHijriahBugis");
+    const tq = t => TQ[c.tahunHijriahBugis2taqwim(t)];
+    cek("taqwīm 1115 ḵamsiyyaḧ, 1235 arbaʿiyyaḧ, 1355 dan 1448 ṡalāṡiyyaḧ",
+        tq(1115) === "ḵamsiyyaḧ" && tq(1235) === "arbaʿiyyaḧ" && tq(1355) === "ṡalāṡiyyaḧ" && tq(1448) === "ṡalāṡiyyaḧ",
+        [1115, 1235, 1355, 1448].map(tq).join("|"));
+    let hariAlepu = 0;
+    for (let t = -85; t < 3000; t++) {
+        if (c.tahunHijriahBugis2sipariyama(t) === 1
+            && c.jd2hariPekan(c.hijriahBugis2jd(1, 1, t)) + 1 !== c.tahunHijriahBugis2taqwim(t)) hariAlepu++;
+    }
+    cek("1 muharraṅ setiap alépu' dalam satu taqwīm jatuh pada hari yang sama", hariAlepu === 0, `(${hariAlepu})`);
 
     // sama dengan kalender Jawa (tahun + 512) kecuali tahun ke-7 dan ke-8 windu
     let beda = 0, selisihMaks = 0;
