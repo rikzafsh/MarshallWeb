@@ -76,6 +76,20 @@ const FAKTOR = {
     return jd => (((kertaaji_w7[jd2w7(jd)] + kertaaji_w5[jd2w5(jd)]) - 1) % 4) + 1;
   })(),
   neptu_mod6: jd => ((jd2neptu75w(jd)-1)%6)+1,
+  neptu_mod3: jd => ((jd2neptu75w(jd)-1)%3)+1,   // DJG p. 171
+  dhendhanKukudan: jd => dhendhanKukudan(jd).result ? 1 : 0,   // duṅulan, PPDP 27
+  // Sĕṅkan turunan (PPDP 26), urutan seperti di Wariga_Gemet.xlsx:
+  // 1-2 srigati, 3-4 asu ajag, 5-6 sapi gumaraṅ, 7-8 cèlèṅ dumaluṅ (tĕmbaluṅ), 9-10 kuṭilå pas;
+  // nomor ganjil = tumurun, genap = sumĕṅkå
+  sengkanTurunan: (() => {
+    const urutan = ["srigati", "asu ajag", "sapi gumaraṅ", "cèlèṅ dumaluṅ", "kuṭilå pas"];
+    return jd => {
+      const nama = sengkanTurunan(jd).data[0]?.name;
+      if (!nama) return 0;
+      const i = urutan.findIndex(awal => nama.startsWith(awal));
+      return i < 0 ? 0 : i * 2 + (nama.endsWith("tumurun") ? 1 : 2);
+    };
+  })(),
 };
 
 const ATURAN_KEGUNAAN = {
@@ -116,6 +130,9 @@ const ATURAN_KEGUNAAN = {
           1: 4, 2: -4, 3: 4, 4: -4, 5: 4, 6: 4, 8: 4, 10: 4, 12: -4, 13: 4,
           14: 4, 20: 4, 21: 4, 26: 4, 28: 4, 30: 6,
         } },
+      { f: 'w7', bobot: 4, nilai: { 6: 4 }, ket: 'KSP 33' },
+      { f: 'w6', bobot: 4, nilai: { 2: -4 }, ket: 'w6 PPDP 9-10' },
+      { f: 'pancasudaPawukon', bobot: 4, nilai: { 3: 4 }, ket: 'psp PPDP 15' },
     ],
   },
 
@@ -159,6 +176,8 @@ const ATURAN_KEGUNAAN = {
           196: 8, 199: -4, 201: 4, 203: -4, 210: 4,
         } },
       { f: 'wuku', bobot: 6, nilai: { 6: -4, 9: -4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 1: 4, 2: -4, 3: -8, 4: 6, 5: 6, 6: 4, 7: -8 }, ket: 'KPBA 150' },
+      { f: 'dhendhanKukudan', bobot: 4, nilai: -6, ket: 'PPDP 27 duṅulan (dĕndan kukudan)' },
     ],
   },
 
@@ -235,6 +254,10 @@ const ATURAN_KEGUNAAN = {
       { f: 'np', bobot: 6, nilai: { 158: 6, 161: 6, 180: 6, 195: 4 }, ket: 'wgd' },
       { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 5: 4, 8: 4, 9: 4, 10: 4, 12: -4, 13: 4, 16: 4, 18: 4, 22: 4, 30: 4 }, ket: 'wgw' },
       { f: 'w7', bobot: 2, nilai: { 4: 4 }, ket: 'w7' },
+      { f: 'w6', bobot: 4, nilai: { 2: -4 }, ket: 'w6 PPDP 9-10' },
+      { f: 'w9', bobot: 4, nilai: { 3: 4 }, ket: 'w9 PPDP 11' },
+      { f: 'pancasudaPawukon', bobot: 4, nilai: { 1: 4 }, ket: 'psp PPDP 15' },
+      { f: 'sengkanTurunan', bobot: 4, nilai: { 8: -6 }, ket: 'sĕṅkan turunan PPDP 26' },
     ],
   },
 
@@ -287,6 +310,8 @@ const ATURAN_KEGUNAAN = {
       { f: 'wuku', bobot: 6, nilai: { 6: -4, 15: 4, 19: 4, 24: -4, 29: 4 }, ket: 'wgw' },
       { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 12: -4 }, ket: 'wgw <0' },
       { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
+      { f: 'w9', bobot: 4, nilai: { 9: 4 }, ket: 'w9 PPDP 11' },
+      { f: 'sengkanTurunan', bobot: 4, nilai: { 6: -6, 10: -6 }, ket: 'sĕṅkan turunan PPDP 26' },
     ],
   },
 
@@ -297,6 +322,7 @@ const ATURAN_KEGUNAAN = {
       { f: 'neptu_mod5', bobot: 4, nilai: { 1: 4 }, ket: 'wgw' },
       { f: 'w7', bobot: 4, nilai: { 6: 4 }, ket: 'KPBA 304' },
       { f: 'w5', bobot: 0, nilai: { 5: 4 }, ket: 'w5' }, // TODO: bobot belum ada di data lama (dihitung 0 = tidak berpengaruh). Isi bobot yang benar.
+      { f: 'neptu_mod4', bobot: 4, nilai: { 1: 4 }, ket: 'KPBA 303' },
     ],
   },
 
@@ -311,6 +337,7 @@ const ATURAN_KEGUNAAN = {
       { f: 'np', bobot: 6, nilai: { 197: 4, 204: 6 }, ket: 'wgd' },
       { f: 'dinaTaliwangke', bobot: 4, nilai: -6, ket: 'dina taliwangke' },
       { f: 'neptu_mod5', bobot: 4, nilai: { 1: -4, 2: -4, 3: -4, 4: 4, 5: 4 }, ket: 'KPBA 302, n mod 5' },
+      { f: 'neptu_mod4', bobot: 4, nilai: { 1: -6, 2: 6, 3: 6, 4: -6 }, ket: 'DJG p. 170' },
     ],
   },
 
@@ -477,6 +504,10 @@ const ATURAN_KEGUNAAN = {
       { f: 'neptu_mod4', bobot: 4, nilai: { 1: 4, 2: 6, 3: -6, 4: -4 }, ket: 'KPBA 179' },
       { f: 'np', bobot: 6, nilai: { 51: 4, 95: 4, 117: 4, 121: 4, 140: 8, 182: 4, 200: 6 }, ket: 'wgd' },
       { f: 'wuku', bobot: 6, nilai: { 5: 4, 8: -4, 9: -4, 10: 4, 18: -4, 21: -4, 28: -4 }, ket: 'wgw' },
+      { f: 'w7', bobot: 4, nilai: { 1: 4 }, ket: 'KPBA 181' },
+      { f: 'w7', bobot: 4, nilai: { 2: 4 }, ket: 'KSP 33' },
+      { f: 'neptu_mod4', bobot: 4, nilai: { 1: 4, 2: 6, 3: -6, 4: -6 }, ket: 'DJG p. 167' },
+      { f: 'neptu_mod3', bobot: 4, nilai: { 1: 4, 2: -4, 3: -6 }, ket: 'DJG p. 171' },
     ],
   },
 
@@ -500,6 +531,7 @@ const ATURAN_KEGUNAAN = {
       { f: 'ringkelWuku', bobot: 4, nilai: { 1: -4 }, ket: 'ringkel wuku' },
       { f: 'bulanMangsa', bobot: 4, nilai: { 1: 8, 2: -4, 3: -6, 4: 8, 5: -4, 6: -6, 7: 8, 8: 8, 9: -6, 10: 6, 11: -8, 12: 4 }, ket: 'PJ 41' },
       { f: 'bulanJawa', bobot: 4, nilai: { 1: -6, 2: -4, 3: -8, 4: 6, 5: -4, 6: 6, 7: -6, 8: 8, 9: -6, 10: -8, 11: 2, 12: 6 }, ket: 'PJ 7' },
+      { f: 'sengkanTurunan', bobot: 4, nilai: { 5: 4 }, ket: 'sĕṅkan turunan PPDP 26' },
     ],
   },
 };
