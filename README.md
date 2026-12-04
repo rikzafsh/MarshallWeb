@@ -123,6 +123,11 @@ dan akan diganti modul baru. Titik sambungnya:
 - Letakkan modulnya di `js/vendor/` (pustaka pihak ketiga) atau
   `js/sistem/` (milik sendiri), lalu muat sebelum `js/halaman/`.
 
+## Hari baik
+
+Metode penentuan hari baik (sumber data, faktor, bobot, pewarisan, rumus skor,
+contoh perhitungan, dan keterbatasannya) dijelaskan di [docs/hari-baik.md](docs/hari-baik.md).
+
 ## Uji
 
 ```
