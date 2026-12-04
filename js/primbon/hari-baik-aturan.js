@@ -16,12 +16,20 @@
 //   larangan true = bila nilainya negatif, hari itu DIGUGURKAN dari hasil berapa pun
 //           skornya (opsional, bawaan: tidak ada yang bersifat larangan keras)
 //
+// Pewarisan: kegiatan boleh diberi  induk: 'nama_kegiatan'  (di samping 'kriteria').
+// Semua nilai NEGATIF induk (dan induk dari induknya) ikut dihitung untuk anak,
+// dengan bobot BOBOT_WARISAN; nilai positif induk tidak diwariskan. Bila anak punya
+// nilai sendiri untuk faktor dan indeks yang sama, nilai anak yang dipakai.
+// Susunan saat ini: nenandur -> semua nandur_*; umum -> semua kegiatan tĕtanèn.
+//
 // Menambah faktor baru: tambahkan satu baris di FAKTOR, lalu pakai namanya di 'f'.
 // Kesalahan penulisan (nama faktor salah, bobot hilang, dsb.) dilaporkan di console
 // oleh validator di hari-baik-mesin.js, bukan menghasilkan skor yang salah secara diam-diam.
 // Nilai mengikuti Sheet1 Wariga_Gemet.xlsx. Aturan bobot:
 //   6 = wariga gĕmĕt (faktor np/wuku) atau kriteria yang semua nilainya negatif
 //   4 = kriteria lainnya
+
+const BOBOT_WARISAN = 6;   // nilai warisan induk selalu negatif -> bobot larangan
 // =============================================================================
 
 const FAKTOR = {
@@ -184,59 +192,33 @@ const ATURAN_KEGUNAAN = {
   },
 
   wiwit_asesawah: {
+    induk: 'umum',
     kriteria: [
       { f: 'np', bobot: 6, nilai: { 109: 4 }, ket: 'wgd' },
       { f: 'wuku', bobot: 6, nilai: { 1: -4, 14: -4, 15: -4, 16: -4, 27: -4 }, ket: 'wgw' },
-      { f: 'np', bobot: 6, ket: 'wgw umum <0',
-        nilai: {
-          3: -4, 6: -4, 7: -4, 11: -4, 12: -4, 14: -4, 21: -4, 22: -4, 23: -4, 24: -4,
-          26: -4, 27: -4, 29: -4, 31: -4, 36: -4, 37: -4, 38: -4, 43: -4, 47: -4, 54: -4,
-          57: -4, 59: -4, 63: -4, 66: -4, 70: -6, 71: -4, 82: -4, 83: -4, 92: -4, 94: -4,
-          103: -4, 104: -4, 106: -4, 107: -4, 108: -4, 111: -6, 115: -4, 116: -4, 119: -4, 122: -4,
-          127: -4, 130: -4, 134: -4, 137: -4, 139: -4, 141: -4, 143: -4, 146: -4, 149: -4, 157: -4,
-          159: -4, 164: -4, 166: -4, 167: -4, 174: -4, 176: -4, 179: -6, 184: -4, 185: -8, 188: -4,
-          189: -4, 192: -4, 193: -4, 194: -6, 199: -4, 203: -4, 206: -4, 207: -4,
-        } },
     ],
   },
 
   maluku_sawah: {
+    induk: 'umum',
     kriteria: [
       { f: 'w6', bobot: 4, nilai: { 6: 4 }, ket: 'w6' },
       { f: 'w8', bobot: 4, nilai: { 6: 4 }, ket: 'w8' },
       { f: 'w9', bobot: 4, nilai: { 8: 4 }, ket: 'w9' },
       { f: 'tahunTetanen', bobot: 4, nilai: 4, ket: 'tahun, PDj p. 29' },
-      { f: 'np', bobot: 6, ket: 'wgw umum <0',
-        nilai: {
-          3: -4, 6: -4, 7: -4, 11: -4, 12: -4, 14: -4, 21: -4, 22: -4, 23: -4, 24: -4,
-          26: -4, 27: -4, 29: -4, 31: -4, 36: -4, 37: -4, 38: -4, 43: -4, 47: -4, 54: -4,
-          57: -4, 59: -4, 63: -4, 66: -4, 70: -6, 71: -4, 82: -4, 83: -4, 92: -4, 94: -4,
-          103: -4, 104: -4, 106: -4, 107: -4, 108: -4, 111: -6, 115: -4, 116: -4, 119: -4, 122: -4,
-          127: -4, 130: -4, 134: -4, 137: -4, 139: -4, 141: -4, 143: -4, 146: -4, 149: -4, 157: -4,
-          159: -4, 164: -4, 166: -4, 167: -4, 174: -4, 176: -4, 179: -6, 184: -4, 185: -8, 188: -4,
-          189: -4, 192: -4, 193: -4, 194: -6, 199: -4, 203: -4, 206: -4, 207: -4,
-        } },
     ],
   },
 
   masang_welah: {
+    induk: 'umum',
     kriteria: [
       { f: 'np', bobot: 6, nilai: { 3: 4, 89: 6, 119: 4 }, ket: 'wgd' },
       { f: 'neptu_mod5', bobot: 4, nilai: { 3: 4 }, ket: 'PDj p. 32 Sri-naga' },
-      { f: 'np', bobot: 6, ket: 'wgw umum <0',
-        nilai: {
-          3: -4, 6: -4, 7: -4, 11: -4, 12: -4, 14: -4, 21: -4, 22: -4, 23: -4, 24: -4,
-          26: -4, 27: -4, 29: -4, 31: -4, 36: -4, 37: -4, 38: -4, 43: -4, 47: -4, 54: -4,
-          57: -4, 59: -4, 63: -4, 66: -4, 70: -6, 71: -4, 82: -4, 83: -4, 92: -4, 94: -4,
-          103: -4, 104: -4, 106: -4, 107: -4, 108: -4, 111: -6, 115: -4, 116: -4, 119: -4, 122: -4,
-          127: -4, 130: -4, 134: -4, 137: -4, 139: -4, 141: -4, 143: -4, 146: -4, 149: -4, 157: -4,
-          159: -4, 164: -4, 166: -4, 167: -4, 174: -4, 176: -4, 179: -6, 184: -4, 185: -8, 188: -4,
-          189: -4, 192: -4, 193: -4, 194: -6, 199: -4, 203: -4, 206: -4, 207: -4,
-        } },
     ],
   },
 
   nyebar_winih: {
+    induk: 'umum',
     kriteria: [
       { f: 'np', bobot: 6, nilai: { 131: 6, 178: 6, 202: 6, 205: 4 }, ket: 'wgd' },
       { f: 'w6', bobot: 6, nilai: { 6: -4 }, ket: 'w6' },
@@ -245,6 +227,7 @@ const ATURAN_KEGUNAAN = {
   },
 
   ngunggah_pari: {
+    induk: 'umum',
     kriteria: [
       { f: 'np', bobot: 6, nilai: { 15: 4, 75: 4, 105: 6, 135: 6, 165: 6 }, ket: 'wgd' },
       { f: 'w7', bobot: 4, nilai: { 5: 4 }, ket: 'w7' },
@@ -252,6 +235,7 @@ const ATURAN_KEGUNAAN = {
   },
 
   nenandur: {
+    induk: 'umum',
     kriteria: [
       { f: 'np', bobot: 6, nilai: { 158: 6, 161: 6, 180: 6, 195: 4 }, ket: 'wgd' },
       { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 5: 4, 8: 4, 9: 4, 10: 4, 12: -4, 13: 4, 16: 4, 18: 4, 22: 4, 30: 4 }, ket: 'wgw' },
@@ -264,43 +248,40 @@ const ATURAN_KEGUNAAN = {
   },
 
   nandur_wit: {
+    induk: 'nenandur',
     kriteria: [
       { f: 'neptu_mod4', bobot: 4, nilai: { 2: 4 }, ket: 'n mod 4' },
       { f: 'w7', bobot: 4, nilai: { 1: 4 }, ket: 'w7' },
-      { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 12: -4 }, ket: 'wgw <0' },
-      { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
     ],
   },
 
   nandur_godhong: {
+    induk: 'nenandur',
     kriteria: [
       { f: 'neptu_mod4', bobot: 4, nilai: { 3: 4 }, ket: 'n mod 4' },
       { f: 'w7', bobot: 4, nilai: { 2: 4 }, ket: 'w7' },
       { f: 'pancaWuku', bobot: 4, nilai: { 16: 4, 30: 4 }, ket: 'pancawuku PDj p. 31' },
-      { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 12: -4 }, ket: 'wgw <0' },
-      { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
       { f: 'w6', bobot: 6, nilai: { 1: -4 }, ket: 'w6 PPDP 9-10' },
     ],
   },
 
   nandur_kembang: {
+    induk: 'nenandur',
     kriteria: [
       { f: 'np', bobot: 6, nilai: { 156: 6 }, ket: 'wgd' },
       { f: 'w7', bobot: 4, nilai: { 3: 4 }, ket: 'w7' },
-      { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 12: -4 }, ket: 'wgw <0' },
-      { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
     ],
   },
 
   nandur_pentil: {
+    induk: 'nenandur',
     kriteria: [
       { f: 'w7', bobot: 4, nilai: { 4: 4 }, ket: 'w7' },
-      { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 12: -4 }, ket: 'wgw <0' },
-      { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
     ],
   },
 
   nandur_woh: {
+    induk: 'nenandur',
     // CATATAN: data lama punya 10 bobot untuk 9 kriteria; bobot ke-10 (= 6) tidak punya kriteria dan tidak dipakai.
     kriteria: [
       { f: 'neptu_mod4', bobot: 4, nilai: { 4: 4 }, ket: 'KPBA 303' },
@@ -310,14 +291,13 @@ const ATURAN_KEGUNAAN = {
       { f: 'neptu_mod5', bobot: 4, nilai: { 1: 4 }, ket: 'PDj p. 32 Sri-naga' },
       { f: 'np', bobot: 6, nilai: { 60: 6, 85: 4, 129: 6, 202: 6, 205: 4 }, ket: 'wgd' },
       { f: 'wuku', bobot: 6, nilai: { 6: -4, 15: 4, 19: 4, 24: -4, 29: 4 }, ket: 'wgw' },
-      { f: 'wuku', bobot: 6, nilai: { 1: -4, 4: -6, 12: -4 }, ket: 'wgw <0' },
-      { f: 'w6', bobot: 6, nilai: { 2: -4 }, ket: 'w6' },
       { f: 'w9', bobot: 4, nilai: { 9: 4 }, ket: 'w9 PPDP 11' },
       { f: 'sengkanTurunan', bobot: 6, nilai: { 6: -6, 10: -6 }, ket: 'sĕṅkan turunan PPDP 26' },
     ],
   },
 
   nandur_oyod: {
+    induk: 'nenandur',
     kriteria: [
       { f: 'np', bobot: 6, nilai: { 29: 4, 30: 6, 90: 4, 120: 4, 150: 6, 210: 6 }, ket: 'wgd' },
       { f: 'wuku', bobot: 6, nilai: { 26: 4 }, ket: 'wgw' },
@@ -329,6 +309,7 @@ const ATURAN_KEGUNAAN = {
   },
 
   nandur_dhangkel: {
+    induk: 'nenandur',
     kriteria: [
       { f: 'w7', bobot: 4, nilai: { 7: 4 }, ket: 'w7' },
     ],

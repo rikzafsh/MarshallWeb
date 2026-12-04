@@ -46,6 +46,51 @@ function bersihkanCacheFaktor() {
     _saw_cacheFaktor.clear();
 }
 
+// Kriteria warisan: semua nilai negatif dari induk, induk dari induk, dst.
+// Indeks yang sudah ditentukan oleh anak sendiri (atau leluhur yang lebih dekat)
+// tidak diwariskan lagi. Bobotnya BOBOT_WARISAN.
+function _saw_warisanNegatif(kegunaan, kriteriaSendiri) {
+    const sudah = new Set();   // "faktor|indeks" yang sudah ditentukan
+    const tandai = k => {
+        const tabel = typeof k.nilai === "number" ? { 1: k.nilai } : (k.nilai || {});
+        for (const idx of Object.keys(tabel)) sudah.add(`${k.f}|${idx}`);
+    };
+    kriteriaSendiri.forEach(tandai);
+
+    const hasil = [];
+    const dilihat = new Set([kegunaan]);
+    let induk = ATURAN_KEGUNAAN[kegunaan]?.induk;
+    while (induk) {
+        if (dilihat.has(induk)) {
+            _saw_lapor("siklus:" + kegunaan, "error", `[SAW] "${kegunaan}": rantai induk berputar di "${induk}".`);
+            break;
+        }
+        dilihat.add(induk);
+        const aturanInduk = ATURAN_KEGUNAAN[induk];
+        if (!aturanInduk) {
+            _saw_lapor("induk:" + kegunaan, "error", `[SAW] "${kegunaan}": induk "${induk}" tidak ada di ATURAN_KEGUNAAN.`);
+            break;
+        }
+        const baru = [];
+        for (const k of aturanInduk.kriteria || []) {
+            const tabel = typeof k.nilai === "number" ? { 1: k.nilai } : (k.nilai || {});
+            const negatif = Object.fromEntries(Object.entries(tabel)
+                .filter(([idx, v]) => v < 0 && !sudah.has(`${k.f}|${idx}`)));
+            if (Object.keys(negatif).length === 0) continue;
+            baru.push({
+                f: k.f,
+                bobot: BOBOT_WARISAN,
+                nilai: typeof k.nilai === "number" ? k.nilai : negatif,
+                ket: `${k.ket || k.f} (warisan ${induk})`,
+            });
+        }
+        baru.forEach(tandai);
+        hasil.push(...baru);
+        induk = aturanInduk.induk;
+    }
+    return hasil;
+}
+
 // Memeriksa satu kegunaan dan menyiapkan bentuk siap-hitung.
 // Mengembalikan null (dan melapor sekali di console) bila ada kesalahan yang membuat
 // hasil tidak bisa dipercaya.
@@ -58,14 +103,16 @@ function _saw_siapkan(kegunaan) {
             `[SAW] Kegunaan "${kegunaan}" belum terdaftar di ATURAN_KEGUNAAN; tidak ada hasil.`);
         return (_saw_cacheAturan[kegunaan] = null);
     }
-    if (!Array.isArray(sumber.kriteria) || sumber.kriteria.length === 0) {
+    const sendiri = Array.isArray(sumber.kriteria) ? sumber.kriteria : [];
+    const semua = [...sendiri, ..._saw_warisanNegatif(kegunaan, sendiri)];
+    if (semua.length === 0) {
         _saw_lapor("kosong:" + kegunaan, "error",
-            `[SAW] "${kegunaan}": 'kriteria' harus berupa daftar yang tidak kosong.`);
+            `[SAW] "${kegunaan}": tidak punya kriteria sendiri maupun warisan induk.`);
         return (_saw_cacheAturan[kegunaan] = null);
     }
 
     const masalah = [];
-    const kriteria = sumber.kriteria.map((k, i) => {
+    const kriteria = semua.map((k, i) => {
         const no = i + 1;
         if (typeof k.f !== "string" || typeof FAKTOR[k.f] !== "function")
             masalah.push(`kriteria ke-${no}: faktor '${k.f}' tidak ada di FAKTOR`);
