@@ -8,6 +8,7 @@
 //   putaranBilang    1..3    juruwatta, banawa, bisaka (masing-masing 20 hari)
 //   bilangDuappulo   1..20   poṅ … tumpakalé
 //   bilangTellu      1..3    mulai lagi dari 1 setiap poṅ; namanya menurut putaran
+//   bilangAsera      1..9    mulai lagi dari 1 setiap poṅ; namanya menurut putaran
 //   bilangEppa       1..4    tuoi, matéi, ĕṅkai, dé'i
 //   bilangLima       1..5    mappéaṅṅi, palai, rialai, tĕttudaṅṅi, masara ininnawa
 //
@@ -33,9 +34,15 @@ function nb2putaranBilang(nb) {
 function nb2bilangDuappulo(nb) {
   return ((nb - 1) % 20) + 1;
 }
+// Siklus n hari yang tidak habis dalam 20 hari: kembali ke 1 pada setiap poṅ
+function _bilangSetiapPong(nb, n) {
+  return ((nb2bilangDuappulo(nb) - 1) % n) + 1;
+}
 function nb2bilangTellu(nb) {
-  // tidak habis dalam 20 hari: kembali ke 1 pada poṅ berikutnya
-  return ((nb2bilangDuappulo(nb) - 1) % 3) + 1;
+  return _bilangSetiapPong(nb, 3);   // ... tumpakalé = 2
+}
+function nb2bilangAsera(nb) {
+  return _bilangSetiapPong(nb, 9);   // ... tumpakalé = 2
 }
 function nb2bilangEppa(nb) {
   return ((nb - 1) % 4) + 1;
@@ -48,12 +55,16 @@ function nb2bilangLima(nb) {
 function jd2putaranBilang(jd) { return nb2putaranBilang(jd2nb(jd)); }
 function jd2bilangDuappulo(jd) { return nb2bilangDuappulo(jd2nb(jd)); }
 function jd2bilangTellu(jd)    { return nb2bilangTellu(jd2nb(jd)); }
+function jd2bilangAsera(jd)    { return nb2bilangAsera(jd2nb(jd)); }
 function jd2bilangEppa(jd)     { return nb2bilangEppa(jd2nb(jd)); }
 function jd2bilangLima(jd)     { return nb2bilangLima(jd2nb(jd)); }
 
-// Nama bilaṅ tĕllu bergantung pada putaran, jadi disediakan pembantu khusus
+// Nama bilaṅ tĕllu dan bilaṅ aséra bergantung pada putaran, jadi disediakan pembantu khusus
 function nb2namaBilangTellu(nb) {
   return daftar_bilangTellu[nb2putaranBilang(nb)][nb2bilangTellu(nb)];
+}
+function nb2namaBilangAsera(nb) {
+  return daftar_bilangAsera[nb2putaranBilang(nb)][nb2bilangAsera(nb)];
 }
 
 // --- kebalikan --------------------------------------------------------------

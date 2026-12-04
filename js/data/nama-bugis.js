@@ -26,3 +26,13 @@ const daftar_bilangEppa = ["bilaṅ ĕppa", "tuoi", "matéi", "ĕṅkai", "dé'i
 
 // Bilaṅ lima: lima hari
 const daftar_bilangLima = ["bilaṅ lima", "mappéaṅṅi", "palai", "rialai", "tĕttudaṅṅi", "masara ininnawa"];
+
+// Bilaṅ aséra: sembilan hari, mulai lagi dari 1 setiap poṅ; namanya berbeda untuk tiap putaran.
+// Pakai daftar_bilangAsera[putaran][nomor] atau nb2namaBilangAsera(nb).
+const daftar_bilangAsera = ["bilaṅ aséra",
+  ["juruwatta", "poṅ batu paonroṅ", "paténrĕ rukai", "goari latui", "tĕssisumpala timui",
+    "maṅasĕtti kĕrai", "marummamĕṅ sibaui", "paniroṅ matujui", "palélé kéanui", "panorĕṅ mulliṅi"],
+  ["banawa", "poṅ tosĕnrijawa", "paténrĕ pisésai", "goari kupui", "tĕssisumpala totoi",
+    "maṅasĕtti punnai", "marummamĕṅ takaui", "paniroṅ mamalai", "palélé mutamai", "panorĕṅ uṅaé cawai"],
+  ["bisaka", "poṅ alé karaja", "paténrĕ méwakabaṅi", "goari tĕnri oloi", "tĕssisumpala wajui",
+    "maṅasĕtti pujai", "marummamĕṅ tunru bélai", "paniroṅ céṅai", "palélé tĕnri sui i", "panorĕṅ mattérui"]];

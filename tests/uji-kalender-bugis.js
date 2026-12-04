@@ -49,6 +49,18 @@ cek("sehari sebelum acuan = tumpakalé bisaka", nama(acuan - 1) === "tumpakalé 
         c.nb2namaBilangTellu(21) === "pĕttu rilaoni" && c.nb2namaBilangTellu(41) === "golla paérui");
 }
 
+// 3b. Bilaṅ aséra kembali ke 1 pada setiap poṅ
+{
+    const urut = Array.from({ length: 60 }, (_, i) => c.nb2bilangAsera(i + 1));
+    const tiapPong = [1, 21, 41].every(nb => urut[nb - 1] === 1);
+    const ujung = [20, 40, 60].every(nb => urut[nb - 1] === 2);   // 20 = 9·2 + 2
+    cek("bilaṅ aséra = 1 pada setiap poṅ, 2 pada tumpakalé", tiapPong && ujung, urut.join(""));
+    cek("bilaṅ aséra: poṅ batu paonroṅ, poṅ tosĕnrijawa, poṅ alé karaja; nb 9 = panorĕṅ mulliṅi",
+        c.nb2namaBilangAsera(1) === "poṅ batu paonroṅ" && c.nb2namaBilangAsera(21) === "poṅ tosĕnrijawa"
+        && c.nb2namaBilangAsera(41) === "poṅ alé karaja" && c.nb2namaBilangAsera(9) === "panorĕṅ mulliṅi");
+    cek("bilaṅ aséra 3 putaran × 9 nama", ambil("daftar_bilangAsera").slice(1).every(p => p.length === 10));
+}
+
 // 4. Kesinambungan dan rentang (tahun 1-3000 M)
 {
     let salah = 0;
@@ -57,7 +69,8 @@ cek("sehari sebelum acuan = tumpakalé bisaka", nama(acuan - 1) === "tumpakalé 
         const nb = c.jd2nb(jd);
         const ok = nb === sblm % 60 + 1
             && D20[c.nb2bilangDuappulo(nb)] && PUT[c.nb2putaranBilang(nb)]
-            && c.nb2namaBilangTellu(nb) && EPPA[c.nb2bilangEppa(nb)] && LIMA[c.nb2bilangLima(nb)]
+            && c.nb2namaBilangTellu(nb) && c.nb2namaBilangAsera(nb)
+            && EPPA[c.nb2bilangEppa(nb)] && LIMA[c.nb2bilangLima(nb)]
             && c.jd2bilangDuappulo(jd) === c.nb2bilangDuappulo(nb);
         if (!ok) salah++;
         sblm = nb;
