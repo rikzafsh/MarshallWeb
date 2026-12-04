@@ -70,10 +70,6 @@ const FAKTOR = {
   tanggal_mod7: jd => ((jd2tanggalJawa(jd)-1)%7)+1,
   tanggal: jd => jd2tanggalJawa(jd),
   tanggal_mod4: jd => ((jd2tanggalJawa(jd)-1)%4)+1,
-  nilai7w_neptu5w_mod4: (() => {
-    const nilai7w = [0, 6, 4, 3, 6, 5, 7, 8];
-    return jd => ((nilai7w[jd2w7(jd)] + jd2neptu5w(jd) - 1) % 4) + 1;
-  })(),
   kertaaji_mod4: (() => {
     const kertaaji_w7 = [0, 6, 4, 3, 6, 5, 7, 8];
     const kertaaji_w5 = [0, 5, 9, 7, 4, 8];
@@ -284,7 +280,7 @@ const ATURAN_KEGUNAAN = {
     kriteria: [
       { f: 'neptu_mod4', bobot: 6, nilai: { 4: 4 }, ket: 'KPBA 303' },
       { f: 'w7', bobot: 4, nilai: { 5: 4 }, ket: 'KPBA 304' },
-      { f: 'w6', bobot: 4, nilai: { 6: -4 }, ket: 'KPBA 174' },
+      { f: 'w6', bobot: 4, nilai: { 6: -4 }, ket: 'w6 PPDP 9-10' },
       { f: 'w5', bobot: 4, nilai: { 1: 4 }, ket: 'PDj p. 31' },
       { f: 'neptu_mod5', bobot: 4, nilai: { 1: 4 }, ket: 'PDj p. 32 Sri-naga' },
       { f: 'np', bobot: 4, nilai: { 60: 6, 85: 4, 129: 6, 202: 6, 205: 4 }, ket: 'wgd' },
@@ -435,7 +431,7 @@ const ATURAN_KEGUNAAN = {
 
   sowan_wong_agung: {
     kriteria: [
-      { f: 'tanggal_mod4', bobot: 4, nilai: { 1: 6, 2: 4, 3: -4, 4: -4 }, ket: 'KPBA 39' },
+      { f: 'tanggal_mod4', bobot: 4, nilai: { 1: 6, 2: 4, 3: -4, 4: -4 }, ket: 'KPBA 152' },
     ],
   },
 
@@ -477,7 +473,7 @@ const ATURAN_KEGUNAAN = {
       { f: 'rakam', bobot: 4, nilai: { 1: 4, 2: -6, 3: 6, 4: 6, 5: -6, 6: -6 }, ket: 'KPBA 151' },
       { f: 'bulanMangsa', bobot: 4, nilai: { 1: 8, 2: -6, 3: -6, 4: 8, 5: -6, 6: -6, 7: 6, 8: 2, 9: -6, 10: 6, 11: -8, 12: -6 }, ket: 'KPBA 175' },
       { f: 'bulanJawa', bobot: 4, nilai: { 1: -6, 2: 4, 3: -8, 4: 6, 5: -6, 6: -6, 7: 6, 8: 6, 9: 6, 10: -8, 11: 2, 12: 6 }, ket: 'KPBA 174' },
-      { f: 'nilai7w_neptu5w_mod4', bobot: 4, nilai: { 1: 8, 2: 6, 3: -6, 4: -6 }, ket: 'KPBA 176' },
+      { f: 'kertaaji_mod4', bobot: 4, nilai: { 1: 8, 2: 6, 3: -6, 4: -6 }, ket: 'KPBA 176' },
       { f: 'neptu_mod4', bobot: 4, nilai: { 1: 4, 2: 6, 3: -6, 4: -4 }, ket: 'KPBA 179' },
       { f: 'np', bobot: 6, nilai: { 51: 4, 95: 4, 117: 4, 121: 4, 140: 8, 182: 4, 200: 6 }, ket: 'wgd' },
       { f: 'wuku', bobot: 6, nilai: { 5: 4, 8: -4, 9: -4, 10: 4, 18: -4, 21: -4, 28: -4 }, ket: 'wgw' },
