@@ -1,0 +1,18 @@
+/* =============================================================================
+   Gaya khusus bugis.html (dimuat setelah kalender.css)
+   ============================================================================= */
+
+.judul-bugis {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Tanpa kolom kiri mingguan: 7 kolom hari membagi lebar penuh */
+#outer-calendar .kolom-harian {
+    width: calc(100% / 7);
+}
+
+/* Sel hari: kolom kanan memuat nama bilaṅ tĕllu/aséra yang panjang */
+.kol-kiri   { width: 27%; }
+.kol-tengah { width: 29%; }
+.kol-kanan  { width: 44%; }

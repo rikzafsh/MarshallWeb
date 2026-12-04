@@ -41,3 +41,7 @@ const daftar_bilangAsera = ["bilaṅ aséra",
 const daftar_bulanBugis = ["bulan",
   "sarawanai", "padawaranai", "sujiari", "paciṅkai", "pasiyai", "maṅasirai",
   "maṅaséttiwi", "maṅalompai", "nagai", "palagunai", "bĕsakai", "jĕttai"];
+
+// Nama hari sepekan (Ahad..Sabtu) untuk judul kolom kalender.
+// Sementara memakai nama Indonesia; ganti dengan nama Bugis bila sudah ada sumbernya.
+const daftar_hariPekanBugis = ["hari", "Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];

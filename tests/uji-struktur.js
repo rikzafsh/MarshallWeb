@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const { AKAR, daftarSkrip, muatHalaman } = require("./muat");
 
-const HALAMAN = ["jawa.html"];
+const HALAMAN = ["jawa.html", "bugis.html"];
 
 let gagal = 0;
 const cek = (nama, ok, info = "") => {
@@ -35,13 +35,16 @@ for (const halaman of HALAMAN) {
 
     // 2. Tidak ada variabel global yang bocor saat fungsi kalender dipanggil
     const sebelum = new Set(Object.keys(ctx));
-    const jdUji = ctx.jawa2jd(5, 3, 1960);
+    const jdUji = ctx.greg2JD(2026, 8, 17);
     for (const nama of sebelum) {
-        if (typeof ctx[nama] !== "function" || !/^(jd2|np2|tahunJawa2|wuku2)/.test(nama)) continue;
+        if (typeof ctx[nama] !== "function" || !/^(jd2|np2|nb2|tahunJawa2|wuku2)/.test(nama)) continue;
         try { ctx[nama](jdUji); } catch { /* yang butuh argumen lain dilewati */ }
     }
     const bocor = Object.keys(ctx).filter(k => !sebelum.has(k));
     cek("tidak ada variabel global yang bocor", bocor.length === 0, bocor.join(", "));
+
+    // 3-5 hanya untuk halaman yang memuat primbon Jawa
+    if (!ctx.DAFTAR_PRIMBON && !/primbon\.js/.test(skrip.join(" "))) continue;
 
     // 3. DAFTAR_PRIMBON memuat semua fungsi di primbon.js, dan hanya itu
     const sumberPrimbon = fs.readFileSync(path.join(AKAR, "js/primbon/primbon.js"), "utf8");
