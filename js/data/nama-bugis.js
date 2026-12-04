@@ -12,9 +12,10 @@ const daftar_bilangDuappulo = ["bilaṅ duappulo",
   "déttia", "soma", "aṅkara", "jéppati", "tumpakalé"];
 
 // Tiga putaran bilaṅ duappulo dalam satu daur 60 hari
-const daftar_putaranBugis = ["putaran", "juruwatta", "banawa", "bisaka"];
+const daftar_putaranBilang = ["putaran", "juruwatta", "banawa", "bisaka"];
 
-// Bilaṅ tĕllu: tiga hari, namanya berbeda untuk tiap putaran
+// Bilaṅ tĕllu: tiga hari, mulai lagi dari 1 setiap poṅ; namanya berbeda untuk tiap putaran.
+// Pakai daftar_bilangTellu[putaran][nomor] atau nb2namaBilangTellu(nb).
 const daftar_bilangTellu = ["bilaṅ tĕllu",
   ["juruwatta", "tasimara supai", "golla paérui", "pĕttu dallé'i"],
   ["banawa", "pĕttu rilaoni", "tassitĕmmaésai", "golla tĕtti busai"],

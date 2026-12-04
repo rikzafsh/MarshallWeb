@@ -1,4 +1,4 @@
-// Uji kalender Bugis. Jalankan dari akar proyek:
+// Uji siklus hari Bugis (bilaṅ). Jalankan dari akar proyek:
 //     node tests/uji-kalender-bugis.js
 "use strict";
 const vm = require("vm");
@@ -9,68 +9,78 @@ const AKAR = path.join(__dirname, "..");
 const ctx = { console };
 ctx.window = ctx;
 vm.createContext(ctx);
-for (const f of ["js/inti/format.js", "js/inti/tanggal.js", "js/data/nama-bugis.js", "js/sistem/bugis.js"]) {
+for (const f of ["js/inti/format.js", "js/inti/tanggal.js", "js/data/nama-bugis.js", "js/sistem/bilang-bugis.js"]) {
     vm.runInContext(fs.readFileSync(path.join(AKAR, f), "utf8"), ctx, { filename: f });
 }
 const ambil = nama => vm.runInContext(nama, ctx);
-const { greg2JD, jd2hariBugis, jd2bugis, jd2namaBugis, jdHariBugisBerikutnya, bugis2hari } = ctx;
+const c = ctx;
+const D20 = ambil("daftar_bilangDuappulo"), PUT = ambil("daftar_putaranBilang");
+const EPPA = ambil("daftar_bilangEppa"), LIMA = ambil("daftar_bilangLima");
 
 let gagal = 0;
 function cek(nama, kondisi, info = "") {
     if (kondisi) console.log(`  ok    ${nama}`);
     else { gagal++; console.log(`  GAGAL ${nama} ${info}`); }
 }
-
-const acuan = greg2JD(1780, 4, 24);
-const n = jd2namaBugis(acuan);
+const nama = jd => `${D20[c.jd2bilangDuappulo(jd)]} ${PUT[c.jd2putaranBilang(jd)]}`;
+const acuan = c.greg2JD(1780, 4, 24);
 
 // 1. Titik acuan
-cek("24-4-1780 = hari ke-1 daur 60", jd2hariBugis(acuan) === 1);
-cek("24-4-1780 = poṅ juruwatta", n.bilangDuappulo === "poṅ" && n.putaran === "juruwatta", JSON.stringify(n));
-cek("24-4-1780 = tuoi, mappéaṅṅi, tasimara supai",
-    n.bilangEppa === "tuoi" && n.bilangLima === "mappéaṅṅi" && n.bilangTellu === "tasimara supai", JSON.stringify(n));
+cek("24-4-1780 = nb 1", c.jd2nb(acuan) === 1);
+cek("24-4-1780 = poṅ juruwatta", nama(acuan) === "poṅ juruwatta", nama(acuan));
+cek("24-4-1780 = tasimara supai, tuoi, mappéaṅṅi",
+    c.nb2namaBilangTellu(1) === "tasimara supai" && EPPA[c.jd2bilangEppa(acuan)] === "tuoi"
+    && LIMA[c.jd2bilangLima(acuan)] === "mappéaṅṅi");
 
 // 2. Pergantian putaran dan daur
-const nama = jd => { const x = jd2namaBugis(jd); return `${x.bilangDuappulo} ${x.putaran}`; };
-cek("hari ke-20 = tumpakalé juruwatta", nama(acuan + 19) === "tumpakalé juruwatta", nama(acuan + 19));
-cek("hari ke-21 = poṅ banawa", nama(acuan + 20) === "poṅ banawa", nama(acuan + 20));
-cek("hari ke-41 = poṅ bisaka", nama(acuan + 40) === "poṅ bisaka", nama(acuan + 40));
-cek("hari ke-61 = poṅ juruwatta lagi", nama(acuan + 60) === "poṅ juruwatta", nama(acuan + 60));
+cek("nb 20 = tumpakalé juruwatta", nama(acuan + 19) === "tumpakalé juruwatta", nama(acuan + 19));
+cek("nb 21 = poṅ banawa", nama(acuan + 20) === "poṅ banawa", nama(acuan + 20));
+cek("nb 41 = poṅ bisaka", nama(acuan + 40) === "poṅ bisaka", nama(acuan + 40));
+cek("nb 61 = poṅ juruwatta lagi", nama(acuan + 60) === "poṅ juruwatta", nama(acuan + 60));
 cek("sehari sebelum acuan = tumpakalé bisaka", nama(acuan - 1) === "tumpakalé bisaka", nama(acuan - 1));
 
-// 3. Kesinambungan dan rentang semua siklus (tahun 1-3000 M)
+// 3. Bilaṅ tĕllu kembali ke 1 pada setiap poṅ
 {
-    let salah = 0;
-    let sblm = jd2bugis(greg2JD(1, 1, 1) - 1);
-    for (let jd = greg2JD(1, 1, 1); jd < greg2JD(3000, 1, 1); jd++) {
-        const b = jd2bugis(jd);
-        const lanjut = b.hari === sblm.hari % 60 + 1
-            && b.bilangEppa === sblm.bilangEppa % 4 + 1
-            && b.bilangLima === sblm.bilangLima % 5 + 1;
-        const nm = jd2namaBugis(jd);
-        if (!lanjut || Object.values(nm).some(v => typeof v !== "string" || v === "")) salah++;
-        sblm = b;
-    }
-    cek("semua siklus bersambung dan bernama (1-3000 M)", salah === 0, `(${salah} hari)`);
+    const urut = Array.from({ length: 60 }, (_, i) => c.nb2bilangTellu(i + 1));
+    const tiapPong = [1, 21, 41].every(nb => urut[nb - 1] === 1);
+    const ujung = [20, 40, 60].every(nb => urut[nb - 1] === 2);   // 20 = 3·6 + 2
+    cek("bilaṅ tĕllu = 1 pada setiap poṅ, 2 pada tumpakalé", tiapPong && ujung, urut.join(""));
+    cek("poṅ banawa = pĕttu rilaoni, poṅ bisaka = golla paérui",
+        c.nb2namaBilangTellu(21) === "pĕttu rilaoni" && c.nb2namaBilangTellu(41) === "golla paérui");
 }
 
-// 4. Fungsi kebalikan
+// 4. Kesinambungan dan rentang (tahun 1-3000 M)
+{
+    let salah = 0;
+    let sblm = c.jd2nb(c.greg2JD(1, 1, 1) - 1);
+    for (let jd = c.greg2JD(1, 1, 1); jd < c.greg2JD(3000, 1, 1); jd++) {
+        const nb = c.jd2nb(jd);
+        const ok = nb === sblm % 60 + 1
+            && D20[c.nb2bilangDuappulo(nb)] && PUT[c.nb2putaranBilang(nb)]
+            && c.nb2namaBilangTellu(nb) && EPPA[c.nb2bilangEppa(nb)] && LIMA[c.nb2bilangLima(nb)]
+            && c.jd2bilangDuappulo(jd) === c.nb2bilangDuappulo(nb);
+        if (!ok) salah++;
+        sblm = nb;
+    }
+    cek("nomor bilaṅ bersambung dan semua siklus bernama (1-3000 M)", salah === 0, `(${salah} hari)`);
+}
+
+// 5. Kebalikan
 {
     let salah = 0;
     for (let jd = acuan - 500; jd < acuan + 500; jd++) {
-        for (const h of [1, 21, 41, 60]) {
-            const j = jdHariBugisBerikutnya(h, jd);
-            if (jd2hariBugis(j) !== h || j < jd || j - jd >= 60) salah++;
+        for (const nb of [1, 21, 41, 60]) {
+            const j = c.jdNbBerikutnya(nb, jd);
+            if (c.jd2nb(j) !== nb || j < jd || j - jd >= 60) salah++;
         }
     }
-    cek("jdHariBugisBerikutnya tepat dan < 60 hari", salah === 0, `(${salah})`);
-    cek("bugis2hari(2, 1) = 21, bugis2hari(3, 20) = 60", bugis2hari(2, 1) === 21 && bugis2hari(3, 20) === 60);
+    cek("jdNbBerikutnya tepat dan < 60 hari", salah === 0, `(${salah})`);
+    let bolak = 0;
+    for (let nb = 1; nb <= 60; nb++) {
+        if (c.putaranBilang2nb(c.nb2putaranBilang(nb), c.nb2bilangDuappulo(nb)) !== nb) bolak++;
+    }
+    cek("putaranBilang2nb kebalikan nb2putaranBilang/nb2bilangDuappulo", bolak === 0);
 }
-
-// 5. Data nama
-cek("bilaṅ duappulo 20 nama", ambil("daftar_bilangDuappulo").length === 21);
-cek("bilaṅ tĕllu 3 putaran × 3 nama",
-    ambil("daftar_bilangTellu").slice(1).every(p => p.length === 4));
 
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
 process.exit(gagal === 0 ? 0 : 1);
