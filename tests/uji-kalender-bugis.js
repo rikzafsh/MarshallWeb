@@ -1,4 +1,4 @@
-// Uji kalender Bugis: siklus hari (bilaṅ) dan tanggal (bilaṅ tauṅ). Jalankan dari akar proyek:
+// Uji kalender Bugis: siklus hari (bilaṅ), tanggal (bilaṅ tauṅ), dan Hijriah Bugis (sipariyama). Jalankan dari akar proyek:
 //     node tests/uji-kalender-bugis.js
 "use strict";
 const vm = require("vm");
@@ -9,7 +9,7 @@ const AKAR = path.join(__dirname, "..");
 const ctx = { console };
 ctx.window = ctx;
 vm.createContext(ctx);
-for (const f of ["js/inti/format.js", "js/inti/tanggal.js", "js/data/nama-bugis.js", "js/sistem/bilang-bugis.js", "js/sistem/bugis.js"]) {
+for (const f of ["js/inti/format.js", "js/inti/tanggal.js", "js/data/nama-bugis.js", "js/sistem/bilang-bugis.js", "js/sistem/bugis.js", "js/sistem/pawukon.js", "js/sistem/jawa.js", "js/sistem/hijriah-bugis.js"]) {
     vm.runInContext(fs.readFileSync(path.join(AKAR, f), "utf8"), ctx, { filename: f });
 }
 const ambil = nama => vm.runInContext(nama, ctx);
@@ -142,6 +142,60 @@ cek("sehari sebelum acuan = tumpakalé bisaka", nama(acuan - 1) === "tumpakalé 
         sblm = b;
     }
     cek("bugis2jd kebalikan jd2bugis dan tanggal bersambung (1-3000 M)", bolak === 0, `(${bolak})`);
+}
+
+// 7. Kalender Hijriah Bugis (sipariyama)
+{
+    const THN = ambil("daftar_tahunSipariyama"), BLN = ambil("daftar_bulanHijriahBugis");
+    const hb = jd => { const h = c.jd2hijriahBugis(jd); return `${h.tanggalHijriahBugis} ${BLN[h.bulanHijriahBugis]} ${h.tahunHijriahBugis}`; };
+    cek("4-12-2026 = 23 jumadilĕ ahiri 1448", hb(c.greg2JD(2026, 12, 4)) === "23 jumadilĕ ahiri 1448", hb(c.greg2JD(2026, 12, 4)));
+    cek("1 muharraṅ 1355 = 1 Sura 1867 J (awal kurup)", c.hijriahBugis2jd(1, 1, 1355) === c.jawa2jd(1, 1, 1867));
+    cek("nama tahun = (H - 2) mod 8: 1447 dalen riolo, 1448 ba, 1450 dalen rimonri, 1451 alépu'",
+        [1447, 1448, 1450, 1451].map(t => THN[c.tahunHijriahBugis2sipariyama(t)]).join("|") === "dalen riolo|ba|dalen rimonri|alépu'");
+    cek("awal kurup 1355 dan 1475 = alépu'", c.tahunHijriahBugis2sipariyama(1355) === 1 && c.tahunHijriahBugis2sipariyama(1475) === 1);
+
+    // panjang tahun: panjang pada ha, dalen riolo, wawu; wawu windu terakhir kurup 354
+    let salah = 0;
+    for (let t = -85; t < -85 + 2160 * 2; t++) {
+        const no = c.tahunHijriahBugis2sipariyama(t);
+        const posKurup = c.modulo(t + 85, 120), kurupKe = c.modulo(Math.floor((t + 85) / 120), 18);
+        const pendek = no === 7 && posKurup >= 112 && kurupKe < 17;
+        const harap = [2, 5, 7].includes(no) && !pendek ? 355 : 354;
+        if (c.panjangTahunHijriahBugis(t) !== harap) salah++;
+        const pjBulan = Array.from({ length: 12 }, (_, i) => c.panjangBulanHijriahBugis(i + 1, t));
+        if (pjBulan.slice(0, 11).some((p, i) => p !== (i % 2 ? 29 : 30)) || pjBulan[11] !== harap - 325) salah++;
+    }
+    cek("tahun panjang ke-2, 5, 7; wawu windu terakhir kurup 354; bulan 30/29", salah === 0, `(${salah})`);
+    cek("windu 2835, kurup 42524, ambal 765433 hari",
+        c.hijriahBugis2jd(1, 1, 1363) - c.hijriahBugis2jd(1, 1, 1355) === 2835
+        && c.hijriahBugis2jd(1, 1, 1475) - c.hijriahBugis2jd(1, 1, 1355) === 42524
+        && c.hijriahBugis2jd(1, 1, 2075) - c.hijriahBugis2jd(1, 1, -85) === 765433);
+
+    // sama dengan kalender Jawa (tahun + 512) kecuali tahun ke-7 dan ke-8 windu
+    let beda = 0, selisihMaks = 0;
+    for (let jd = c.greg2JD(1600, 1, 1); jd < c.greg2JD(2400, 1, 1); jd++) {
+        const h = c.jd2hijriahBugis(jd), j = c.jd2jawa(jd);
+        if (c.tahunHijriahBugis2sipariyama(h.tahunHijriahBugis) <= 6) {
+            if (h.tahunHijriahBugis + 512 !== j.tahunJawa || h.bulanHijriahBugis !== j.bulanJawa
+                || h.tanggalHijriahBugis !== j.tanggalJawa) beda++;
+        }
+        const jdJawaSama = c.jawa2jd(h.tanggalHijriahBugis, h.bulanHijriahBugis, h.tahunHijriahBugis + 512);
+        selisihMaks = Math.max(selisihMaks, Math.abs(jdJawaSama - jd));
+    }
+    cek("tahun ke-1..6 windu berimpit dengan kalender Jawa; selisih lain ≤ 1 hari (1600-2400 M)",
+        beda === 0 && selisihMaks <= 1, `(beda ${beda}, selisih maks ${selisihMaks})`);
+
+    let bolak = 0, sblm = c.jd2hijriahBugis(c.greg2JD(1, 1, 1) - 1);
+    for (let jd = c.greg2JD(1, 1, 1); jd < c.greg2JD(3000, 1, 1); jd++) {
+        const h = c.jd2hijriahBugis(jd);
+        if (c.hijriahBugis2jd(h.tanggalHijriahBugis, h.bulanHijriahBugis, h.tahunHijriahBugis) !== jd) bolak++;
+        const lanjut = h.tanggalHijriahBugis === sblm.tanggalHijriahBugis + 1
+            || (h.tanggalHijriahBugis === 1 && (h.bulanHijriahBugis === sblm.bulanHijriahBugis + 1
+                || (h.bulanHijriahBugis === 1 && sblm.bulanHijriahBugis === 12 && h.tahunHijriahBugis === sblm.tahunHijriahBugis + 1)));
+        if (!lanjut) bolak++;
+        sblm = h;
+    }
+    cek("hijriahBugis2jd kebalikan jd2hijriahBugis dan tanggal bersambung (1-3000 M)", bolak === 0, `(${bolak})`);
 }
 
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);

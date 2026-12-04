@@ -48,7 +48,23 @@ function htmlKolomBugis(bulan, tahun) {
     `;
 }
 
-// Kolom 4: daur bilaṅ (60 hari) di awal dan akhir bulan, dan tanggal awal tiap putaran
+// Kolom 3: Hijriah Bugis (sipariyama): rentang tanggal, nama tahun, kurup
+function htmlKolomHijriahBugis(jdAwal, jdAkhir) {
+    const ujung = jd => {
+        const h = jd2hijriahBugis(jd);
+        return `${h.tanggalHijriahBugis} ${bernomor(daftar_bulanHijriahBugis, h.bulanHijriahBugis)} ${h.tahunHijriahBugis}`;
+    };
+    const tahunAwal = jd2tahunHijriahBugis(jdAwal), tahunAkhir = jd2tahunHijriahBugis(jdAkhir);
+    const namaTahun = t => `${bernomor(daftar_tahunSipariyama, tahunHijriahBugis2sipariyama(t))} (${panjangTahunHijriahBugis(t)} hari)`;
+    const kurup = tahunHijriahBugis2awalKurup(tahunAkhir);
+    return `
+        ${ujung(jdAwal)} &ndash; ${ujung(jdAkhir)}<br>
+        <b>tahun:</b> ${tahunAwal === tahunAkhir ? namaTahun(tahunAkhir) : `${namaTahun(tahunAwal)} &ndash; ${namaTahun(tahunAkhir)}`}<br>
+        <b>kurup:</b> ${kurup}&ndash;${kurup + 119}
+    `;
+}
+
+// Kolom 5: daur bilaṅ (60 hari) di awal dan akhir bulan, dan tanggal awal tiap putaran
 function htmlKolomBilang(jdAwal, jdAkhir) {
     const namaHari = jd => `${daftar_bilangDuappulo[jd2bilangDuappulo(jd)]} ${daftar_putaranBilang[jd2putaranBilang(jd)]}`;
     const awalPutaran = [];
@@ -71,6 +87,7 @@ function dataHari(jd) {
     const nb = jd2nb(jd);
     const d20 = nb2bilangDuappulo(nb);
     const { tanggalJawa, bulanJawa } = jd2jawa(jd);
+    const hb = jd2hijriahBugis(jd);
     const h = jd2hijriahKhgt(jd);
     return {
         num: jd2tanggalBugis(jd),
@@ -85,12 +102,13 @@ function dataHari(jd) {
         pasaran: `${daftar_saptawara[jd2w7(jd)]} ${daftar_pancawara[jd2w5(jd)]}`,
         greg: formatGreg(gregBugis(jd)),
         hijriah: h ? formatHijri(h) : "-",
+        hijriahBugis: `${hb.tanggalHijriahBugis} ${daftar_bulanHijriahBugis[hb.bulanHijriahBugis]}`,
     };
 }
 
 // Isi satu sel: tabel 3 kolom x 5 baris; teks dipaskan oleh ui/pas-teks.js.
 //   kiri  : siklus bilaṅ yang pendek      tengah: tanggal Bugis, Masehi, Hijriah
-//   kanan : bilaṅ tĕllu, bilaṅ aséra, tanggal Jawa
+//   kanan : bilaṅ tĕllu, bilaṅ aséra, tanggal Jawa, hari + pasaran, tanggal Hijriah Bugis
 function htmlTabelHari(f, gregTebal = true) {
     const p = isi => `<span class="pas">${isi ?? ""}</span>`;
     return `
@@ -117,7 +135,7 @@ function htmlTabelHari(f, gregTebal = true) {
         <tr>
             <td class="kolom-kiri">${p(f.nb)}</td>
             <td>${p(f.hijriah)}</td>
-            <td class="kolom-kanan"></td>
+            <td class="kolom-kanan">${p(f.hijriahBugis)}</td>
         </tr>
     </table>
     `;
@@ -128,7 +146,7 @@ function htmlLegenda() {
     return htmlTabelHari({
         duappulo: "bilaṅ duappulo", putaran: "putaran", eppa: "bilaṅ ĕppa", lima: "bilaṅ lima",
         nb: "daur 60", num: "t", tellu: "bilaṅ tĕllu", asera: "bilaṅ aséra",
-        jawa: "taṅgal Jawa", pasaran: "dinå pasaran", greg: "grégorian", hijriah: "hijriah",
+        jawa: "taṅgal Jawa", pasaran: "dinå pasaran", greg: "grégorian", hijriah: "hijriah", hijriahBugis: "hijriah Bugis",
     }, false);
 }
 
@@ -218,6 +236,7 @@ function renderKalender(bulan, tahun) {
     isiElemen("hijriah-range", `${ujungHijriah(jdAwal)} &ndash; ${ujungHijriah(jdAkhir)}`);
     isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
     isiElemen("bugis-range", htmlKolomBugis(bulan, tahun));
+    isiElemen("hijriah-bugis-range", htmlKolomHijriahBugis(jdAwal, jdAkhir));
     isiElemen("jawa-range", `${ujungJawa(jdAwal)} &ndash; ${ujungJawa(jdAkhir)}`);
     isiElemen("bilang-range", htmlKolomBilang(jdAwal, jdAkhir));
 
