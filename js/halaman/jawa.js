@@ -436,24 +436,26 @@ function ringkasanPrimbonHarian(jdAwal, jumlahHari) {
 }
 
 // Hari baik tiap kegiatan (daftar di primbon/daftar-kegiatan.js, aturan di primbon/hari-baik-aturan.js)
-function htmlHariBaik(jdAwal, jdAkhir) {
-    let baris = "";
+// Hari baik per kegiatan sebagai larik blok koran: judul, judul kategori, lalu
+// satu blok per kegiatan, supaya daftar yang panjang bisa mengalir ke semua kolom.
+function blokHariBaik(jdAwal, jdAkhir) {
+    const blok = [];
 
     for (const grup of DAFTAR_KEGIATAN) {
-        let isiGrup = "";
+        const isiGrup = [];
         for (const kegiatan of grup.items) {
             const hari = cariHariBaik_SAW(kegiatan.id, jdAwal, jdAkhir, kegiatan.batas ?? BATAS_HARI_BAIK_DEFAULT);
             const teks = hari
                 .map(([jd, skor]) => TAMPILKAN_SKOR_HARI_BAIK ? `${jd2tanggalJawa(jd)} (${skor})` : jd2tanggalJawa(jd))
                 .join(", ");
-            if (teks !== "") isiGrup += `${kegiatan.label}: ${teks}.\n`;
+            if (teks !== "") isiGrup.push(`${kegiatan.label}: ${teks}.`);
         }
         // judul kategori hanya dicetak bila ada minimal satu kegiatan berhari baik
-        if (isiGrup !== "") baris += `<div><b>${grup.kategori}</b></div>\n${isiGrup}`;
+        if (isiGrup.length) blok.push(`<b>${grup.kategori}</b>`, ...isiGrup);
     }
 
-    return `<div class="koran-judul"><b>pamilihan dinå kaṅ bĕcik kaṅgo samubaraṅ gawé</b></div>
-        ${baris}`;
+    if (blok.length === 0) return [];
+    return [`<div class="koran-judul"><b>pamilihan dinå kaṅ bĕcik kaṅgo samubaraṅ gawé</b></div>`, ...blok];
 }
 
 function renderBlokTeks(ctx) {
@@ -472,7 +474,7 @@ function renderBlokTeks(ctx) {
         htmlWarigaWuku(jdAwal, jdAkhir),
         { kelas: "koran-tengah", html: "<b>wawalĕr sĕṅkĕr, wariga gĕmĕt (ᴡɢ), lsp. sabĕn taṅgal</b>" },
         ...butir.map((teks, i) => `${i + 1}. ${teks}`),
-        htmlHariBaik(jdAwal, jdAkhir),
+        ...blokHariBaik(jdAwal, jdAkhir),
     ]);
 }
 
