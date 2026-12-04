@@ -515,18 +515,8 @@ function renderKalender(bulanJawa, tahunJawa) {
     renderBlokTeks(ctx);
 }
 
-// Ukuran sel kalender tetap (dijalankan ulang otomatis saat ukuran berubah):
-//   1. teks sel hari dipaskan ke lebar kolomnya;
-//   2. blok keterangan di sel kosong dikecilkan bila lebih tinggi dari sel hari,
-//      supaya tinggi baris kalender tidak bertambah.
-const pasSelKalender = pasangPasTeks(() => {
-    const kalender = document.getElementById("outer-calendar");
-    if (!kalender) return;
-    pasTeks(kalender);
-    const contohSel = kalender.querySelector("td.kolom-harian:not(.sel-info) .inner-table");
-    const blok = kalender.querySelectorAll("td.sel-info .sel-info-isi > *");
-    pasTinggi(blok, contohSel ? contohSel.getBoundingClientRect().height : 0);
-});
+// Ukuran sel kalender tetap (lihat ui/pas-teks.js)
+const pasSelKalender = pasangPasGrid("outer-calendar");
 
 // Bulan Jawa yang sedang berjalan (menurut tanggal sipil di komputer pengguna)
 function bulanJawaHariIni() {
