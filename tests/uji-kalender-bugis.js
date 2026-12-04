@@ -172,8 +172,8 @@ cek("sehari sebelum acuan = tumpakalé bisaka", nama(acuan - 1) === "tumpakalé 
         && c.hijriahBugis2jd(1, 1, 2075) - c.hijriahBugis2jd(1, 1, -85) === 765433);
     const TQ = ambil("daftar_taqwimHijriahBugis");
     const tq = t => TQ[c.tahunHijriahBugis2taqwim(t)];
-    cek("taqwīm 1115 ḵamsiyyaḧ, 1235 arbaʿiyyaḧ, 1355 dan 1448 ṡalāṡiyyaḧ",
-        tq(1115) === "ḵamsiyyaḧ" && tq(1235) === "arbaʿiyyaḧ" && tq(1355) === "ṡalāṡiyyaḧ" && tq(1448) === "ṡalāṡiyyaḧ",
+    cek("taqwīm 1115 ḵamsiyyaḧ, 1235 arbaʿiyyaḧ, 1355 dan 1448 ṡulāṡiyyaḧ",
+        tq(1115) === "ḵamsiyyaḧ" && tq(1235) === "arbaʿiyyaḧ" && tq(1355) === "ṡulāṡiyyaḧ" && tq(1448) === "ṡulāṡiyyaḧ",
         [1115, 1235, 1355, 1448].map(tq).join("|"));
     let hariAlepu = 0;
     for (let t = -85; t < 3000; t++) {

@@ -15,7 +15,7 @@
 // nama tahunnya sejajar: alépu' = alip, ha = éhé, …, dalen rimonri = jimakir.
 //
 // Taqwīm dinamai menurut hari 1 muharraṅ tahun alépu' (sama untuk semua
-// windu dalam satu taqwīm): sĕlasa ṡalāṡiyyaḧ, rabaṅ arbaʿiyyaḧ, kammisi
+// windu dalam satu taqwīm): sĕlasa ṡulāṡiyyaḧ, rabaṅ arbaʿiyyaḧ, kammisi
 // ḵamsiyyaḧ (daftar_taqwimHijriahBugis).
 //
 // Pergantian taqwīm belum diketahui dari sumber Bugis. Untuk sementara

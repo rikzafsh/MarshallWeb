@@ -57,4 +57,4 @@ const daftar_bulanHijriahBugis = ["bulan",
 // Taqwīm (120 tahun), menurut hari 1 muharraṅ tahun alépu' (indeks = hari sepekan,
 // 1 = aha'). Yang kosong belum diketahui namanya.
 const daftar_taqwimHijriahBugis = ["taqwīm",
-  "", "", "ṡalāṡiyyaḧ", "arbaʿiyyaḧ", "ḵamsiyyaḧ", "", ""];
+  "", "", "ṡulāṡiyyaḧ", "arbaʿiyyaḧ", "ḵamsiyyaḧ", "", ""];
