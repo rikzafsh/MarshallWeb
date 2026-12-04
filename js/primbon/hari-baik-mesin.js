@@ -8,13 +8,18 @@
 // Data aturan: FAKTOR dan ATURAN_KEGUNAAN di hari-baik-aturan.js (format dijelaskan di sana).
 // ============================================================================
 
-// "dinamis" : skor = 0,5 + poin / (2 × M)
-//             M = potensi poin terbesar (sisi positif atau negatif) tiap kegunaan,
-//             dihitung dari data aturan. Tidak ada nilai yang terpotong dan 0,5
-//             tetap berarti netral.
-// "lama"    : skor = (poin + 4×Σbobot) / (8×Σbobot), dipotong ke 0..1.
-//             Perilaku sebelumnya, mengandaikan nilai terbesar hanya 4.
-const NORMALISASI_SAW = "dinamis";
+// Cara menormalkan poin menjadi skor 0..1 (0,5 = netral). P = potensi poin positif
+// terbesar (semua kriteria positif terpenuhi sekaligus), N = potensi poin negatif
+// terbesar. Penjelasan lengkap: docs/hari-baik.md.
+//
+// "terpisah" : poin > 0 -> skor = 0,5 + poin / (2 × P)
+//              poin < 0 -> skor = 0,5 + poin / (2 × N)
+//              Larangan menurunkan skor hari yang terkena, tetapi tidak mengecilkan
+//              skor hari yang bersih. Skor 0,6 = meraih 20% potensi poin baik.
+// "dinamis"  : skor = 0,5 + poin / (2 × max(P, N)). Menambah kriteria larangan ikut
+//              menurunkan skor semua hari (dipakai sampai Desember 2026).
+// "lama"     : skor = (poin + 4×Σbobot) / (8×Σbobot), dipotong ke 0..1.
+const NORMALISASI_SAW = "terpisah";
 
 const _saw_cacheFaktor = new Map();   // jd -> { namaFaktor: nilai }
 const _saw_cacheAturan = {};          // kegunaan -> aturan yang sudah divalidasi, atau null
@@ -146,6 +151,8 @@ function _saw_siapkan(kegunaan) {
     }
     return (_saw_cacheAturan[kegunaan] = {
         kriteria,
+        potensiPositif: positif,
+        potensiNegatif: negatif,
         batasDinamis: Math.max(positif, negatif),
         poinMaksimalLama: 4 * totalBobot
     });
@@ -193,6 +200,9 @@ function cariHariBaik_SAW(kegunaan, JD_awal, JD_akhir, batas_nilai) {
             nilai_akhir = aturan.poinMaksimalLama > 0
                 ? (total_poin + aturan.poinMaksimalLama) / (2 * aturan.poinMaksimalLama)
                 : 0.5;
+        } else if (NORMALISASI_SAW === "terpisah") {
+            const pembagi = total_poin >= 0 ? aturan.potensiPositif : aturan.potensiNegatif;
+            nilai_akhir = pembagi > 0 ? 0.5 + total_poin / (2 * pembagi) : 0.5;
         } else {
             nilai_akhir = aturan.batasDinamis > 0
                 ? 0.5 + total_poin / (2 * aturan.batasDinamis)
