@@ -133,5 +133,27 @@ function proyek(jd) {
     cek("jd2sakaBali tahun 30-130 M bernilai wajar dan tahun Saka tidak mundur", salah === 0, `(${salah})`);
 }
 
+// 5. Sasih dalam tahun Saka
+{
+    let salah = 0;
+    for (let t = 1; t < 2500; t += 31) {
+        const daftar = c.sasihTahunSakaBali(t);
+        const awalBerikut = c.sasihTahunSakaBali(t + 1)[0].jdAwal;
+        const akhir = daftar[daftar.length - 1];
+        const hari = daftar.reduce((n, s) => n + s.panjang, 0);
+        if (daftar.length < 12 || daftar.length > 13 || daftar[0].sasih !== 10 || daftar[0].sisipan !== 0
+            || akhir.jdAwal + akhir.panjang !== awalBerikut || (daftar.length === 12) !== (hari < 370)) salah++;
+        daftar.forEach((s, i) => {
+            if (c.jd2urutanSasihBali(s.jdAwal) !== i + 1 || c.urutanSasihBali2jd(i + 1, t) !== s.jdAwal
+                || c.jd2tahunSakaBali(s.jdAwal) !== t || c.jd2tahunSakaBali(s.jdAwal - 1) !== (i === 0 ? t - 1 : t)) salah++;
+        });
+    }
+    cek("sasihTahunSakaBali: mulai kadasă, 12/13 sasih, bersambung, urutan bolak-balik (Saka 1-2500)", salah === 0, `(${salah})`);
+    const SASIH = ambil("daftar_sasihBali"), SIS = ambil("daftar_sisipanSasihBali");
+    const nama = t => c.sasihTahunSakaBali(t).map(s => (s.sisipan ? SIS[s.sisipan] + " " : "") + SASIH[s.sasih]).join(",");
+    cek("Saka 1946 berisi nampih sadă, 1949 nampih dĕṣṭă",
+        nama(1946).includes("nampih sadă") && nama(1949).includes("nampih dĕṣṭă") && c.sasihTahunSakaBali(1948).length === 12);
+}
+
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
 process.exit(gagal === 0 ? 0 : 1);

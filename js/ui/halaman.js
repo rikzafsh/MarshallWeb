@@ -18,10 +18,14 @@ function isiElemen(id, html) {
 //     kode: {
 //       nama            teks pada pilihan kalender utama, mis. "Jawa Mataraman"
 //       label           teks label form, mis. "Jawa" -> "Bulan Jawa:", "Tahun Jawa:"
-//       namaBulan       nama bulan ke-1..n untuk pilihan bulan
+//       namaBulan       nama bulan ke-1..n untuk pilihan bulan, atau fungsi(tahun)
+//                       bila banyak/nama bulannya berbeda tiap tahun (mis. sasih
+//                       nampih dalam kalender Saka Bali)
 //       awalBulan(bulan, tahun) -> JD hari pertama bulan itu
 //       jd2bulan(jd)    -> { bulan, tahun } tempat JD itu berada
 //       tahunMin        (opsional) tahun terkecil, bawaan 1
+//       pindahTahun(bulan, tahunLama, tahunBaru)   (opsional) nomor bulan padanannya di
+//                       tahun lain untuk tombol tahun; bawaan: nomor yang sama
 //     }, …
 //   }
 // Kalender pertama adalah bawaan. Pilihan terakhir pengguna diingat di
@@ -54,27 +58,39 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
         let aktif = kodeKalender.includes(simpanan.baca()) ? simpanan.baca() : kodeKalender[0];
         const def = () => kalender[aktif];
         const tahunMin = () => def().tahunMin ?? 1;
-        const jumlahBulan = () => def().namaBulan.length;
+        const namaBulan = tahun => {
+            const { namaBulan } = def();
+            return typeof namaBulan === "function" ? namaBulan(tahun) : namaBulan;
+        };
+        const jumlahBulan = tahun => namaBulan(tahun).length;
+
+        // pilihan bulan diisi ulang hanya bila daftarnya berubah (kalender atau tahun lain)
+        let isiPilihan = "";
+        const isiPilihanBulan = tahun => {
+            const html = namaBulan(tahun).map((nama, i) => `<option value="${i + 1}">${i + 1}. ${nama}</option>`).join("");
+            if (html !== isiPilihan) { elBulan.innerHTML = html; isiPilihan = html; }
+        };
 
         const baca = () => [parseInt(elBulan.value), parseInt(elTahun.value)];
         const valid = (bulan, tahun) => Number.isInteger(bulan) && Number.isInteger(tahun)
-            && tahun >= tahunMin() && bulan >= 1 && bulan <= jumlahBulan();
+            && tahun >= tahunMin() && bulan >= 1 && bulan <= jumlahBulan(tahun);
         const tulis = (bulan, tahun) => {
+            isiPilihanBulan(tahun);
             elBulan.value = String(bulan);
             elTahun.value = String(tahun);
         };
         const jangkauan = (bulan, tahun) => {
             const { awalBulan } = def();
             const jdAwal = awalBulan(bulan, tahun);
-            const jdBerikut = bulan < jumlahBulan() ? awalBulan(bulan + 1, tahun) : awalBulan(1, tahun + 1);
+            const jdBerikut = bulan < jumlahBulan(tahun) ? awalBulan(bulan + 1, tahun) : awalBulan(1, tahun + 1);
             return { jdAwal, jdAkhir: jdBerikut - 1 };
         };
         const gambar = (bulan, tahun) => render({ utama: aktif, bulan, tahun, ...jangkauan(bulan, tahun) });
 
-        // isi pilihan bulan dan label sesuai kalender aktif
+        // isi label sesuai kalender aktif (pilihan bulan diisi oleh tulis)
         const siapkanForm = () => {
-            const { namaBulan, label } = def();
-            elBulan.innerHTML = namaBulan.map((nama, i) => `<option value="${i + 1}">${i + 1}. ${nama}</option>`).join("");
+            const { label } = def();
+            isiPilihan = "";
             isiElemen(labelBulan, `Bulan ${label}:`);
             isiElemen(labelTahun, `Tahun ${label}:`);
             elTahun.min = String(tahunMin());
@@ -86,8 +102,9 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
 
         const tampilkan = () => {
             let [bulan, tahun] = baca();
-            if (Number.isInteger(tahun) && tahun < tahunMin()) {   // tahun terlalu kecil: pakai batas bawah
-                tahun = tahunMin();
+            if (Number.isInteger(tahun) && tahun < tahunMin()) tahun = tahunMin();   // terlalu kecil: batas bawah
+            if (Number.isInteger(bulan) && Number.isInteger(tahun)) {
+                bulan = Math.min(bulan, jumlahBulan(tahun));   // tahun lain bisa punya bulan lebih sedikit
                 tulis(bulan, tahun);
             }
             if (valid(bulan, tahun)) gambar(bulan, tahun);
@@ -98,11 +115,16 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
             let [bulan, tahun] = baca();
             if (!Number.isInteger(bulan) || !Number.isInteger(tahun)) return;
             if (satuan === "tahun") {
+                const { pindahTahun } = def();
                 tahun += arah;
+                if (tahun >= tahunMin()) {
+                    bulan = pindahTahun ? pindahTahun(bulan, tahun - arah, tahun) : bulan;
+                    bulan = Math.min(bulan, jumlahBulan(tahun));
+                }
             } else {
                 bulan += arah;
-                if (bulan > jumlahBulan()) { bulan = 1; tahun += 1; }
-                else if (bulan < 1) { tahun -= 1; bulan = jumlahBulan(); }
+                if (bulan > jumlahBulan(tahun)) { bulan = 1; tahun += 1; }
+                else if (bulan < 1) { tahun -= 1; if (tahun >= tahunMin()) bulan = jumlahBulan(tahun); }
             }
             if (!valid(bulan, tahun)) return;
             tulis(bulan, tahun);

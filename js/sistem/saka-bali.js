@@ -203,3 +203,44 @@ function jd2pratithiSamutpada(jd) {
   }
   return modulo(s.sasih - 1 - geser, 12) + 1;
 }
+
+// ---- Sasih dalam satu tahun Saka ----
+
+const _sbSimpananTahun = new Map();
+
+// Daftar sasih tahun Saka itu, berurutan mulai kadasă (awal tahun, sehari
+// sesudah Tilem Kasaṅa): [{ sasih, sisipan, jdAwal, panjang }]. Biasanya 12,
+// 13 bila ada sasih sisipan.
+function sasihTahunSakaBali(tahun) {
+  if (_sbSimpananTahun.has(tahun)) return _sbSimpananTahun.get(tahun);
+
+  // hari pertama tahun: sekitar Maret tahun Masehi (tahun + 78)
+  let jd = greg2JD(tahun + 78, 3, 1);
+  while (jd2tahunSakaBali(jd) >= tahun) jd -= 30;
+  while (jd2tahunSakaBali(jd) < tahun) jd++;
+
+  const daftar = [];
+  for (let s = jd2sakaBali(jd); s.tahunSaka === tahun; s = jd2sakaBali(++jd)) {
+    const akhir = daftar[daftar.length - 1];
+    if (!akhir || akhir.sasih !== s.sasih || akhir.sisipan !== s.sisipan) {
+      daftar.push({ sasih: s.sasih, sisipan: s.sisipan, jdAwal: jd, panjang: 0 });
+    }
+    daftar[daftar.length - 1].panjang++;
+  }
+  _sbSimpananTahun.set(tahun, daftar);
+  return daftar;
+}
+
+// Urutan sasih (1..12/13) dalam tahun Saka tempat JD itu berada
+function jd2urutanSasihBali(jd) {
+  const j = jd2midnight(jd);
+  const daftar = sasihTahunSakaBali(jd2tahunSakaBali(j));
+  let i = daftar.length - 1;
+  while (i > 0 && daftar[i].jdAwal > j) i--;
+  return i + 1;
+}
+
+// JD hari pertama sasih ke-urutan (1..12/13) dalam tahun Saka
+function urutanSasihBali2jd(urutan, tahun) {
+  return sasihTahunSakaBali(tahun)[urutan - 1].jdAwal;
+}

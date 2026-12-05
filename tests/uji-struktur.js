@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const { AKAR, daftarSkrip, muatHalaman } = require("./muat");
 
-const HALAMAN = ["jawa.html", "bugis.html"];
+const HALAMAN = ["jawa.html", "bugis.html", "bali.html"];
 
 let gagal = 0;
 const cek = (nama, ok, info = "") => {

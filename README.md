@@ -8,12 +8,14 @@ dari disk (`file://`) maupun lewat server.
 ```
 jawa.html                 halaman Kalender Jawa Mataraman
 bugis.html                halaman Kalender Bugis
+bali.html                 halaman Kalender Bali
 index.html                halaman statis lama (Juli 2025)
 css/
   dasar.css               font, navbar & form, tipografi — semua halaman
   kalender.css            tabel periode, grid bulan, sel, blok koran
   kalender-jawa.css       khusus jawa.html
   kalender-bugis.css      khusus bugis.html
+  kalender-bali.css       khusus bali.html
 js/
   inti/                   tidak bergantung pada apa pun
     format.js             pad2, superscript, subscript, bernomor, formatGreg, namaArah, …
@@ -21,7 +23,8 @@ js/
   sistem/                 perhitungan kalender (tanpa DOM)
     pawukon.js            nomor pawukon, wuku, wara 1–10 (Jawa dan Bali), pancasuda, rakam, neptu
     pawukon-bali.js       jejepan, ingkel, lintang Bali, watek, eka jala rsi, urip Bali
-    saka-bali.js          kalender Saka Bali: sasih, mala/nampih, pĕnaṅgal/paṅĕloṅ, pratithi
+    saka-bali.js          kalender Saka Bali: sasih, mala/nampih, pĕnaṅgal/paṅĕloṅ, pratithi,
+                          sasih dalam satu tahun Saka
     jawa.js               jawa2jd/jd2jawa, windu, kurup, jaman, siklus tahun, naga
     masa.js               måså wuku, pranåtå måṅså, saṅgråhå, pali, purwå måså
     hijriah.js            Hijriah dari tabel KHGT
@@ -46,6 +49,7 @@ js/
   halaman/
     jawa.js               penyusun jawa.html (hanya bagian khusus Jawa)
     bugis.js              penyusun bugis.html (hanya bagian khusus Bugis)
+    bali.js               penyusun bali.html (hanya bagian khusus Bali)
   vendor/
     khgt-browser.js       tabel KHGT (26-6-2025 s.d. 10-7-2317)
 tests/                    uji Node tanpa dependensi

@@ -1,0 +1,13 @@
+/* =============================================================================
+   Gaya khusus bali.html (dimuat setelah kalender.css)
+   ============================================================================= */
+
+.judul-bali {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Tanggal yang memuat rahinan */
+.angka-rahinan {
+    color: #c0392b;
+}

@@ -1,0 +1,347 @@
+"use strict";
+
+// =============================================================================
+// halaman/bali.js - penyusun halaman bali.html (Kalender Bali)
+//
+// Berkas ini hanya berisi hal yang khusus kalender Bali. Bagian umum ada di:
+//   ui/grid-bulan.js  grid bulan + blok koran     ui/halaman.js  form & DOM
+//   ui/pas-teks.js    ukuran sel tetap             sistem/*       perhitungan kalender
+//
+// Kalender utama (dasar grid) dapat dipilih: Saka Bali (satu sasih, termasuk
+// sasih nampih) atau Gregorian (KALENDER_UTAMA di akhir berkas). Gregorian di
+// halaman ini adalah tanggal Masehi sejarah: Julian sebelum 15-10-1582.
+//
+// Alur: renderKalender({ utama, jdAwal, jdAkhir })
+//   1. tabel periode (4 kolom di atas)   -> htmlKolom*()
+//   2. grid kalender                     -> renderGridBulan() + htmlSelHari()
+//   3. blok teks bergaya koran           -> renderBlokTeks()
+// =============================================================================
+
+// Nama sasih lengkap dengan sisipan, mis. "nampih dĕṣṭă"
+function namaSasihBali(sasih, sisipan) {
+    const awalan = daftar_sisipanSasihBali[sisipan];
+    return `${awalan ? awalan + " " : ""}${daftar_sasihBali[sasih]}`;
+}
+
+// Nilai yang sama di awal dan akhir bulan ditulis sekali, selain itu sebagai rentang
+const rentangNilai = (a, b) => a === b ? a : `${a} &ndash; ${b}`;
+
+
+// ----------------------------------------------------------------------------
+// 1. TABEL PERIODE
+// ----------------------------------------------------------------------------
+
+function ujungGreg(jd) {
+    const g = jd2greg(jd);
+    return `${g.day} ${superscript(g.month)}${daftar_bulanGreg[g.month]} ${g.year}`;
+}
+
+// Kolom 2: sasih dan tahun Saka (rentang bila bulan tampilan melintasi dua sasih)
+function htmlKolomSaka(jdAwal, jdAkhir) {
+    const sasih = jd => {
+        const s = jd2sakaBali(jd);
+        return `${superscript(jd2urutanSasihBali(jd))}${namaSasihBali(s.sasih, s.sisipan)}`;
+    };
+    const tahun = jd => jd2tahunSakaBali(jd);
+    const panjangTahun = t => {
+        const daftar = sasihTahunSakaBali(t);
+        const hari = daftar.reduce((n, s) => n + s.panjang, 0);
+        return `${daftar.length} sasih, ${hari} hari`;
+    };
+    const tAwal = tahun(jdAwal), tAkhir = tahun(jdAkhir);
+    const judul = tAwal === tAkhir
+        ? `${rentangNilai(sasih(jdAwal), sasih(jdAkhir))} ${tAkhir}`
+        : `${sasih(jdAwal)} ${tAwal} &ndash; ${sasih(jdAkhir)} ${tAkhir}`;
+    return `
+        <span class="judul-bali bold">${judul}</span><br>
+        <b>tahun:</b> ${rentangNilai(`${tAwal}: ${panjangTahun(tAwal)}`, `${tAkhir}: ${panjangTahun(tAkhir)}`)}
+    `;
+}
+
+// Kolom 3: rentang tanggal Jawa
+function htmlKolomJawa(jdAwal, jdAkhir) {
+    const ujung = jd => {
+        const { tanggalJawa, bulanJawa, tahunJawa } = jd2jawa(jd);
+        return `${tanggalJawa} ${superscript(bulanJawa)}${daftar_bulanJawa[bulanJawa]} ${tahunJawa}`;
+    };
+    return `${ujung(jdAwal)} &ndash; ${ujung(jdAkhir)}`;
+}
+
+// Kolom 4: wuku dan ingkel di awal dan akhir bulan
+function htmlKolomPawukon(jdAwal, jdAkhir) {
+    const wuku = jd => bernomor(daftar_wukuBali, jd2wuku(jd));
+    const ingkel = jd => daftar_ingkel[jd2ingkel(jd)];
+    return `
+        <b>wuku:</b> ${rentangNilai(wuku(jdAwal), wuku(jdAkhir))}<br>
+        <b>iṅkĕl:</b> ${rentangNilai(ingkel(jdAwal), ingkel(jdAkhir))}
+    `;
+}
+
+
+// ----------------------------------------------------------------------------
+// 2. GRID KALENDER
+// ----------------------------------------------------------------------------
+
+// Teks taṅgal sasih: "5", "5/6" (ṅunaratri)
+function teksTanggalSasih(s) {
+    return s.tanggalNgunaratri ? `${s.tanggalSasih}/${s.tanggalNgunaratri}` : `${s.tanggalSasih}`;
+}
+
+// Semua nilai yang tampil di satu sel hari. Angka besar adalah tanggal kalender
+// utama; petak "keterangan" dan "lain" melengkapi kalender yang satunya.
+function dataHari(jd, utama = "saka") {
+    const utamaGreg = utama === "gregorian";
+    const g = jd2greg(jd);
+    const s = jd2sakaBali(jd);
+    const np = jd2np(jd);
+    const w5 = np2w5(np), w7 = np2w7(np);
+    const ket = daftar_keteranganTanggalBali[s.keteranganTanggal];
+    const rahinan = jd2rahinanBali(jd);
+
+    return {
+        num: utamaGreg ? g.day : teksTanggalSasih(s),
+        rahinan: rahinan.length > 0,
+        ekawara: daftar_ekawaraBali[jd2w1Bali(jd)] || "",
+        dwiwara: daftar_dwiwaraBali[jd2w2Bali(jd)],
+        triwara: daftar_triwaraBali[jd2w3(jd)],
+        caturwara: daftar_caturwaraBali[jd2w4(jd)],
+        sadwara: daftar_sadwaraBali[np2w6(np)],
+        astawara: daftar_astawaraBali[np2w8Bali(np)],
+        sangawara: daftar_sangawaraBali[np2w9(np)],
+        dasawara: daftar_dasawaraBali[np2w10Bali(np)],
+        pancawara: `<b>${daftar_pancawaraBali[w5]}</b>${subscript(neptu_pancawara[w5])}`,
+        keterangan: utamaGreg ? (s.keteranganTanggal >= 3 ? ket : `${ket} ${teksTanggalSasih(s)}`) : ket,
+        lain: utamaGreg ? `${namaSasihBali(s.sasih, s.sisipan)} ${s.tahunSaka}` : formatGreg(g),
+        pratithi: daftar_pratithiSamutpada[jd2pratithiSamutpada(jd)],
+        urip: `urip ${neptu_saptawara[w7] + neptu_pancawara[w5]}`,
+        pancasuda: daftar_pancasudaBali[np2pancasudaPawukon(np)],
+        rakam: daftar_rakamBali[np2rakam(np)],
+        pararasan: daftar_paarasanBali[np2paarasan(np)],
+        jejepan: daftar_jejepan[np2jejepan(np)],
+        lintang: daftar_lintangBali[np2lintangBali(np)],
+        watekAlit: daftar_watekAlit[np2watekAlit(np)],
+        watekMadya: daftar_watekMadya[np2watekMadya(np)],
+        ekaJalaRsi: daftar_ekaJalaRsi[np2ekaJalaRsi(np)],
+    };
+}
+
+// Isi satu sel: tabel 3 kolom x 8 baris; teks dipaskan oleh ui/pas-teks.js.
+//   kiri  : wara 1-4, 6, 8, 9, 10        tengah: tanggal, pañcawara, taṅgal sasih, tanggal lain, …
+//   kanan : pañcasudă, rakam, pararasan, jĕjĕpan, lintaṅ, watĕk, éka jală rsi
+function htmlTabelHari(f, lainTebal = true) {
+    const p = isi => `<span class="pas">${isi ?? ""}</span>`;
+    return `
+    <table class="inner-table text-center align-middle table-borderless m-0 w-100 h-100">
+        <colgroup><col class="kol-kiri"><col class="kol-tengah"><col class="kol-kanan"></colgroup>
+        <tr>
+            <td class="kolom-kiri">${p(f.ekawara)}</td>
+            <td rowspan="3" class="angka-besar${f.rahinan === true ? " angka-rahinan" : ""}">${f.num}</td>
+            <td class="kolom-kanan">${p(f.pancasuda)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.dwiwara)}</td>
+            <td class="kolom-kanan">${p(f.rakam)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.triwara)}</td>
+            <td class="kolom-kanan">${p(f.pararasan)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.caturwara)}</td>
+            <td>${p(f.pancawara)}</td>
+            <td class="kolom-kanan">${p(f.jejepan)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.sadwara)}</td>
+            <td>${p(f.keterangan)}</td>
+            <td class="kolom-kanan">${p(f.lintang)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.astawara)}</td>
+            <td>${p(lainTebal ? `<b>${f.lain}</b>` : f.lain)}</td>
+            <td class="kolom-kanan">${p(f.watekAlit)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.sangawara)}</td>
+            <td>${p(f.pratithi)}</td>
+            <td class="kolom-kanan">${p(f.watekMadya)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.dasawara)}</td>
+            <td>${p(f.urip)}</td>
+            <td class="kolom-kanan">${p(f.ekaJalaRsi)}</td>
+        </tr>
+    </table>
+    `;
+}
+
+// Legenda: contoh sel yang memberi nama tiap petak
+function htmlLegenda(utama = "saka") {
+    const utamaGreg = utama === "gregorian";
+    return htmlTabelHari({
+        num: "t", ekawara: "ékawară", dwiwara: "dwiwară", triwara: "triwară", caturwara: "caturwară",
+        sadwara: "ṣaḍwară", astawara: "aṣṭawară", sangawara: "saṅawară", dasawara: "dasawară",
+        pancawara: "pañcawară", keterangan: utamaGreg ? "taṅgal sasih" : "pĕnaṅgal/paṅĕloṅ",
+        lain: utamaGreg ? "sasih" : "grégorian", pratithi: "pratithi", urip: "urip",
+        pancasuda: "pañcasudă", rakam: "rakam", pararasan: "pararasan", jejepan: "jĕjĕpan",
+        lintang: "lintaṅ", watekAlit: "watĕk alit", watekMadya: "watĕk madyă", ekaJalaRsi: "éka jală rsi",
+    }, false);
+}
+
+// Kolom wuku di kiri tiap baris: nama wuku + iṅkĕl, ditulis vertikal
+function htmlKolomWuku(jd) {
+    const wuku = jd2wuku(jd);
+    return `
+            <div class="vertikal">
+                <span class="fw-bold text-dark">${superscript(wuku)}${daftar_wukuBali[wuku]}${subscript(urip_wukuBali[wuku])}</span>
+                <span class="text-muted fst-italic ms-1">${daftar_ingkel[jd2ingkel(jd)]}</span>
+            </div>
+        `;
+}
+
+// Blok keterangan yang mengisi sel-sel di luar bulan, berurutan dari sel kosong pertama.
+function blokKeterangan({ tahunSaka, utama }) {
+    const daftar = sasihTahunSakaBali(tahunSaka);
+    const awal = daftar[0].jdAwal;
+    const akhir = awal + daftar.reduce((n, s) => n + s.panjang, 0) - 1;
+    const sisipan = daftar.filter(s => s.sisipan).map(s => namaSasihBali(s.sasih, s.sisipan));
+    return [
+        `<div class="text-center w-100">
+            <img src="assets/Marshall_JawaMataramanWeb.png" class="logo-kalender mb-2">
+            <div class="teks-info">
+                <b>by Rikza F. Sh. | FAR Project</b><br>&copy; 2026<br>
+                Donasi untuk pengembangan: <i>karyakarsa.com/rikzafsh</i> atau hubungi <i>rikzafsh@gmail.com</i>
+            </div>
+        </div>`,
+        htmlLegenda(utama),
+        `<div class="blok-info blok-info-tengah">
+            <div>
+                <b>TAHUN SAKA ${tahunSaka}</b><br>
+                <b>awal (ñĕpi):</b> ${formatGreg(jd2greg(awal))},<br>
+                <b>akhir:</b> ${formatGreg(jd2greg(akhir))},<br>
+                <b>panjang:</b> ${daftar.length} sasih, ${akhir - awal + 1} hari,<br>
+                <b>sasih sisipan:</b> ${sisipan.join(", ") || "-"}
+            </div>
+        </div>`,
+    ];
+}
+
+function htmlSelHari(jd, utama) {
+    return htmlTabelHari(dataHari(jd, utama));
+}
+
+// Judul kolom: rĕdité..saniscară dengan nomor dan urip
+function judulHariBali() {
+    return Array.from({ length: 7 }, (_, i) =>
+        `${superscript(i + 1)}${daftar_saptawaraBali[i + 1]}${subscript(neptu_saptawara[i + 1])}`);
+}
+
+
+// ----------------------------------------------------------------------------
+// 3. BLOK TEKS
+// ----------------------------------------------------------------------------
+
+// Rahinan dalam bulan tampilan; tanggal menurut kalender utama
+function blokRahinan(jdAwal, jdAkhir, utama) {
+    const blok = [`<b>rahinan</b>`];
+    for (let jd = jdAwal; jd <= jdAkhir; jd++) {
+        const rahinan = jd2rahinanBali(jd);
+        if (rahinan.length === 0) continue;
+        const s = jd2sakaBali(jd);
+        const tanggal = utama === "gregorian" ? jd2greg(jd).day : teksTanggalSasih(s);
+        blok.push(`<b>${tanggal}</b> (${formatGreg(jd2greg(jd))}): ${rahinan.map(n => daftar_rahinanBali[n]).join(", ")}`);
+    }
+    return blok;
+}
+
+// Sasih-sasih tahun Saka itu dengan awal Masehi dan panjangnya; yang tampil ditebalkan
+function blokDaftarSasih(tahunSaka, jdAwal, jdAkhir) {
+    const blok = [`<b>sasih tahun Saka ${tahunSaka}</b>`];
+    sasihTahunSakaBali(tahunSaka).forEach((s, i) => {
+        const tampil = s.jdAwal <= jdAkhir && s.jdAwal + s.panjang - 1 >= jdAwal;
+        const teks = `${superscript(i + 1)}${namaSasihBali(s.sasih, s.sisipan)}: ${formatGreg(jd2greg(s.jdAwal))}, ${s.panjang} hari`;
+        blok.push(tampil ? `<b>${teks}</b>` : teks);
+    });
+    return blok;
+}
+
+function renderBlokTeks(ctx) {
+    const { utama, tahunSaka, jdAwal, jdAkhir } = ctx;
+    const wadah = document.getElementById("primbon-flow-container");
+    if (!wadah) return;
+    wadah.innerHTML = htmlKoran([
+        ...blokRahinan(jdAwal, jdAkhir, utama),
+        ...blokDaftarSasih(tahunSaka, jdAwal, jdAkhir),
+    ]);
+}
+
+
+// ----------------------------------------------------------------------------
+// RENDER UTAMA
+// ----------------------------------------------------------------------------
+function renderKalender({ utama, jdAwal, jdAkhir }) {
+    const jumlahHari = jdAkhir - jdAwal + 1;
+    const tahunSaka = jd2tahunSakaBali(jdAwal);
+    const ctx = { utama, tahunSaka, jdAwal, jdAkhir, jumlahHari };
+
+    // 1. Tabel periode
+    isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
+    isiElemen("saka-range", htmlKolomSaka(jdAwal, jdAkhir));
+    isiElemen("jawa-range", htmlKolomJawa(jdAwal, jdAkhir));
+    isiElemen("pawukon-range", htmlKolomPawukon(jdAwal, jdAkhir));
+
+    // 2. Grid
+    renderGridBulan({
+        thead: document.querySelector("#header-kalender"),
+        tbody: document.querySelector("#outer-calendar tbody"),
+        jdAwal,
+        jumlahHari,
+        judulHari: judulHariBali(),
+        kolomKiri: htmlKolomWuku,
+        htmlSel: jd => htmlSelHari(jd, utama),
+        blokInfo: blokKeterangan(ctx),
+    });
+    pasSelKalender();
+
+    // 3. Blok teks
+    renderBlokTeks(ctx);
+}
+
+const pasSelKalender = pasangPasGrid("outer-calendar");
+
+const TAHUN_SAKA_MIN = 1;
+
+// Kalender utama yang bisa dipilih (lihat pasangFormKalender di ui/halaman.js)
+const KALENDER_UTAMA = {
+    saka: {
+        nama: "Saka Bali",
+        label: "Saka",
+        // sasih tahun itu menurut urutannya (12 atau 13 dengan sasih sisipan)
+        namaBulan: tahun => sasihTahunSakaBali(tahun).map(s => namaSasihBali(s.sasih, s.sisipan)),
+        awalBulan: (urutan, tahun) => urutanSasihBali2jd(urutan, tahun),
+        jd2bulan: jd => ({ bulan: jd2urutanSasihBali(jd), tahun: jd2tahunSakaBali(jd) }),
+        // tombol tahun mempertahankan sasih yang sama (urutannya bergeser bila ada sasih sisipan)
+        pindahTahun: (urutan, tahunLama, tahunBaru) => {
+            const lama = sasihTahunSakaBali(tahunLama)[urutan - 1];
+            const baru = sasihTahunSakaBali(tahunBaru);
+            const i = baru.findIndex(s => s.sasih === lama.sasih && s.sisipan === lama.sisipan);
+            const j = baru.findIndex(s => s.sasih === lama.sasih);
+            return (i >= 0 ? i : j) + 1;
+        },
+        tahunMin: TAHUN_SAKA_MIN,
+    },
+    gregorian: {
+        nama: "Gregorian",
+        label: "Gregorian",
+        namaBulan: daftar_bulanGreg.slice(1),
+        awalBulan: (bulan, tahun) => masehi2JD(tahun, bulan, 1),   // Julian sebelum 15-10-1582
+        jd2bulan: jd => {
+            const g = jd2greg(jd);
+            return { bulan: g.month, tahun: g.year };
+        },
+        // tahun Masehi penuh pertama sesudah awal tahun Saka terkecil
+        tahunMin: jd2greg(urutanSasihBali2jd(1, TAHUN_SAKA_MIN)).year + 1,
+    },
+};
+
+pasangFormKalender({ kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.bali.kalenderUtama" });
