@@ -6,7 +6,8 @@
 // Perhitungan kalender Sasak sama dengan kalender Jawa Mataraman (sistem/jawa.js:
 // tahun, bulan, tanggal, daur 8 tahun) dan pawukon (sistem/pawukon.js); yang
 // berbeda hanya nama-namanya (data/nama-sasak.js). Wara 1 dan 2 memakai aturan
-// Jawa, wara lain sementara memakai aturan Bali (lihat dataHari).
+// Jawa, wara 10 memakai rumus paarasan, wara lain sementara memakai aturan Bali
+// (lihat dataHari).
 //
 // Kalender utama (dasar grid) dapat dipilih: Sasak atau Gregorian
 // (KALENDER_UTAMA di akhir berkas). Gregorian di halaman ini adalah tanggal
@@ -89,7 +90,7 @@ function dataHari(jd, utama = "sasak") {
         sadwara: daftar_sadwaraSasak[np2w6(np)],
         astawara: daftar_astawaraSasak[np2w8Bali(np)],   // aturan Bali
         sangawara: daftar_sangawaraSasak[np2w9(np)],
-        dasawara: daftar_dasawaraSasak[np2w10Bali(np)],  // aturan Bali
+        dasawara: daftar_dasawaraSasak[np2paarasan(np)], // rumus paarasan Jawa
         pancawara: `<b>${daftar_pancawaraSasak[w5]}</b>${subscript(neptu_pancawara[w5])}`,
         lain: utamaGreg ? `${tanggalJawa}/${bulanJawa}/${tahunJawa}` : formatGreg(g),
         hijriah: h ? formatHijri(h) : "-",
