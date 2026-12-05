@@ -1,0 +1,405 @@
+"use strict";
+
+// =============================================================================
+// halaman/jawa-kuno.js - penyusun halaman jawa-kuno.html (Kalender Jawa Kuno)
+//
+// Berkas ini hanya berisi hal yang khusus kalender Jawa Kuno. Bagian umum ada di:
+//   ui/grid-bulan.js  grid bulan + blok koran     ui/halaman.js  form & DOM
+//   ui/pas-teks.js    ukuran sel tetap             sistem/*       perhitungan kalender
+//
+// Perhitungan: sistem/jyotisa.js (bulan amānta, tahun Šaka, pañcāṅga saat
+// Matahari terbit) di atas sistem/astronomi.js, dan pawukon (sistem/pawukon.js).
+// Lokasi pengamat menentukan saat terbit; dapat diubah lewat tombol "Lokasi"
+// dan disimpan di peramban.
+//
+// Kalender utama (dasar grid) dapat dipilih: Jawa Kuno (satu bulan amānta,
+// termasuk adhika) atau Gregorian (KALENDER_UTAMA di akhir berkas). Gregorian
+// di halaman ini adalah tanggal Masehi sejarah: Julian sebelum 15-10-1582.
+//
+// Alur: renderKalender({ utama, jdAwal, jdAkhir })
+//   1. tabel periode (4 kolom di atas)   -> htmlKolom*()
+//   2. grid kalender                     -> renderGridBulan() + htmlSelHari()
+//   3. blok teks bergaya koran           -> renderBlokTeks()
+// =============================================================================
+
+// ----------------------------------------------------------------------------
+// LOKASI PENGAMAT
+// ----------------------------------------------------------------------------
+
+const KUNCI_LOKASI = "marshall.jawaKuno.lokasi";
+
+function bacaLokasi() {
+    try {
+        const l = JSON.parse(localStorage.getItem(KUNCI_LOKASI));
+        if (l && [l.lintang, l.bujur, l.elevasi, l.zona].every(Number.isFinite)) return l;
+    } catch { /* pakai bawaan */ }
+    return { ...LOKASI_BAWAAN };
+}
+
+function simpanLokasi(l) {
+    try { localStorage.setItem(KUNCI_LOKASI, JSON.stringify(l)); } catch { /* abaikan */ }
+}
+
+let lokasi = bacaLokasi();
+
+// Panel lokasi: isi, simpan, kembali ke bawaan; menggambar ulang lewat form utama
+function pasangPanelLokasi() {
+    const panel = document.getElementById("panel-lokasi");
+    const tombol = document.getElementById("tombol-lokasi");
+    const form = document.getElementById("form-lokasi");
+    const isian = { nama: "lokasi-nama", lintang: "lokasi-lintang", bujur: "lokasi-bujur",
+                    elevasi: "lokasi-elevasi", zona: "lokasi-zona" };
+    const el = k => document.getElementById(isian[k]);
+    const isi = l => Object.keys(isian).forEach(k => { el(k).value = l[k]; });
+    const gambarUlang = () => document.getElementById("form-filter").requestSubmit();
+    const tulisTombol = () => { tombol.textContent = `Lokasi: ${lokasi.nama || "tanpa nama"}`; };
+
+    tombol.addEventListener("click", () => {
+        panel.hidden = !panel.hidden;
+        tombol.setAttribute("aria-expanded", String(!panel.hidden));
+        if (!panel.hidden) isi(lokasi);
+    });
+    form.addEventListener("submit", e => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        lokasi = { nama: el("nama").value.trim(), lintang: Number(el("lintang").value), bujur: Number(el("bujur").value),
+                   elevasi: Number(el("elevasi").value), zona: Number(el("zona").value) };
+        simpanLokasi(lokasi);
+        tulisTombol();
+        gambarUlang();
+    });
+    document.getElementById("lokasi-bawaan").addEventListener("click", () => {
+        lokasi = { ...LOKASI_BAWAAN };
+        simpanLokasi(lokasi);
+        isi(lokasi);
+        tulisTombol();
+        gambarUlang();
+    });
+    tulisTombol();
+}
+
+document.addEventListener("DOMContentLoaded", pasangPanelLokasi);
+
+
+// ----------------------------------------------------------------------------
+// PEMBANTU NAMA
+// ----------------------------------------------------------------------------
+
+// Nama bulan Jawa Kuno lengkap dengan adhika/kṣaya; bulan kṣaya membawa dua nama
+// (nama kedua adalah bulan yang terlewat)
+function namaBulanJawaKuno(b) {
+    if (b.ksaya) return `${daftar_bulanJawaKuno[b.bulan]}-${daftar_bulanJawaKuno[b.bulanHilang]} (kṣaya)`;
+    return `${b.adhika ? "adhika " : ""}${daftar_bulanJawaKuno[b.bulan]}`;
+}
+
+// Nilai yang sama di awal dan akhir bulan ditulis sekali, selain itu sebagai rentang
+const rentangNilai = (a, b) => a === b ? a : `${a} &ndash; ${b}`;
+
+// Jam setempat hh.mm
+function teksJam(jdUT) {
+    const jam = jd2jamLokal(jdUT, lokasi);
+    const menit = Math.round(jam * 60);
+    return `${pad2(Math.floor(menit / 60) % 24)}.${pad2(menit % 60)}`;
+}
+
+
+// ----------------------------------------------------------------------------
+// 1. TABEL PERIODE
+// ----------------------------------------------------------------------------
+
+function ujungGreg(jd) {
+    const g = jd2greg(jd);
+    return `${g.day} ${superscript(g.month)}${daftar_bulanGreg[g.month]} ${g.year}`;
+}
+
+// Kolom 2: bulan dan tahun Šaka (rentang bila bulan tampilan melintasi dua bulan)
+function htmlKolomJawaKuno(jdAwal, jdAkhir) {
+    const a = jd2bulanJawaKuno(jdAwal, lokasi), b = jd2bulanJawaKuno(jdAkhir, lokasi);
+    const bulan = x => `${superscript(x.urutan)}${namaBulanJawaKuno(x)}`;
+    const judul = a.tahunSaka === b.tahunSaka
+        ? `${rentangNilai(bulan(a), bulan(b))} ${b.tahunSaka}`
+        : `${bulan(a)} ${a.tahunSaka} &ndash; ${bulan(b)} ${b.tahunSaka}`;
+    const jumlahBulan = t => `${bulanTahunSakaJawaKuno(t, lokasi).length} bulan`;
+    const panjang = x => x.jdHariAkhir - x.jdHariAwal + 1;
+    return `
+        <span class="judul-jawa-kuno bold">${judul}</span><br>
+        <b>panjang:</b> ${rentangNilai(`${panjang(a)} hari`, `${panjang(b)} hari`)};
+        <b>tahun Šaka:</b> ${rentangNilai(jumlahBulan(a.tahunSaka), jumlahBulan(b.tahunSaka))}
+    `;
+}
+
+// Kolom 3: wuku di awal dan akhir bulan
+function htmlKolomPawukon(jdAwal, jdAkhir) {
+    const wuku = jd => bernomor(daftar_wukuJawaKuno, jd2wuku(jd));
+    return `<b>wuku:</b> ${rentangNilai(wuku(jdAwal), wuku(jdAkhir))}`;
+}
+
+// Kolom 4: lokasi pengamat
+function htmlKolomLokasi() {
+    const arah = (x, pos, neg) => `${Math.abs(x).toFixed(4).replace(".", ",")}° ${x < 0 ? neg : pos}`;
+    return `
+        <b>lokasi:</b> ${lokasi.nama || "-"}<br>
+        ${arah(lokasi.lintang, "LU", "LS")}, ${arah(lokasi.bujur, "BT", "BB")}<br>
+        ${lokasi.elevasi} mdpl, UTC${lokasi.zona >= 0 ? "+" : "−"}${Math.abs(lokasi.zona)}
+    `;
+}
+
+
+// ----------------------------------------------------------------------------
+// 2. GRID KALENDER
+// ----------------------------------------------------------------------------
+
+// Tanda tithi kṣaya (terlewat) atau wr̥ddhi (berulang) dibanding hari sebelumnya
+function tandaTithi(jd) {
+    const lompat = jd2lompatanTithi(jd, lokasi);
+    return lompat === 2 ? "kṣaya" : lompat === 0 ? "wr̥ddhi" : "";
+}
+
+// Semua nilai yang tampil di satu sel hari. Angka besar adalah tanggal kalender
+// utama (tithi dalam pakṣa, atau tanggal Gregorian); petak "lain" berisi yang satunya.
+function dataHari(jd, utama = "jawaKuno") {
+    const utamaGreg = utama === "gregorian";
+    const g = jd2greg(jd);
+    const p = jd2pancangaJawaKuno(jd, lokasi);
+    const np = jd2np(jd);
+    const tanda = tandaTithi(jd);
+    let lain = formatGreg(g);
+    if (utamaGreg) {
+        const b = jd2bulanJawaKuno(jd, lokasi);
+        lain = `${p.tithiPaksa} ${namaBulanJawaKuno(b)}`;
+    }
+    return {
+        num: utamaGreg ? g.day : p.tithiPaksa,
+        sadwara: daftar_sadwaraJawaKuno[np2w6(np)],
+        pancawara: `<b>${daftar_pancawaraJawaKuno[np2w5(np)]}</b>`,
+        saptawara: daftar_saptawaraJawaKuno[np2w7(np)],
+        paksa: daftar_paksa[p.paksa],
+        tanda: tanda ? `<i>${tanda}</i>` : "",
+        lain,
+        terbit: `terbit ${teksJam(p.jdTerbit)}`,
+        tithi: daftar_tithi[p.tithiPaksa],
+        naksatra: daftar_naksatra[p.naksatra],
+        dewata: daftar_dewata[p.naksatra],
+        mandala: daftar_mandala[p.naksatra],
+        yoga: daftar_yoga[p.yoga],
+        karana: daftar_karana[p.karana],
+    };
+}
+
+// Isi satu sel: tabel 3 kolom x 6 baris; teks dipaskan oleh ui/pas-teks.js.
+//   kiri  : sadwāra, pañcawāra, saptawāra, pakṣa, tanda tithi
+//   tengah: tanggal, tanggal lain, Matahari terbit
+//   kanan : tithi, nakṣatra, déwatā, maṇḍala, yoga, karaṇa
+function htmlTabelHari(f, lainTebal = true) {
+    const p = isi => `<span class="pas">${isi ?? ""}</span>`;
+    return `
+    <table class="inner-table text-center align-middle table-borderless m-0 w-100 h-100">
+        <colgroup><col class="kol-kiri"><col class="kol-tengah"><col class="kol-kanan"></colgroup>
+        <tr>
+            <td class="kolom-kiri">${p(f.sadwara)}</td>
+            <td rowspan="3" class="angka-besar">${f.num}</td>
+            <td class="kolom-kanan">${p(f.tithi)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.pancawara)}</td>
+            <td class="kolom-kanan">${p(f.naksatra)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.saptawara)}</td>
+            <td class="kolom-kanan">${p(f.dewata)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.paksa)}</td>
+            <td>${p(lainTebal ? `<b>${f.lain}</b>` : f.lain)}</td>
+            <td class="kolom-kanan">${p(f.mandala)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.tanda)}</td>
+            <td>${p(f.terbit)}</td>
+            <td class="kolom-kanan">${p(f.yoga)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri"></td>
+            <td></td>
+            <td class="kolom-kanan">${p(f.karana)}</td>
+        </tr>
+    </table>
+    `;
+}
+
+// Legenda: contoh sel yang memberi nama tiap petak
+function htmlLegenda(utama = "jawaKuno") {
+    const utamaGreg = utama === "gregorian";
+    return htmlTabelHari({
+        num: "t", sadwara: "sadwāra", pancawara: "pañcawāra", saptawara: "saptawāra",
+        paksa: "pakṣa", tanda: "kṣaya/wr̥ddhi", lain: utamaGreg ? "tiŧī, māsa" : "grégorian",
+        terbit: "terbit", tithi: "tiŧī", naksatra: "nakṣatꭉa", dewata: "déwatā", mandala: "maṇḍala",
+        yoga: "yoga", karana: "karaṇa",
+    }, false);
+}
+
+// Kolom wuku di kiri tiap baris, ditulis vertikal
+function htmlKolomWuku(jd) {
+    const wuku = jd2wuku(jd);
+    return `
+            <div class="vertikal">
+                <span class="fw-bold text-dark">${superscript(wuku)}${daftar_wukuJawaKuno[wuku]}</span>
+            </div>
+        `;
+}
+
+// Blok keterangan yang mengisi sel-sel di luar bulan, berurutan dari sel kosong pertama.
+function blokKeterangan({ tahunSaka, utama }) {
+    const daftar = bulanTahunSakaJawaKuno(tahunSaka, lokasi);
+    const awal = daftar[0].jdHariAwal, akhir = daftar[daftar.length - 1].jdHariAkhir;
+    const sisipan = daftar.filter(b => b.adhika || b.ksaya).map(namaBulanJawaKuno);
+    return [
+        `<div class="text-center w-100">
+            <img src="assets/marshall-web-jawa-kuno.png" class="logo-kalender mb-2">
+            <div class="teks-info">
+                <b>by Rikza F. Sh. | FAR Project</b><br>&copy; 2026<br>
+                Astronomi: PERSIS TIMES JS (Abu Sabda, MIT)<br>
+                Donasi untuk pengembangan: <i>karyakarsa.com/rikzafsh</i> atau hubungi <i>rikzafsh@gmail.com</i>
+            </div>
+        </div>`,
+        htmlLegenda(utama),
+        `<div class="blok-info blok-info-tengah">
+            <div>
+                <b>TAHUN ŠAKA ${tahunSaka}</b><br>
+                <b>awal:</b> ${formatGreg(jd2greg(awal))},<br>
+                <b>akhir:</b> ${formatGreg(jd2greg(akhir))},<br>
+                <b>panjang:</b> ${daftar.length} bulan, ${akhir - awal + 1} hari,<br>
+                <b>adhika/kṣaya:</b> ${sisipan.join(", ") || "-"}
+            </div>
+        </div>`,
+    ];
+}
+
+function htmlSelHari(jd, utama) {
+    return htmlTabelHari(dataHari(jd, utama));
+}
+
+// Judul kolom: saptawāra dengan nomor
+function judulHariJawaKuno() {
+    return Array.from({ length: 7 }, (_, i) => `${superscript(i + 1)}${daftar_saptawaraJawaKuno[i + 1]}`);
+}
+
+
+// ----------------------------------------------------------------------------
+// 3. BLOK TEKS
+// ----------------------------------------------------------------------------
+
+// Penanggalan bergaya prasasti untuk satu hari (tahun Šaka yang berjalan)
+function teksPrasasti(jd) {
+    const p = jd2pancangaJawaKuno(jd, lokasi);
+    const b = jd2bulanJawaKuno(jd, lokasi);
+    const np = jd2np(jd);
+    return `swasti šaka war̀ṣâtīta ${b.tahunSaka}, ${namaBulanJawaKuno(b)} māsa, tiŧī ${daftar_tithi[p.tithiPaksa]},
+        ${daftar_paksa[p.paksa]} pakṣa, ${daftar_sadwaraJawaKuno[np2w6(np)]}, ${daftar_pancawaraJawaKuno[np2w5(np)]},
+        ${daftar_saptawaraJawaKuno[np2w7(np)]} wāra, ${daftar_wukuJawaKuno[np2wuku(np)]},
+        ${daftar_naksatra[p.naksatra]} nakṣatꭉa, ${daftar_dewata[p.naksatra]} déwatā,
+        ${daftar_mandala[p.naksatra]} maṇḍala, ${daftar_yoga[p.yoga]} yoga, ${daftar_karana[p.karana]} karaṇa,
+        ïrika diwasani`;
+}
+
+// Prasasti untuk hari ini bila tampil, selain itu untuk hari pertama bulan tampilan
+function blokPrasasti(jdAwal, jdAkhir) {
+    const kini = jdHariIni();
+    const jd = kini >= jdAwal && kini <= jdAkhir ? kini : jdAwal;
+    return [`<b>penanggalan prasasti, ${formatGreg(jd2greg(jd))}</b><br><i>${teksPrasasti(jd)}</i>`];
+}
+
+// Bulan-bulan tahun Šaka itu dengan awal Masehi dan panjangnya; yang tampil ditebalkan
+function blokDaftarBulan(tahunSaka, jdAwal, jdAkhir) {
+    const blok = [`<b>bulan tahun Šaka ${tahunSaka}</b>`];
+    bulanTahunSakaJawaKuno(tahunSaka, lokasi).forEach((b, i) => {
+        const teks = `${superscript(i + 1)}${namaBulanJawaKuno(b)}: ${formatGreg(jd2greg(b.jdHariAwal))},
+            ${b.jdHariAkhir - b.jdHariAwal + 1} hari`;
+        blok.push(b.jdHariAwal <= jdAkhir && b.jdHariAkhir >= jdAwal ? `<b>${teks}</b>` : teks);
+    });
+    return blok;
+}
+
+function renderBlokTeks(ctx) {
+    const { tahunSaka, jdAwal, jdAkhir } = ctx;
+    const wadah = document.getElementById("primbon-flow-container");
+    if (!wadah) return;
+    wadah.innerHTML = htmlKoran([
+        ...blokPrasasti(jdAwal, jdAkhir),
+        ...blokDaftarBulan(tahunSaka, jdAwal, jdAkhir),
+    ]);
+}
+
+
+// ----------------------------------------------------------------------------
+// RENDER UTAMA
+// ----------------------------------------------------------------------------
+function renderKalender({ utama, jdAwal, jdAkhir }) {
+    const jumlahHari = jdAkhir - jdAwal + 1;
+    const tahunSaka = jd2tahunSakaJawaKuno(jdAwal, lokasi);
+    const ctx = { utama, tahunSaka, jdAwal, jdAkhir, jumlahHari };
+
+    // 1. Tabel periode
+    isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
+    isiElemen("jawa-kuno-range", htmlKolomJawaKuno(jdAwal, jdAkhir));
+    isiElemen("pawukon-range", htmlKolomPawukon(jdAwal, jdAkhir));
+    isiElemen("lokasi-range", htmlKolomLokasi());
+
+    // 2. Grid
+    renderGridBulan({
+        thead: document.querySelector("#header-kalender"),
+        tbody: document.querySelector("#outer-calendar tbody"),
+        jdAwal,
+        jumlahHari,
+        judulHari: judulHariJawaKuno(),
+        kolomKiri: htmlKolomWuku,
+        htmlSel: jd => htmlSelHari(jd, utama),
+        blokInfo: blokKeterangan(ctx),
+    });
+    pasSelKalender();
+
+    // 3. Blok teks
+    renderBlokTeks(ctx);
+}
+
+const pasSelKalender = pasangPasGrid("outer-calendar");
+
+const TAHUN_SAKA_MIN = 1;
+
+// Kalender utama yang bisa dipilih (lihat pasangFormKalender di ui/halaman.js)
+const KALENDER_UTAMA = {
+    jawaKuno: {
+        nama: "Jawa Kuno",
+        label: "Jawa Kuno",
+        labelTahun: "Šaka",
+        // bulan tahun Šaka itu menurut urutannya (12, atau 13 dengan adhika)
+        namaBulan: tahun => bulanTahunSakaJawaKuno(tahun, lokasi).map(namaBulanJawaKuno),
+        awalBulan: (urutan, tahun) => urutanBulanJawaKuno2jd(urutan, tahun, lokasi),
+        jd2bulan: jd => {
+            const b = jd2bulanJawaKuno(jd, lokasi);
+            return { bulan: b.urutan, tahun: b.tahunSaka };
+        },
+        // tombol tahun mempertahankan nama bulan (urutannya bergeser bila ada adhika)
+        pindahTahun: (urutan, tahunLama, tahunBaru) => {
+            const lama = bulanTahunSakaJawaKuno(tahunLama, lokasi)[urutan - 1];
+            const baru = bulanTahunSakaJawaKuno(tahunBaru, lokasi);
+            const i = baru.findIndex(b => b.bulan === lama.bulan && b.adhika === lama.adhika);
+            const j = baru.findIndex(b => b.bulan === lama.bulan);
+            return (i >= 0 ? i : j >= 0 ? j : urutan - 1) + 1;
+        },
+        tahunMin: TAHUN_SAKA_MIN,
+    },
+    gregorian: {
+        nama: "Gregorian",
+        label: "Gregorian",
+        namaBulan: daftar_bulanGreg.slice(1),
+        awalBulan: (bulan, tahun) => masehi2JD(tahun, bulan, 1),   // Julian sebelum 15-10-1582
+        jd2bulan: jd => {
+            const g = jd2greg(jd);
+            return { bulan: g.month, tahun: g.year };
+        },
+        tahunMin: 80,   // tahun Masehi penuh pertama sesudah awal Šaka 1
+    },
+};
+
+pasangFormKalender({ kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.jawaKuno.kalenderUtama" });
