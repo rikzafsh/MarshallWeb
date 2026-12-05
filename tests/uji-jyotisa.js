@@ -82,7 +82,34 @@ const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h 
     cek("5-12-2026 = tithi 12 kr̥ṣṇa, kar̀t͟tika 1948", p.tithiPaksa === 12 && p.paksa === 2 && b.bulan === 8 && b.tahunSaka === 1948);
 }
 
-// 4. Tahun awal (abad ke-1 dan ke-8): daftar bulan bersambung
+// 4. Rangkaian unsur dalam sehari: bersambung antarhari, batas di antara dua terbit,
+//    dan saat batas sesuai sudut presisi (±5 detik)
+{
+    const sudut = { tithi: [jd => c.jd2elongasi(jd), 12], karana: [jd => c.jd2elongasi(jd), 6],
+                    naksatra: [jd => c.jd2bujurSiderisBulan(jd), 40 / 3],
+                    yoga: [jd => (c.jd2bujurSiderisMatahari(jd) + c.jd2bujurSiderisBulan(jd)) % 360, 40 / 3] };
+    const n180 = x => { x = ((x % 360) + 360) % 360; return x > 180 ? x - 360 : x; };
+    let salah = 0, batas = 0, selisihMaks = 0;
+    for (let jd = c.greg2JD(2026, 1, 1); jd < c.greg2JD(2026, 2, 15); jd++) {
+        const a = c.jd2rangkaianJawaKuno(jd), b = c.jd2rangkaianJawaKuno(jd + 1);
+        for (const [nama, [f, lebar]] of Object.entries(sudut)) {
+            if (a[nama][a[nama].length - 1].nomor !== b[nama][0].nomor) salah++;
+            for (const e of a[nama]) {
+                if (e.jdAkhir === null) continue;
+                if (e.jdAkhir <= a.jdTerbit || e.jdAkhir >= a.jdTerbitBerikut) salah++;
+                const target = (e.nomor * lebar) % 360;
+                let t = e.jdAkhir;
+                for (let i = 0; i < 8; i++) t -= n180(f(t) - target) / 12;
+                selisihMaks = Math.max(selisihMaks, Math.abs(t - e.jdAkhir) * 86400);
+                batas++;
+            }
+        }
+    }
+    cek(`rangkaian unsur bersambung dan dalam rentang hari (${batas} batas)`, salah === 0, `(${salah})`);
+    cek("saat batas unsur sesuai hitungan presisi (±5 detik)", selisihMaks < 5, selisihMaks.toFixed(2));
+}
+
+// 5. Tahun awal (abad ke-1 dan ke-8): daftar bulan bersambung
 {
     let salah = 0;
     for (const t of [1, 2, 700, 701]) {

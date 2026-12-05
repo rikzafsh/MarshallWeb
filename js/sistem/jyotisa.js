@@ -33,11 +33,12 @@ const _JYOTISA_LEBAR_27 = 40 / 3;   // 13°20′
 
 const _kunciLokasi = l => `${l.lintang}|${l.bujur}|${l.elevasi}|${l.zona}`;
 
-// Unsur pañcāṅga pada saat jdUT
+// Unsur pañcāṅga pada saat jdUT (beserta sudut mentahnya, untuk interpolasi)
 function jdUT2pancanga(jdUT) {
   const elongasi = jd2elongasi(jdUT);
   const bulan = jd2bujurSiderisBulan(jdUT);
   const matahari = jd2bujurSiderisMatahari(jdUT);
+  const yoga = (matahari + bulan) % 360;
   const tithi = Math.floor(elongasi / 12) + 1;
   return {
     tithi,
@@ -45,7 +46,8 @@ function jdUT2pancanga(jdUT) {
     tithiPaksa: ((tithi - 1) % 15) + 1,
     karana: Math.floor(elongasi / 6) + 1,
     naksatra: Math.floor(bulan / _JYOTISA_LEBAR_27) + 1,
-    yoga: Math.floor(((matahari + bulan) % 360) / _JYOTISA_LEBAR_27) + 1,
+    yoga: Math.floor(yoga / _JYOTISA_LEBAR_27) + 1,
+    sudut: { elongasi, bulan, yoga },
   };
 }
 
@@ -68,6 +70,82 @@ function jd2lompatanTithi(jdTanggal, lokasi = LOKASI_BAWAAN) {
   const kini = jd2pancangaJawaKuno(jdTanggal, lokasi).tithi;
   const kemarin = jd2pancangaJawaKuno(jdTanggal - 1, lokasi).tithi;
   return ((kini - kemarin) % 30 + 30) % 30;
+}
+
+// ---- Rangkaian unsur dalam satu hari (terbit sampai terbit berikutnya) ----
+
+// Sudut penentu tiap unsur (tithi dan karaṇa sama-sama elongasi) dan lebar satu unsur
+const _SUDUT_JYOTISA = {
+  elongasi: jd => jd2elongasi(jd),
+  bulan: jd => jd2bujurSiderisBulan(jd),
+  yoga: jd => (jd2bujurSiderisMatahari(jd) + jd2bujurSiderisBulan(jd)) % 360,
+};
+const _UNSUR_JYOTISA = {
+  tithi:    { sudut: "elongasi", lebar: 12, jumlah: 30 },
+  karana:   { sudut: "elongasi", lebar: 6, jumlah: 60 },
+  naksatra: { sudut: "bulan", lebar: _JYOTISA_LEBAR_27, jumlah: 27 },
+  yoga:     { sudut: "yoga", lebar: _JYOTISA_LEBAR_27, jumlah: 27 },
+};
+
+// Polinomial Lagrange melalui titik (x[i], y[i]) beserta turunannya di x
+function _lagrange(x, y, t) {
+  let nilai = 0, turunan = 0;
+  for (let i = 0; i < x.length; i++) {
+    let li = 1, dli = 0;
+    for (let j = 0; j < x.length; j++) {
+      if (j === i) continue;
+      let hasil = 1 / (x[i] - x[j]);
+      for (let m = 0; m < x.length; m++) if (m !== i && m !== j) hasil *= (t - x[m]) / (x[i] - x[m]);
+      dli += hasil;
+      li *= (t - x[j]) / (x[i] - x[j]);
+    }
+    nilai += y[i] * li;
+    turunan += y[i] * dli;
+  }
+  return [nilai, turunan];
+}
+
+const _jyotisaSimpananRangkaian = new Map();
+
+// Unsur-unsur yang berlaku dari Matahari terbit hari itu sampai terbit berikutnya:
+//   { jdTerbit, jdTerbitBerikut, tithi: [{ nomor, jdAkhir }], naksatra: […], yoga: […], karana: […] }
+// jdAkhir null untuk unsur yang masih berlaku saat terbit berikutnya.
+// Saat batas diperkirakan dari interpolasi kubik sudut pada empat terbit
+// berurutan, lalu dikoreksi sekali dengan sudut presisi (ketelitian beberapa detik).
+function jd2rangkaianJawaKuno(jdTanggal, lokasi = LOKASI_BAWAAN) {
+  const kunci = `${jd2midnight(jdTanggal)}|${_kunciLokasi(lokasi)}`;
+  if (_jyotisaSimpananRangkaian.has(kunci)) return _jyotisaSimpananRangkaian.get(kunci);
+
+  const titik = [-1, 0, 1, 2].map(i => jd2pancangaJawaKuno(jdTanggal + i, lokasi));
+  const waktu = titik.map(p => p.jdTerbit);
+  const hasil = { jdTerbit: waktu[1], jdTerbitBerikut: waktu[2] };
+
+  for (const [nama, u] of Object.entries(_UNSUR_JYOTISA)) {
+    // sudut dibuat bersambung (tidak kembali ke 0 sesudah 360)
+    const sudut = titik.map(p => p.sudut[u.sudut]);
+    for (let i = 1; i < 4; i++) while (sudut[i] < sudut[i - 1]) sudut[i] += 360;
+
+    const daftar = [];
+    let n = titik[1][nama];
+    let target = (Math.floor(sudut[1] / u.lebar) + 1) * u.lebar;
+    for (; target <= sudut[2]; target += u.lebar) {
+      // perkiraan dari polinomial (Newton), lalu satu koreksi dengan sudut presisi
+      let jd = waktu[1] + (target - sudut[1]) / (sudut[2] - sudut[1]) * (waktu[2] - waktu[1]);
+      let laju = 0;
+      for (let i = 0; i < 6; i++) {
+        const [nilai, turunan] = _lagrange(waktu, sudut, jd);
+        laju = turunan;
+        jd -= (nilai - target) / turunan;
+      }
+      jd -= _n180(_SUDUT_JYOTISA[u.sudut](jd) - (target % 360)) / laju;
+      daftar.push({ nomor: n, jdAkhir: jd });
+      n = (n % u.jumlah) + 1;
+    }
+    daftar.push({ nomor: n, jdAkhir: null });
+    hasil[nama] = daftar;
+  }
+  _jyotisaSimpananRangkaian.set(kunci, hasil);
+  return hasil;
 }
 
 // Tanggal sipil pertama yang Matahari terbitnya sesudah saat jdUT

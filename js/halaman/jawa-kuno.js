@@ -155,41 +155,60 @@ function tandaTithi(jd) {
     return lompat === 2 ? "kṣaya" : lompat === 0 ? "wr̥ddhi" : "";
 }
 
+// Tithi dalam pakṣa dengan huruf pakṣa kecil, mis. "12k" (š šukla, k kr̥ṣṇa)
+const HURUF_PAKSA = ["", "š", "k"];
+function htmlTithiPaksa(p) {
+    return `${p.tithiPaksa}<span class="huruf-paksa">${HURUF_PAKSA[p.paksa]}</span>`;
+}
+
+// Jam berakhirnya unsur; * bila sesudah tengah malam (sebelum terbit berikutnya)
+function teksAkhir(jdUT, jdTanggal) {
+    return `${teksJam(jdUT)}${jdUT2tanggal(jdUT, lokasi) > jd2midnight(jdTanggal) ? "*" : ""}`;
+}
+
+// Rangkaian unsur sepanjang hari: "¹⁰dašamī (10.19) → ¹¹ë́kādašī"
+function teksRangkaian(daftar, nama, jdTanggal, bernomorUnsur = true) {
+    return daftar.map(e => {
+        const label = `${bernomorUnsur ? superscript(e.nomor) : ""}${nama(e.nomor)}`;
+        return e.jdAkhir === null ? label : `${label} <span class="jam-akhir">(${teksAkhir(e.jdAkhir, jdTanggal)})</span>`;
+    }).join(" &rarr; ");
+}
+
+const labelUnsur = huruf => `<span class="label-unsur">${huruf}</span>`;
+
 // Semua nilai yang tampil di satu sel hari. Angka besar adalah tanggal kalender
 // utama (tithi dalam pakṣa, atau tanggal Gregorian); petak "lain" berisi yang satunya.
 function dataHari(jd, utama = "jawaKuno") {
     const utamaGreg = utama === "gregorian";
     const g = jd2greg(jd);
     const p = jd2pancangaJawaKuno(jd, lokasi);
+    const r = jd2rangkaianJawaKuno(jd, lokasi);
     const np = jd2np(jd);
     const tanda = tandaTithi(jd);
-    let lain = formatGreg(g);
-    if (utamaGreg) {
-        const b = jd2bulanJawaKuno(jd, lokasi);
-        lain = `${p.tithiPaksa} ${namaBulanJawaKuno(b)}`;
-    }
+    const terbenam = jdTerbenamMatahari(jd, lokasi);
+    // tithi ditulis dengan nomor dalam pakṣa (1-15), seperti angka besar
+    const tithiPaksa = r.tithi.map(e => ({ ...e, nomor: ((e.nomor - 1) % 15) + 1 }));
     return {
-        num: utamaGreg ? g.day : p.tithiPaksa,
+        num: utamaGreg ? g.day : htmlTithiPaksa(p),
         sadwara: daftar_sadwaraJawaKuno[np2w6(np)],
         pancawara: `<b>${daftar_pancawaraJawaKuno[np2w5(np)]}</b>`,
         saptawara: daftar_saptawaraJawaKuno[np2w7(np)],
-        paksa: daftar_paksa[p.paksa],
+        lain: utamaGreg ? `${htmlTithiPaksa(p)} ${namaBulanJawaKuno(jd2bulanJawaKuno(jd, lokasi))}` : formatGreg(g),
         tanda: tanda ? `<i>${tanda}</i>` : "",
-        lain,
-        terbit: `terbit ${teksJam(p.jdTerbit)}`,
-        tithi: daftar_tithi[p.tithiPaksa],
-        naksatra: daftar_naksatra[p.naksatra],
-        dewata: daftar_dewata[p.naksatra],
-        mandala: daftar_mandala[p.naksatra],
-        yoga: daftar_yoga[p.yoga],
-        karana: daftar_karana[p.karana],
+        matahari: `${teksJam(p.jdTerbit)} ☼ ${terbenam === null ? "-" : teksJam(terbenam)}`,
+        tithi: `${labelUnsur("T")}${teksRangkaian(tithiPaksa, n => daftar_tithi[n], jd)}`,
+        naksatra: `${labelUnsur("N")}${teksRangkaian(r.naksatra, n => daftar_naksatra[n], jd)}`,
+        dewata: `${labelUnsur("D")}${labelUnsur("M")}${teksRangkaian(r.naksatra.map(e => ({ ...e, jdAkhir: null })),
+            n => `${daftar_dewata[n]}, ${daftar_mandala[n]}`, jd, false)}`,
+        yoga: `${labelUnsur("Y")}${teksRangkaian(r.yoga, n => daftar_yoga[n], jd)}`,
+        karana: `${labelUnsur("K")}${teksRangkaian(r.karana, n => daftar_karana[n], jd)}`,
     };
 }
 
-// Isi satu sel: tabel 3 kolom x 6 baris; teks dipaskan oleh ui/pas-teks.js.
-//   kiri  : sadwāra, pañcawāra, saptawāra, pakṣa, tanda tithi
-//   tengah: tanggal, tanggal lain, Matahari terbit
-//   kanan : tithi, nakṣatra, déwatā, maṇḍala, yoga, karaṇa
+// Isi satu sel: tabel 3 kolom; teks dipaskan oleh ui/pas-teks.js.
+//   atas  : sadwāra, pañcawāra, saptawāra | tanggal | tanggal lain, kṣaya/wr̥ddhi, terbit ☼ terbenam
+//   bawah : rangkaian tiŧī, nakṣatꭉa, déwatā dan maṇḍala, yoga, karaṇa dari terbit ke terbit
+//           berikutnya, dengan jam berakhirnya
 function htmlTabelHari(f, lainTebal = true) {
     const p = isi => `<span class="pas">${isi ?? ""}</span>`;
     return `
@@ -198,31 +217,21 @@ function htmlTabelHari(f, lainTebal = true) {
         <tr>
             <td class="kolom-kiri">${p(f.sadwara)}</td>
             <td rowspan="3" class="angka-besar">${f.num}</td>
-            <td class="kolom-kanan">${p(f.tithi)}</td>
+            <td class="kolom-kanan">${p(lainTebal ? `<b>${f.lain}</b>` : f.lain)}</td>
         </tr>
         <tr>
             <td class="kolom-kiri">${p(f.pancawara)}</td>
-            <td class="kolom-kanan">${p(f.naksatra)}</td>
+            <td class="kolom-kanan">${p(f.tanda)}</td>
         </tr>
         <tr>
             <td class="kolom-kiri">${p(f.saptawara)}</td>
-            <td class="kolom-kanan">${p(f.dewata)}</td>
+            <td class="kolom-kanan">${p(f.matahari)}</td>
         </tr>
-        <tr>
-            <td class="kolom-kiri">${p(f.paksa)}</td>
-            <td>${p(lainTebal ? `<b>${f.lain}</b>` : f.lain)}</td>
-            <td class="kolom-kanan">${p(f.mandala)}</td>
-        </tr>
-        <tr>
-            <td class="kolom-kiri">${p(f.tanda)}</td>
-            <td>${p(f.terbit)}</td>
-            <td class="kolom-kanan">${p(f.yoga)}</td>
-        </tr>
-        <tr>
-            <td class="kolom-kiri"></td>
-            <td></td>
-            <td class="kolom-kanan">${p(f.karana)}</td>
-        </tr>
+        <tr><td colspan="3" class="baris-unsur">${p(f.tithi)}</td></tr>
+        <tr><td colspan="3" class="baris-unsur">${p(f.naksatra)}</td></tr>
+        <tr><td colspan="3" class="baris-unsur">${p(f.dewata)}</td></tr>
+        <tr><td colspan="3" class="baris-unsur">${p(f.yoga)}</td></tr>
+        <tr><td colspan="3" class="baris-unsur">${p(f.karana)}</td></tr>
     </table>
     `;
 }
@@ -231,10 +240,14 @@ function htmlTabelHari(f, lainTebal = true) {
 function htmlLegenda(utama = "jawaKuno") {
     const utamaGreg = utama === "gregorian";
     return htmlTabelHari({
-        num: "t", sadwara: "sadwāra", pancawara: "pañcawāra", saptawara: "saptawāra",
-        paksa: "pakṣa", tanda: "kṣaya/wr̥ddhi", lain: utamaGreg ? "tiŧī, māsa" : "grégorian",
-        terbit: "terbit", tithi: "tiŧī", naksatra: "nakṣatꭉa", dewata: "déwatā", mandala: "maṇḍala",
-        yoga: "yoga", karana: "karaṇa",
+        num: utamaGreg ? "t" : `t<span class="huruf-paksa">p</span>`,
+        sadwara: "sadwāra", pancawara: "pañcawāra", saptawara: "saptawāra",
+        lain: utamaGreg ? "tiŧī, māsa" : "grégorian", tanda: "kṣaya/wr̥ddhi", matahari: "terbit ☼ terbenam",
+        tithi: `${labelUnsur("T")}tiŧī (berakhir) &rarr; berikutnya`,
+        naksatra: `${labelUnsur("N")}nakṣatꭉa (berakhir) &rarr; berikutnya`,
+        dewata: `${labelUnsur("D")}${labelUnsur("M")}déwatā, maṇḍala &rarr; berikutnya`,
+        yoga: `${labelUnsur("Y")}yoga (berakhir) &rarr; berikutnya`,
+        karana: `${labelUnsur("K")}karaṇa (berakhir) &rarr; berikutnya`,
     }, false);
 }
 
@@ -302,6 +315,15 @@ function teksPrasasti(jd) {
         ïrika diwasani`;
 }
 
+// Keterangan cara membaca sel hari
+function blokCaraBaca() {
+    return [`<b>cara membaca</b><br>Angka besar adalah tiŧī dalam pakṣa saat Matahari terbit (š šukla, k kr̥ṣṇa).
+        Baris ${labelUnsur("T")} ${labelUnsur("N")} ${labelUnsur("D")}${labelUnsur("M")} ${labelUnsur("Y")} ${labelUnsur("K")}
+        memuat unsur yang berlaku dari terbit sampai terbit berikutnya. Jam dalam kurung adalah waktu
+        berakhirnya unsur itu (waktu setempat); tanda * berarti sesudah tengah malam, sebelum Matahari terbit
+        hari berikutnya.`];
+}
+
 // Prasasti untuk hari ini bila tampil, selain itu untuk hari pertama bulan tampilan
 function blokPrasasti(jdAwal, jdAkhir) {
     const kini = jdHariIni();
@@ -325,6 +347,7 @@ function renderBlokTeks(ctx) {
     const wadah = document.getElementById("primbon-flow-container");
     if (!wadah) return;
     wadah.innerHTML = htmlKoran([
+        ...blokCaraBaca(),
         ...blokPrasasti(jdAwal, jdAkhir),
         ...blokDaftarBulan(tahunSaka, jdAwal, jdAkhir),
     ]);

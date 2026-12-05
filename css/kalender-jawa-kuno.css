@@ -7,7 +7,33 @@
     line-height: 1;
 }
 
-/* Sel hari: kolom kanan memuat nama nakṣatra/déwatā yang panjang */
-#outer-calendar .kol-kiri   { width: 28%; }
+/* Sel hari: bagian atas tiga kolom, bagian bawah baris unsur selebar sel */
+#outer-calendar .kol-kiri   { width: 30%; }
 #outer-calendar .kol-tengah { width: 30%; }
-#outer-calendar .kol-kanan  { width: 42%; }
+#outer-calendar .kol-kanan  { width: 40%; }
+
+.baris-unsur {
+    text-align: left;
+}
+
+/* huruf pakṣa di belakang angka tithi: 12k */
+.huruf-paksa {
+    font-size: 0.45em;
+    font-weight: normal;
+    margin-left: 1px;
+}
+
+/* kotak huruf penanda baris: T N D M Y K */
+.label-unsur {
+    display: inline-block;
+    border: 1px solid currentColor;
+    font-size: 0.7em;
+    line-height: 1;
+    padding: 0 0.15em;
+    margin-right: 0.2em;
+    vertical-align: 0.1em;
+}
+
+.jam-akhir {
+    font-size: 0.85em;
+}

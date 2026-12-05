@@ -93,16 +93,16 @@ function jd2bujurSiderisBulan(jdUT) {
   return _n360(jd2bujurBulan(jdUT) - _nutasiBujur(jdUT) - jd2ayanamsa(jdUT));
 }
 
-// ---- Matahari terbit ----
+// ---- Matahari terbit dan terbenam ----
 
-// Saat Matahari terbit (JD UT) pada tanggal sipil setempat: tepi atas di
-// cakrawala, refraksi 34′, semidiameter 16′, kerendahan ufuk menurut elevasi.
-// null bila Matahari tidak terbit (wilayah kutub).
-function jdTerbitMatahari(jdTanggal, lokasi = LOKASI_BAWAAN) {
+// Saat tepi atas Matahari di cakrawala (refraksi 34′, semidiameter 16′,
+// kerendahan ufuk menurut elevasi) pada tanggal sipil setempat; arah -1 terbit,
+// +1 terbenam. null bila Matahari tidak terbit/terbenam (wilayah kutub).
+function _jdMatahariDiUfuk(jdTanggal, lokasi, arah) {
   const sn = _astro().sn;
   const h0 = (-0.8333 - 0.0353 * Math.sqrt(Math.max(0, lokasi.elevasi))) * _ASTRO_RAD;
   const lintang = lokasi.lintang * _ASTRO_RAD;
-  let jd = jdTengahMalamUT(jdTanggal, lokasi) + 0.25;   // perkiraan awal 06.00 setempat
+  let jd = jdTengahMalamUT(jdTanggal, lokasi) + 0.5 + arah * 0.25;   // perkiraan awal 06.00/18.00
   for (let i = 0; i < 6; i++) {
     const dT = jd2deltaT(jd);
     const ra = sn.sunGeocentricRightAscension(jd, dT);
@@ -111,9 +111,17 @@ function jdTerbitMatahari(jdTanggal, lokasi = LOKASI_BAWAAN) {
     if (Math.abs(cosH0) > 1) return null;
     const H0 = Math.acos(cosH0) / _ASTRO_RAD;
     const sudutJam = _n180(sn.localApparentSiderialTime(jd, dT, lokasi.bujur) - ra);
-    const geser = _n180(-H0 - sudutJam) / 360.98564736629;
+    const geser = _n180(arah * H0 - sudutJam) / 360.98564736629;
     jd += geser;
     if (Math.abs(geser) < 1e-6) break;
   }
   return jd;
+}
+
+function jdTerbitMatahari(jdTanggal, lokasi = LOKASI_BAWAAN) {
+  return _jdMatahariDiUfuk(jdTanggal, lokasi, -1);
+}
+
+function jdTerbenamMatahari(jdTanggal, lokasi = LOKASI_BAWAAN) {
+  return _jdMatahariDiUfuk(jdTanggal, lokasi, 1);
 }
