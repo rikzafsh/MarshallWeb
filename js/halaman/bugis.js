@@ -207,7 +207,7 @@ function blokKeterangan({ tahun, utama }) {
     const akhirTahun = bugis2jd(1, 1, tahun + 1) - 1;
     return [
         `<div class="text-center w-100">
-            <img src="assets/Marshall_JawaMataramanWeb.png" class="logo-kalender mb-2">
+            <img src="assets/marshall-web-bugis.png" class="logo-kalender mb-2">
             <div class="teks-info">
                 <b>by Rikza F. Sh. | FAR Project</b><br>&copy; 2026<br>
                 Donasi untuk pengembangan: <i>karyakarsa.com/rikzafsh</i> atau hubungi <i>rikzafsh@gmail.com</i>

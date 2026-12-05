@@ -207,7 +207,7 @@ function blokKeterangan({ tahunSaka, utama }) {
     const sisipan = daftar.filter(s => s.sisipan).map(s => namaSasihBali(s.sasih, s.sisipan));
     return [
         `<div class="text-center w-100">
-            <img src="assets/Marshall_JawaMataramanWeb.png" class="logo-kalender mb-2">
+            <img src="assets/marshall-web-bali.png" class="logo-kalender mb-2">
             <div class="teks-info">
                 <b>by Rikza F. Sh. | FAR Project</b><br>&copy; 2026<br>
                 Donasi untuk pengembangan: <i>karyakarsa.com/rikzafsh</i> atau hubungi <i>rikzafsh@gmail.com</i>
