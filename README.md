@@ -9,9 +9,10 @@ dari disk (`file://`) maupun lewat server.
 jawa.html                 halaman Kalender Jawa Mataraman
 bugis.html                halaman Kalender Bugis
 bali.html                 halaman Kalender Bali
-index.html                halaman statis lama (Juli 2025)
+index.html                halaman pilihan kalender (beranda)
 css/
   dasar.css               font, navbar & form, tipografi — semua halaman
+  beranda.css             khusus index.html
   kalender.css            tabel periode, grid bulan, sel, blok koran
   kalender-jawa.css       khusus jawa.html
   kalender-bugis.css      khusus bugis.html
@@ -50,6 +51,7 @@ js/
     jawa.js               penyusun jawa.html (hanya bagian khusus Jawa)
     bugis.js              penyusun bugis.html (hanya bagian khusus Bugis)
     bali.js               penyusun bali.html (hanya bagian khusus Bali)
+    beranda.js            tanggal hari ini di kartu-kartu index.html
   vendor/
     khgt-browser.js       tabel KHGT (26-6-2025 s.d. 10-7-2317)
 tests/                    uji Node tanpa dependensi

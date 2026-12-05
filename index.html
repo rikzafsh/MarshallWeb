@@ -1,105 +1,123 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Kalender Marshall - Juli 2025</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      padding: 20px;
-      background: #f4f4f4;
-    }
-    h1 {
-      text-align: center;
-    }
-    .calendar {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-    .day {
-      background: white;
-      border: 1px solid #ccc;
-      padding: 8px;
-      height: 70px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      font-size: 14px;
-    }
-    .day-header {
-      font-weight: bold;
-      background: #ddd;
-      text-align: center;
-      padding: 6px 0;
-      margin-bottom: 5px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marshall Web: Kalender Nusantara</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dasar.css">
+    <link rel="stylesheet" href="css/beranda.css">
 </head>
+
 <body>
 
-<h1>Kalender Juli 2025</h1>
+<nav class="navbar navbar-light bg-lavender shadow-sm">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" href="index.html">
+            <img src="assets/marshall-web-lengkap.png" alt="Marshall Web" class="navbar-logo">
+        </a>
+        <span id="hari-ini" class="text-black text-end d-none d-sm-inline"></span>
+    </div>
+</nav>
 
-<div class="calendar" id="calendar">
-  <!-- Hari dalam seminggu -->
-  <div class="day-header">Min</div>
-  <div class="day-header">Sen</div>
-  <div class="day-header">Sel</div>
-  <div class="day-header">Rab</div>
-  <div class="day-header">Kam</div>
-  <div class="day-header">Jum</div>
-  <div class="day-header">Sab</div>
-</div>
+<main class="container beranda py-4">
+    <header class="text-center mb-4">
+        <h1 class="bold mb-1">Kalender Nusantara</h1>
+        <p class="text-muted mb-0">Pilih kalender yang ingin dibuka. Setiap kalender bisa ditampilkan
+            menurut bulannya sendiri atau menurut bulan Gregorian.</p>
+    </header>
 
-<script>
-  // Fungsi konversi Masehi → JD
-  function gregorianToJD(year, month, day, hour = 0, minute = 0, second = 0) {
-    if (month <= 2) {
-      year -= 1;
-      month += 12;
-    }
-    const A = Math.floor(year / 100);
-    const B = 2 - A + Math.floor(A / 4);
-    const fractionOfDay = (hour + (minute / 60) + (second / 3600)) / 24;
-    const jd = Math.floor(365.25 * (year + 4716)) +
-               Math.floor(30.6001 * (month + 1)) +
-               day + B - 1524.5 + fractionOfDay;
-    return jd;
-  }
+    <!-- Kalender yang sudah tersedia (diisi tanggal hari ini oleh beranda.js) -->
+    <section class="mb-5">
+        <h2 class="judul-bagian">Kalender</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-xl-4">
+                <a class="kartu-kalender" href="jawa.html">
+                    <img src="assets/marshall-web-jawa-mataraman.png" alt="" class="kartu-logo">
+                    <h3>Jawa Mataraman</h3>
+                    <p class="kartu-ket">Kalender Sultan Agung: windu, kurup, wuku dan wara, måså, pranåtå måṅså,
+                        primbon, dan pamilihan dinå bĕcik.</p>
+                    <p class="kartu-kini" id="kini-jawa">&nbsp;</p>
+                    <span class="kartu-tombol">Buka kalender &rsaquo;</span>
+                </a>
+            </div>
+            <div class="col-12 col-md-6 col-xl-4">
+                <a class="kartu-kalender" href="bugis.html">
+                    <img src="assets/marshall-web-bugis.png" alt="" class="kartu-logo">
+                    <h3>Bugis</h3>
+                    <p class="kartu-ket">Bilaṅ tauṅ (bulan matahari), Hijriah Bugis (sipariyama, taqwīm),
+                        dan siklus hari bilaṅ 3, 4, 5, 9, 20, dan 60.</p>
+                    <p class="kartu-kini" id="kini-bugis">&nbsp;</p>
+                    <span class="kartu-tombol">Buka kalender &rsaquo;</span>
+                </a>
+            </div>
+            <div class="col-12 col-md-6 col-xl-4">
+                <a class="kartu-kalender" href="bali.html">
+                    <img src="assets/marshall-web-bali.png" alt="" class="kartu-logo">
+                    <h3>Bali</h3>
+                    <p class="kartu-ket">Saka Bali (sasih, nampih, pĕnaṅgal/paṅĕloṅ), pawukon dan wara Bali,
+                        pratithi samut padă, dan rahinan.</p>
+                    <p class="kartu-kini" id="kini-bali">&nbsp;</p>
+                    <span class="kartu-tombol">Buka kalender &rsaquo;</span>
+                </a>
+            </div>
+        </div>
+    </section>
 
-  // Menampilkan kalender bulan Juli 2025
-  const year = 2025;
-  const month = 7; // Juli
-  const startDay = new Date(year, month - 1, 1).getDay(); // 0: Minggu
-  const daysInMonth = new Date(year, month, 0).getDate();
-  const calendar = document.getElementById('calendar');
+    <!-- Kalender yang sedang disiapkan -->
+    <section class="mb-5">
+        <h2 class="judul-bagian">Segera hadir</h2>
+        <div class="row g-3">
+            <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-jawa-kuno.png" alt="" class="kartu-logo-kecil"><span>Jawa Kuno</span></div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-sunda.png" alt="" class="kartu-logo-kecil"><span>Sunda</span></div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-sasak.png" alt="" class="kartu-logo-kecil"><span>Sasak</span></div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-batak.png" alt="" class="kartu-logo-kecil"><span>Batak</span></div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-hijriah.png" alt="" class="kartu-logo-kecil"><span>Hijriah</span></div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-masehi.png" alt="" class="kartu-logo-kecil"><span>Masehi</span></div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-maya.png" alt="" class="kartu-logo-kecil"><span>Maya</span></div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-astronomi.png" alt="" class="kartu-logo-kecil"><span>Astronomi</span></div></div>
+            <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-nusantara.png" alt="" class="kartu-logo-kecil"><span>Nusantara</span></div></div>
+        </div>
+    </section>
 
-  // Isi dengan sel kosong sebelum tanggal 1
-  for (let i = 0; i < startDay; i++) {
-    const emptyCell = document.createElement('div');
-    emptyCell.className = 'day';
-    calendar.appendChild(emptyCell);
-  }
+    <!-- Alat lain -->
+    <section class="mb-4">
+        <h2 class="judul-bagian">Alat</h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-xl-4">
+                <a class="kartu-alat" href="sengkalan/index.html">
+                    <h3>Generator Sengkalan</h3>
+                    <p class="kartu-ket mb-0">Menyusun sĕṅkalan (candrasĕṅkålå) dari angka tahun.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
 
-  // Array untuk menyimpan JD
-  const jdArray = [];
+<footer class="text-center text-muted py-3 teks-kaki">
+    <b>by Rikza F. Sh. | FAR Project</b> &copy; 2026 &middot;
+    Donasi untuk pengembangan: <i>karyakarsa.com/rikzafsh</i> atau hubungi <i>rikzafsh@gmail.com</i>
+</footer>
 
-  // Isi tanggal dan JD
-  for (let day = 1; day <= daysInMonth; day++) {
-    const jd = gregorianToJD(year, month, day);
-    jdArray.push(jd);
 
-    const cell = document.createElement('div');
-    cell.className = 'day';
-    cell.innerHTML = `<strong>${day}</strong><small>JD: ${jd.toFixed(1)}</small>`;
-    calendar.appendChild(cell);
-  }
-
-  console.log("JD Array:", jdArray);
-</script>
+<!-- Urutan: inti -> sistem -> data -> primbon -> ui -> halaman.
+     Hanya untuk menulis tanggal hari ini di setiap kartu. -->
+<script src="js/inti/format.js"></script>
+<script src="js/inti/tanggal.js"></script>
+<script src="js/sistem/pawukon.js"></script>
+<script src="js/sistem/jawa.js"></script>
+<script src="js/sistem/bilang-bugis.js"></script>
+<script src="js/sistem/bugis.js"></script>
+<script src="js/sistem/hijriah-bugis.js"></script>
+<script src="js/sistem/saka-bali.js"></script>
+<script src="js/data/nama-jawa.js"></script>
+<script src="js/data/nama-bugis.js"></script>
+<script src="js/data/nama-bali.js"></script>
+<script src="js/primbon/rahinan-bali.js"></script>
+<script src="js/ui/halaman.js"></script>
+<script src="js/halaman/beranda.js"></script>
 
 </body>
 </html>

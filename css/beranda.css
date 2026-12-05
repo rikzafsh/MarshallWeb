@@ -1,0 +1,109 @@
+/* =============================================================================
+   Gaya khusus index.html (halaman pilihan kalender; dimuat setelah dasar.css)
+   ============================================================================= */
+
+.beranda {
+    max-width: 1200px;
+}
+
+.beranda h1 {
+    font-size: 2.2rem;
+}
+
+.judul-bagian {
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-bottom: 2px solid #cdcff6;
+    padding-bottom: 0.3rem;
+    margin-bottom: 1rem;
+}
+
+/* ---------- Kartu kalender yang tersedia ---------- */
+.kartu-kalender,
+.kartu-alat {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid #d8d9ee;
+    border-radius: 12px;
+    background: #fff;
+    color: #212529;
+    text-decoration: none;
+    transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s;
+}
+
+.kartu-kalender:hover,
+.kartu-kalender:focus-visible,
+.kartu-alat:hover,
+.kartu-alat:focus-visible {
+    border-color: #3942df;
+    box-shadow: 0 6px 18px rgba(57, 66, 223, 0.15);
+    transform: translateY(-2px);
+    color: #212529;
+}
+
+.kartu-logo {
+    height: 64px;
+    width: auto;
+    align-self: flex-start;
+    margin-bottom: 0.75rem;
+}
+
+.kartu-kalender h3,
+.kartu-alat h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.kartu-ket {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* tanggal hari ini di kalender itu */
+.kartu-kini {
+    font-size: 0.9rem;
+    background: #f3f3fd;
+    border-left: 3px solid #3942df;
+    padding: 0.4rem 0.6rem;
+    margin-top: auto;
+    margin-bottom: 0.9rem;
+}
+
+.kartu-tombol {
+    align-self: flex-start;
+    background: #3942df;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+}
+
+/* ---------- Kalender yang sedang disiapkan ---------- */
+.kartu-segera {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    height: 100%;
+    padding: 0.9rem 0.5rem;
+    border: 1px dashed #c9cad8;
+    border-radius: 10px;
+    color: #888;
+    text-align: center;
+}
+
+.kartu-logo-kecil {
+    height: 40px;
+    width: auto;
+    opacity: 0.55;
+    filter: grayscale(1);
+}
+
+.teks-kaki {
+    font-size: 0.85rem;
+    border-top: 1px solid #e5e5f0;
+}

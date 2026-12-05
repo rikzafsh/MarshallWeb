@@ -1,0 +1,49 @@
+"use strict";
+
+// =============================================================================
+// halaman/beranda.js - penyusun index.html (halaman pilihan kalender)
+//
+// Hanya menulis tanggal hari ini (menurut tanggal sipil di komputer pengguna)
+// pada bilah atas dan pada setiap kartu kalender.
+// Butuh: ui/halaman.js (isiElemen)
+// =============================================================================
+
+// Jawa Mataraman: tanggal, bulan, tahun, hari pasaran, wuku
+function kiniJawa(jd) {
+    const { tanggalJawa, bulanJawa, tahunJawa } = jd2jawa(jd);
+    return `${tanggalJawa} ${daftar_bulanJawa[bulanJawa]} ${tahunJawa},
+        ${daftar_saptawara[jd2w7(jd)]} ${daftar_pancawara[jd2w5(jd)]},
+        wuku ${daftar_wuku[jd2wuku(jd)]}`;
+}
+
+// Bugis: tanggal bilaṅ tauṅ, Hijriah Bugis, bilaṅ duappulo dan putaran
+function kiniBugis(jd) {
+    const { tanggalBugis, bulanBugis, tahunBugis } = jd2bugis(jd);
+    const h = jd2hijriahBugis(jd);
+    return `${tanggalBugis} ${daftar_bulanBugis[bulanBugis]} ${tahunBugis};
+        ${h.tanggalHijriahBugis} ${daftar_bulanHijriahBugis[h.bulanHijriahBugis]} ${h.tahunHijriahBugis};
+        ${daftar_bilangDuappulo[jd2bilangDuappulo(jd)]} ${daftar_putaranBilang[jd2putaranBilang(jd)]}`;
+}
+
+// Bali: taṅgal sasih, tahun Saka, hari, wuku, rahinan
+function kiniBali(jd) {
+    const s = jd2sakaBali(jd);
+    const ket = daftar_keteranganTanggalBali[s.keteranganTanggal];
+    const tanggal = s.keteranganTanggal >= 3 ? ket : `${ket} ${s.tanggalSasih}`;
+    const sisipan = daftar_sisipanSasihBali[s.sisipan];
+    const rahinan = jd2rahinanBali(jd).map(n => daftar_rahinanBali[n]);
+    return `${tanggal}, sasih ${sisipan ? sisipan + " " : ""}${daftar_sasihBali[s.sasih]}, Saka ${s.tahunSaka};
+        ${daftar_saptawaraBali[jd2w7(jd)]} ${daftar_pancawaraBali[jd2w5(jd)]},
+        wuku ${daftar_wukuBali[jd2wuku(jd)]}${rahinan.length ? `; <b>${rahinan.join(", ")}</b>` : ""}`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const jd = jdHariIni();
+    const g = jd2greg(jd);
+    isiElemen("hari-ini", `Hari ini: <b>${g.day} ${daftar_bulanGreg[g.month]} ${g.year}</b>`);
+
+    // satu kartu yang gagal tidak menghentikan kartu lain
+    for (const [id, fn] of [["kini-jawa", kiniJawa], ["kini-bugis", kiniBugis], ["kini-bali", kiniBali]]) {
+        try { isiElemen(id, fn(jd)); } catch { /* biarkan kosong */ }
+    }
+});
