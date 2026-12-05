@@ -18,6 +18,7 @@ function isiElemen(id, html) {
 //     kode: {
 //       nama            teks pada pilihan kalender utama, mis. "Jawa Mataraman"
 //       label           teks label form, mis. "Jawa" -> "Bulan Jawa:", "Tahun Jawa:"
+//       labelTahun      (opsional) teks label tahun bila berbeda, mis. "Šaka" -> "Tahun Šaka:"
 //       namaBulan       nama bulan ke-1..n untuk pilihan bulan, atau fungsi(tahun)
 //                       bila banyak/nama bulannya berbeda tiap tahun (mis. sasih
 //                       nampih dalam kalender Saka Bali)
@@ -89,10 +90,10 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
 
         // isi label sesuai kalender aktif (pilihan bulan diisi oleh tulis)
         const siapkanForm = () => {
-            const { label } = def();
+            const { label, labelTahun: teksTahun = label } = def();
             isiPilihan = "";
             isiElemen(labelBulan, `Bulan ${label}:`);
-            isiElemen(labelTahun, `Tahun ${label}:`);
+            isiElemen(labelTahun, `Tahun ${teksTahun}:`);
             elTahun.min = String(tahunMin());
         };
         const keJd = jd => {

@@ -10,6 +10,7 @@ jawa.html                 halaman Kalender Jawa Mataraman
 bugis.html                halaman Kalender Bugis
 bali.html                 halaman Kalender Bali
 sasak.html                halaman Kalender Sasak
+jawa-kuno.html            halaman Kalender Jawa Kuno (jyotiṣa)
 index.html                halaman pilihan kalender (beranda)
 css/
   dasar.css               font, navbar & form, tipografi — semua halaman
@@ -19,6 +20,7 @@ css/
   kalender-bugis.css      khusus bugis.html
   kalender-bali.css       khusus bali.html
   kalender-sasak.css      khusus sasak.html
+  kalender-jawa-kuno.css  khusus jawa-kuno.html
 js/
   inti/                   tidak bergantung pada apa pun
     format.js             pad2, superscript, subscript, bernomor, formatGreg, namaArah, …
@@ -35,12 +37,15 @@ js/
     bugis.js              kalender Bugis (bilaṅ tauṅ): bugis2jd/jd2bugis
     hijriah-bugis.js      kalender Hijriah Bugis (sipariyama, taqwīm)
     sasak.js              kalender Rowot Sasak: tanggal Hijriah windon, ngandaṅ rowot, mangsĕ
+    astronomi.js          pintu ke vendor/persis: bujur Matahari/Bulan, bulan baru, ΔT,
+                          ayanāṃśa, Matahari terbit; LOKASI_BAWAAN (Yogyakarta)
+    jyotisa.js            kalender Jawa Kuno: pañcāṅga saat terbit, bulan amānta, tahun Šaka
   data/                   daftar nama dan teks (tanpa logika)
     nama-jawa.js          nama unsur kalender Jawa, wariga gĕmĕt, alamat
     nama-bugis.js         nama unsur kalender Bugis
     nama-bali.js          nama unsur kalender Bali (yang berbeda dari versi Jawa)
     nama-sasak.js         nama unsur kalender Sasak
-    nama-jyotisa.js       nama Jawa Kuno/jyotisa — belum dimuat (untuk modul astronomi)
+    nama-jyotisa.js       nama Jawa Kuno/jyotisa (bulan, tithi, nakṣatra, yoga, karaṇa, wara, wuku)
   primbon/
     primbon.js            fungsi primbon + DAFTAR_PRIMBON
     hari-baik-aturan.js   FAKTOR dan ATURAN_KEGUNAAN
@@ -56,9 +61,12 @@ js/
     bugis.js              penyusun bugis.html (hanya bagian khusus Bugis)
     bali.js               penyusun bali.html (hanya bagian khusus Bali)
     sasak.js              penyusun sasak.html (hanya bagian khusus Sasak)
+    jawa-kuno.js          penyusun jawa-kuno.html (hanya bagian khusus Jawa Kuno)
     beranda.js            tanggal hari ini di kartu-kartu index.html
   vendor/
     khgt-browser.js       tabel KHGT (26-6-2025 s.d. 10-7-2317)
+    persis/               PERSIS TIMES JS (Abu Sabda, MIT): VSOP87D, ELPMPP02, ΔT, nutasi,
+                          fase Bulan; hanya dimuat halaman yang memerlukan (4,3 MB)
 tests/                    uji Node tanpa dependensi
   rujukan/                kode pembanding uji (balinese-date-js-lib, rowot-sasak.js)
 sengkalan/                aplikasi sengkalan (terpisah)
@@ -149,17 +157,19 @@ terdaftar.
 
 ## Modul astronomi
 
-Perhitungan astronomi (terbit/terbenam, gerhana, jyotisa) sudah dikeluarkan
-dan akan diganti modul baru. Titik sambungnya:
+Perhitungan astronomi memakai PERSIS TIMES JS di `js/vendor/persis/` (MIT),
+yang hanya diakses lewat `js/sistem/astronomi.js`. Fail vendor dibiarkan apa
+adanya; `core/kalender_jawa.js` dari paket aslinya sengaja tidak disalin karena
+memuat rumus jd2jawa lama dengan nama yang sama. Halaman yang memerlukannya
+memuat data vendor sebelum `js/inti/` (lihat `jawa-kuno.html`).
+
+Titik sambung yang masih kosong di kalender Jawa Mataraman:
 
 - `js/halaman/jawa.js` → `htmlTabelHari`: dua petak kanan bawah tiap sel
   sengaja dikosongkan (dulu terbit/terbenam).
 - `js/halaman/jawa.js` → `blokKeterangan`: dulu blok gerhana disisipkan
   sesudah logo; teks `alamat_gerhana` per bulan masih ada di
   `data/nama-jawa.js`.
-- `js/data/nama-jyotisa.js`: daftar nama tithi, naksatra, yoga, karana, dll.
-- Letakkan modulnya di `js/vendor/` (pustaka pihak ketiga) atau
-  `js/sistem/` (milik sendiri), lalu muat sebelum `js/halaman/`.
 
 ## Hari baik
 

@@ -1,0 +1,98 @@
+// Uji astronomi (vendor/persis lewat sistem/astronomi.js) dan kalender Jawa Kuno
+// (sistem/jyotisa.js). Jalankan dari akar proyek:
+//     node tests/uji-jyotisa.js
+"use strict";
+const vm = require("vm");
+const fs = require("fs");
+const path = require("path");
+
+const AKAR = path.join(__dirname, "..");
+const V = "js/vendor/persis/";
+const ctx = { console };
+ctx.window = ctx;
+vm.createContext(ctx);
+for (const f of [V + "data/sun_vsop87d.js", V + "data/moon_elp_longitude.js", V + "data/moon_elp_latitude.js",
+                 V + "data/moon_elp_distance.js", V + "data/data_shim.js", V + "core/safe_math.js", V + "core/math_utils.js",
+                 V + "core/julian_day.js", V + "core/dynamical_time.js", V + "core/nutation.js", V + "core/sun.js",
+                 V + "core/moon_longitude.js", V + "core/moon_latitude.js", V + "core/moon_distance.js", V + "core/moon.js",
+                 V + "services/astro_events_service.js",
+                 "js/inti/format.js", "js/inti/tanggal.js", "js/sistem/pawukon.js", "js/sistem/astronomi.js",
+                 "js/sistem/jyotisa.js", "js/data/nama-jyotisa.js"]) {
+    vm.runInContext(fs.readFileSync(path.join(AKAR, f), "utf8"), ctx, { filename: f });
+}
+const ambil = nama => vm.runInContext(nama, ctx);
+const c = ctx;
+
+let gagal = 0;
+function cek(nama, kondisi, info = "") {
+    if (kondisi) console.log(`  ok    ${nama}`);
+    else { gagal++; console.log(`  GAGAL ${nama} ${info}`); }
+}
+const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h + mi / 60 + s / 3600) / 24)) * 86400;
+
+// 1. Astronomi: dibandingkan dengan USNO
+{
+    const ekuinoks = ambil("_astro()").seasons(2026)[0].jd;
+    cek("ekuinoks Maret 2026 = 20-3 14:45:53 UT (±60 detik)", detik(ekuinoks, 2026, 3, 20, 14, 45, 53) < 60);
+    const bulanBaru = c.jdBulanBaru(c.jd2nomorBulanBaru(c.greg2JD(2026, 3, 25)));
+    cek("bulan baru 19-3-2026 01:23:25 UT (±60 detik)", detik(bulanBaru, 2026, 3, 19, 1, 23, 25) < 60);
+    const terbit = c.jd2jamLokal(c.jdTerbitMatahari(c.greg2JD(2026, 12, 5)));
+    cek("Matahari terbit Yogyakarta 5-12-2026 sekitar 05.10 WIB", Math.abs(terbit - (5 + 10.8 / 60)) < 2 / 60, terbit.toFixed(3));
+}
+
+// 2. Tahun Šaka dan bulan amānta
+{
+    const BLN = ambil("daftar_bulanJawaKuno");
+    const nama = b => (b.adhika ? "adhika " : "") + BLN[b.bulan];
+    const t1948 = c.bulanTahunSakaJawaKuno(1948);
+    cek("Šaka 1948 mulai 20-3-2026 (Yogyakarta), 13 bulan, ke-3 adhika jỿéṣṭa",
+        t1948[0].jdHariAwal === c.greg2JD(2026, 3, 20) && t1948.length === 13 && nama(t1948[2]) === "adhika " + BLN[3]);
+    cek("Šaka 1947 berisi 12 bulan dan berakhir sehari sebelum Šaka 1948",
+        c.bulanTahunSakaJawaKuno(1947).length === 12 && c.bulanTahunSakaJawaKuno(1947)[11].jdHariAkhir === t1948[0].jdHariAwal - 1);
+
+    // adhika māsa 2001-2026 (daftar validasi PERSIS TIMES JS)
+    const harap = { 2001: 7, 2004: 5, 2007: 3, 2010: 2, 2012: 6, 2015: 4, 2018: 3, 2020: 7, 2023: 5, 2026: 3 };
+    const temu = [];
+    for (let t = 2000 - 78; t <= 2026 - 78; t++) {
+        for (const b of c.bulanTahunSakaJawaKuno(t)) if (b.adhika) temu.push(`${c.jd2greg(b.jdHariAwal).year}:${b.bulan}`);
+    }
+    const teksHarap = Object.entries(harap).map(([y, b]) => `${y}:${b}`).join(",");
+    cek("adhika māsa 2001-2026 sesuai daftar", temu.join(",") === teksHarap, `${temu.join(",")} / ${teksHarap}`);
+    const ksaya = c.bulanTahunSakaJawaKuno(1963 - 78).concat(c.bulanTahunSakaJawaKuno(1964 - 78)).filter(b => b.ksaya);
+    cek("kṣaya māsa 1963: kar̀t͟tika-mār̀g͟gašira (mār̀g͟gašira terlewat)", ksaya.length === 1 && ksaya[0].bulan === 8
+        && ksaya[0].bulanHilang === 9, JSON.stringify(ksaya.map(b => [b.bulan, b.bulanHilang])));
+}
+
+// 3. Pañcāṅga harian: tithi bersambung, hari pertama bulan bertithi 1 (atau 2 bila 1 kṣaya)
+{
+    let salah = 0;
+    for (let jd = c.greg2JD(2025, 1, 1); jd < c.greg2JD(2027, 1, 1); jd++) {
+        if (![0, 1, 2].includes(c.jd2lompatanTithi(jd))) salah++;
+    }
+    cek("selisih tithi antarhari 0, 1, atau 2 (2025-2026)", salah === 0, `(${salah})`);
+    let awal = 0;
+    for (const t of [1946, 1947, 1948]) {
+        for (const b of c.bulanTahunSakaJawaKuno(t)) {
+            if (![1, 2].includes(c.jd2pancangaJawaKuno(b.jdHariAwal).tithi)) awal++;
+        }
+    }
+    cek("hari pertama setiap bulan bertithi pꭉaŧama (atau dwitīya)", awal === 0, `(${awal})`);
+    const b = c.jd2bulanJawaKuno(c.greg2JD(2026, 12, 5));
+    const p = c.jd2pancangaJawaKuno(c.greg2JD(2026, 12, 5));
+    cek("5-12-2026 = tithi 12 kr̥ṣṇa, kar̀t͟tika 1948", p.tithiPaksa === 12 && p.paksa === 2 && b.bulan === 8 && b.tahunSaka === 1948);
+}
+
+// 4. Tahun awal (abad ke-1 dan ke-8): daftar bulan bersambung
+{
+    let salah = 0;
+    for (const t of [1, 2, 700, 701]) {
+        const d = c.bulanTahunSakaJawaKuno(t);
+        if (d.length < 12 || d.length > 13 || d[0].bulan !== 1) salah++;
+        for (let i = 1; i < d.length; i++) if (d[i].jdHariAwal !== d[i - 1].jdHariAkhir + 1) salah++;
+        if (c.bulanTahunSakaJawaKuno(t + 1)[0].jdHariAwal !== d[d.length - 1].jdHariAkhir + 1) salah++;
+    }
+    cek("Šaka 1, 2, 700, 701: 12/13 bulan mulai cꜽtꭉa dan bersambung", salah === 0, `(${salah})`);
+}
+
+console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
+process.exit(gagal === 0 ? 0 : 1);

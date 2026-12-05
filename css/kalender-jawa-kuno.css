@@ -1,0 +1,13 @@
+/* =============================================================================
+   Gaya khusus jawa-kuno.html (dimuat setelah kalender.css)
+   ============================================================================= */
+
+.judul-jawa-kuno {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Sel hari: kolom kanan memuat nama nakṣatra/déwatā yang panjang */
+#outer-calendar .kol-kiri   { width: 28%; }
+#outer-calendar .kol-tengah { width: 30%; }
+#outer-calendar .kol-kanan  { width: 42%; }
