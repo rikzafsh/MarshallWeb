@@ -37,13 +37,21 @@ function kiniBali(jd) {
         wuku ${daftar_wukuBali[jd2wuku(jd)]}${rahinan.length ? `; <b>${rahinan.join(", ")}</b>` : ""}`;
 }
 
+// Sasak: tanggal, bulan, tahun (nama daur 8), hari pasaran, wuku
+function kiniSasak(jd) {
+    const { tanggalJawa, bulanJawa, tahunJawa } = jd2jawa(jd);
+    return `${tanggalJawa} ${daftar_bulanSasak[bulanJawa]} ${daftar_tahunSasak[tahunJawa2noTahunJawa(tahunJawa)]} ${tahunJawa},
+        ${daftar_hariSasak[jd2w7(jd)]} ${daftar_pancawaraSasak[jd2w5(jd)]},
+        wuku ${daftar_wukuSasak[jd2wuku(jd)]}`;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const jd = jdHariIni();
     const g = jd2greg(jd);
     isiElemen("hari-ini", `Hari ini: <b>${g.day} ${daftar_bulanGreg[g.month]} ${g.year}</b>`);
 
     // satu kartu yang gagal tidak menghentikan kartu lain
-    for (const [id, fn] of [["kini-jawa", kiniJawa], ["kini-bugis", kiniBugis], ["kini-bali", kiniBali]]) {
+    for (const [id, fn] of [["kini-jawa", kiniJawa], ["kini-bugis", kiniBugis], ["kini-bali", kiniBali], ["kini-sasak", kiniSasak]]) {
         try { isiElemen(id, fn(jd)); } catch { /* biarkan kosong */ }
     }
 });

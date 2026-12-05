@@ -1,0 +1,12 @@
+/* =============================================================================
+   Gaya khusus sasak.html (dimuat setelah kalender.css)
+   ============================================================================= */
+
+.judul-sasak {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Sel hari dua kolom: wara di kiri, tanggal dan keterangan di kanan */
+#outer-calendar .kol-kiri  { width: 42%; }
+#outer-calendar .kol-kanan { width: 58%; }

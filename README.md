@@ -9,6 +9,7 @@ dari disk (`file://`) maupun lewat server.
 jawa.html                 halaman Kalender Jawa Mataraman
 bugis.html                halaman Kalender Bugis
 bali.html                 halaman Kalender Bali
+sasak.html                halaman Kalender Sasak
 index.html                halaman pilihan kalender (beranda)
 css/
   dasar.css               font, navbar & form, tipografi — semua halaman
@@ -17,6 +18,7 @@ css/
   kalender-jawa.css       khusus jawa.html
   kalender-bugis.css      khusus bugis.html
   kalender-bali.css       khusus bali.html
+  kalender-sasak.css      khusus sasak.html
 js/
   inti/                   tidak bergantung pada apa pun
     format.js             pad2, superscript, subscript, bernomor, formatGreg, namaArah, …
@@ -36,6 +38,7 @@ js/
     nama-jawa.js          nama unsur kalender Jawa, wariga gĕmĕt, alamat
     nama-bugis.js         nama unsur kalender Bugis
     nama-bali.js          nama unsur kalender Bali (yang berbeda dari versi Jawa)
+    nama-sasak.js         nama unsur kalender Sasak (perhitungan memakai sistem/jawa.js)
     nama-jyotisa.js       nama Jawa Kuno/jyotisa — belum dimuat (untuk modul astronomi)
   primbon/
     primbon.js            fungsi primbon + DAFTAR_PRIMBON
@@ -51,6 +54,7 @@ js/
     jawa.js               penyusun jawa.html (hanya bagian khusus Jawa)
     bugis.js              penyusun bugis.html (hanya bagian khusus Bugis)
     bali.js               penyusun bali.html (hanya bagian khusus Bali)
+    sasak.js              penyusun sasak.html (hanya bagian khusus Sasak)
     beranda.js            tanggal hari ini di kartu-kartu index.html
   vendor/
     khgt-browser.js       tabel KHGT (26-6-2025 s.d. 10-7-2317)
