@@ -37,12 +37,13 @@ function kiniBali(jd) {
         wuku ${daftar_wukuBali[jd2wuku(jd)]}${rahinan.length ? `; <b>${rahinan.join(", ")}</b>` : ""}`;
 }
 
-// Sasak: tanggal, bulan, tahun (nama daur 8), hari pasaran, wuku
+// Sasak: tanggal, bulan, tahun (windon), hari pasaran, mangsĕ
 function kiniSasak(jd) {
-    const { tanggalJawa, bulanJawa, tahunJawa } = jd2jawa(jd);
-    return `${tanggalJawa} ${daftar_bulanSasak[bulanJawa]} ${daftar_tahunSasak[tahunJawa2noTahunJawa(tahunJawa)]} ${tahunJawa},
+    const { tanggalSasak, bulanSasak, tahunSasak } = jd2sasak(jd);
+    const m = jd2mangseSasak(jd);
+    return `${tanggalSasak} ${daftar_bulanSasak[bulanSasak]} ${daftar_tahunSasak[tahunSasak2windon(tahunSasak)]} ${tahunSasak},
         ${daftar_hariSasak[jd2w7(jd)]} ${daftar_pancawaraSasak[jd2w5(jd)]},
-        wuku ${daftar_wukuSasak[jd2wuku(jd)]}`;
+        mangsĕ ${daftar_mangseSasak[m.mangse]} (${daftar_musimSasak[m.musim]})`;
 }
 
 document.addEventListener("DOMContentLoaded", () => {

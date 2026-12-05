@@ -44,7 +44,7 @@
                     <div class="input-group input-group-sm flex-nowrap pemilih">
                         <button type="button" class="btn btn-outline-secondary" data-geser="tahun:-1"
                                 title="Tahun sebelumnya" aria-label="Tahun sebelumnya">&lsaquo;</button>
-                        <input id="input-tahun" type="number" class="form-control form-control-sm text-center" value="1960" min="1">
+                        <input id="input-tahun" type="number" class="form-control form-control-sm text-center" value="1448" min="1">
                         <button type="button" class="btn btn-outline-secondary" data-geser="tahun:1"
                                 title="Tahun berikutnya" aria-label="Tahun berikutnya">&rsaquo;</button>
                     </div>
@@ -55,7 +55,7 @@
     </div>
 </nav>
 
-<!-- Periode: Hijriah/Gregorian | Sasak | pawukon -->
+<!-- Periode: Hijriah/Gregorian | Sasak | rowot dan mangsĕ | pawukon -->
 <div class="container py-0">
     <div class="overflow-auto mb-0">
         <table id="tabel-periode" class="table table-bordered text-center align-middle w-100 my-2 py-0 mb-0 text-black">
@@ -71,6 +71,7 @@
                         <span class="fw-bold text-uppercase text-dark d-block mb-1">Kalender Sasak</span>
                         <span id="sasak-range" class="text-dark">-</span>
                     </td>
+                    <td class="sel-periode p-3"><span id="rowot-range" class="text-dark">-</span></td>
                     <td class="sel-periode p-3"><span id="pawukon-range" class="text-dark">-</span></td>
                 </tr>
             </tbody>
@@ -100,6 +101,7 @@
 <script src="js/inti/tanggal.js"></script>
 <script src="js/sistem/pawukon.js"></script>
 <script src="js/sistem/jawa.js"></script>
+<script src="js/sistem/sasak.js"></script>
 <script src="js/vendor/khgt-browser.js"></script>
 <script src="js/sistem/hijriah.js"></script>
 <script src="js/data/nama-jawa.js"></script>

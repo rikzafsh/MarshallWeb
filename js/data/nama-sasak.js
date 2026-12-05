@@ -1,15 +1,15 @@
 // =============================================================================
 // data/nama-sasak.js - nama unsur kalender Sasak
 // Konvensi sama dengan nama-jawa.js: indeks 0 berisi nama siklusnya, sehingga
-// nomor unsur = indeks larik. Perhitungannya memakai kalender Jawa Mataraman
-// (sistem/jawa.js) dan pawukon (sistem/pawukon.js); lihat halaman/sasak.js.
+// nomor unsur = indeks larik. Perhitungan: sistem/sasak.js (tanggal, ngandaṅ
+// rowot, mangsĕ) dan sistem/pawukon.js (wuku, wara); lihat halaman/sasak.js.
 // =============================================================================
 
 const daftar_bulanSasak = ["bulan",
   "bubur putĕq", "bubur béaq", "mulud", "suwuṅ pĕnĕmbĕq", "suwuṅ pĕnĕṅaq", "suwuṅ pĕnutuq",
   "mi'rat", "rowah", "puasĕ", "lĕbaran ninĕ", "lalaṅ", "lĕbaran mamĕ"];
 
-// Daur 8 tahun (windu), nomor = tahunJawa2noTahunJawa
+// Daur 8 tahun (windon), nomor = tahunSasak2windon
 const daftar_tahunSasak = ["tahun",
   "alif", "éhé", "jimawal", "sé", "dal", "bé", "wau", "jumahir"];
 
@@ -40,3 +40,23 @@ const daftar_sangawaraSasak = ["wara 9", "daṅu", "jaṅur", "gigis", "noṅan"
 // suryå, bañu = laku bañu, gĕni = laku bumi, bumi = laku gĕni, aṅin = laku aṅin,
 // tutup = aras pĕpĕt.
 const daftar_dasawaraSasak = ["wara 10", "ariyaṅ", "aras", "wulan", "lintaṅ", "sriṅĕṅé", "bañu", "gĕni", "bumi", "aṅin", "tutup"];
+
+// Mangsĕ (sistem/sasak.js: jd2mangseSasak) dan tandanya. Ejaan tanda mengikuti
+// sumber (Awaludin); e yang belum pasti pĕpĕt atau taliṅ dibiarkan tanpa tanda.
+const daftar_mangseSasak = ["mangsĕ",
+  "saq", "duĕ", "tĕlu", "ĕmpat", "limĕ", "ĕnĕm",
+  "pituq", "baluq", "siwaq", "sĕpulu", "solas", "duĕ olas"];
+const daftar_tandaMangseSasak = ["tanda",
+  "ngandaṅ rowot: rowot (Pleiades) muncul",
+  "kĕmbaṅ boroq, kĕmbaṅ komaq",
+  "adal miñak (embun perusak tanaman)",
+  "kĕmbaṅ randu dan boroq, guntur kapat",
+  "taeq aik kayuk (mata air surut)",
+  "romot bageq dan tumbuq (matahari tegak lurus)",
+  "ṅempok waras (bambu pecah), tembeoq",
+  "tiwoq rembaoṅ, hujan permulaan cukup",
+  "tiwoq teṅkoṅ (jamur)",
+  "ñalé tuṅgak",
+  "ñalé poto (tanggal 20 bulan solas)",
+  "teṅgale (Orion) tampak tanpa rowot; bulan suwuṅ"];
+const daftar_musimSasak = ["musim", "kĕbalit", "kĕtaun"];

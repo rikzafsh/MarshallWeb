@@ -34,11 +34,12 @@ js/
     bilang-bugis.js       siklus hari Bugis (bilaṅ 3, 4, 5, 9, 20, 60)
     bugis.js              kalender Bugis (bilaṅ tauṅ): bugis2jd/jd2bugis
     hijriah-bugis.js      kalender Hijriah Bugis (sipariyama, taqwīm)
+    sasak.js              kalender Rowot Sasak: tanggal Hijriah windon, ngandaṅ rowot, mangsĕ
   data/                   daftar nama dan teks (tanpa logika)
     nama-jawa.js          nama unsur kalender Jawa, wariga gĕmĕt, alamat
     nama-bugis.js         nama unsur kalender Bugis
     nama-bali.js          nama unsur kalender Bali (yang berbeda dari versi Jawa)
-    nama-sasak.js         nama unsur kalender Sasak (perhitungan memakai sistem/jawa.js)
+    nama-sasak.js         nama unsur kalender Sasak
     nama-jyotisa.js       nama Jawa Kuno/jyotisa — belum dimuat (untuk modul astronomi)
   primbon/
     primbon.js            fungsi primbon + DAFTAR_PRIMBON
@@ -59,7 +60,7 @@ js/
   vendor/
     khgt-browser.js       tabel KHGT (26-6-2025 s.d. 10-7-2317)
 tests/                    uji Node tanpa dependensi
-  rujukan/                pustaka asal pembanding (balinese-date-js-lib, Apache 2.0)
+  rujukan/                kode pembanding uji (balinese-date-js-lib, rowot-sasak.js)
 sengkalan/                aplikasi sengkalan (terpisah)
 assets/                   logo, data sengkalan
 ```
