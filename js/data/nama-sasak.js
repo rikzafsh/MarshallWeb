@@ -36,7 +36,7 @@ const daftar_sadwaraSasak = ["wara 6", "toṅlèh", "ariyaṅ", "worokuṅ", "po
 const daftar_astawaraSasak = ["wara 8", "sri", "indrĕ", "guru", "yamĕ", "ludrĕ", "brahmĕ", "kalĕ", "umĕ"];
 const daftar_sangawaraSasak = ["wara 9", "daṅu", "jaṅur", "gigis", "noṅan", "ogan", "orĕṅan", "oroṅan", "tulus", "dadi"];
 // Dasawara sejajar dengan paarasan Jawa menurut nomor: ariyaṅ = aras tudiṅ,
-// aras = aras kĕmbaṅ, bulan = laku lintaṅ, lintaṅ = laku bulan, sriṅĕṅé = laku
-// suryå, bañu = laku bañu, gĕni = laku bumi, gumi = laku gĕni, aṅin = laku aṅin,
+// aras = aras kĕmbaṅ, wulan = laku lintaṅ, lintaṅ = laku bulan, sriṅĕṅé = laku
+// suryå, bañu = laku bañu, gĕni = laku bumi, bumi = laku gĕni, aṅin = laku aṅin,
 // tutup = aras pĕpĕt.
-const daftar_dasawaraSasak = ["wara 10", "ariyaṅ", "aras", "bulan", "lintaṅ", "sriṅĕṅé", "bañu", "gĕni", "gumi", "aṅin", "tutup"];
+const daftar_dasawaraSasak = ["wara 10", "ariyaṅ", "aras", "wulan", "lintaṅ", "sriṅĕṅé", "bañu", "gĕni", "bumi", "aṅin", "tutup"];
