@@ -19,7 +19,9 @@ js/
     format.js             pad2, superscript, subscript, bernomor, formatGreg, namaArah, …
     tanggal.js            JD <-> Gregorian/Julian (masehi2JD), jd2midnight, jd2hariPekan, huruf dominikal
   sistem/                 perhitungan kalender (tanpa DOM)
-    pawukon.js            nomor pawukon, wuku, wara 1–10, pancasuda, rakam, neptu
+    pawukon.js            nomor pawukon, wuku, wara 1–10 (Jawa dan Bali), pancasuda, rakam, neptu
+    pawukon-bali.js       jejepan, ingkel, lintang Bali, watek, eka jala rsi, urip Bali
+    saka-bali.js          kalender Saka Bali: sasih, mala/nampih, pĕnaṅgal/paṅĕloṅ, pratithi
     jawa.js               jawa2jd/jd2jawa, windu, kurup, jaman, siklus tahun, naga
     masa.js               måså wuku, pranåtå måṅså, saṅgråhå, pali, purwå måså
     hijriah.js            Hijriah dari tabel KHGT
@@ -29,12 +31,14 @@ js/
   data/                   daftar nama dan teks (tanpa logika)
     nama-jawa.js          nama unsur kalender Jawa, wariga gĕmĕt, alamat
     nama-bugis.js         nama unsur kalender Bugis
+    nama-bali.js          nama unsur kalender Bali (yang berbeda dari versi Jawa)
     nama-jyotisa.js       nama Jawa Kuno/jyotisa — belum dimuat (untuk modul astronomi)
   primbon/
     primbon.js            fungsi primbon + DAFTAR_PRIMBON
     hari-baik-aturan.js   FAKTOR dan ATURAN_KEGUNAAN
     hari-baik-mesin.js    penilaian hari baik (SAW)
     daftar-kegiatan.js    kegiatan yang ditampilkan
+    rahinan-bali.js       rahinan (hari raya) Bali
   ui/                     komponen tampilan umum
     halaman.js            isiElemen, pasangFormKalender
     grid-bulan.js         renderGridBulan, htmlKoran
@@ -45,6 +49,7 @@ js/
   vendor/
     khgt-browser.js       tabel KHGT (26-6-2025 s.d. 10-7-2317)
 tests/                    uji Node tanpa dependensi
+  rujukan/                pustaka asal pembanding (balinese-date-js-lib, Apache 2.0)
 sengkalan/                aplikasi sengkalan (terpisah)
 assets/                   logo, data sengkalan
 ```

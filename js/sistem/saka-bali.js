@@ -1,0 +1,205 @@
+// =============================================================================
+// sistem/saka-bali.js - kalender Saka Bali: tahun Saka, sasih (termasuk sasih
+// sisipan mala/nampih), pĕnaṅgal/paṅĕloṅ, purnamă/tilĕm, ṅunaratri, dan
+// pratitya samutpada (pratithi samut pada).
+//
+// Diadaptasi dari balinese-date-js-lib v0.4.3
+// (https://github.com/peradnya/balinese-date-js-lib), Copyright 2018 Ida Bagus
+// Putu Peradnya Dinata, Apache License 2.0
+// (http://www.apache.org/licenses/LICENSE-2.0). Perubahan: memakai JD sebagai
+// pengganti objek Date (bebas zona waktu dan berlaku juga untuk tahun 0-99),
+// nomor sasih/keterangan mulai 1, dan keluaran berupa objek angka. Rumusnya
+// sengaja dipertahankan sama; tests/uji-kalender-bali.js membandingkannya.
+//
+// Cara hitung (Ardhana 2005, "Pokok-Pokok Wariga"):
+//   - dihitung dari titik acuan 27-1-1971 atau 18-1-2000 (1 pĕnaṅgal Kapitu);
+//   - satu sasih = 30 taṅgal (15 pĕnaṅgal + 15 paṅĕloṅ); setiap 63 hari ada
+//     ṅunaratri, yaitu satu hari yang memuat dua taṅgal;
+//   - tahun Saka bertambah saat masuk sasih Kadasa (sehari sesudah Tilem Kasaṅa);
+//   - sasih sisipan menurut tahun Saka mod 19, dengan aturan lain pada masa
+//     Saka 1914-1924 ("SK" di pustaka asal) dan beberapa pengecualian.
+// Aturan ini adalah aturan modern; hasil jauh sebelum/sesudah abad ke-20
+// adalah perpanjangan aturan itu, belum tentu praktik pada masanya.
+//
+// Nomor sasih: 1 kasă … 10 kadasă, 11 dĕṣṭă, 12 sadă.
+// Sisipan: 0 biasa, 1 mală (sebelum Saka 1914, hanya dĕṣṭă/sadă), 2 nampih.
+// Keterangan taṅgal: 1 pĕnaṅgal, 2 paṅĕloṅ, 3 purnamă, 4 tilĕm.
+//
+// Butuh: inti/format.js (modulo), inti/tanggal.js (greg2JD, jd2midnight)
+// Nama: data/nama-bali.js (daftar_sasihBali, daftar_sisipanSasihBali,
+//       daftar_keteranganTanggalBali, daftar_pratithiSamutpada)
+// =============================================================================
+
+const _SB_HARI_NGUNARATRI = 63;
+
+// Titik acuan: JD, nomor taṅgal (0-29), hari ṅunaratri, tahun Saka, sasih (0-11), nampih
+const _SB_ACUAN_1971 = { jd: greg2JD(1971, 1, 27), tanggal: 0, ngunaratri: 0, saka: 1892, sasih: 6, nampih: false };
+const _SB_ACUAN_2000 = { jd: greg2JD(2000, 1, 18), tanggal: 12, ngunaratri: 0, saka: 1921, sasih: 6, nampih: false };
+const _SB_BATAS_ACUAN = greg2JD(2000, 1, 6);   // sebelum ini pakai acuan 1971
+
+// Masa aturan sisipan khusus (Saka 1914-1924)
+const _SB_SK_AWAL = greg2JD(1993, 1, 24);
+const _SB_SK_AKHIR = greg2JD(2003, 1, 3);
+
+// sasih internal (0-11), sama dengan pustaka asal
+const _SB = { KASA: 0, KARO: 1, KATIGA: 2, KAPITU: 6, KAWOLU: 7, KASANGA: 8, KADASA: 9, DESTHA: 10, SADHA: 11 };
+
+const _sbAcuan = jd => jd < _SB_BATAS_ACUAN ? _SB_ACUAN_1971 : _SB_ACUAN_2000;
+
+// Hasil _sbHitungSasih hanya bergantung pada acuan, banyaknya sasih dari acuan,
+// dan tanda selisih hari, sehingga semua hari dalam satu sasih berbagi hasil.
+const _sbSimpananSasih = new Map();
+
+// [tahun Saka, sasih 0-11, sisipan 0/1] untuk JD tengah malam
+function _sbInfoSasih(acuan, jd) {
+  const selisih = jd - acuan.jd;
+  const lewati = Math.ceil(selisih / _SB_HARI_NGUNARATRI);
+  const jumlahTanggal = acuan.tanggal + selisih + lewati;
+  const geserAcuan = (acuan.tanggal === 0 && acuan.ngunaratri === 0) ? 0 : 1;
+  const banyakSasih = Math.ceil(jumlahTanggal / 30) - geserAcuan;
+  const kunci = `${acuan.saka}|${banyakSasih}|${selisih >= 0}|${jumlahTanggal >= 0}`;
+  if (!_sbSimpananSasih.has(kunci)) {
+    _sbSimpananSasih.set(kunci, _sbHitungSasih(acuan, banyakSasih, selisih >= 0, jumlahTanggal >= 0));
+  }
+  return _sbSimpananSasih.get(kunci);
+}
+
+// Menghitung sasih satu per satu dari acuan (rumus pustaka asal)
+function _sbHitungSasih(acuan, banyakSasih, maju, tanggalPositif) {
+  let sisaSasih = banyakSasih;
+  let sasih = acuan.sasih;
+  let saka = acuan.saka - (sasih === _SB.KADASA ? 1 : 0);
+  let nampih = acuan.nampih ? 1 : 0;
+  let masaSK = acuan.jd >= _SB_SK_AWAL && acuan.jd < _SB_SK_AKHIR;
+
+  while (sisaSasih !== 0) {
+    if (maju) {
+      if (nampih === 0 || nampih === 2) {
+        nampih = 0;
+        sasih = modulo(sasih + 1, 12);
+      }
+      sisaSasih--;
+      if (sasih === _SB.KADASA && nampih === 0) saka++;
+      if (sasih === _SB.KAWOLU && saka === 1914) masaSK = true;
+      else if (sasih === _SB.KAWOLU && saka === 1924) masaSK = false;
+    } else {
+      if (nampih === 0 || nampih === 2) {
+        nampih = 0;
+        sasih = modulo(sasih - 1, 12);
+      }
+      sisaSasih++;
+      if (sasih === _SB.KASANGA && nampih === 0) saka--;
+      if (sasih === _SB.KAPITU && saka === 1914) masaSK = false;
+      else if (sasih === _SB.KAPITU && saka === 1924) masaSK = true;
+    }
+
+    switch (modulo(saka, 19)) {
+      case 0: case 6: case 11:
+        if (sasih === _SB.DESTHA && !masaSK && saka !== 1925) nampih++;
+        break;
+      case 3: case 8: case 14: case 16:
+        if (sasih === _SB.SADHA && !masaSK) nampih++;
+        break;
+      case 2: case 10:
+        if (sasih === _SB.DESTHA && masaSK) nampih++;
+        break;
+      case 4:
+        if (sasih === _SB.KATIGA && masaSK) nampih++;
+        break;
+      case 7:
+        if (sasih === _SB.KASA && masaSK) nampih++;
+        break;
+      case 13:
+        if (sasih === _SB.KADASA && masaSK) nampih++;
+        break;
+      case 15:
+        if (sasih === _SB.KARO && masaSK) nampih++;
+        break;
+      case 18:
+        if (sasih === _SB.SADHA && masaSK) nampih++;
+        break;
+    }
+  }
+
+  const sisipan = tanggalPositif ? (nampih === 2 ? 1 : 0) : (nampih === 1 ? 1 : 0);
+  return [saka, sasih, sisipan];
+}
+
+// [taṅgal 1-15, paṅĕloṅ 0/1, ṅunaratri 0/1] untuk JD tengah malam
+function _sbInfoTanggal(acuan, jd) {
+  const selisih = jd - acuan.jd;
+  const lewati = Math.ceil(selisih / _SB_HARI_NGUNARATRI);
+  const t30 = modulo(acuan.tanggal + selisih + lewati, 30);
+  const pangelong = (t30 === 0 || t30 > 15) ? 1 : 0;
+  const ngunaratri = modulo(selisih, _SB_HARI_NGUNARATRI) === 0 ? 1 : 0;
+  const t15 = modulo(t30, 15);
+  return [t15 === 0 ? 15 : t15, pangelong, ngunaratri];
+}
+
+// Tahun Saka, sasih, dan taṅgal Bali.
+//   { tahunSaka, sasih (1-12), sisipan (0 biasa, 1 mală, 2 nampih),
+//     tanggalSasih (1-15), tanggalNgunaratri (taṅgal kedua pada hari ṅunaratri, selain itu 0),
+//     keteranganTanggal (1 pĕnaṅgal, 2 paṅĕloṅ, 3 purnamă, 4 tilĕm) }
+function jd2sakaBali(jd) {
+  const j = jd2midnight(jd);
+  const acuan = _sbAcuan(j);
+  const [saka, sasih0, adaSisipan] = _sbInfoSasih(acuan, j);
+  const [tanggal, pangelong, ngunaratri] = _sbInfoTanggal(acuan, j);
+
+  // sasih sisipan: dĕṣṭă dan sadă disebut mală sebelum Saka 1914, nampih sesudahnya;
+  // sasih lain hanya bisa nampih bila termasuk daftar di bawah
+  let sisipan = 0;
+  if (adaSisipan) {
+    if (sasih0 === _SB.DESTHA || sasih0 === _SB.SADHA) sisipan = saka < 1914 ? 1 : 2;
+    else if ([_SB.KATIGA, _SB.KASA, _SB.KADASA, _SB.KARO].includes(sasih0)) sisipan = 2;
+  }
+
+  let keterangan;
+  const ujung = tanggal === 15 || (tanggal === 14 && ngunaratri);
+  if (pangelong) {
+    const tilemKhusus = tanggal === 14 && sasih0 === _SB.KAPITU && sisipan === 0 && saka === 1921;
+    keterangan = (ujung || tilemKhusus) ? 4 : 2;
+  } else {
+    keterangan = ujung ? 3 : 1;
+  }
+
+  return {
+    tahunSaka: saka,
+    sasih: sasih0 + 1,
+    sisipan,
+    tanggalSasih: tanggal,
+    tanggalNgunaratri: ngunaratri ? (tanggal === 15 ? 1 : tanggal + 1) : 0,
+    keteranganTanggal: keterangan,
+  };
+}
+
+function jd2tahunSakaBali(jd) {
+  return jd2sakaBali(jd).tahunSaka;
+}
+
+function jd2sasihBali(jd) {
+  return jd2sakaBali(jd).sasih;
+}
+
+// Pratitya samutpada (1-12): bergerak mundur dari nomor sasih menurut taṅgal
+function jd2pratithiSamutpada(jd) {
+  const j = jd2midnight(jd);
+  const s = jd2sakaBali(j);
+  const ngunaratri = s.tanggalNgunaratri > 0;
+  const hari = ngunaratri ? s.tanggalNgunaratri : s.tanggalSasih;
+  const penanggal = s.keteranganTanggal === 1 || s.keteranganTanggal === 3;
+
+  let geser = 0;
+  if (penanggal) {
+    if (hari === 1 && ngunaratri) geser = 0;
+    else if (hari >= 1 && hari <= 8) geser = hari - 1;
+    else if (hari >= 9 && hari <= 13) geser = hari - 2;
+    else if (hari === 14) geser = 11;
+    else if (hari === 15) geser = 0;
+  } else if (hari === 1 && ngunaratri) {
+    if (jd2sasihBali(j + 1) !== s.sasih) geser = -1;
+  } else {
+    geser = hari >= 13 ? hari - 11 : hari - 1;
+  }
+  return modulo(s.sasih - 1 - geser, 12) + 1;
+}

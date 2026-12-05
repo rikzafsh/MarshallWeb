@@ -45,6 +45,15 @@ function np2w8(np){
   return (np === 71 || np === 72 || np === 73) ? 7 : ((np-1) % 8) + 1;
 }
 
+// Astawara Bali: kală tiga kali (np 71-73), lalu urutan bergeser 2 sehingga
+// bersambung ke umă dan genap 26 kali per nama (pawukon 210 = 8 x 26 + 2).
+// Berbeda dengan np2w8 sesudah np 73.
+function np2w8Bali(np){
+  if (np < 71) return ((np-1) % 8) + 1;
+  if (np <= 73) return 7;
+  return ((np-3) % 8) + 1;
+}
+
 function np2w9(np){
   return (np < 4) ? 1 : ((np - 4) % 9) + 1;
 }
@@ -101,6 +110,10 @@ function jd2w6(jd){
 function jd2w8(jd){
   const w8 = np2w8(jd2np(jd));
   return w8;
+}
+
+function jd2w8Bali(jd){
+  return np2w8Bali(jd2np(jd));
 }
 
 function jd2w9(jd){
