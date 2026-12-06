@@ -41,6 +41,19 @@ function np2w6(np){
   return w6;
 }
 
+function np2w2Jawa(np){
+  return ((np-1)%2)+1;
+}
+
+function np2w3(np){
+  return ((np-1)%3)+1;
+}
+
+// Caturwara: jåyå tiga kali (np 71-73), lalu urutan bergeser 2 (sama untuk Jawa dan Bali)
+function np2w4(np){
+  return (np<71) ? ((np-1)%4)+1 : (np<=73) ? 3 : ((np-3)%4)+1;
+}
+
 function np2w8(np){
   return (np === 71 || np === 72 || np === 73) ? 7 : ((np-1) % 8) + 1;
 }
@@ -209,9 +222,7 @@ function jd2w1Bali(jd){
 }
 
 function jd2w2Jawa(jd){
-  const np = jd2np(jd);
-  const w2 = ((np-1)%2)+1;
-  return w2;
+  return np2w2Jawa(jd2np(jd));
 }
 
 function jd2w2Bali(jd){
@@ -220,13 +231,9 @@ function jd2w2Bali(jd){
 }
 
 function jd2w3(jd){
-  const np = jd2np(jd);
-  const w3 = ((np-1)%3)+1;
-  return w3;
+  return np2w3(jd2np(jd));
 }
 
 function jd2w4(jd){
-  const np = jd2np(jd);
-  const w4 = (np<71) ? ((np-1)%4)+1 : (np >= 71 && np <= 73) ? 3 : ((np-3)%4)+1;
-  return w4;
+  return np2w4(jd2np(jd));
 }

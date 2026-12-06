@@ -38,7 +38,7 @@ js/
     hijriah-bugis.js      kalender Hijriah Bugis (sipariyama, taqwīm)
     sasak.js              kalender Rowot Sasak: tanggal Hijriah windon, ngandaṅ rowot, mangsĕ
     sunda.js              kalender Sunda: Saka Sunda (surya), Caka Sunda (candra), induṅ poé,
-                          pancawara Sunda
+                          pawukon dan wewaran Sunda
     astronomi.js          pintu ke vendor/persis: bujur Matahari/Bulan, bulan baru, ΔT,
                           ayanāṃśa, Matahari terbit; LOKASI_BAWAAN (Yogyakarta)
     jyotisa.js            kalender Jawa Kuno: pañcāṅga saat terbit, bulan amānta, tahun Šaka
@@ -71,7 +71,8 @@ js/
     persis/               PERSIS TIMES JS (Abu Sabda, MIT): VSOP87D, ELPMPP02, ΔT, nutasi,
                           fase Bulan; hanya dimuat halaman yang memerlukan (4,3 MB)
 tests/                    uji Node tanpa dependensi
-  rujukan/                kode pembanding uji (balinese-date-js-lib, rowot-sasak.js)
+  rujukan/                kode pembanding uji (balinese-date-js-lib, rowot-sasak.js,
+                          wewaran-sunda.csv)
 sengkalan/                aplikasi sengkalan (terpisah)
 assets/                   logo, data sengkalan
 ```

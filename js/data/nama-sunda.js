@@ -21,5 +21,26 @@ const daftar_tahunCakaSunda = ["windu",
 // Nama hari sepekan, ahad..saptu
 const daftar_hariPekanSunda = ["poé", "ahad", "sĕnin", "salasa", "rĕbo", "kĕmis", "jumaʿah", "saptu"];
 
+// ---- Pawukon dan wewaran Sunda ----
+// Urutan nama mengikuti nomor Jawa/Bali (lihat bagian pawukon di sistem/sunda.js),
+// bukan urutan kemunculannya mulai sinta Sunda.
+
+const daftar_wukuSunda = ["wuku",
+  "sinta", "landĕp", "wukir", "kurantil", "tolu", "gumbrĕg",
+  "warigalit", "warigaguṅ", "juluṅwaṅi", "suṅsaṅ", "galuṅan", "kuniṅan",
+  "laṅkir", "mandasiya", "juluṅpujut", "pahaṅ", "kuruwĕlut", "marakĕh",
+  "tambir", "mĕdaṅkuṅan", "maktal", "wuyé", "manahil", "praṅbakat",
+  "bala", "wugu", "wayaṅ", "kulawu", "dukut", "watugunuṅ"];
+
+const daftar_ekawaraSunda = ["ekawara", "luwaṅ"];
+const daftar_dwiwaraSunda = ["dwiwara", "mĕṅa", "pĕpĕt"];
+const daftar_triwaraSunda = ["triwara", "dora", "way", "jantara"];
+const daftar_caturwaraSunda = ["caturwara", "sri", "laba", "jaya", "mĕnala"];
 // Pancawara Sunda (bergeser dua dari pancawara Jawa)
-const daftar_pancawaraSunda = ["pancawara", "manis", "pahiṅ", "pon", "wagé", "kaliwon"];
+const daftar_pancawaraSunda = ["pancawara", "manis", "paiṅ", "pon", "wagé", "kaliwon"];
+const daftar_sadwaraSunda = ["sadwara", "tuṅlĕh", "aryaṅ", "urukuṅ", "paniron", "was", "maulu"];
+const daftar_astawaraSunda = ["astawara", "sri", "éndra", "guru", "yama", "rudra", "brama", "kala", "uma"];
+const daftar_sangawaraSunda = ["sangawara",
+  "daṅu", "jagur", "gigis", "kĕraṅan", "nohan", "wogan", "tulus", "wuruṅ", "dadi"];
+const daftar_dasawaraSunda = ["dasawara",
+  "pĕndita", "pati", "suka", "duka", "sri", "manuh", "manusa", "raja", "déwa", "rasĕksa"];

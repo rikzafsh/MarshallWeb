@@ -1,6 +1,6 @@
 // =============================================================================
 // sistem/sunda.js - kalender Sunda: Saka Sunda (surya) dan Caka Sunda (candra),
-// induṅ poé, dan pancawara Sunda
+// induṅ poé, pawukon dan wewaran Sunda
 //
 // Keduanya aritmetis dan dihitung dari hitungan hari sejak tahun 1:
 //
@@ -27,11 +27,10 @@
 // tiap 120 tahun: 1-120 sĕnin manis, 121-240 ahad kaliwon, dst. (tiap 120 tahun
 // mundur satu hari sepekan dan satu pancawara).
 //
-// Pancawara Sunda bergeser dua dari Jawa: lĕgi Jawa = pon Sunda, …, wagé Jawa =
-// manis Sunda.
+// Pawukon Sunda: wuku dan wara 1-10 (lihat bagian pawukon di bawah).
 //
 // Butuh: inti/format.js (modulo), inti/tanggal.js (jd2midnight, jd2hariPekan),
-//        sistem/pawukon.js (np2w5, jd2np)
+//        sistem/pawukon.js (jd2np, np2wuku, np2w2Jawa … np2w10Jawa)
 // Nama: data/nama-sunda.js
 // =============================================================================
 
@@ -193,16 +192,73 @@ function jd2hariAwalTahunCakaSunda(jd) {
   return cakaSunda2jd(1, 1, jd2tahunCakaSunda(jd));
 }
 
-// ---- Pancawara Sunda dan induṅ poé ----
+// ---- Pawukon dan wewaran Sunda ----
+//
+// Nomor pawukon Sunda (npS) dimulai dari wuku sinta Sunda, yang jatuh 140 hari
+// sesudah sinta Jawa/Bali: nama wuku Sunda bergeser 10 wuku (sinta Jawa =
+// galuṅan Sunda), urutan namanya sama.
+//
+// Dibandingkan dengan rumus Jawa/Bali di sistem/pawukon.js, pada hari yang sama:
+//   ekawara    luwaṅ setiap hari (Jawa; bukan neptu seperti Bali)
+//   saptawara  sama
+//   lainnya    rumus Jawa/Bali yang dikenakan pada npS + 1 (u) atau npS + 7 (t):
+//              dwiwara, triwara, sadwara, caturwara, astawara  → u
+//              (caturwara dan astawara versi Bali: jaya/kala tiga kali pada
+//              npS 70-72 = sabtu suṅsaṅ, ahad dan sĕnin galuṅan, lalu urutan
+//              bergeser 2)
+//              pancawara, sangawara, dasawara                   → t
+//              (daṅu empat kali pada npS 204-207 = ahad-rĕbo watugunuṅ;
+//              dasawara berurutan biasa seperti np2w10Jawa)
+//   t = u + 6, sehingga dwiwara, triwara, dan sadwara juga cocok dengan t;
+//   yang benar-benar terikat ke u hanya letak jaya/kala tiga kali.
+// Hasilnya sama dengan pancawara Jawa digeser dua, sadwara dan triwara digeser
+// satu ke belakang, dwiwara terbalik, dasawara digeser tiga ke belakang.
+//
+// Urutan nama di data/nama-sunda.js mengikuti urutan nomor Jawa/Bali, sehingga
+// nomor yang dihasilkan langsung menjadi indeks daftar Sunda.
 
-// Pancawara Sunda (1 manis … 5 kaliwon) = pancawara Jawa digeser dua
-function np2w5Sunda(np) {
-  return modulo(np2w5(np) + 1, 5) + 1;
+const SUNDA_GESER_PAWUKON = 140;   // sinta Sunda = np Jawa 141
+
+function npJawa2npSunda(np) {
+  return modulo(np - 1 - SUNDA_GESER_PAWUKON, 210) + 1;
 }
 
-function jd2w5Sunda(jd) {
-  return np2w5Sunda(jd2np(jd));
+function npSunda2npJawa(npS) {
+  return modulo(npS - 1 + SUNDA_GESER_PAWUKON, 210) + 1;
 }
+
+function jd2npSunda(jd) {
+  return npJawa2npSunda(jd2np(jd));
+}
+
+const _npSundaU = npS => modulo(npS, 210) + 1;       // npS + 1
+const _npSundaT = npS => modulo(npS + 6, 210) + 1;   // npS + 7
+
+function np2wukuSunda(npS)  { return np2wuku(npS); }
+function np2w1Sunda(npS)    { return 1; }
+function np2w2Sunda(npS)    { return np2w2Jawa(_npSundaU(npS)); }
+function np2w3Sunda(npS)    { return np2w3(_npSundaU(npS)); }
+function np2w4Sunda(npS)    { return np2w4(_npSundaU(npS)); }
+function np2w5Sunda(npS)    { return np2w5(_npSundaT(npS)); }
+function np2w6Sunda(npS)    { return np2w6(_npSundaU(npS)); }
+function np2w7Sunda(npS)    { return np2w7(npS); }
+function np2w8Sunda(npS)    { return np2w8Bali(_npSundaU(npS)); }
+function np2w9Sunda(npS)    { return np2w9(_npSundaT(npS)); }
+function np2w10Sunda(npS)   { return np2w10Jawa(_npSundaT(npS)); }
+
+function jd2wukuSunda(jd)   { return np2wukuSunda(jd2npSunda(jd)); }
+function jd2w1Sunda(jd)     { return np2w1Sunda(jd2npSunda(jd)); }
+function jd2w2Sunda(jd)     { return np2w2Sunda(jd2npSunda(jd)); }
+function jd2w3Sunda(jd)     { return np2w3Sunda(jd2npSunda(jd)); }
+function jd2w4Sunda(jd)     { return np2w4Sunda(jd2npSunda(jd)); }
+function jd2w5Sunda(jd)     { return np2w5Sunda(jd2npSunda(jd)); }
+function jd2w6Sunda(jd)     { return np2w6Sunda(jd2npSunda(jd)); }
+function jd2w7Sunda(jd)     { return np2w7Sunda(jd2npSunda(jd)); }
+function jd2w8Sunda(jd)     { return np2w8Sunda(jd2npSunda(jd)); }
+function jd2w9Sunda(jd)     { return np2w9Sunda(jd2npSunda(jd)); }
+function jd2w10Sunda(jd)    { return np2w10Sunda(jd2npSunda(jd)); }
+
+// ---- Induṅ poé ----
 
 // Tahun pertama induṅ poé tempat tahun itu berada (1, 121, 241, …)
 function tahunCakaSunda2awalIndungPoe(tahun) {

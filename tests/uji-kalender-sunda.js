@@ -57,13 +57,52 @@ cek("induṅ poé 121-240 = ahad kaliwon", teksIndung(121) === "ahad kaliwon" &&
     let ok = true;
     for (let jd = jd2012 - 20; jd < jd2012 + 20; jd++) {
         const j = PJ[c.jd2w5(jd)], s = PS[c.jd2w5Sunda(jd)];
-        const pasangan = { "lĕgi": "pon", "pahiṅ": "wagé", "pòn": "kaliwon", "wagé": "manis", "kliwòn": "pahiṅ" };
+        const pasangan = { "lĕgi": "pon", "pahiṅ": "wagé", "pòn": "kaliwon", "wagé": "manis", "kliwòn": "paiṅ" };
         ok &&= pasangan[j] === s;
     }
-    cek("lĕgi→pon, pahiṅ→wagé, pòn→kaliwon, wagé→manis, kliwòn→pahiṅ", ok);
+    cek("lĕgi→pon, pahiṅ→wagé, pòn→kaliwon, wagé→manis, kliwòn→paiṅ", ok);
 }
 
-// 5. Panjang tahun, bulan, dan daur
+// 5. Pawukon dan wewaran Sunda terhadap tabel rujukan (tests/rujukan/wewaran-sunda.csv)
+{
+    const baris = fs.readFileSync(path.join(AKAR, "tests/rujukan/wewaran-sunda.csv"), "utf8").trim().split(/\r?\n/).slice(1)
+        .map(l => l.split(";"));
+    // nama dalam tabel (ASCII) menurut urutan nomor Jawa/Bali, sejajar dengan data/nama-sunda.js
+    const TABEL = {
+        wuku: ["Sinta", "Landhep", "Wukir", "Kuranthil", "Tolu", "Gumbreg", "Warigalit", "Warigagung", "Julungwangi",
+               "Sungsang", "Galungan", "Kuningan", "Langkir", "Mandasiya", "Julungpujut", "Pahang", "Kuruwelut",
+               "Marakeh", "Tambir", "Medhangkungan", "Maktal", "Wuye", "Manahil", "Prangbakat", "Bala", "Wugu",
+               "Wayang", "Kulawu", "Dhukut", "Watugunung"],
+        1: ["Luwang"], 2: ["Menga", "Pepet"], 3: ["Dora", "Way", "Jantara"], 4: ["Sri", "Laba", "Jaya", "Menala"],
+        5: ["Manis", "Paing", "Pon", "Wage", "Kaliwon"], 6: ["Tungleh", "Aryang", "Urukung", "Paniron", "Was", "Maulu"],
+        7: ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"],
+        8: ["Sri", "Endra", "Guru", "Yama", "Rudra", "Brama", "Kala", "Uma"],
+        9: ["Dangu", "Jagur", "Gigis", "Kerangan", "Nohan", "Wogan", "Tulus", "Wurung", "Dadi"],
+        10: ["Pendhita", "Pati", "Suka", "Dhuka", "Sri", "Manuh", "Manusa", "Raja", "Dewa", "Raseksa"],
+    };
+    const FUNGSI = { wuku: "np2wukuSunda" };
+    for (let k = 1; k <= 10; k++) FUNGSI[k] = `np2w${k}Sunda`;
+    const kolom = ["wuku", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    for (const k of kolom) {
+        const salah = [];
+        for (const b of baris) {
+            const npS = c.npJawa2npSunda(+b[0]);
+            const nyata = c[FUNGSI[k]](npS), harap = TABEL[k].indexOf(b[k === "wuku" ? 1 : k + 1]) + 1;
+            if (nyata !== harap) salah.push(b[0]);
+        }
+        cek(`${k === "wuku" ? "wuku" : "wara " + k} Sunda cocok dengan tabel (210 hari)`, !salah.length, `np Jawa ${salah.slice(0, 5)}`);
+    }
+    cek("sinta Sunda = np Jawa 141, galuṅan Sunda = sinta Jawa",
+        c.npJawa2npSunda(141) === 1 && c.npSunda2npJawa(1) === 141 && c.np2wukuSunda(c.npJawa2npSunda(1)) === 11);
+    const jd = c.greg2JD(2026, 12, 6);
+    cek("jd2*Sunda = np2*Sunda(jd2npSunda)", c.jd2w8Sunda(jd) === c.np2w8Sunda(c.jd2npSunda(jd))
+        && c.jd2w9Sunda(jd) === c.np2w9Sunda(c.jd2npSunda(jd)) && c.jd2wukuSunda(jd) === c.np2wukuSunda(c.jd2npSunda(jd)));
+    const D = ["Sunda", "wukuSunda", "ekawaraSunda", "dwiwaraSunda", "triwaraSunda", "caturwaraSunda", "pancawaraSunda",
+               "sadwaraSunda", "astawaraSunda", "sangawaraSunda", "dasawaraSunda"].slice(1).map(n => ambil(`daftar_${n}`));
+    cek("panjang daftar nama wuku dan wara Sunda", D.map(d => d.length - 1).join() === "30,1,2,3,4,5,6,8,9,10");
+}
+
+// 6. Panjang tahun, bulan, dan daur
 cek("128 tahun Saka = 46751 hari", c.sakaSunda2jd(1, 1, 129) - c.sakaSunda2jd(1, 1, 1) === 46751);
 cek("Saka kabisat: 1936 ya, 1934 tidak, 1920 (15×128) tidak",
     c.isKabisatSakaSunda(1936) && !c.isKabisatSakaSunda(1934) && !c.isKabisatSakaSunda(1920));
@@ -86,7 +125,7 @@ cek("1948 Caka = kalabaṅ", TC[c.tahunCakaSunda2windu(1948)] === "kalabaṅ");
     cek("jumlah panjang bulan = panjang tahun = selisih awal tahun", ok);
 }
 
-// 6. Bolak-balik harian dan kesinambungan
+// 7. Bolak-balik harian dan kesinambungan
 {
     let ok = true, info = "";
     let lalu = c.jd2sakaSunda(c.greg2JD(-200, 1, 1) - 1), laluC = c.jd2cakaSunda(c.greg2JD(-200, 1, 1) - 1);
@@ -104,7 +143,7 @@ cek("1948 Caka = kalabaṅ", TC[c.tahunCakaSunda2windu(1948)] === "kalabaṅ");
     cek("bolak-balik dan kesinambungan harian -200 s.d. 2400", ok, info);
 }
 
-// 7. 1 kasa tetap di sekitar titik balik Desember
+// 8. 1 kasa tetap di sekitar titik balik Desember
 {
     const tahun = [1700, 1800, 1900, 1950, 2000];
     const tgl = tahun.map(t => teksGreg(c.sakaSunda2jd(1, 1, t)));
