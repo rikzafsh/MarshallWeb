@@ -1,0 +1,101 @@
+/* =============================================================================
+   Gaya khusus wara.html (dimuat setelah dasar.css)
+   ============================================================================= */
+
+.judul-halaman {
+    font-size: 1.8rem;
+    margin-bottom: 0.25rem;
+}
+
+.keterangan {
+    font-size: 0.95rem;
+}
+
+.judul-bagian {
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-bottom: 2px solid #cdcff6;
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.75rem;
+}
+
+.jajar-tabel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.tabel-wara {
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.tabel-wara th,
+.tabel-wara td {
+    border: 1px solid #000;
+    padding: 1px 6px;
+    white-space: nowrap;
+}
+
+.tabel-wara thead th {
+    background: #eef0fb;
+    text-align: center;
+}
+
+.tabel-wara .nama-baris {
+    font-weight: normal;
+    background: #f7f7fc;
+}
+
+.tabel-wara .kosong {
+    color: #aaa;
+    text-align: center;
+}
+
+/* nomor berbeda dari versi Jawa */
+.tabel-wara .beda,
+.contoh-beda {
+    background: #fde7ec;
+}
+
+/* ---------- Tabel siklus ---------- */
+.wadah-siklus {
+    max-height: 80vh;
+}
+
+.tabel-siklus {
+    font-size: 13px;
+}
+
+.tabel-siklus thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.tabel-siklus thead tr:nth-child(2) th {
+    top: 1.5em;
+}
+
+.tabel-siklus td {
+    text-align: left;
+}
+
+.tabel-siklus .tanggal {
+    font-variant-numeric: tabular-nums;
+}
+
+.tabel-siklus .awal-grup {
+    border-left: 2px solid #000;
+}
+
+/* garis tebal di awal tiap wuku (ahad) */
+.tabel-siklus tr.awal-wuku td {
+    border-top: 2px solid #000;
+}
+
+.tabel-siklus tr.terpilih td {
+    font-weight: bold;
+    outline: 2px solid #3942df;
+}

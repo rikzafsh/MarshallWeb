@@ -12,6 +12,7 @@ bali.html                 halaman Kalender Bali
 sasak.html                halaman Kalender Sasak
 sunda.html                halaman Kalender Sunda
 jawa-kuno.html            halaman Kalender Jawa Kuno (jyotiṣa)
+wara.html                 perbandingan wara, wuku, dan bilaṅ antarkalender
 index.html                halaman pilihan kalender (beranda)
 css/
   dasar.css               font, navbar & form, tipografi — semua halaman
@@ -23,6 +24,7 @@ css/
   kalender-sasak.css      khusus sasak.html
   kalender-sunda.css      khusus sunda.html
   kalender-jawa-kuno.css  khusus jawa-kuno.html
+  wara.css                khusus wara.html
 js/
   inti/                   tidak bergantung pada apa pun
     format.js             pad2, superscript, subscript, bernomor, formatGreg, namaArah, …
@@ -68,6 +70,7 @@ js/
     sasak.js              penyusun sasak.html (hanya bagian khusus Sasak)
     sunda.js              penyusun sunda.html (hanya bagian khusus Sunda)
     jawa-kuno.js          penyusun jawa-kuno.html (hanya bagian khusus Jawa Kuno)
+    wara.js               penyusun wara.html (perbandingan wara satu hari dan satu siklus)
     beranda.js            tanggal hari ini di kartu-kartu index.html
   vendor/
     khgt-browser.js       tabel KHGT (26-6-2025 s.d. 10-7-2317)
