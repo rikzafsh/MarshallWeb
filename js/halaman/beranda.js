@@ -46,13 +46,24 @@ function kiniSasak(jd) {
         mangsĕ ${daftar_mangseSasak[m.mangse]} (${daftar_musimSasak[m.musim]})`;
 }
 
+// Sunda: tanggal Caka (tahun windu), tanggal Saka, hari pancawara, wuku Sunda
+function kiniSunda(jd) {
+    const c = jd2cakaSunda(jd), s = jd2sakaSunda(jd);
+    return `${c.tanggalCakaSunda} ${daftar_bulanCakaSunda[c.bulanCakaSunda]}
+        ${daftar_tahunCakaSunda[tahunCakaSunda2windu(c.tahunCakaSunda)]} ${c.tahunCakaSunda} C;
+        ${s.tanggalSakaSunda} ${daftar_bulanSakaSunda[s.bulanSakaSunda]} ${s.tahunSakaSunda} S;
+        ${daftar_hariPekanSunda[jd2w7Sunda(jd)]} ${daftar_pancawaraSunda[jd2w5Sunda(jd)]},
+        wuku ${daftar_wukuSunda[jd2wukuSunda(jd)]}`;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const jd = jdHariIni();
     const g = jd2greg(jd);
     isiElemen("hari-ini", `Hari ini: <b>${g.day} ${daftar_bulanGreg[g.month]} ${g.year}</b>`);
 
     // satu kartu yang gagal tidak menghentikan kartu lain
-    for (const [id, fn] of [["kini-jawa", kiniJawa], ["kini-bugis", kiniBugis], ["kini-bali", kiniBali], ["kini-sasak", kiniSasak]]) {
+    for (const [id, fn] of [["kini-jawa", kiniJawa], ["kini-bugis", kiniBugis], ["kini-bali", kiniBali], ["kini-sasak", kiniSasak],
+                           ["kini-sunda", kiniSunda]]) {
         try { isiElemen(id, fn(jd)); } catch { /* biarkan kosong */ }
     }
 });

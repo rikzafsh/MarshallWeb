@@ -1,0 +1,348 @@
+"use strict";
+
+// =============================================================================
+// halaman/sunda.js - penyusun halaman sunda.html (Kalender Sunda)
+//
+// Dua kalender Sunda (sistem/sunda.js): Caka Sunda (candra, dengan windu dan
+// induṅ poé) dan Saka Sunda (surya). Wuku dan wara memakai pawukon Sunda
+// (sinta Sunda = np Jawa 141; lihat bagian pawukon di sistem/sunda.js).
+//
+// Kalender utama (dasar grid) dapat dipilih: Caka Sunda, Saka Sunda, atau
+// Gregorian (KALENDER_UTAMA di akhir berkas). Gregorian di halaman ini adalah
+// tanggal Masehi sejarah: Julian sebelum 15-10-1582.
+//
+// Alur: renderKalender({ utama, jdAwal, jdAkhir })
+//   1. tabel periode (4 kolom di atas)   -> htmlKolom*()
+//   2. grid kalender                     -> renderGridBulan() + htmlSelHari()
+//   3. blok teks bergaya koran           -> renderBlokTeks()
+// =============================================================================
+
+// Nilai yang sama di awal dan akhir bulan ditulis sekali, selain itu sebagai rentang
+const rentangNilai = (a, b) => a === b ? a : `${a} &ndash; ${b}`;
+
+// Tahun Caka: nama tahun windu dan angkanya, mis. "⁴kalabaṅ 1948"
+function namaTahunCaka(tahun) {
+    return `${bernomor(daftar_tahunCakaSunda, tahunCakaSunda2windu(tahun))} ${tahun}`;
+}
+
+// Induṅ poé tahun Caka itu, mis. "sĕnin manis (1921-2040)"
+function teksIndungPoe(tahun) {
+    const i = tahunCakaSunda2indungPoe(tahun);
+    return `${daftar_hariPekanSunda[i.hariPekan]} ${daftar_pancawaraSunda[i.pancawara]}
+        (${i.tahunAwal}&ndash;${i.tahunAwal + 119})`;
+}
+
+// Tanggal ringkas untuk petak "lain": 10/3/1934 S, 1/5/1948 C
+const teksCaka = c => `${c.tanggalCakaSunda}/${c.bulanCakaSunda}/${c.tahunCakaSunda} C`;
+const teksSaka = s => `${s.tanggalSakaSunda}/${s.bulanSakaSunda}/${s.tahunSakaSunda} S`;
+
+
+// ----------------------------------------------------------------------------
+// 1. TABEL PERIODE
+// ----------------------------------------------------------------------------
+
+function ujungHijriah(jd) {
+    const h = jd2hijriahKhgt(jd);
+    return h ? `${h.day} ${superscript(h.month)}${daftar_bulanHijriah[h.month] ?? h.month} ${h.year}` : "-";
+}
+
+function ujungGreg(jd) {
+    const g = jd2greg(jd);
+    return `${g.day} ${superscript(g.month)}${daftar_bulanGreg[g.month]} ${g.year}`;
+}
+
+// Judul bulan-tahun dari awal sampai akhir tampilan (rentang bila melintasi bulan/tahun)
+function judulRentang(a, b, namaBulan, namaTahun) {
+    return a.tahun === b.tahun
+        ? `${rentangNilai(namaBulan(a.bulan), namaBulan(b.bulan))} ${namaTahun(b.tahun)}`
+        : `${namaBulan(a.bulan)} ${namaTahun(a.tahun)} &ndash; ${namaBulan(b.bulan)} ${namaTahun(b.tahun)}`;
+}
+
+// Kolom 2: bulan dan tahun Caka, panjang tahun, induṅ poé
+function htmlKolomCaka(jdAwal, jdAkhir) {
+    const a = jd2cakaSunda(jdAwal), b = jd2cakaSunda(jdAkhir);
+    const judul = judulRentang(
+        { bulan: a.bulanCakaSunda, tahun: a.tahunCakaSunda }, { bulan: b.bulanCakaSunda, tahun: b.tahunCakaSunda },
+        x => bernomor(daftar_bulanCakaSunda, x), namaTahunCaka);
+    const panjang = t => `${panjangTahunCakaSunda(t)} hari`;
+    return `
+        <span class="judul-sunda bold">${judul}</span><br>
+        <b>tanggal:</b> ${a.tanggalCakaSunda} &ndash; ${b.tanggalCakaSunda};
+        <b>tahun:</b> ${rentangNilai(panjang(a.tahunCakaSunda), panjang(b.tahunCakaSunda))}<br>
+        <b>induṅ poé:</b> ${rentangNilai(teksIndungPoe(a.tahunCakaSunda), teksIndungPoe(b.tahunCakaSunda))}
+    `;
+}
+
+// Kolom 3: bulan dan tahun Saka, panjang tahun
+function htmlKolomSaka(jdAwal, jdAkhir) {
+    const a = jd2sakaSunda(jdAwal), b = jd2sakaSunda(jdAkhir);
+    const judul = judulRentang(
+        { bulan: a.bulanSakaSunda, tahun: a.tahunSakaSunda }, { bulan: b.bulanSakaSunda, tahun: b.tahunSakaSunda },
+        x => bernomor(daftar_bulanSakaSunda, x), t => t);
+    const panjang = t => `${panjangTahunSakaSunda(t)} hari`;
+    return `
+        <span class="judul-sunda bold">${judul}</span><br>
+        <b>tanggal:</b> ${a.tanggalSakaSunda} &ndash; ${b.tanggalSakaSunda};
+        <b>tahun:</b> ${rentangNilai(panjang(a.tahunSakaSunda), panjang(b.tahunSakaSunda))}
+    `;
+}
+
+// Kolom 4: wuku Sunda di awal dan akhir bulan
+function htmlKolomPawukon(jdAwal, jdAkhir) {
+    const wuku = jd => bernomor(daftar_wukuSunda, jd2wukuSunda(jd));
+    return `<b>wuku:</b> ${rentangNilai(wuku(jdAwal), wuku(jdAkhir))}`;
+}
+
+
+// ----------------------------------------------------------------------------
+// 2. GRID KALENDER
+// ----------------------------------------------------------------------------
+
+// Semua nilai yang tampil di satu sel hari. Angka besar adalah tanggal kalender
+// utama; dua petak "lain" berisi tanggal dua kalender yang lain.
+function dataHari(jd, utama = "caka") {
+    const g = jd2greg(jd);
+    const c = jd2cakaSunda(jd), s = jd2sakaSunda(jd);
+    const npS = jd2npSunda(jd);
+    const h = jd2hijriahKhgt(jd);
+    const tanggal = { caka: c.tanggalCakaSunda, saka: s.tanggalSakaSunda, gregorian: g.day };
+    const lain = {
+        caka: [teksSaka(s), formatGreg(g)],
+        saka: [teksCaka(c), formatGreg(g)],
+        gregorian: [teksCaka(c), teksSaka(s)],
+    };
+    return {
+        num: tanggal[utama],
+        ekawara: daftar_ekawaraSunda[np2w1Sunda(npS)],
+        dwiwara: daftar_dwiwaraSunda[np2w2Sunda(npS)],
+        triwara: daftar_triwaraSunda[np2w3Sunda(npS)],
+        caturwara: daftar_caturwaraSunda[np2w4Sunda(npS)],
+        sadwara: daftar_sadwaraSunda[np2w6Sunda(npS)],
+        astawara: daftar_astawaraSunda[np2w8Sunda(npS)],
+        sangawara: daftar_sangawaraSunda[np2w9Sunda(npS)],
+        dasawara: daftar_dasawaraSunda[np2w10Sunda(npS)],
+        pancawara: `<b>${daftar_pancawaraSunda[np2w5Sunda(npS)]}</b>`,
+        lain1: lain[utama][0],
+        lain2: lain[utama][1],
+        hijriah: h ? formatHijri(h) : "-",
+    };
+}
+
+// Isi satu sel: tabel 2 kolom x 8 baris; teks dipaskan oleh ui/pas-teks.js.
+//   kiri : wara 1, 2, 3, 4, 6, 8, 9, 10
+//   kanan: tanggal (4 baris), wara 5, dua tanggal lain, Hijriah
+function htmlTabelHari(f, lainTebal = true) {
+    const p = isi => `<span class="pas">${isi ?? ""}</span>`;
+    return `
+    <table class="inner-table text-center align-middle table-borderless m-0 w-100 h-100">
+        <colgroup><col class="kol-kiri"><col class="kol-kanan"></colgroup>
+        <tr>
+            <td class="kolom-kiri">${p(f.ekawara)}</td>
+            <td rowspan="4" class="angka-besar">${f.num}</td>
+        </tr>
+        <tr><td class="kolom-kiri">${p(f.dwiwara)}</td></tr>
+        <tr><td class="kolom-kiri">${p(f.triwara)}</td></tr>
+        <tr><td class="kolom-kiri">${p(f.caturwara)}</td></tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.sadwara)}</td>
+            <td>${p(f.pancawara)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.astawara)}</td>
+            <td>${p(lainTebal ? `<b>${f.lain1}</b>` : f.lain1)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.sangawara)}</td>
+            <td>${p(f.lain2)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.dasawara)}</td>
+            <td>${p(f.hijriah)}</td>
+        </tr>
+    </table>
+    `;
+}
+
+// Legenda: contoh sel yang memberi nama tiap petak
+function htmlLegenda(utama = "caka") {
+    const lain = { caka: ["saka", "grégorian"], saka: ["caka", "grégorian"], gregorian: ["caka", "saka"] }[utama];
+    return htmlTabelHari({
+        num: "t", ekawara: "wara 1", dwiwara: "wara 2", triwara: "wara 3", caturwara: "wara 4",
+        sadwara: "wara 6", astawara: "wara 8", sangawara: "wara 9", dasawara: "wara 10",
+        pancawara: "wara 5", lain1: lain[0], lain2: lain[1], hijriah: "hijriah",
+    }, false);
+}
+
+// Kolom wuku di kiri tiap baris: nama wuku Sunda, ditulis vertikal
+function htmlKolomWuku(jd) {
+    const wuku = jd2wukuSunda(jd);
+    return `
+            <div class="vertikal">
+                <span class="fw-bold text-dark">${superscript(wuku)}${daftar_wukuSunda[wuku]}</span>
+            </div>
+        `;
+}
+
+// Ringkasan tahun Caka dan Saka tempat awal tampilan berada
+function blokTahunCaka(tahun) {
+    const awal = cakaSunda2jd(1, 1, tahun), akhir = cakaSunda2jd(1, 1, tahun + 1) - 1;
+    return `<div class="blok-info blok-info-tengah">
+            <div>
+                <b>TAHUN CAKA ${namaTahunCaka(tahun).toUpperCase()}</b><br>
+                <b>awal:</b> ${formatGreg(jd2greg(awal))},<br>
+                <b>akhir:</b> ${formatGreg(jd2greg(akhir))},<br>
+                <b>panjang:</b> ${akhir - awal + 1} hari,<br>
+                <b>induṅ poé:</b> ${teksIndungPoe(tahun)}
+            </div>
+        </div>`;
+}
+
+function blokTahunSaka(tahun) {
+    const awal = sakaSunda2jd(1, 1, tahun), akhir = sakaSunda2jd(1, 1, tahun + 1) - 1;
+    return `<div class="blok-info blok-info-tengah">
+            <div>
+                <b>TAHUN SAKA ${tahun}</b><br>
+                <b>awal:</b> ${formatGreg(jd2greg(awal))},<br>
+                <b>akhir:</b> ${formatGreg(jd2greg(akhir))},<br>
+                <b>panjang:</b> ${akhir - awal + 1} hari
+                (${isKabisatSakaSunda(tahun) ? "kabisat" : "biasa"})
+            </div>
+        </div>`;
+}
+
+// Blok keterangan yang mengisi sel-sel di luar bulan, berurutan dari sel kosong pertama.
+// Tahun kalender utama didahulukan.
+function blokKeterangan({ tahunCaka, tahunSaka, utama }) {
+    const tahunBlok = utama === "saka"
+        ? [blokTahunSaka(tahunSaka), blokTahunCaka(tahunCaka)]
+        : [blokTahunCaka(tahunCaka), blokTahunSaka(tahunSaka)];
+    return [
+        `<div class="text-center w-100">
+            <img src="assets/marshall-web-sunda.png" class="logo-kalender mb-2">
+            <div class="teks-info">
+                <b>by Rikza F. Sh. | FAR Project</b><br>&copy; 2026<br>
+                Donasi untuk pengembangan: <i>karyakarsa.com/rikzafsh</i> atau hubungi <i>rikzafsh@gmail.com</i>
+            </div>
+        </div>`,
+        htmlLegenda(utama),
+        ...tahunBlok,
+    ];
+}
+
+function htmlSelHari(jd, utama) {
+    return htmlTabelHari(dataHari(jd, utama));
+}
+
+// Judul kolom: ahad..saptu dengan nomor
+function judulHariSunda() {
+    return Array.from({ length: 7 }, (_, i) => `${superscript(i + 1)}${daftar_hariPekanSunda[i + 1]}`);
+}
+
+
+// ----------------------------------------------------------------------------
+// 3. BLOK TEKS
+// ----------------------------------------------------------------------------
+
+// Bulan-bulan satu tahun dengan awal Masehi dan panjangnya; judul satu blok dengan
+// bulan pertama agar tidak terpisah di ujung kolom; yang tampil ditebalkan
+function blokDaftarBulan(judul, daftarNama, awalBulan, panjangBulan, jdAwal, jdAkhir) {
+    const baris = [`<b>${judul}</b>`];
+    for (let b = 1; b <= 12; b++) {
+        const awal = awalBulan(b), panjang = panjangBulan(b);
+        const teks = `${bernomor(daftarNama, b)}: ${formatGreg(jd2greg(awal))}, ${panjang} hari`;
+        baris.push(awal <= jdAkhir && awal + panjang - 1 >= jdAwal ? `<b>${teks}</b>` : teks);
+    }
+    return [`${baris[0]}<br>${baris[1]}`, ...baris.slice(2)];
+}
+
+function renderBlokTeks(ctx) {
+    const { tahunCaka, tahunSaka, jdAwal, jdAkhir } = ctx;
+    const wadah = document.getElementById("primbon-flow-container");
+    if (!wadah) return;
+    wadah.innerHTML = htmlKoran([
+        ...blokDaftarBulan(`bulan tahun Caka ${namaTahunCaka(tahunCaka)}`, daftar_bulanCakaSunda,
+            b => cakaSunda2jd(1, b, tahunCaka), b => panjangBulanCakaSunda(b, tahunCaka), jdAwal, jdAkhir),
+        ...blokDaftarBulan(`bulan tahun Saka ${tahunSaka}`, daftar_bulanSakaSunda,
+            b => sakaSunda2jd(1, b, tahunSaka), b => panjangBulanSakaSunda(b, tahunSaka), jdAwal, jdAkhir),
+    ]);
+}
+
+
+// ----------------------------------------------------------------------------
+// RENDER UTAMA
+// ----------------------------------------------------------------------------
+function renderKalender({ utama, jdAwal, jdAkhir }) {
+    const jumlahHari = jdAkhir - jdAwal + 1;
+    const ctx = {
+        utama, jdAwal, jdAkhir, jumlahHari,
+        tahunCaka: jd2tahunCakaSunda(jdAwal),
+        tahunSaka: jd2tahunSakaSunda(jdAwal),
+    };
+
+    // 1. Tabel periode
+    isiElemen("hijriah-range", `${ujungHijriah(jdAwal)} &ndash; ${ujungHijriah(jdAkhir)}`);
+    isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
+    isiElemen("caka-range", htmlKolomCaka(jdAwal, jdAkhir));
+    isiElemen("saka-range", htmlKolomSaka(jdAwal, jdAkhir));
+    isiElemen("pawukon-range", htmlKolomPawukon(jdAwal, jdAkhir));
+
+    // 2. Grid
+    renderGridBulan({
+        thead: document.querySelector("#header-kalender"),
+        tbody: document.querySelector("#outer-calendar tbody"),
+        jdAwal,
+        jumlahHari,
+        judulHari: judulHariSunda(),
+        kolomKiri: htmlKolomWuku,
+        htmlSel: jd => htmlSelHari(jd, utama),
+        blokInfo: blokKeterangan(ctx),
+    });
+    pasSelKalender();
+
+    // 3. Blok teks
+    renderBlokTeks(ctx);
+}
+
+const pasSelKalender = pasangPasGrid("outer-calendar");
+
+const TAHUN_SUNDA_MIN = 1;
+
+// Kalender utama yang bisa dipilih (lihat pasangFormKalender di ui/halaman.js)
+const KALENDER_UTAMA = {
+    caka: {
+        nama: "Caka Sunda",
+        label: "Caka",
+        namaBulan: daftar_bulanCakaSunda.slice(1),
+        awalBulan: (bulan, tahun) => cakaSunda2jd(1, bulan, tahun),
+        jd2bulan: jd => {
+            const { bulanCakaSunda, tahunCakaSunda } = jd2cakaSunda(jd);
+            return { bulan: bulanCakaSunda, tahun: tahunCakaSunda };
+        },
+        tahunMin: TAHUN_SUNDA_MIN,
+    },
+    saka: {
+        nama: "Saka Sunda",
+        label: "Saka",
+        namaBulan: daftar_bulanSakaSunda.slice(1),
+        awalBulan: (bulan, tahun) => sakaSunda2jd(1, bulan, tahun),
+        jd2bulan: jd => {
+            const { bulanSakaSunda, tahunSakaSunda } = jd2sakaSunda(jd);
+            return { bulan: bulanSakaSunda, tahun: tahunSakaSunda };
+        },
+        tahunMin: TAHUN_SUNDA_MIN,
+    },
+    gregorian: {
+        nama: "Gregorian",
+        label: "Gregorian",
+        namaBulan: daftar_bulanGreg.slice(1),
+        awalBulan: (bulan, tahun) => masehi2JD(tahun, bulan, 1),   // Julian sebelum 15-10-1582
+        jd2bulan: jd => {
+            const g = jd2greg(jd);
+            return { bulan: g.month, tahun: g.year };
+        },
+        // tahun Masehi penuh pertama sesudah awal Caka 1 (yang lebih akhir dari Saka 1)
+        tahunMin: jd2greg(cakaSunda2jd(1, 1, TAHUN_SUNDA_MIN)).year + 1,
+    },
+};
+
+pasangFormKalender({ kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.sunda.kalenderUtama" });

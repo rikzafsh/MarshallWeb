@@ -10,6 +10,7 @@ jawa.html                 halaman Kalender Jawa Mataraman
 bugis.html                halaman Kalender Bugis
 bali.html                 halaman Kalender Bali
 sasak.html                halaman Kalender Sasak
+sunda.html                halaman Kalender Sunda
 jawa-kuno.html            halaman Kalender Jawa Kuno (jyotiṣa)
 index.html                halaman pilihan kalender (beranda)
 css/
@@ -20,6 +21,7 @@ css/
   kalender-bugis.css      khusus bugis.html
   kalender-bali.css       khusus bali.html
   kalender-sasak.css      khusus sasak.html
+  kalender-sunda.css      khusus sunda.html
   kalender-jawa-kuno.css  khusus jawa-kuno.html
 js/
   inti/                   tidak bergantung pada apa pun
@@ -64,6 +66,7 @@ js/
     bugis.js              penyusun bugis.html (hanya bagian khusus Bugis)
     bali.js               penyusun bali.html (hanya bagian khusus Bali)
     sasak.js              penyusun sasak.html (hanya bagian khusus Sasak)
+    sunda.js              penyusun sunda.html (hanya bagian khusus Sunda)
     jawa-kuno.js          penyusun jawa-kuno.html (hanya bagian khusus Jawa Kuno)
     beranda.js            tanggal hari ini di kartu-kartu index.html
   vendor/

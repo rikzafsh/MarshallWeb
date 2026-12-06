@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="su">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalender Sunda Otomatis</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dasar.css">
+    <link rel="stylesheet" href="css/kalender.css">
+    <link rel="stylesheet" href="css/kalender-sunda.css">
+</head>
+
+<body>
+
+<!-- Bilah atas: pilihan kalender utama, bulan, dan tahun (tidak ikut tercetak) -->
+<nav class="navbar navbar-expand-lg navbar-light bg-lavender sticky-top shadow-sm d-print-none">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand position-relative" href="index.html" title="Pilihan kalender">
+            <img src="assets/marshall-web-sunda.png" alt="Marshall Logo" class="navbar-logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <form id="form-filter" class="d-flex flex-wrap gap-3 ms-auto align-items-center text-black py-2 py-lg-0">
+                <div class="d-flex align-items-center gap-2">
+                    <label for="select-kalender" class="form-label text-nowrap mb-0">Kalender utama:</label>
+                    <select id="select-kalender" class="form-select form-select-sm w-auto"></select>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <label id="label-bulan" for="select-bulan" class="form-label text-nowrap mb-0">Bulan Caka:</label>
+                    <div class="input-group input-group-sm flex-nowrap pemilih">
+                        <button type="button" class="btn btn-outline-secondary" data-geser="bulan:-1"
+                                title="Bulan sebelumnya" aria-label="Bulan sebelumnya">&lsaquo;</button>
+                        <select id="select-bulan" class="form-select form-select-sm"></select>
+                        <button type="button" class="btn btn-outline-secondary" data-geser="bulan:1"
+                                title="Bulan berikutnya" aria-label="Bulan berikutnya">&rsaquo;</button>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <label id="label-tahun" for="input-tahun" class="form-label text-nowrap mb-0">Tahun Caka:</label>
+                    <div class="input-group input-group-sm flex-nowrap pemilih">
+                        <button type="button" class="btn btn-outline-secondary" data-geser="tahun:-1"
+                                title="Tahun sebelumnya" aria-label="Tahun sebelumnya">&lsaquo;</button>
+                        <input id="input-tahun" type="number" class="form-control form-control-sm text-center" value="1962" min="1">
+                        <button type="button" class="btn btn-outline-secondary" data-geser="tahun:1"
+                                title="Tahun berikutnya" aria-label="Tahun berikutnya">&rsaquo;</button>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary px-3 fw-bold bg-royalBlue" data-kini>Bulan ini</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- Periode: Hijriah/Gregorian | Caka Sunda | Saka Sunda | pawukon -->
+<div class="container py-0">
+    <div class="overflow-auto mb-0">
+        <table id="tabel-periode" class="table table-bordered text-center align-middle w-100 my-2 py-0 mb-0 text-black">
+            <tbody>
+                <tr>
+                    <td class="sel-periode p-3">
+                        <span class="fw-bold text-uppercase text-dark d-block">Kalender Hijriah</span>
+                        <span id="hijriah-range" class="text-dark text-nowrap mb-1">-</span>
+                        <span class="fw-bold text-uppercase text-dark d-block">Kalender Gregorian</span>
+                        <span id="greg-range" class="text-dark text-nowrap">-</span>
+                    </td>
+                    <td class="sel-periode p-3">
+                        <span class="fw-bold text-uppercase text-dark d-block mb-1">Caka Sunda</span>
+                        <span id="caka-range" class="text-dark">-</span>
+                    </td>
+                    <td class="sel-periode p-3">
+                        <span class="fw-bold text-uppercase text-dark d-block mb-1">Saka Sunda</span>
+                        <span id="saka-range" class="text-dark">-</span>
+                    </td>
+                    <td class="sel-periode p-3"><span id="pawukon-range" class="text-dark">-</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Grid kalender: kolom wuku + 7 kolom hari (diisi sunda.js) -->
+<div class="container mb-2 overflow-auto">
+    <table id="outer-calendar" class="outer-table table table-bordered">
+        <thead id="header-kalender"></thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<!-- Blok teks bergaya koran (diisi sunda.js) -->
+<div class="container mb-5">
+    <div id="primbon-flow-container" class="mt-3"></div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Urutan: inti -> sistem -> vendor -> data -> ui -> halaman.
+     Berkas hanya boleh memakai berkas yang dimuat sebelumnya. -->
+<script src="js/inti/format.js"></script>
+<script src="js/inti/tanggal.js"></script>
+<script src="js/sistem/pawukon.js"></script>
+<script src="js/sistem/sunda.js"></script>
+<script src="js/vendor/khgt-browser.js"></script>
+<script src="js/sistem/hijriah.js"></script>
+<script src="js/data/nama-jawa.js"></script>
+<script src="js/data/nama-sunda.js"></script>
+<script src="js/ui/halaman.js"></script>
+<script src="js/ui/grid-bulan.js"></script>
+<script src="js/ui/pas-teks.js"></script>
+<script src="js/halaman/sunda.js"></script>
+
+</body>
+</html>
