@@ -12,8 +12,22 @@
 #outer-calendar .kol-tengah { width: 30%; }
 #outer-calendar .kol-kanan  { width: 40%; }
 
-.baris-unsur {
+/* rangkaian unsur: teks mengalir dengan ukuran huruf tetap; sel memanjang ke
+   bawah mengikuti isinya (tinggi baris kalender mengikuti sel terpanjang) */
+.sel-unsur {
     text-align: left;
+    vertical-align: top;
+}
+
+.rangkaian-unsur {
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* tithi šukla */
+.tithi-sukla {
+    color: #e73057;
 }
 
 /* huruf pakṣa di belakang angka tithi: 12k */
@@ -23,15 +37,10 @@
     margin-left: 1px;
 }
 
-/* kotak huruf penanda baris: T N D M Y K */
+/* huruf berbingkai penanda unsur (U+1F130-U+1F149); tidak ada di Junicode */
 .label-unsur {
-    display: inline-block;
-    border: 1px solid currentColor;
-    font-size: 0.7em;
-    line-height: 1;
-    padding: 0 0.15em;
-    margin-right: 0.2em;
-    vertical-align: 0.1em;
+    font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Apple Symbols", "Noto Sans CJK JP", sans-serif;
+    font-size: 0.9em;
 }
 
 .jam-akhir {

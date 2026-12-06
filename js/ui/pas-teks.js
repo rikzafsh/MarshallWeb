@@ -16,6 +16,10 @@
 //                                font termuat, saat jendela diubah ukurannya, dan
 //                                sebelum/sesudah cetak
 // pasangPasGrid(idTabel)         pemas siap pakai untuk grid ui/grid-bulan.js
+//
+// Teks mengalir (boleh lebih dari satu baris) diberi kelas ".alir" di dalam
+// wadah bertinggi tetap; bila lebih tinggi dari wadahnya, blok itu dikecilkan
+// lewat pasTinggi, bukan dipersempit per baris.
 // =============================================================================
 
 function pasTeks(akar, { pemilih = ".pas", regangMin = 75, skalaMin = 0.5 } = {}) {
@@ -104,7 +108,8 @@ function pasangPasTeks(jalankan) {
 // Pemas untuk grid kalender buatan renderGridBulan (dijalankan ulang otomatis):
 //   1. teks sel hari dipaskan ke lebar kolomnya;
 //   2. blok keterangan di sel kosong dikecilkan bila lebih tinggi dari sel hari,
-//      supaya tinggi baris kalender tidak bertambah.
+//      supaya tinggi baris kalender tidak bertambah;
+//   3. teks mengalir (.alir) dikecilkan bila lebih tinggi dari wadahnya.
 // Mengembalikan fungsi yang dipanggil halaman setiap selesai menggambar grid.
 function pasangPasGrid(idTabel) {
     return pasangPasTeks(() => {
@@ -114,5 +119,6 @@ function pasangPasGrid(idTabel) {
         const contohSel = kalender.querySelector("td.kolom-harian:not(.sel-info) .inner-table");
         const blok = kalender.querySelectorAll("td.sel-info .sel-info-isi > *");
         pasTinggi(blok, contohSel ? contohSel.getBoundingClientRect().height : 0);
+        for (const el of kalender.querySelectorAll(".alir")) pasTinggi([el], el.parentElement.clientHeight);
     });
 }
