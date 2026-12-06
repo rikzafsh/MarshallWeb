@@ -381,12 +381,6 @@ function renderBlokTeks(ctx) {
 // 4. TABEL RĀŠĪ-LAGNA DAN MUHŪR̀TTA
 // ----------------------------------------------------------------------------
 
-// Jam bersusun (jam di atas menit) untuk sel tabel; kelas warna opsional
-function htmlJamSusun(jdUT, kelas = "") {
-    const [jam, menit] = teksJam(jdUT).split(":");
-    return `<td class="jam-susun ${kelas}"><span>${jam}</span><span>${menit}</span></td>`;
-}
-
 // Kelas warna jam: merah untuk yang memuat/menandai Matahari terbit, biru untuk
 // sesudah tengah malam (masih sebelum terbit berikutnya)
 function kelasJam(jdUT, jdTanggal, merah = false) {
@@ -394,64 +388,70 @@ function kelasJam(jdUT, jdTanggal, merah = false) {
     return jdUT2tanggal(jdUT, lokasi) > jd2midnight(jdTanggal) ? "lewat-tengah-malam" : "";
 }
 
-// Tabel rāšī-lagna: baris rāśi (mulai lagna saat terbit hari pertama), kolom hari;
-// isi = jam berakhirnya lagna itu pada hari tersebut
-function htmlTabelLagna(jdAwal, jdAkhir) {
-    const hari = [];
-    for (let jd = jdAwal; jd <= jdAkhir; jd++) hari.push(jd);
-    const rasiPertama = jd2lagnaTerbitJawaKuno(jdAwal, lokasi);
-    const kolom = hari.map(jd => jd2akhirLagnaJawaKuno(jd, rasiPertama, lokasi));
-    const baris = Array.from({ length: 12 }, (_, i) => {
-        const rasi = kolom[0][i].rasi;
-        const sel = hari.map((jd, k) => {
-            const l = kolom[k][i];
-            return l.jdAkhir === null ? "<td>-</td>" : htmlJamSusun(l.jdAkhir, kelasJam(l.jdAkhir, jd, l.terbit));
-        }).join("");
-        return `<tr><th class="nama-baris"><span class="simbol-rasi">${simbol_rasi[rasi]}</span>
-            ${superscript(rasi)}${daftar_rasi[rasi]}</th>${sel}</tr>`;
-    }).join("");
-    const kepala = hari.map(jd => `<th>${jd2greg(jd).day}</th>`).join("");
-    return `
-    <table class="tabel-jyotisa tabel-lagna">
-        <caption>rāšī⹝lagna <small>(jam berakhirnya lagna; merah: lagna saat Matahari terbit)</small></caption>
-        <thead><tr><th class="nama-baris">Masehi &rarr;</th>${kepala}</tr></thead>
-        <tbody>${baris}</tbody>
-    </table>`;
+// Selisih dua jam hh:mm dalam menit (melewati tengah malam dihitung benar)
+function selisihMenit(a, b) {
+    const menit = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+    const d = Math.abs(menit(a) - menit(b));
+    return Math.min(d, 1440 - d);
 }
 
-// Tabel muhūr̀tta siang atau malam: baris tanggal (hanya bila ada jam yang
-// berubah dari baris sebelumnya), kolom 15 muhūr̀tta; isi = jam mulainya
-function htmlTabelMuhurta(jdAwal, jdAkhir, bagian) {
-    const awalNomor = bagian === "siang" ? 1 : 16;
-    const kepala = daftar_muhurta.slice(1)
-        .map((nama, i) => `<th class="nama-muhurta"><span>${superscript(awalNomor + i)}${nama}</span></th>`).join("");
-    let sebelumnya = "";
+// Tabel jam dengan baris tanggal dan kolom unsur. Baris dilewati bila kolom
+// pertamanya (terbit/terbenam/lagna pertama) sama dan kolom lain hanya berselisih
+// paling banyak satu menit dari baris terakhir yang ditulis.
+//   kolom: [html kepala kolom]; isi(jd) -> [{ jdUT, kelas }]
+function htmlTabelJam(judul, keterangan, kolom, jdAwal, jdAkhir, isi) {
+    let terakhir = null;
     const baris = [];
     for (let jd = jdAwal; jd <= jdAkhir; jd++) {
-        const saat = jd2muhurtaJawaKuno(jd, lokasi)[bagian];
-        const kunci = saat.map(teksJam).join("|");
-        if (kunci === sebelumnya) continue;
-        sebelumnya = kunci;
+        const sel = isi(jd).map(x => ({ ...x, jam: x.jdUT === null ? "-" : teksJam(x.jdUT) }));
+        const jam = sel.map(x => x.jam);
+        const mirip = terakhir && jam[0] === terakhir[0]
+            && jam.every((t, i) => t === terakhir[i] || (t !== "-" && terakhir[i] !== "-" && selisihMenit(t, terakhir[i]) <= 1));
+        if (mirip && jd !== jdAkhir) continue;
+        terakhir = jam;
         const g = jd2greg(jd);
-        const sel = saat.map((t, i) => htmlJamSusun(t, kelasJam(t, jd, bagian === "siang" && i === 0))).join("");
-        baris.push(`<tr><th class="nama-baris">${g.day} ${daftar_bulanGreg[g.month].slice(0, 3)}</th>${sel}</tr>`);
+        baris.push(`<tr><th class="nama-baris">${g.day} ${daftar_bulanGreg[g.month].slice(0, 3)}</th>`
+            + sel.map(x => `<td class="${x.kelas}">${x.jam}</td>`).join("") + "</tr>");
     }
+    const kepala = kolom.map(k => `<th class="nama-kolom"><span>${k}</span></th>`).join("");
     return `
-    <table class="tabel-jyotisa tabel-muhurta">
-        <caption>muhūr̀tta ${bagian} hari <small>(jam mulainya)</small></caption>
+    <table class="tabel-jyotisa">
+        <caption>${judul} <small>(${keterangan})</small></caption>
         <thead><tr><th class="nama-baris">Tanggal<br>Masehi &darr;</th>${kepala}</tr></thead>
         <tbody>${baris.join("")}</tbody>
     </table>`;
 }
 
+// rāšī-lagna: kolom 12 rāśi mulai lagna saat terbit hari pertama; isi jam berakhirnya
+function htmlTabelLagna(jdAwal, jdAkhir) {
+    const rasiPertama = jd2lagnaTerbitJawaKuno(jdAwal, lokasi);
+    const kolom = Array.from({ length: 12 }, (_, i) => {
+        const r = ((rasiPertama - 1 + i) % 12) + 1;
+        return `<span class="simbol-rasi">${simbol_rasi[r]}</span>${superscript(r)}${daftar_rasi[r]}`;
+    });
+    return htmlTabelJam("rāšī⹝lagna", "jam berakhirnya lagna", kolom, jdAwal, jdAkhir,
+        jd => jd2akhirLagnaJawaKuno(jd, rasiPertama, lokasi)
+            .map(l => ({ jdUT: l.jdAkhir, kelas: l.jdAkhir === null ? "" : kelasJam(l.jdAkhir, jd, l.terbit) })));
+}
+
+// muhūr̀tta siang (1-15) atau malam (16-30); isi jam mulainya
+function htmlTabelMuhurta(jdAwal, jdAkhir, bagian) {
+    const awalNomor = bagian === "siang" ? 1 : 16;
+    const kolom = daftar_muhurta.slice(1).map((nama, i) => `${superscript(awalNomor + i)}${nama}`);
+    return htmlTabelJam(`muhūr̀tta ${bagian} hari`, "jam mulainya", kolom, jdAwal, jdAkhir,
+        jd => jd2muhurtaJawaKuno(jd, lokasi)[bagian]
+            .map((t, i) => ({ jdUT: t, kelas: kelasJam(t, jd, bagian === "siang" && i === 0) })));
+}
+
+// Ketiga tabel berjajar (turun ke baris berikutnya bila layar sempit)
 function renderTabelJyotisa({ jdAwal, jdAkhir }) {
     const wadah = document.getElementById("tabel-jyotisa");
     if (!wadah) return;
     wadah.innerHTML = `
-        <div class="overflow-auto mb-3">${htmlTabelLagna(jdAwal, jdAkhir)}</div>
-        <div class="row g-3">
-            <div class="col-12 col-xl-6 overflow-auto">${htmlTabelMuhurta(jdAwal, jdAkhir, "siang")}</div>
-            <div class="col-12 col-xl-6 overflow-auto">${htmlTabelMuhurta(jdAwal, jdAkhir, "malam")}</div>
+        <div class="jajar-tabel">
+            <div class="overflow-auto">${htmlTabelLagna(jdAwal, jdAkhir)}</div>
+            <div class="overflow-auto">${htmlTabelMuhurta(jdAwal, jdAkhir, "siang")}</div>
+            <div class="overflow-auto">${htmlTabelMuhurta(jdAwal, jdAkhir, "malam")}</div>
         </div>`;
 }
 

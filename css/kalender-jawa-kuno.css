@@ -53,10 +53,18 @@
 }
 
 /* ---------- Tabel rāšī-lagna dan muhūr̀tta ---------- */
+/* tiga tabel berjajar; turun ke baris berikutnya bila tidak muat */
+.jajar-tabel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
 .tabel-jyotisa {
     border-collapse: collapse;
-    width: 100%;
-    font-size: 13px;
+    font-size: 12px;
     caption-side: top;
 }
 
@@ -77,50 +85,37 @@
 .tabel-jyotisa td {
     border: 1px solid #000;
     text-align: center;
-    padding: 0 2px;
+    padding: 0 3px;
+    white-space: nowrap;
+}
+
+.tabel-jyotisa td {
+    font-variant-numeric: tabular-nums;
 }
 
 .tabel-jyotisa .nama-baris {
     text-align: left;
-    white-space: nowrap;
     font-weight: normal;
     padding: 0 4px;
 }
 
-.simbol-rasi {
-    display: inline-block;
-    width: 1.3em;
-    font-weight: bold;
-}
-
-/* jam bersusun: jam di atas, menit di bawah */
-.jam-susun {
-    line-height: 1;
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-}
-
-.jam-susun span {
-    display: block;
-}
-
-.jam-susun span:first-child {
-    border-bottom: 1px solid #bbb;
-}
-
-.jam-terbit {
-    color: #e73057;
-}
-
-/* nama muhūr̀tta ditulis tegak */
-.nama-muhurta {
-    height: 7em;
+/* nama kolom (rāśi, muhūr̀tta) ditulis tegak */
+.nama-kolom {
+    height: 7.5em;
     vertical-align: bottom;
     font-weight: normal;
 }
 
-.nama-muhurta span {
+.nama-kolom span {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
-    white-space: nowrap;
+}
+
+.simbol-rasi {
+    font-weight: bold;
+    margin-bottom: 0.2em;
+}
+
+.jam-terbit {
+    color: #e73057;
 }
