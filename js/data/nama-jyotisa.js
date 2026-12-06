@@ -26,3 +26,11 @@ const daftar_wukuJawaKuno = ["wuku",
 const sukuAwal_saptawaraJawaKuno = ["", "ra", "so", "äṅ", "bu", "wr̥", "šu", "ša"];
 const sukuAwal_pancawaraJawaKuno = ["", "ü", "pa", "po", "wa", "ka"];
 const sukuAwal_sadwaraJawaKuno = ["", "tuŋ", "ha", "wu", "pa", "wā", "ma"];
+
+// Rāśi (sideris), indeks 1 = meša; lambang zodiak (dengan pemilih variasi teks)
+const daftar_rasi = ["rāšī", "meša", "wr̥ṣaƀa", "miŧuna", "kar̀kka", "siṅha", "kanỿā", "tūla", "mr̥cꞓika", "đanuḥ", "makara", "kumƀa", "mīna"];
+const simbol_rasi = ["", "♈\uFE0E", "♉\uFE0E", "♊\uFE0E", "♋\uFE0E", "♌\uFE0E", "♍\uFE0E",
+  "♎\uFE0E", "♏\uFE0E", "♐\uFE0E", "♑\uFE0E", "♒\uFE0E", "♓\uFE0E"];
+
+// Muhūr̀tta: 15 siang (1-15) dan 15 malam (16-30) dengan nama yang sama
+const daftar_muhurta = ["muhūr̀tta", "rꜷdꭉa", "šwéta", "mꜽtꭉa", "sāraƀaṭa", "sāwitꭉa", "wꜽrājỿa", "wišwāwasu", "äƀijit⸝", "rꜷhiṇa", "bala", "wijaya", "nꜽriti", "baruṇa", "somỿa", "bago"];

@@ -93,6 +93,51 @@ function jd2bujurSiderisBulan(jdUT) {
   return _n360(jd2bujurBulan(jdUT) - _nutasiBujur(jdUT) - jd2ayanamsa(jdUT));
 }
 
+// ---- Waktu sideris dan asenden (lagna) ----
+
+const _ASTRO_LAJU_SIDERIS = 360.98564736629;   // derajat waktu sideris per hari
+
+// Waktu sideris tampak setempat (derajat)
+function jd2waktuSiderisLokal(jdUT, lokasi = LOKASI_BAWAAN) {
+  return _astro().sn.localApparentSiderialTime(jdUT, jd2deltaT(jdUT), lokasi.bujur);
+}
+
+// Kemiringan ekliptika sejati (derajat)
+function jd2kemiringanEkliptika(jdUT) {
+  return _astro().sn.nt.trueObliquityOfEcliptic(jdUT, jd2deltaT(jdUT));
+}
+
+// Bujur asenden (titik ekliptika di ufuk timur) sideris, derajat
+function jd2bujurAsendenSideris(jdUT, lokasi = LOKASI_BAWAAN) {
+  const th = jd2waktuSiderisLokal(jdUT, lokasi) * _ASTRO_RAD;
+  const eps = jd2kemiringanEkliptika(jdUT) * _ASTRO_RAD;
+  const phi = lokasi.lintang * _ASTRO_RAD;
+  const asc = Math.atan2(Math.cos(th), -(Math.sin(th) * Math.cos(eps) + Math.tan(phi) * Math.sin(eps))) / _ASTRO_RAD;
+  return _n360(asc - _nutasiBujur(jdUT) - jd2ayanamsa(jdUT));
+}
+
+// Saat-saat asenden sideris mencapai bujur-bujur target (derajat) dalam satu
+// putaran sideris mulai jdAcuan (target pertama boleh sebelum jdAcuan bila
+// mundur = true). Dihitung langsung: waktu sideris saat titik ekliptika
+// bujur λ terbit adalah α(λ) - arccos(-tan φ tan δ(λ)); kemiringan,
+// ayanāṃśa, dan nutasi dianggap tetap sepanjang hari.
+function saatAsendenSideris(targets, jdAcuan, lokasi = LOKASI_BAWAAN, mundur = false) {
+  const lst0 = jd2waktuSiderisLokal(jdAcuan, lokasi);
+  const eps = jd2kemiringanEkliptika(jdAcuan) * _ASTRO_RAD;
+  const geserBujur = _nutasiBujur(jdAcuan) + jd2ayanamsa(jdAcuan);
+  const tanPhi = Math.tan(lokasi.lintang * _ASTRO_RAD);
+  return targets.map((target, i) => {
+    const lam = (target + geserBujur) * _ASTRO_RAD;
+    const ra = Math.atan2(Math.sin(lam) * Math.cos(eps), Math.cos(lam)) / _ASTRO_RAD;
+    const x = -tanPhi * Math.tan(Math.asin(Math.sin(eps) * Math.sin(lam)));
+    if (Math.abs(x) > 1) return null;   // titik itu tidak terbit (lintang tinggi)
+    const theta = ra - Math.acos(x) / _ASTRO_RAD;
+    const maju = _n360(theta - lst0);
+    const selisih = (mundur && i === 0) ? maju - 360 : maju;
+    return jdAcuan + selisih / _ASTRO_LAJU_SIDERIS;
+  });
+}
+
 // ---- Matahari terbit dan terbenam ----
 
 // Saat tepi atas Matahari di cakrawala (refraksi 34′, semidiameter 16′,

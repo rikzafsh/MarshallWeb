@@ -148,6 +148,42 @@ function jd2rangkaianJawaKuno(jdTanggal, lokasi = LOKASI_BAWAAN) {
   return hasil;
 }
 
+// ---- Lagna dan muhūrta ----
+
+// Rāśi (1 meša … 12 mīna) lagna yang sedang terbit saat Matahari terbit
+function jd2lagnaTerbitJawaKuno(jdTanggal, lokasi = LOKASI_BAWAAN) {
+  const terbit = jd2pancangaJawaKuno(jdTanggal, lokasi).jdTerbit;
+  return Math.floor(jd2bujurAsendenSideris(terbit, lokasi) / 30) + 1;
+}
+
+// Akhir ke-12 lagna (rāśi asenden) hari itu, berurutan mulai rasiPertama; akhir
+// rasiPertama yang dipakai adalah yang paling dekat dengan Matahari terbit
+// (boleh sebelum terbit). terbit = true untuk lagna yang memuat saat terbit.
+//   [{ rasi, jdAkhir, terbit }]
+function jd2akhirLagnaJawaKuno(jdTanggal, rasiPertama, lokasi = LOKASI_BAWAAN) {
+  const jdTerbit = jd2pancangaJawaKuno(jdTanggal, lokasi).jdTerbit;
+  const rasi = Array.from({ length: 12 }, (_, i) => ((rasiPertama - 1 + i) % 12) + 1);
+  // akhir rāśi r = asenden mencapai r × 30° (awal rāśi berikutnya)
+  const [maju] = saatAsendenSideris([rasiPertama * 30 % 360], jdTerbit, lokasi);
+  const hariSideris = 360 / 360.98564736629;
+  const pertama = maju - jdTerbit > hariSideris / 2 ? maju - hariSideris : maju;
+  const saat = saatAsendenSideris(rasi.map(r => r * 30 % 360), pertama - 1 / 1440, lokasi);
+  const hasil = rasi.map((r, i) => ({ rasi: r, jdAkhir: saat[i], terbit: false }));
+  const memuatTerbit = hasil.find(l => l.jdAkhir > jdTerbit);
+  if (memuatTerbit) memuatTerbit.terbit = true;
+  return hasil;
+}
+
+// Awal 15 muhūrta siang (terbit sampai terbenam) dan 15 muhūrta malam
+// (terbenam sampai terbit berikutnya): { siang: [jd × 15], malam: [jd × 15] }
+function jd2muhurtaJawaKuno(jdTanggal, lokasi = LOKASI_BAWAAN) {
+  const terbit = jd2pancangaJawaKuno(jdTanggal, lokasi).jdTerbit;
+  const terbitBerikut = jd2pancangaJawaKuno(jdTanggal + 1, lokasi).jdTerbit;
+  const terbenam = jdTerbenamMatahari(jdTanggal, lokasi) ?? (terbit + terbitBerikut) / 2;
+  const bagi = (a, b) => Array.from({ length: 15 }, (_, i) => a + (b - a) * i / 15);
+  return { siang: bagi(terbit, terbenam), malam: bagi(terbenam, terbitBerikut) };
+}
+
 // Tanggal sipil pertama yang Matahari terbitnya sesudah saat jdUT
 function jdHariSesudah(jdUT, lokasi = LOKASI_BAWAAN) {
   const tanggal = jdUT2tanggal(jdUT, lokasi);

@@ -109,7 +109,31 @@ const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h 
     cek("saat batas unsur sesuai hitungan presisi (±5 detik)", selisihMaks < 5, selisihMaks.toFixed(2));
 }
 
-// 5. Tahun awal (abad ke-1 dan ke-8): daftar bulan bersambung
+// 5. Lagna dan muhūr̀tta
+{
+    const n180 = x => { x = ((x % 360) + 360) % 360; return x > 180 ? x - 360 : x; };
+    let salah = 0, selisihMaks = 0;
+    for (let jd = c.greg2JD(2027, 1, 1); jd < c.greg2JD(2027, 2, 1); jd++) {
+        const lagna = c.jd2akhirLagnaJawaKuno(jd, 9);
+        if (lagna.filter(l => l.terbit).length !== 1) salah++;
+        for (let i = 0; i < 12; i++) {
+            const l = lagna[i];
+            if (i > 0 && !(l.jdAkhir > lagna[i - 1].jdAkhir)) salah++;
+            selisihMaks = Math.max(selisihMaks, Math.abs(n180(c.jd2bujurAsendenSideris(l.jdAkhir) - l.rasi * 30)));
+        }
+        const terbit = c.jd2pancangaJawaKuno(jd).jdTerbit;
+        const t = lagna.find(l => l.terbit);
+        const i = lagna.indexOf(t);
+        if (!(t.jdAkhir > terbit && (i === 0 || lagna[i - 1].jdAkhir <= terbit))) salah++;
+        const m = c.jd2muhurtaJawaKuno(jd);
+        if (m.siang.length !== 15 || m.malam.length !== 15 || m.siang[0] !== terbit
+            || m.malam[0] <= m.siang[14] || m.malam[14] >= c.jd2pancangaJawaKuno(jd + 1).jdTerbit) salah++;
+    }
+    cek("akhir lagna berurutan, satu lagna memuat terbit, muhūr̀tta 15 + 15 (Januari 2027)", salah === 0, `(${salah})`);
+    cek("akhir lagna tepat di batas rāśi asenden (±0,01°)", selisihMaks < 0.01, selisihMaks.toFixed(4));
+}
+
+// 6. Tahun awal (abad ke-1 dan ke-8): daftar bulan bersambung
 {
     let salah = 0;
     for (const t of [1, 2, 700, 701]) {
