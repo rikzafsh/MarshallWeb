@@ -46,13 +46,14 @@ function kiniSasak(jd) {
         mangsĕ ${daftar_mangseSasak[m.mangse]} (${daftar_musimSasak[m.musim]})`;
 }
 
-// Sunda: tanggal Caka (tahun windu), tanggal Saka, hari pancawara, wuku Sunda
+// Sunda: tanggal Caka (1s … 15k, taun), tanggal Saka, hari pancawara, wuku Sunda
 function kiniSunda(jd) {
     const c = jd2cakaSunda(jd), s = jd2sakaSunda(jd);
-    return `${c.tanggalCakaSunda} ${daftar_bulanCakaSunda[c.bulanCakaSunda]}
-        ${daftar_tahunCakaSunda[tahunCakaSunda2windu(c.tahunCakaSunda)]} ${c.tahunCakaSunda} C;
+    const { paksa, tanggalPaksa } = tanggalCakaSunda2paksa(c.tanggalCakaSunda);
+    return `${tanggalPaksa}${singkatan_paksaCakaSunda[paksa]} ${daftar_bulanCakaSunda[c.bulanCakaSunda]}
+        ${daftar_tahunCakaSunda[tahunCakaSunda2taun(c.tahunCakaSunda)]} ${c.tahunCakaSunda} C;
         ${s.tanggalSakaSunda} ${daftar_bulanSakaSunda[s.bulanSakaSunda]} ${s.tahunSakaSunda} S;
-        ${daftar_hariPekanSunda[jd2w7Sunda(jd)]} ${daftar_pancawaraSunda[jd2w5Sunda(jd)]},
+        ${daftar_saptawaraSunda[jd2w7Sunda(jd)]} ${daftar_pancawaraSunda[jd2w5Sunda(jd)]},
         wuku ${daftar_wukuSunda[jd2wukuSunda(jd)]}`;
 }
 

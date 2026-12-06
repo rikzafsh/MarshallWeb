@@ -10,3 +10,10 @@
 /* Sel hari dua kolom: wara di kiri, tanggal dan keterangan di kanan */
 #outer-calendar .kol-kiri  { width: 42%; }
 #outer-calendar .kol-kanan { width: 58%; }
+
+/* huruf paksa di belakang tanggal Caka: 1s, 15k */
+.huruf-paksa {
+    font-size: 0.45em;
+    font-weight: bold;
+    margin-left: 1px;
+}

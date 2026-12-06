@@ -16,7 +16,7 @@ for (const f of ["js/inti/format.js", "js/inti/tanggal.js", "js/data/nama-jawa.j
 const ambil = nama => vm.runInContext(nama, ctx);
 const c = ctx;
 const BS = ambil("daftar_bulanSakaSunda"), BC = ambil("daftar_bulanCakaSunda"), TC = ambil("daftar_tahunCakaSunda");
-const HS = ambil("daftar_hariPekanSunda"), PS = ambil("daftar_pancawaraSunda"), PJ = ambil("daftar_pancawara");
+const HS = ambil("daftar_saptawaraSunda"), PS = ambil("daftar_pancawaraSunda"), PJ = ambil("daftar_pancawara");
 
 let gagal = 0;
 function cek(nama, kondisi, info = "") {
@@ -40,8 +40,9 @@ cek("1 kasa 1 = 24-12-78", teksGreg(c.sakaSunda2jd(1, 1, 1)) === "24-12-78", tek
 cek("1 kartika 1 = 27-10-122", teksGreg(c.cakaSunda2jd(1, 1, 1)) === "27-10-122", teksGreg(c.cakaSunda2jd(1, 1, 1)));
 
 // 3. Induṅ poé
-cek("induṅ poé 1-120 = sĕnin manis", teksIndung(1) === "sĕnin manis" && teksIndung(120) === "sĕnin manis", teksIndung(1));
-cek("induṅ poé 121-240 = ahad kaliwon", teksIndung(121) === "ahad kaliwon" && teksIndung(240) === "ahad kaliwon", teksIndung(121));
+cek("induṅ poé 1-120 = soma (sĕnin) manis", teksIndung(1) === "soma manis" && teksIndung(120) === "soma manis", teksIndung(1));
+cek("induṅ poé 121-240 = radité (ahad) kaliwon", teksIndung(121) === "radité kaliwon" && teksIndung(240) === "radité kaliwon", teksIndung(121));
+cek("induṅ poé 1921-2040 = tumpĕk kaliwon", teksIndung(1952) === "tumpĕk kaliwon", teksIndung(1952));
 {
     // tiap induṅ poé mundur satu hari dan satu pancawara
     let ok = true;
@@ -108,10 +109,32 @@ cek("Saka kabisat: 1936 ya, 1934 tidak, 1920 (15×128) tidak",
     c.isKabisatSakaSunda(1936) && !c.isKabisatSakaSunda(1934) && !c.isKabisatSakaSunda(1920));
 cek("120 tahun Caka = 42524 hari", c.cakaSunda2jd(1, 1, 121) - c.cakaSunda2jd(1, 1, 1) === 42524);
 cek("windu Caka = 2835 hari", c.cakaSunda2jd(1, 1, 9) - c.cakaSunda2jd(1, 1, 1) === 2835);
-cek("tahun panjang Caka: moñèt, ĕmbé, huraṅ tĕmbĕy; tahun 120 pendek",
+cek("tahun panjang Caka: moñèt, ĕmbé, huraṅ tutug; tahun 120 pendek",
     [1, 2, 3, 4, 5, 6, 7, 8].map(c.panjangTahunCakaSunda).join() === "354,355,354,354,355,354,354,355"
     && c.panjangTahunCakaSunda(120) === 354 && c.panjangTahunCakaSunda(240) === 354);
-cek("1948 Caka = kalabaṅ", TC[c.tahunCakaSunda2windu(1948)] === "kalabaṅ");
+cek("1948 Caka = kalabaṅ", TC[c.tahunCakaSunda2taun(1948)] === "kalabaṅ");
+{
+    // 1952: taun ⁸huraṅ tutug, windu ⁴sañcaya, tuṅgul windu ka-1, tuṅgul poé ka-17
+    const w = c.tahunCakaSunda2windu(1952), W = ambil("daftar_winduCakaSunda");
+    cek("1952 = ⁸huraṅ tutug", c.tahunCakaSunda2taun(1952) === 8 && TC[8] === "huraṅ tutug");
+    cek("1952 = windu ⁴sañcaya, tuṅgul windu ka-1, tuṅgul poé ka-17",
+        w.windu === 4 && W[4] === "sañcaya" && w.tunggulWindu === 1 && w.tunggulPoe === 17, JSON.stringify(w));
+    const w15 = c.tahunCakaSunda2windu(2040);
+    cek("windu ke-15 induṅ poé = sĕṅara, tuṅgul windu ka-4", w15.winduKe === 15 && w15.windu === 3 && w15.tunggulWindu === 4);
+}
+{
+    const p = [1, 15, 16, 30].map(t => c.tanggalCakaSunda2paksa(t)).map(x => `${x.tanggalPaksa}${"_sk"[x.paksa]}`);
+    cek("tanggal 1, 15, 16, 30 = 1s, 15s, 1k, 15k", p.join() === "1s,15s,1k,15k", p.join());
+}
+{
+    // naktu dari induṅ poé = hari dan pancawara hasil JD, semua tanggal 1-2400 Caka (sampel tahun)
+    let ok = true, info = "";
+    for (let t = 1; t <= 2400 && ok; t += 7) for (let b = 1; b <= 12 && ok; b++) for (const d of [1, 13, 29]) {
+        const jd = c.cakaSunda2jd(d, b, t), n = c.cakaSunda2poeNaktu(d, b, t);
+        if (n.hari !== c.jd2hariPekan(jd) + 1 || n.pancawara !== c.jd2w5Sunda(jd)) { ok = false; info = `${d}/${b}/${t}`; break; }
+    }
+    cek("hitungan naktu taun + bulan = hari dan pancawara sebenarnya", ok, info);
+}
 {
     let ok = true;
     for (const t of [1, 120, 1933, 1936, 1920, 2048]) {

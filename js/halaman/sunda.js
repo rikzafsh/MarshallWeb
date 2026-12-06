@@ -20,20 +20,40 @@
 // Nilai yang sama di awal dan akhir bulan ditulis sekali, selain itu sebagai rentang
 const rentangNilai = (a, b) => a === b ? a : `${a} &ndash; ${b}`;
 
-// Tahun Caka: nama tahun windu dan angkanya, mis. "⁴kalabaṅ 1948"
+// Tahun Caka: nama taun dan angkanya, mis. "⁸huraṅ tutug 1952"
 function namaTahunCaka(tahun) {
-    return `${bernomor(daftar_tahunCakaSunda, tahunCakaSunda2windu(tahun))} ${tahun}`;
+    return `${bernomor(daftar_tahunCakaSunda, tahunCakaSunda2taun(tahun))} ${tahun}`;
 }
 
-// Induṅ poé tahun Caka itu, mis. "sĕnin manis (1921-2040)"
+// Windu dan tuṅgul windu, mis. "⁴sañcaya, tuṅgul windu ka-1"
+function teksWindu(tahun) {
+    const w = tahunCakaSunda2windu(tahun);
+    return `${bernomor(daftar_winduCakaSunda, w.windu)}, tuṅgul windu ka-${w.tunggulWindu}`;
+}
+
+// Induṅ poé dan tuṅgul poé, mis. "tumpĕk kaliwon, tuṅgul poé ka-17 (1921–2040)"
 function teksIndungPoe(tahun) {
     const i = tahunCakaSunda2indungPoe(tahun);
-    return `${daftar_hariPekanSunda[i.hariPekan]} ${daftar_pancawaraSunda[i.pancawara]}
-        (${i.tahunAwal}&ndash;${i.tahunAwal + 119})`;
+    return `${daftar_saptawaraSunda[i.hariPekan]} ${daftar_pancawaraSunda[i.pancawara]},
+        tuṅgul poé ka-${tahunCakaSunda2windu(tahun).tunggulPoe} (${i.tahunAwal}&ndash;${i.tahunAwal + 119})`;
 }
 
+// Tanggal Caka dengan paksa: 1s … 15s, 1k … 15k (html: huruf paksa kecil)
+function teksTanggalCaka(tanggal) {
+    const { paksa, tanggalPaksa } = tanggalCakaSunda2paksa(tanggal);
+    return `${tanggalPaksa}${singkatan_paksaCakaSunda[paksa]}`;
+}
+
+function htmlTanggalCaka(tanggal) {
+    const { paksa, tanggalPaksa } = tanggalCakaSunda2paksa(tanggal);
+    return `${tanggalPaksa}<span class="huruf-paksa">${singkatan_paksaCakaSunda[paksa]}</span>`;
+}
+
+// Naktu hari/pasar, mis. "7/5"
+const teksNaktu = n => `${n.hari}/${n.pasar}`;
+
 // Tanggal ringkas untuk petak "lain": 10/3/1934 S, 1/5/1948 C
-const teksCaka = c => `${c.tanggalCakaSunda}/${c.bulanCakaSunda}/${c.tahunCakaSunda} C`;
+const teksCaka = c => `${teksTanggalCaka(c.tanggalCakaSunda)}/${c.bulanCakaSunda}/${c.tahunCakaSunda} C`;
 const teksSaka = s => `${s.tanggalSakaSunda}/${s.bulanSakaSunda}/${s.tahunSakaSunda} S`;
 
 
@@ -58,7 +78,7 @@ function judulRentang(a, b, namaBulan, namaTahun) {
         : `${namaBulan(a.bulan)} ${namaTahun(a.tahun)} &ndash; ${namaBulan(b.bulan)} ${namaTahun(b.tahun)}`;
 }
 
-// Kolom 2: bulan dan tahun Caka, panjang tahun, induṅ poé
+// Kolom 2: bulan dan tahun Caka, panjang tahun, windu, induṅ poé
 function htmlKolomCaka(jdAwal, jdAkhir) {
     const a = jd2cakaSunda(jdAwal), b = jd2cakaSunda(jdAkhir);
     const judul = judulRentang(
@@ -67,8 +87,9 @@ function htmlKolomCaka(jdAwal, jdAkhir) {
     const panjang = t => `${panjangTahunCakaSunda(t)} hari`;
     return `
         <span class="judul-sunda bold">${judul}</span><br>
-        <b>tanggal:</b> ${a.tanggalCakaSunda} &ndash; ${b.tanggalCakaSunda};
+        <b>tanggal:</b> ${teksTanggalCaka(a.tanggalCakaSunda)} &ndash; ${teksTanggalCaka(b.tanggalCakaSunda)};
         <b>tahun:</b> ${rentangNilai(panjang(a.tahunCakaSunda), panjang(b.tahunCakaSunda))}<br>
+        <b>windu:</b> ${rentangNilai(teksWindu(a.tahunCakaSunda), teksWindu(b.tahunCakaSunda))}<br>
         <b>induṅ poé:</b> ${rentangNilai(teksIndungPoe(a.tahunCakaSunda), teksIndungPoe(b.tahunCakaSunda))}
     `;
 }
@@ -105,7 +126,7 @@ function dataHari(jd, utama = "caka") {
     const c = jd2cakaSunda(jd), s = jd2sakaSunda(jd);
     const npS = jd2npSunda(jd);
     const h = jd2hijriahKhgt(jd);
-    const tanggal = { caka: c.tanggalCakaSunda, saka: s.tanggalSakaSunda, gregorian: g.day };
+    const tanggal = { caka: htmlTanggalCaka(c.tanggalCakaSunda), saka: s.tanggalSakaSunda, gregorian: g.day };
     const lain = {
         caka: [teksSaka(s), formatGreg(g)],
         saka: [teksCaka(c), formatGreg(g)],
@@ -192,6 +213,8 @@ function blokTahunCaka(tahun) {
                 <b>awal:</b> ${formatGreg(jd2greg(awal))},<br>
                 <b>akhir:</b> ${formatGreg(jd2greg(akhir))},<br>
                 <b>panjang:</b> ${akhir - awal + 1} hari,<br>
+                <b>naktu taun:</b> ${teksNaktu(naktuTaunCakaSunda(tahun))},<br>
+                <b>windu:</b> ${teksWindu(tahun)},<br>
                 <b>induṅ poé:</b> ${teksIndungPoe(tahun)}
             </div>
         </div>`;
@@ -233,9 +256,9 @@ function htmlSelHari(jd, utama) {
     return htmlTabelHari(dataHari(jd, utama));
 }
 
-// Judul kolom: ahad..saptu dengan nomor
+// Judul kolom: radité..tumpĕk dengan nomor
 function judulHariSunda() {
-    return Array.from({ length: 7 }, (_, i) => `${superscript(i + 1)}${daftar_hariPekanSunda[i + 1]}`);
+    return Array.from({ length: 7 }, (_, i) => `${superscript(i + 1)}${daftar_saptawaraSunda[i + 1]}`);
 }
 
 
@@ -245,11 +268,12 @@ function judulHariSunda() {
 
 // Bulan-bulan satu tahun dengan awal Masehi dan panjangnya; judul satu blok dengan
 // bulan pertama agar tidak terpisah di ujung kolom; yang tampil ditebalkan
-function blokDaftarBulan(judul, daftarNama, awalBulan, panjangBulan, jdAwal, jdAkhir) {
+//   tambahan(b): teks sesudah panjang bulan (boleh kosong)
+function blokDaftarBulan(judul, daftarNama, awalBulan, panjangBulan, jdAwal, jdAkhir, tambahan = () => "") {
     const baris = [`<b>${judul}</b>`];
     for (let b = 1; b <= 12; b++) {
         const awal = awalBulan(b), panjang = panjangBulan(b);
-        const teks = `${bernomor(daftarNama, b)}: ${formatGreg(jd2greg(awal))}, ${panjang} hari`;
+        const teks = `${bernomor(daftarNama, b)}: ${formatGreg(jd2greg(awal))}, ${panjang} hari${tambahan(b)}`;
         baris.push(awal <= jdAkhir && awal + panjang - 1 >= jdAwal ? `<b>${teks}</b>` : teks);
     }
     return [`${baris[0]}<br>${baris[1]}`, ...baris.slice(2)];
@@ -260,8 +284,9 @@ function renderBlokTeks(ctx) {
     const wadah = document.getElementById("primbon-flow-container");
     if (!wadah) return;
     wadah.innerHTML = htmlKoran([
-        ...blokDaftarBulan(`bulan tahun Caka ${namaTahunCaka(tahunCaka)}`, daftar_bulanCakaSunda,
-            b => cakaSunda2jd(1, b, tahunCaka), b => panjangBulanCakaSunda(b, tahunCaka), jdAwal, jdAkhir),
+        ...blokDaftarBulan(`bulan tahun Caka ${namaTahunCaka(tahunCaka)} (naktu taun ${teksNaktu(naktuTaunCakaSunda(tahunCaka))})`,
+            daftar_bulanCakaSunda, b => cakaSunda2jd(1, b, tahunCaka), b => panjangBulanCakaSunda(b, tahunCaka),
+            jdAwal, jdAkhir, b => `, naktu ${teksNaktu(naktuBulanCakaSunda(b))}`),
         ...blokDaftarBulan(`bulan tahun Saka ${tahunSaka}`, daftar_bulanSakaSunda,
             b => sakaSunda2jd(1, b, tahunSaka), b => panjangBulanSakaSunda(b, tahunSaka), jdAwal, jdAkhir),
     ]);

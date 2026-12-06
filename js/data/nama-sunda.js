@@ -14,11 +14,21 @@ const daftar_bulanCakaSunda = ["bulan",
   "kartika", "margasira", "posya", "maga", "palguna", "sétra",
   "wésaka", "yésta", "asada", "srawana", "badra", "asuji"];
 
-// Nama tahun dalam windu Caka Sunda; tahun panjang: ke-2, 5, 8
-const daftar_tahunCakaSunda = ["windu",
-  "kĕbo", "moñèt", "huraṅ tutug", "kalabaṅ", "ĕmbé", "kŏyŏp", "caciṅ", "huraṅ tĕmbĕy"];
+// Nama taun dalam windu Caka Sunda; tahun panjang: ke-2, 5, 8
+const daftar_tahunCakaSunda = ["taun",
+  "kĕbo", "moñèt", "huraṅ tĕmbĕy", "kalabaṅ", "ĕmbé", "kŏyŏp", "caciṅ", "huraṅ tutug"];
 
-// Nama hari sepekan, ahad..saptu
+// Nama windu dalam induṅ poé, bergiliran
+const daftar_winduCakaSunda = ["windu", "adi", "kuntara", "sĕṅara", "sañcaya"];
+
+// Paksa tanggal Caka Sunda dan singkatannya (1s … 15s, 1k … 15k)
+const daftar_paksaCakaSunda = ["paksa", "suklapaksa", "krĕsnapaksa"];
+const singkatan_paksaCakaSunda = ["", "s", "k"];
+
+// Nama hari sepekan (saptawara), radité..tumpĕk
+const daftar_saptawaraSunda = ["saptawara", "radité", "soma", "aṅgara", "buda", "rĕspati", "sukra", "tumpĕk"];
+
+// Nama hari sepekan versi Arab, ahad..saptu
 const daftar_hariPekanSunda = ["poé", "ahad", "sĕnin", "salasa", "rĕbo", "kĕmis", "jumaʿah", "saptu"];
 
 // ---- Pawukon dan wewaran Sunda ----

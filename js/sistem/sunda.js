@@ -16,7 +16,15 @@
 //            pada tahun panjang
 //   windu    8 tahun = 2835 hari; tahun panjang (355 hari) tahun ke-2, 5, 8
 //   induṅ poé  120 tahun = 15 windu kurang 1 hari: tahun ke-120 selalu pendek
-//            (42524 hari, rata-rata bulan 29,530556 hari)
+//            (42524 hari, rata-rata bulan 29,530556 hari); tuṅgul poé = nomor
+//            induṅ poé (1-120 ke-1, …, 1921-2040 ke-17)
+//   windu    dalam satu induṅ poé dinamai adi, kuntara, sĕṅara, sañcaya
+//            bergiliran; tiap empat windu satu tuṅgul windu (ke-1 … ke-4,
+//            yang terakhir hanya tiga windu)
+//   tanggal  1-15 suklapaksa (1s … 15s), 16-30 krĕsnapaksa (1k … 15k)
+//   naktu    nilai hari dan pasar untuk tiap taun dan bulan: hari dan
+//            pancawara tanggal 1 bulan = induṅ poé + (naktu taun - 1) +
+//            naktu bulan (naktu bulan 7/5 berarti 0)
 //   awal     1 kartika 1 = 27-10-122 Julian (sĕnin manis)
 //
 // Titik awal keduanya diturunkan dari contoh konversi sumber: dari 1-3-2012
@@ -24,7 +32,8 @@
 // hari (Caka), hasilnya 10 katiga 1934 S dan 1 palguna 1948 C.
 //
 // Induṅ poé dinamai menurut hari dan pancawara Sunda 1 kartika tahun pertama
-// tiap 120 tahun: 1-120 sĕnin manis, 121-240 ahad kaliwon, dst. (tiap 120 tahun
+// tiap 120 tahun: 1-120 soma (sĕnin) manis, 121-240 radité (ahad) kaliwon, …,
+// 1921-2040 tumpĕk kaliwon, dst. (tiap 120 tahun
 // mundur satu hari sepekan dan satu pancawara).
 //
 // Pawukon Sunda: wuku dan wara 1-10 (lihat bagian pawukon di bawah).
@@ -160,18 +169,35 @@ function jd2tahunCakaSunda(jd) {
   return jd2cakaSunda(jd).tahunCakaSunda;
 }
 
-// Nomor tahun dalam windu (1 kĕbo … 8); nama: daftar_tahunCakaSunda
-function tahunCakaSunda2windu(tahun) {
+// Nomor taun dalam windu (1 kĕbo … 8 huraṅ tutug); nama: daftar_tahunCakaSunda
+function tahunCakaSunda2taun(tahun) {
   return modulo(tahun - 1, 8) + 1;
 }
 
-function jd2tahunWinduCakaSunda(jd) {
+function jd2taunCakaSunda(jd) {
+  return tahunCakaSunda2taun(jd2tahunCakaSunda(jd));
+}
+
+// Windu dan tuṅgul tempat tahun itu berada:
+//   { winduKe (1..15 dalam induṅ poé), windu (1 adi … 4 sañcaya; nama:
+//     daftar_winduCakaSunda), tunggulWindu (1..4), tunggulPoe (nomor induṅ poé) }
+function tahunCakaSunda2windu(tahun) {
+  const { A, B } = _csPecahTahun(tahun);
+  return { winduKe: B + 1, windu: B % 4 + 1, tunggulWindu: Math.floor(B / 4) + 1, tunggulPoe: A + 1 };
+}
+
+function jd2winduCakaSunda(jd) {
   return tahunCakaSunda2windu(jd2tahunCakaSunda(jd));
+}
+
+// Suklapaksa (1) atau krĕsnapaksa (2) dan tanggal dalam paksa (1..15)
+function tanggalCakaSunda2paksa(tanggal) {
+  return tanggal <= 15 ? { paksa: 1, tanggalPaksa: tanggal } : { paksa: 2, tanggalPaksa: tanggal - 15 };
 }
 
 // Tahun panjang: ke-2, 5, 8 windu, kecuali tahun ke-120 induṅ poé
 function isPanjangCakaSunda(tahun) {
-  return [2, 5, 8].includes(tahunCakaSunda2windu(tahun)) && modulo(tahun, 120) !== 0;
+  return [2, 5, 8].includes(tahunCakaSunda2taun(tahun)) && modulo(tahun, 120) !== 0;
 }
 
 function panjangTahunCakaSunda(tahun) {
@@ -190,6 +216,35 @@ function jd2hariAwalBulanCakaSunda(jd) {
 
 function jd2hariAwalTahunCakaSunda(jd) {
   return cakaSunda2jd(1, 1, jd2tahunCakaSunda(jd));
+}
+
+// ---- Naktu ----
+
+// Naktu taun (indeks = nomor taun dalam windu) dan naktu bulan (indeks = bulan)
+const naktu_taunCakaSunda = { hari: [0, 1, 5, 3, 7, 4, 2, 6, 3], pasar: [0, 1, 5, 5, 4, 3, 3, 2, 1] };
+const naktu_bulanCakaSunda = {
+  hari:  [0, 7, 2, 3, 5, 6, 1, 2, 4, 5, 7, 1, 3],
+  pasar: [0, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 5, 5],
+};
+
+function naktuTaunCakaSunda(tahun) {
+  const n = tahunCakaSunda2taun(tahun);
+  return { hari: naktu_taunCakaSunda.hari[n], pasar: naktu_taunCakaSunda.pasar[n] };
+}
+
+function naktuBulanCakaSunda(bulan) {
+  return { hari: naktu_bulanCakaSunda.hari[bulan], pasar: naktu_bulanCakaSunda.pasar[bulan] };
+}
+
+// Hari (1 radité … 7 tumpĕk) dan pancawara Sunda (1 manis … 5 kaliwon) sebuah
+// tanggal Caka menurut hitungan naktu dari induṅ poé (sama dengan hasil JD)
+function cakaSunda2poeNaktu(tanggal, bulan, tahun) {
+  const i = tahunCakaSunda2indungPoe(tahun);
+  const nt = naktuTaunCakaSunda(tahun), nb = naktuBulanCakaSunda(bulan);
+  return {
+    hari: modulo(i.hariPekan - 1 + nt.hari - 1 + nb.hari + tanggal - 1, 7) + 1,
+    pancawara: modulo(i.pancawara - 1 + nt.pasar - 1 + nb.pasar + tanggal - 1, 5) + 1,
+  };
 }
 
 // ---- Pawukon dan wewaran Sunda ----
@@ -266,8 +321,8 @@ function tahunCakaSunda2awalIndungPoe(tahun) {
 }
 
 // Induṅ poé tahun itu: hari dan pancawara Sunda 1 kartika tahun pertamanya
-//   { hariPekan (1 ahad … 7 saptu), pancawara (1 manis … 5 kaliwon), tahunAwal, jd }
-// nama: daftar_hariPekanSunda[hariPekan] + daftar_pancawaraSunda[pancawara]
+//   { hariPekan (1 radité … 7 tumpĕk), pancawara (1 manis … 5 kaliwon), tahunAwal, jd }
+// nama: daftar_saptawaraSunda[hariPekan] + daftar_pancawaraSunda[pancawara]
 function tahunCakaSunda2indungPoe(tahun) {
   const tahunAwal = tahunCakaSunda2awalIndungPoe(tahun);
   const jd = cakaSunda2jd(1, 1, tahunAwal);
