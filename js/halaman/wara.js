@@ -4,13 +4,16 @@
 // halaman/wara.js - penyusun wara.html (perbandingan wara antarkalender)
 //
 // 1. Satu hari: wara 1-10 dan wuku menurut versi Jawa, Bali, Sasak, Sunda, dan
-//    Jawa Kuno, serta bilaṅ Bugis, untuk tanggal yang dipilih.
+//    Jawa Kuno, serta bilaṅ Bugis sejajar dengan wara yang sepanjang (bilaṅ
+//    tĕllu = triwara, ĕppa = caturwara, lima = pancawara, aséra = sangawara;
+//    bilaṅ duappulo dan putaran 60 hari di baris sendiri).
 // 2. Satu siklus pawukon (210 hari): satu atau semua unsur, tiap versi satu
 //    kolom, mulai dari sinta Jawa/Bali atau sinta Sunda.
 //
 // Setiap versi memberi NOMOR unsur dengan rumusnya sendiri; namanya diambil
 // dari daftar nama versi itu. Petak yang nomornya berbeda dari versi Jawa
-// diberi tanda (kelas .beda), karena di situ rumusnya memang berbeda.
+// diberi tanda (kelas .beda), karena di situ rumusnya memang berbeda. Bilaṅ
+// Bugis bukan bagian pawukon, jadi tidak dibandingkan.
 // Tanggal memakai Gregorian proleptik (sama dengan <input type="date">).
 // =============================================================================
 
@@ -27,6 +30,8 @@ const UNSUR_WARA = [
     { kunci: "w9", nama: "sangawara (wara 9)" },
     { kunci: "w10", nama: "dasawara (wara 10)" },
     { kunci: "wuku", nama: "wuku" },
+    { kunci: "w20", nama: "bilaṅ duappulo (20)" },
+    { kunci: "w60", nama: "putaran bilaṅ (60)" },
 ];
 
 const _w1Bali = np => isOdd(np2neptu75w(np)) ? 1 : 2;
@@ -34,7 +39,8 @@ const _w2Bali = np => isOdd(np2neptu75w(np)) ? 2 : 1;
 const _sunda = f => np => f(npJawa2npSunda(np));
 
 // Versi: nomor unsur dari np Jawa/Bali, dan daftar namanya. Unsur yang tidak
-// dimiliki sebuah versi tidak dicantumkan.
+// dimiliki sebuah versi tidak dicantumkan. Versi dengan "unsur" memberi nomor
+// dan nama langsung dari JD (bilaṅ Bugis, yang namanya bergantung pada putaran).
 const VERSI_WARA = [
     {
         kode: "jawa", nama: "Jawa",
@@ -71,26 +77,41 @@ const VERSI_WARA = [
     },
     {
         kode: "jawaKuno", nama: "Jawa Kuno",
-        nomor: { w5: np2w5, w6: np2w6, w7: np2w7, wuku: np2wuku },
-        daftar: { w5: daftar_pancawaraJawaKuno, w6: daftar_sadwaraJawaKuno, w7: daftar_saptawaraJawaKuno,
+        nomor: { w3: np2w3, w5: np2w5, w6: np2w6, w7: np2w7, wuku: np2wuku },
+        daftar: { w3: daftar_triwaraJawaKuno, w5: daftar_pancawaraJawaKuno, w6: daftar_sadwaraJawaKuno, w7: daftar_saptawaraJawaKuno,
                   wuku: daftar_wukuJawaKuno },
+    },
+    {
+        kode: "bugis", nama: "Bugis", tanpaBanding: true,
+        unsur: {
+            w3: jd => { const nb = jd2nb(jd); return { nomor: nb2bilangTellu(nb), nama: nb2namaBilangTellu(nb) }; },
+            w4: jd => { const n = jd2bilangEppa(jd); return { nomor: n, nama: daftar_bilangEppa[n] }; },
+            w5: jd => { const n = jd2bilangLima(jd); return { nomor: n, nama: daftar_bilangLima[n] }; },
+            w7: jd => { const n = jd2w7(jd); return { nomor: n, nama: daftar_hariPekanBugis[n] }; },
+            w9: jd => { const nb = jd2nb(jd); return { nomor: nb2bilangAsera(nb), nama: nb2namaBilangAsera(nb) }; },
+            w20: jd => { const n = jd2bilangDuappulo(jd); return { nomor: n, nama: daftar_bilangDuappulo[n] }; },
+            w60: jd => { const nb = jd2nb(jd); return { nomor: nb, nama: daftar_putaranBilang[nb2putaranBilang(nb)] }; },
+        },
     },
 ];
 
+const punyaUnsur = (versi, kunci) => Boolean(versi.unsur ? versi.unsur[kunci] : versi.nomor[kunci]);
+
 // Nomor dan nama satu unsur menurut satu versi; null bila versi itu tidak memilikinya
-function unsurVersi(versi, kunci, np) {
+function unsurVersi(versi, kunci, jd) {
+    if (versi.unsur) return versi.unsur[kunci] ? versi.unsur[kunci](jd) : null;
     const f = versi.nomor[kunci];
     if (!f) return null;
-    const nomor = f(np);
+    const nomor = f(jd2np(jd));
     return { nomor, nama: versi.daftar[kunci][nomor] ?? "" };
 }
 
 // Petak tabel: nomor kecil + nama; ditandai bila nomornya berbeda dari Jawa
-function htmlPetak(versi, kunci, np) {
-    const u = unsurVersi(versi, kunci, np);
+function htmlPetak(versi, kunci, jd) {
+    const u = unsurVersi(versi, kunci, jd);
     if (!u) return `<td class="kosong">&ndash;</td>`;
-    const jawa = unsurVersi(VERSI_WARA[0], kunci, np);
-    const beda = versi.kode !== "jawa" && u.nomor !== jawa.nomor;
+    const jawa = unsurVersi(VERSI_WARA[0], kunci, jd);
+    const beda = !versi.tanpaBanding && versi.kode !== "jawa" && jawa && u.nomor !== jawa.nomor;
     return `<td class="${beda ? "beda" : ""}">${superscript(u.nomor)}${u.nama || "&ndash;"}</td>`;
 }
 
@@ -109,34 +130,15 @@ function htmlTabelHari(jd) {
     const np = jd2np(jd);
     const kepala = VERSI_WARA.map(v => `<th>${v.nama}</th>`).join("");
     const baris = UNSUR_WARA.map(u =>
-        `<tr><th class="nama-baris">${u.nama}</th>${VERSI_WARA.map(v => htmlPetak(v, u.kunci, np)).join("")}</tr>`);
+        `<tr><th class="nama-baris">${u.nama}</th>${VERSI_WARA.map(v => htmlPetak(v, u.kunci, jd)).join("")}</tr>`);
     const npSunda = npJawa2npSunda(np);
     baris.push(`<tr><th class="nama-baris">nomor pawukon</th>
-        <td>${np}</td><td>${np}</td><td>${np}</td><td class="${npSunda !== np ? "beda" : ""}">${npSunda}</td><td>${np}</td></tr>`);
+        <td>${np}</td><td>${np}</td><td>${np}</td><td class="${npSunda !== np ? "beda" : ""}">${npSunda}</td><td>${np}</td>
+        <td class="kosong">&ndash;</td></tr>`);
     return `
         <table class="tabel-wara">
             <thead><tr><th></th>${kepala}</tr></thead>
             <tbody>${baris.join("")}</tbody>
-        </table>`;
-}
-
-// Bilaṅ Bugis: siklus 60 hari (tiga putaran bilaṅ duappulo)
-function htmlTabelBilang(jd) {
-    const nb = jd2nb(jd);
-    const baris = [
-        ["nomor bilaṅ", `${nb} dari 60`],
-        ["hari", bernomor(daftar_hariPekanBugis, jd2w7(jd))],
-        ["bilaṅ duappulo", `${bernomor(daftar_bilangDuappulo, nb2bilangDuappulo(nb))}
-            (${bernomor(daftar_putaranBilang, nb2putaranBilang(nb))})`],
-        ["bilaṅ tĕllu", `${superscript(nb2bilangTellu(nb))}${nb2namaBilangTellu(nb)}`],
-        ["bilaṅ ĕppa", bernomor(daftar_bilangEppa, nb2bilangEppa(nb))],
-        ["bilaṅ lima", bernomor(daftar_bilangLima, nb2bilangLima(nb))],
-        ["bilaṅ aséra", `${superscript(nb2bilangAsera(nb))}${nb2namaBilangAsera(nb)}`],
-    ];
-    return `
-        <table class="tabel-wara">
-            <thead><tr><th></th><th>Bugis</th></tr></thead>
-            <tbody>${baris.map(([k, v]) => `<tr><th class="nama-baris">${k}</th><td>${v}</td></tr>`).join("")}</tbody>
         </table>`;
 }
 
@@ -145,7 +147,6 @@ function renderHari(jd) {
         <span class="text-muted">&middot; ${daftar_saptawara[jd2w7(jd)]} ${daftar_pancawara[jd2w5(jd)]}
         &middot; JD ${jd2midnight(jd) + 0.5}</span>`);
     isiElemen("tabel-hari", htmlTabelHari(jd));
-    isiElemen("tabel-bilang", htmlTabelBilang(jd));
 }
 
 
@@ -161,7 +162,7 @@ function jdAwalSiklus(jd, mulai) {
 
 function htmlTabelSiklus(jd, pilihan, mulai) {
     const unsur = pilihan === "semua" ? UNSUR_WARA : UNSUR_WARA.filter(u => u.kunci === pilihan);
-    const versiUnsur = u => VERSI_WARA.filter(v => v.nomor[u.kunci]);
+    const versiUnsur = u => VERSI_WARA.filter(v => punyaUnsur(v, u.kunci));
     const semua = unsur.length > 1;
 
     const kepala1 = semua
@@ -176,7 +177,7 @@ function htmlTabelSiklus(jd, pilihan, mulai) {
     for (let i = 0; i < 210; i++) {
         const j = awal + i, np = jd2np(j);
         const isi = unsur.map(u => versiUnsur(u).map((v, k) =>
-            htmlPetak(v, u.kunci, np).replace("<td class=\"", `<td class="${k === 0 ? "awal-grup " : ""}`)).join("")).join("");
+            htmlPetak(v, u.kunci, j).replace("<td class=\"", `<td class="${k === 0 ? "awal-grup " : ""}`)).join("")).join("");
         baris.push(`<tr class="${j === hariIni ? "terpilih" : ""}${np2w7(np) === 1 ? " awal-wuku" : ""}">
             <td>${np}</td><td>${npJawa2npSunda(np)}</td><td class="tanggal">${formatGreg(jd2greg(j, true))}</td>${isi}</tr>`);
     }

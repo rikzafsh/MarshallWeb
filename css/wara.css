@@ -19,13 +19,6 @@
     margin-bottom: 0.75rem;
 }
 
-.jajar-tabel {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    align-items: flex-start;
-}
-
 .tabel-wara {
     border-collapse: collapse;
     font-size: 15px;

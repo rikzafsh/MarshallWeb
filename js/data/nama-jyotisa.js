@@ -16,6 +16,8 @@ const daftar_karana = ["", "kimtuǥna", "wawa", "walawa", "kolawa", "tꜽŧila",
 
 // Pawukon versi Jawa Kuno (nomor sama dengan sistem/pawukon.js)
 const daftar_saptawaraJawaKuno = ["saptawāra", "raditỿa", "soma", "äṅgara", "buđa", "wr̥haspati", "šukꭉa", "šanꜽšcara"];
+// Triwāra (r̀ggas pasar⸝): wijaya⹝kꭉānta = pasah Bali
+const daftar_triwaraJawaKuno = ["triwāra", "wijaya⹝kꭉānta", "wijaya⹝maṅgala", "wijaya⹝pūra"];
 const daftar_pancawaraJawaKuno = ["pañcawāra", "ümanis⸝", "pahiŋ", "pon", "wagꜽ", "kaliwwan⸝"];
 const daftar_sadwaraJawaKuno = ["sadwāra", "tuŋlꜽ", "hariyaŋ", "wurukuŋ", "panir̀wwan⸝", "wās⸝", "mawulu"];
 const daftar_wukuJawaKuno = ["wuku",
