@@ -37,6 +37,8 @@ js/
     bugis.js              kalender Bugis (bilaṅ tauṅ): bugis2jd/jd2bugis
     hijriah-bugis.js      kalender Hijriah Bugis (sipariyama, taqwīm)
     sasak.js              kalender Rowot Sasak: tanggal Hijriah windon, ngandaṅ rowot, mangsĕ
+    sunda.js              kalender Sunda: Saka Sunda (surya), Caka Sunda (candra), induṅ poé,
+                          pancawara Sunda
     astronomi.js          pintu ke vendor/persis: bujur Matahari/Bulan, bulan baru, ΔT,
                           ayanāṃśa, Matahari terbit; LOKASI_BAWAAN (Yogyakarta)
     jyotisa.js            kalender Jawa Kuno: pañcāṅga saat terbit, bulan amānta, tahun Šaka
@@ -45,6 +47,7 @@ js/
     nama-bugis.js         nama unsur kalender Bugis
     nama-bali.js          nama unsur kalender Bali (yang berbeda dari versi Jawa)
     nama-sasak.js         nama unsur kalender Sasak
+    nama-sunda.js         nama unsur kalender Sunda
     nama-jyotisa.js       nama Jawa Kuno/jyotisa (bulan, tithi, nakṣatra, yoga, karaṇa, wara, wuku)
   primbon/
     primbon.js            fungsi primbon + DAFTAR_PRIMBON
