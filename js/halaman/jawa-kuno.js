@@ -19,8 +19,7 @@
 // Alur: renderKalender({ utama, jdAwal, jdAkhir })
 //   1. tabel periode (4 kolom di atas)   -> htmlKolom*()
 //   2. grid kalender                     -> renderGridBulan() + htmlSelHari()
-//   3. blok teks bergaya koran           -> renderBlokTeks()
-//   4. tabel rāšī-lagna dan muhūr̀tta     -> renderTabelJyotisa()
+//   3. tabel rāšī-lagna dan muhūr̀tta     -> renderTabelJyotisa()
 // =============================================================================
 
 // ----------------------------------------------------------------------------
@@ -320,65 +319,7 @@ function judulHariJawaKuno() {
 
 
 // ----------------------------------------------------------------------------
-// 3. BLOK TEKS
-// ----------------------------------------------------------------------------
-
-// Penanggalan bergaya prasasti untuk satu hari (tahun Šaka yang berjalan)
-function teksPrasasti(jd) {
-    const p = jd2pancangaJawaKuno(jd, lokasi);
-    const b = jd2bulanJawaKuno(jd, lokasi);
-    const np = jd2np(jd);
-    return `swasti šaka war̀ṣâtīta ${b.tahunSaka}, ${namaBulanJawaKuno(b)} māsa, tiŧī ${daftar_tithi[p.tithiPaksa]},
-        ${daftar_paksa[p.paksa]} pakṣa, ${daftar_sadwaraJawaKuno[np2w6(np)]}, ${daftar_pancawaraJawaKuno[np2w5(np)]},
-        ${daftar_saptawaraJawaKuno[np2w7(np)]} wāra, ${daftar_wukuJawaKuno[np2wuku(np)]},
-        ${daftar_naksatra[p.naksatra]} nakṣatꭉa, ${daftar_dewata[p.naksatra]} déwatā,
-        ${daftar_mandala[p.naksatra]} maṇḍala, ${daftar_yoga[p.yoga]} yoga, ${daftar_karana[p.karana]} karaṇa,
-        ïrika diwasani`;
-}
-
-// Keterangan cara membaca sel hari
-function blokCaraBaca() {
-    return [`<b>cara membaca</b><br>Angka besar adalah tiŧī dalam pakṣa saat Matahari terbit (š šukla, berwarna;
-        k kr̥ṣṇa). ${labelUnsur("T")} tiŧī, ${labelUnsur("N")} nakṣatꭉa, ${labelUnsur("D")} déwatā,
-        ${labelUnsur("M")} maṇḍala, ${labelUnsur("Y")} yoga, ${labelUnsur("K")} karaṇa: unsur yang berlaku dari
-        terbit sampai terbit berikutnya. Jam dalam kurung adalah waktu berakhirnya unsur itu (waktu setempat);
-        tanda * (berwarna biru) berarti sesudah tengah malam, sebelum Matahari terbit hari berikutnya.
-        Nama tiŧī šukla berwarna merah. "kṣaya" menyebut tiŧī
-        yang terlewat sebelum hari berikutnya; "äđika" berarti tiŧī yang sama berlaku lagi pada hari berikutnya.`];
-}
-
-// Prasasti untuk hari ini bila tampil, selain itu untuk hari pertama bulan tampilan
-function blokPrasasti(jdAwal, jdAkhir) {
-    const kini = jdHariIni();
-    const jd = kini >= jdAwal && kini <= jdAkhir ? kini : jdAwal;
-    return [`<b>penanggalan prasasti, ${formatGreg(jd2greg(jd))}</b><br><i>${teksPrasasti(jd)}</i>`];
-}
-
-// Bulan-bulan tahun Šaka itu dengan awal Masehi dan panjangnya; yang tampil ditebalkan
-function blokDaftarBulan(tahunSaka, jdAwal, jdAkhir) {
-    const blok = [`<b>bulan tahun Šaka ${tahunSaka}</b>`];
-    bulanTahunSakaJawaKuno(tahunSaka, lokasi).forEach((b, i) => {
-        const teks = `${superscript(i + 1)}${namaBulanJawaKuno(b)}: ${formatGreg(jd2greg(b.jdHariAwal))},
-            ${b.jdHariAkhir - b.jdHariAwal + 1} hari`;
-        blok.push(b.jdHariAwal <= jdAkhir && b.jdHariAkhir >= jdAwal ? `<b>${teks}</b>` : teks);
-    });
-    return blok;
-}
-
-function renderBlokTeks(ctx) {
-    const { tahunSaka, jdAwal, jdAkhir } = ctx;
-    const wadah = document.getElementById("primbon-flow-container");
-    if (!wadah) return;
-    wadah.innerHTML = htmlKoran([
-        ...blokCaraBaca(),
-        ...blokPrasasti(jdAwal, jdAkhir),
-        ...blokDaftarBulan(tahunSaka, jdAwal, jdAkhir),
-    ]);
-}
-
-
-// ----------------------------------------------------------------------------
-// 4. TABEL RĀŠĪ-LAGNA DAN MUHŪR̀TTA
+// 3. TABEL RĀŠĪ-LAGNA DAN MUHŪR̀TTA
 // ----------------------------------------------------------------------------
 
 // Kelas warna jam: merah untuk yang memuat/menandai Matahari terbit, biru untuk
@@ -443,15 +384,15 @@ function htmlTabelMuhurta(jdAwal, jdAkhir, bagian) {
             .map((t, i) => ({ jdUT: t, kelas: kelasJam(t, jd, bagian === "siang" && i === 0) })));
 }
 
-// Ketiga tabel berjajar (turun ke baris berikutnya bila layar sempit)
+// Ketiga tabel berjajar selebar grid kalender (turun ke baris berikutnya bila tidak muat)
 function renderTabelJyotisa({ jdAwal, jdAkhir }) {
     const wadah = document.getElementById("tabel-jyotisa");
     if (!wadah) return;
     wadah.innerHTML = `
         <div class="jajar-tabel">
-            <div class="overflow-auto">${htmlTabelLagna(jdAwal, jdAkhir)}</div>
-            <div class="overflow-auto">${htmlTabelMuhurta(jdAwal, jdAkhir, "siang")}</div>
-            <div class="overflow-auto">${htmlTabelMuhurta(jdAwal, jdAkhir, "malam")}</div>
+            <div class="tabel-lagna">${htmlTabelLagna(jdAwal, jdAkhir)}</div>
+            <div class="tabel-muhurta">${htmlTabelMuhurta(jdAwal, jdAkhir, "siang")}</div>
+            <div class="tabel-muhurta">${htmlTabelMuhurta(jdAwal, jdAkhir, "malam")}</div>
         </div>`;
 }
 
@@ -483,10 +424,7 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     });
     pasSelKalender();
 
-    // 3. Blok teks
-    renderBlokTeks(ctx);
-
-    // 4. Tabel rāšī-lagna dan muhūr̀tta
+    // 3. Tabel rāšī-lagna dan muhūr̀tta
     renderTabelJyotisa(ctx);
 }
 

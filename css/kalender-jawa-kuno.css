@@ -53,16 +53,24 @@
 }
 
 /* ---------- Tabel rāšī-lagna dan muhūr̀tta ---------- */
-/* tiga tabel berjajar; turun ke baris berikutnya bila tidak muat */
+/* tiga tabel berjajar memenuhi lebar grid kalender, dibagi menurut jumlah
+   kolomnya (13 : 16 : 16); tabel turun ke baris berikutnya bila tidak muat */
 .jajar-tabel {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    justify-content: center;
     align-items: flex-start;
 }
 
+.jajar-tabel > div {
+    min-width: max-content;
+}
+
+.jajar-tabel > .tabel-lagna   { flex: 13 1 0; }
+.jajar-tabel > .tabel-muhurta { flex: 16 1 0; }
+
 .tabel-jyotisa {
+    width: 100%;
     border-collapse: collapse;
     font-size: 12px;
     caption-side: top;
