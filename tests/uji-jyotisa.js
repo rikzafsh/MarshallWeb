@@ -59,7 +59,7 @@ const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h 
     const teksHarap = Object.entries(harap).map(([y, b]) => `${y}:${b}`).join(",");
     cek("adhika māsa 2001-2026 sesuai daftar", temu.join(",") === teksHarap, `${temu.join(",")} / ${teksHarap}`);
     const ksaya = c.bulanTahunSakaJawaKuno(1963 - 78).concat(c.bulanTahunSakaJawaKuno(1964 - 78)).filter(b => b.ksaya);
-    cek("kṣaya māsa 1963: kar̀t͟tika-mār̀g͟gašira (mār̀g͟gašira terlewat)", ksaya.length === 1 && ksaya[0].bulan === 8
+    cek("kṣaya māsa 1963: kar̀ttika-mār̀ggašira (mār̀ggašira terlewat)", ksaya.length === 1 && ksaya[0].bulan === 8
         && ksaya[0].bulanHilang === 9, JSON.stringify(ksaya.map(b => [b.bulan, b.bulanHilang])));
 }
 
@@ -79,7 +79,7 @@ const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h 
     cek("hari pertama setiap bulan bertithi pꭉaŧama (atau dwitīya)", awal === 0, `(${awal})`);
     const b = c.jd2bulanJawaKuno(c.greg2JD(2026, 12, 5));
     const p = c.jd2pancangaJawaKuno(c.greg2JD(2026, 12, 5));
-    cek("5-12-2026 = tithi 12 kr̥ṣṇa, kar̀t͟tika 1948", p.tithiPaksa === 12 && p.paksa === 2 && b.bulan === 8 && b.tahunSaka === 1948);
+    cek("5-12-2026 = tithi 12 kr̥ṣṇa, kar̀ttika 1948", p.tithiPaksa === 12 && p.paksa === 2 && b.bulan === 8 && b.tahunSaka === 1948);
 }
 
 // 4. Rangkaian unsur dalam sehari: bersambung antarhari, batas di antara dua terbit,

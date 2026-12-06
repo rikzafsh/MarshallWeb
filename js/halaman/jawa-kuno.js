@@ -95,11 +95,16 @@ function namaBulanJawaKuno(b) {
 // Nilai yang sama di awal dan akhir bulan ditulis sekali, selain itu sebagai rentang
 const rentangNilai = (a, b) => a === b ? a : `${a} &ndash; ${b}`;
 
-// Jam setempat hh.mm
+// Jam setempat hh:mm
 function teksJam(jdUT) {
     const jam = jd2jamLokal(jdUT, lokasi);
     const menit = Math.round(jam * 60);
-    return `${pad2(Math.floor(menit / 60) % 24)}.${pad2(menit % 60)}`;
+    return `${pad2(Math.floor(menit / 60) % 24)}:${pad2(menit % 60)}`;
+}
+
+// Nama wara dengan suku kata pertamanya ditebalkan
+function tebalSukuAwal(nama, suku) {
+    return suku && nama.startsWith(suku) ? `<b>${suku}</b>${nama.slice(suku.length)}` : nama;
 }
 
 
@@ -155,7 +160,7 @@ const HURUF_PAKSA = ["", "š", "k"];
 function htmlTithi(tithi, hurufKecil = true) {
     const paksa = tithi <= 15 ? 1 : 2;
     const kelas = paksa === 1 ? ` class="tithi-sukla"` : "";
-    const huruf = hurufKecil ? `<span class="huruf-paksa">${HURUF_PAKSA[paksa]}</span>` : HURUF_PAKSA[paksa];
+    const huruf = hurufKecil ? `<span class="huruf-paksa">${HURUF_PAKSA[paksa]}</span>` : `<b>${HURUF_PAKSA[paksa]}</b>`;
     return `<span${kelas}>${((tithi - 1) % 15) + 1}${huruf}</span>`;
 }
 
@@ -169,9 +174,10 @@ function tandaTithi(jd) {
     return "";
 }
 
-// Jam berakhirnya unsur; * bila sesudah tengah malam (sebelum terbit berikutnya)
+// Jam berakhirnya unsur; sesudah tengah malam (sebelum terbit berikutnya) diberi * dan berwarna
 function teksAkhir(jdUT, jdTanggal) {
-    return `${teksJam(jdUT)}${jdUT2tanggal(jdUT, lokasi) > jd2midnight(jdTanggal) ? "*" : ""}`;
+    return jdUT2tanggal(jdUT, lokasi) > jd2midnight(jdTanggal)
+        ? `<span class="lewat-tengah-malam">${teksJam(jdUT)}*</span>` : teksJam(jdUT);
 }
 
 // Rangkaian unsur sepanjang hari: "¹⁰dašamī (10.19) → ¹¹ë́kādašī"
@@ -193,15 +199,18 @@ function dataHari(jd, utama = "jawaKuno") {
     const r = jd2rangkaianJawaKuno(jd, lokasi);
     const np = jd2np(jd);
     const terbenam = jdTerbenamMatahari(jd, lokasi);
-    const tithi = n => `${superscript(((n - 1) % 15) + 1)}${daftar_tithi[((n - 1) % 15) + 1]}`;
+    const tithi = n => {
+        const nama = `${superscript(((n - 1) % 15) + 1)}${daftar_tithi[((n - 1) % 15) + 1]}`;
+        return n <= 15 ? `<span class="tithi-sukla">${nama}</span>` : nama;   // šukla berwarna
+    };
     // spasi tak terputus supaya label tidak terpisah dari namanya di ujung baris
     const naksatra = n => `${superscript(n)}${daftar_naksatra[n]}&nbsp;${labelUnsur("N")}, `
         + `${daftar_dewata[n]}&nbsp;${labelUnsur("D")}, ${daftar_mandala[n]}&nbsp;${labelUnsur("M")}`;
     return {
         num: utamaGreg ? g.day : htmlTithi(p.tithi),
-        sadwara: daftar_sadwaraJawaKuno[np2w6(np)],
-        pancawara: `<b>${daftar_pancawaraJawaKuno[np2w5(np)]}</b>`,
-        saptawara: daftar_saptawaraJawaKuno[np2w7(np)],
+        sadwara: tebalSukuAwal(daftar_sadwaraJawaKuno[np2w6(np)], sukuAwal_sadwaraJawaKuno[np2w6(np)]),
+        pancawara: tebalSukuAwal(daftar_pancawaraJawaKuno[np2w5(np)], sukuAwal_pancawaraJawaKuno[np2w5(np)]),
+        saptawara: tebalSukuAwal(daftar_saptawaraJawaKuno[np2w7(np)], sukuAwal_saptawaraJawaKuno[np2w7(np)]),
         lain: utamaGreg ? `${htmlTithi(p.tithi, false)} ${namaBulanJawaKuno(jd2bulanJawaKuno(jd, lokasi))}` : formatGreg(g),
         tanda: tandaTithi(jd),
         matahari: `${teksJam(p.jdTerbit)} ☼ ${terbenam === null ? "-" : teksJam(terbenam)}`,
@@ -332,7 +341,8 @@ function blokCaraBaca() {
         k kr̥ṣṇa). ${labelUnsur("T")} tiŧī, ${labelUnsur("N")} nakṣatꭉa, ${labelUnsur("D")} déwatā,
         ${labelUnsur("M")} maṇḍala, ${labelUnsur("Y")} yoga, ${labelUnsur("K")} karaṇa: unsur yang berlaku dari
         terbit sampai terbit berikutnya. Jam dalam kurung adalah waktu berakhirnya unsur itu (waktu setempat);
-        tanda * berarti sesudah tengah malam, sebelum Matahari terbit hari berikutnya. "kṣaya" menyebut tiŧī
+        tanda * (berwarna biru) berarti sesudah tengah malam, sebelum Matahari terbit hari berikutnya.
+        Nama tiŧī šukla berwarna merah. "kṣaya" menyebut tiŧī
         yang terlewat sebelum hari berikutnya; "äđika" berarti tiŧī yang sama berlaku lagi pada hari berikutnya.`];
 }
 
