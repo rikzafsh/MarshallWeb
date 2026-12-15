@@ -25,7 +25,10 @@
 // sistem/astronomi.js; untuk prasasti tua hasilnya bisa berbeda dengan hitungan
 // siddhānta, dan ketidakpastian ΔT membuat batas dekat terbit bisa bergeser.
 //
-// Butuh: inti/tanggal.js (greg2JD), sistem/astronomi.js
+// Par̀wwéṣa (penguasa par̀wwa) dihitung dengan kaidah Khaṇḍakhādyaka yang dikutip
+// al-Bīrūnī (India, bab LX), lihat jd2parwesaJawaKuno.
+//
+// Butuh: inti/tanggal.js (greg2JD, julian2JD), sistem/astronomi.js
 // Nama: data/nama-jyotisa.js
 // =============================================================================
 
@@ -194,6 +197,41 @@ function jdHariSesudah(jdUT, lokasi = LOKASI_BAWAAN) {
   const tanggal = jdUT2tanggal(jdUT, lokasi);
   const terbit = jdTerbitMatahari(tanggal, lokasi) ?? jdTengahMalamUT(tanggal, lokasi) + 0.25;
   return terbit > jdUT ? tanggal : tanggal + 1;
+}
+
+// ---- Par̀wwa dan par̀wwéṣa (Khaṇḍakhādyaka) ----
+//
+// Kaidah Khaṇḍakhādyaka menurut al-Bīrūnī (India, bab LX):
+//   tulis ahargaṇa A di dua tempat; kalikan yang satu dengan 50, bagi 1296
+//   (pecahan ≥ ½ dibulatkan ke atas), tambah 1063, tambah A yang kedua, bagi 180.
+//   Hasil bagi = banyaknya par̀wwa yang telah lewat; hasil bagi mod 7 = jarak
+//   par̀wwa ini dari par̀wwa bꭉahmā. Sisa bagi (0-179) = bagian par̀wwa yang telah
+//   lewat; bila 180 - sisa < 15, gerhana Bulan mungkin terjadi.
+// Bilangan S = A + 50A/1296 + 1063 bertambah 1,03858 per hari: itu gerak
+// Matahari terhadap simpul Bulan (rāhu) dalam derajat, sehingga satu par̀wwa
+// (180) = 173,31 hari, setengah tahun gerhana. Pada awal 665 S mod 360 = 343°,
+// sama dengan selisih bujur rata-rata Matahari dan simpul saat itu (342,8°).
+//
+// Ahargaṇa Khaṇḍakhādyaka dihitung dari tengah malam rata-rata 22/23 Maret 665
+// Julian (Ujjayinī), hari Minggu, Šaka 587.
+
+const KHANDAKHADYAKA_EPOCH_JD = julian2JD(665, 3, 23);
+
+// Ahargaṇa Khaṇḍakhādyaka: hari sipil sejak 23-3-665 J (hari itu 0)
+function jd2aharganaKhandakhadyaka(jd) {
+  return jd2midnight(jd) - KHANDAKHADYAKA_EPOCH_JD;
+}
+
+// Par̀wwa tempat tanggal itu berada:
+//   { ahargana, parwa (banyaknya par̀wwa yang telah lewat), parwesa (1 bꭉahmā …
+//     7 yama; nama: daftar_parwesa), lewat (0-179), sisa (180 - lewat),
+//     grahana (sisa < 15: gerhana Bulan mungkin) }
+function jd2parwesaJawaKuno(jd) {
+  const A = jd2aharganaKhandakhadyaka(jd);
+  const S = A + Math.floor(A * 50 / 1296 + 0.5) + 1063;
+  const parwa = Math.floor(S / 180);
+  const lewat = S - parwa * 180;
+  return { ahargana: A, parwa, parwesa: modulo(parwa, 7) + 1, lewat, sisa: 180 - lewat, grahana: 180 - lewat < 15 };
 }
 
 // ---- Bulan amānta dalam satu tahun Šaka ----

@@ -148,5 +148,35 @@ const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h 
     cek("Šaka 1, 2, 700, 701: 12/13 bulan mulai cꜽtꭉa dan bersambung", salah === 0, `(${salah})`);
 }
 
+// 7. Par̀wwéṣa (Khaṇḍakhādyaka)
+{
+    const ep = c.julian2JD(665, 3, 23);
+    const p0 = c.jd2parwesaJawaKuno(ep);
+    cek("ahargaṇa 0 pada 23-3-665 J (Minggu)", p0.ahargana === 0 && c.jd2hariPekan(ep) === 0);
+    cek("awal: S = 1063 → par̀wwa 5, lewat 163, par̀wwéṣa ägni", p0.parwa === 5 && p0.lewat === 163 && p0.parwesa === 6);
+    // gerhana Bulan nyata (NASA) jatuh di akhir par̀wwa. Gerak rata-rata Khaṇḍakhādyaka
+    // tertinggal ±10° sejak 665, jadi sebagian gerhana kini jatuh pada sisa 15-22
+    // (mis. 14-3-2025 sisa 15, 12-1-2028 sisa 22) dan tidak terdeteksi kaidah ini.
+    const gerhana = [[2025, 9, 7], [2026, 3, 3], [2026, 8, 28], [2028, 12, 31], [2029, 6, 26], [2029, 12, 20]];
+    const tidak = gerhana.filter(([y, m, d]) => !c.jd2parwesaJawaKuno(c.greg2JD(y, m, d)).grahana);
+    cek("gerhana Bulan 2025-2029 jatuh pada sisa par̀wwa < 15", !tidak.length, JSON.stringify(tidak));
+    const sisaGerhana = [[2025, 3, 14], [2028, 1, 12], [2028, 7, 6]].map(([y, m, d]) => c.jd2parwesaJawaKuno(c.greg2JD(y, m, d)).sisa);
+    cek("gerhana lain tetap di akhir par̀wwa (sisa < 25)", sisaGerhana.every(x => x < 25), sisaGerhana.join());
+    // par̀wwa ±173,3 hari; par̀wwéṣa naik satu tiap par̀wwa
+    let salah = 0, lalu = null, mulai = null;
+    const panjang = [];
+    for (let jd = c.greg2JD(2020, 1, 1); jd < c.greg2JD(2030, 1, 1); jd++) {
+        const p = c.jd2parwesaJawaKuno(jd);
+        if (lalu && p.parwa !== lalu.parwa) {
+            if (p.parwa !== lalu.parwa + 1 || p.parwesa !== lalu.parwesa % 7 + 1) salah++;
+            if (mulai !== null) panjang.push(jd - mulai);
+            mulai = jd;
+        }
+        lalu = p;
+    }
+    cek("par̀wwa bersambung, par̀wwéṣa bergiliran 1-7, panjang 173/174 hari",
+        !salah && panjang.every(n => n === 173 || n === 174), `${salah} ${[...new Set(panjang)]}`);
+}
+
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
 process.exit(gagal === 0 ? 0 : 1);

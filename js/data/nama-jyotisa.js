@@ -35,4 +35,8 @@ const simbol_rasi = ["", "♈\uFE0E", "♉\uFE0E", "♊\uFE0E", "♋\uFE0E", "�
   "♎\uFE0E", "♏\uFE0E", "♐\uFE0E", "♑\uFE0E", "♒\uFE0E", "♓\uFE0E"];
 
 // Muhūr̀tta: 15 siang (1-15) dan 15 malam (16-30) dengan nama yang sama
+// Par̀wwéṣa: penguasa par̀wwa (selang ±173 hari antara dua kemungkinan gerhana Bulan),
+// bergiliran tujuh (Bṛhatsaṃhitā V.19-23, lihat jd2parwesaJawaKuno)
+const daftar_parwesa = ["par̀wwéṣa", "bꭉahmā", "šaši", "ïndꭉa", "kuwéra", "baruṇa", "ägni", "yama"];
+
 const daftar_muhurta = ["muhūr̀tta", "rꜷdꭉa", "šwéta", "mꜽtꭉa", "sāraƀaṭa", "sāwitꭉa", "wꜽrājỿa", "wišwāwasu", "äƀijit⸝", "rꜷhiṇa", "bala", "wijaya", "nꜽriti", "baruṇa", "somỿa", "bago"];
