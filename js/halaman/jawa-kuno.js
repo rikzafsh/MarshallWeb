@@ -379,20 +379,24 @@ function htmlTabelLagna(jdAwal, jdAkhir) {
 function htmlTabelMuhurta(jdAwal, jdAkhir, bagian) {
     const awalNomor = bagian === "siang" ? 1 : 16;
     const kolom = daftar_muhurta.slice(1).map((nama, i) => `${superscript(awalNomor + i)}${nama}`);
-    return htmlTabelJam(`muhūr̀tta ${bagian} hari`, "jam mulainya", kolom, jdAwal, jdAkhir,
-        jd => jd2muhurtaJawaKuno(jd, lokasi)[bagian]
-            .map((t, i) => ({ jdUT: t, kelas: kelasJam(t, jd, bagian === "siang" && i === 0) })));
+    // jam berakhirnya, seperti tabel lagna; muhūr̀tta terakhir malam berakhir saat terbit (merah)
+    return htmlTabelJam(`muhūr̀tta ${bagian} hari`, "jam berakhirnya", kolom, jdAwal, jdAkhir,
+        jd => jd2muhurtaJawaKuno(jd, lokasi)[bagian === "siang" ? "akhirSiang" : "akhirMalam"]
+            .map((t, i) => ({ jdUT: t, kelas: kelasJam(t, jd, bagian === "malam" && i === 14) })));
 }
 
-// Ketiga tabel berjajar selebar grid kalender (turun ke baris berikutnya bila tidak muat)
+// Tabel lagna di kiri, muhūr̀tta siang dan malam bertumpuk di kanan, selebar grid
+// kalender (kolom kanan turun ke bawah bila tidak muat)
 function renderTabelJyotisa({ jdAwal, jdAkhir }) {
     const wadah = document.getElementById("tabel-jyotisa");
     if (!wadah) return;
     wadah.innerHTML = `
         <div class="jajar-tabel">
             <div class="tabel-lagna">${htmlTabelLagna(jdAwal, jdAkhir)}</div>
-            <div class="tabel-muhurta">${htmlTabelMuhurta(jdAwal, jdAkhir, "siang")}</div>
-            <div class="tabel-muhurta">${htmlTabelMuhurta(jdAwal, jdAkhir, "malam")}</div>
+            <div class="tabel-muhurta">
+                ${htmlTabelMuhurta(jdAwal, jdAkhir, "siang")}
+                ${htmlTabelMuhurta(jdAwal, jdAkhir, "malam")}
+            </div>
         </div>`;
 }
 

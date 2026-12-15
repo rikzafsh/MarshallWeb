@@ -174,14 +174,19 @@ function jd2akhirLagnaJawaKuno(jdTanggal, rasiPertama, lokasi = LOKASI_BAWAAN) {
   return hasil;
 }
 
-// Awal 15 muhūrta siang (terbit sampai terbenam) dan 15 muhūrta malam
-// (terbenam sampai terbit berikutnya): { siang: [jd × 15], malam: [jd × 15] }
+// 15 muhūrta siang (terbit sampai terbenam) dan 15 muhūrta malam (terbenam
+// sampai terbit berikutnya): saat mulai { siang, malam } dan saat berakhirnya
+// { akhirSiang, akhirMalam }, masing-masing [jd × 15]. akhirSiang[14] =
+// terbenam, akhirMalam[14] = terbit berikutnya.
 function jd2muhurtaJawaKuno(jdTanggal, lokasi = LOKASI_BAWAAN) {
   const terbit = jd2pancangaJawaKuno(jdTanggal, lokasi).jdTerbit;
   const terbitBerikut = jd2pancangaJawaKuno(jdTanggal + 1, lokasi).jdTerbit;
   const terbenam = jdTerbenamMatahari(jdTanggal, lokasi) ?? (terbit + terbitBerikut) / 2;
-  const bagi = (a, b) => Array.from({ length: 15 }, (_, i) => a + (b - a) * i / 15);
-  return { siang: bagi(terbit, terbenam), malam: bagi(terbenam, terbitBerikut) };
+  const bagi = (a, b, geser = 0) => Array.from({ length: 15 }, (_, i) => a + (b - a) * (i + geser) / 15);
+  return {
+    siang: bagi(terbit, terbenam), malam: bagi(terbenam, terbitBerikut),
+    akhirSiang: bagi(terbit, terbenam, 1), akhirMalam: bagi(terbenam, terbitBerikut, 1),
+  };
 }
 
 // Tanggal sipil pertama yang Matahari terbitnya sesudah saat jdUT

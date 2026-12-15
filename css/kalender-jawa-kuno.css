@@ -53,8 +53,9 @@
 }
 
 /* ---------- Tabel rāšī-lagna dan muhūr̀tta ---------- */
-/* tiga tabel berjajar memenuhi lebar grid kalender, dibagi menurut jumlah
-   kolomnya (13 : 16 : 16); tabel turun ke baris berikutnya bila tidak muat */
+/* tabel lagna dan kolom muhūr̀tta (siang di atas malam) memenuhi lebar grid
+   kalender, dibagi menurut jumlah kolomnya (13 : 16); kolom kanan turun ke
+   bawah bila tidak muat */
 .jajar-tabel {
     display: flex;
     flex-wrap: wrap;
@@ -69,10 +70,14 @@
 .jajar-tabel > .tabel-lagna   { flex: 13 1 0; }
 .jajar-tabel > .tabel-muhurta { flex: 16 1 0; }
 
+.tabel-muhurta .tabel-jyotisa + .tabel-jyotisa {
+    margin-top: 12px;
+}
+
 .tabel-jyotisa {
     width: 100%;
     border-collapse: collapse;
-    font-size: 12px;
+    font-size: 16px;            /* sama dengan teks sel kalender */
     caption-side: top;
 }
 
@@ -119,7 +124,11 @@
     transform: rotate(180deg);
 }
 
+/* lambang rāśi berdiri tegak walau namanya diputar: putaran 180° induknya
+   dibatalkan */
 .simbol-rasi {
+    display: inline-block;
+    transform: rotate(180deg);
     font-weight: bold;
     margin-bottom: 0.2em;
 }

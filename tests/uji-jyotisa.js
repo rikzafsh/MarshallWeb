@@ -128,6 +128,9 @@ const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h 
         const m = c.jd2muhurtaJawaKuno(jd);
         if (m.siang.length !== 15 || m.malam.length !== 15 || m.siang[0] !== terbit
             || m.malam[0] <= m.siang[14] || m.malam[14] >= c.jd2pancangaJawaKuno(jd + 1).jdTerbit) salah++;
+        if (m.akhirSiang[14] !== m.malam[0] || m.akhirMalam[14] !== c.jd2pancangaJawaKuno(jd + 1).jdTerbit
+            || m.akhirSiang.some((t, k) => k < 14 && t !== m.siang[k + 1])
+            || m.akhirMalam.some((t, k) => k < 14 && t !== m.malam[k + 1])) salah++;
     }
     cek("akhir lagna berurutan, satu lagna memuat terbit, muhūr̀tta 15 + 15 (Januari 2027)", salah === 0, `(${salah})`);
     cek("akhir lagna tepat di batas rāśi asenden (±0,01°)", selisihMaks < 0.01, selisihMaks.toFixed(4));
