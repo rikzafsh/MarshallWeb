@@ -1,401 +1,382 @@
-const mapKelasKata = {
-    'N': 'Nomina', 'V': 'Verba', 'ADJ': 'Adjektiva', 
-    'NUM': 'Numeralia', 'P': 'Preposisi', 'PRON': 'Pronomina'
-};
+"use strict";
 
-let polaDikelompokkan = {};
+// =============================================================================
+// sengkalan/sengkalan.js - logika pembuat dan pembaca sengkalan (tanpa DOM)
+//
+// Data: DATA_SENGKALAN (data-sengkalan.js, dibuat oleh alat/bangun-data.js dari
+// berkas di sumber/): kata dasar bernilai, kata berimbuhan, korpus sengkalan
+// bertahun, dan pola kalimat.
+//
+// Alur
+//   bangunKamus(data)        indeks bentuk kata -> calon watak beserta skornya.
+//                            Bentuk kata diambil dari kata dasar, semua bentuk
+//                            berimbuhan yang bisa dibuat pola (dibangkitkan dengan
+//                            terapkanImbuhan), daftar kata berimbuhan, dan kata
+//                            yang muncul di korpus (skor terbesar, per kemunculan).
+//   bacaSengkalan(kalimat)   tiap kata -> calon watak; semua gabungan calon menjadi
+//                            kemungkinan angka tahun, diurutkan menurut peluang.
+//   buatSengkalan(tahun)     pilih pola yang bisa diisi, isi tiap slot dengan kata
+//                            dasar acak berwatak digit itu, beri imbuhan, lalu baca
+//                            ulang; hasil yang terbaca kembali sebagai tahun itu
+//                            didahulukan.
+//
+// Angka tahun dibaca dari belakang: kata pertama = satuan.
+// =============================================================================
 
-// 1. Inisialisasi
-function init() {
-    // Pastikan polaData dari pola.js berhasil terbaca
-    if (typeof polaData === 'undefined') {
-        alert("Gagal memuat pola.js! Pastikan variabel polaData ada di file tersebut.");
-        return;
-    }
+// Kata tanpa nilai (kata hubung, kata depan murni)
+const KATA_TANPA_NILAI = new Set([
+    "iṅ", "kaṅ", "lan", "ya", "iku", "punika", "riṅ", "i", "mriṅ", "saka", "sakiṅ", "kaliyan",
+].map(k => kunciKata(k)));
 
-    polaData.forEach(pola => {
-        let jumlahDigit = pola.split(' ').filter(token => /[A-Z]/.test(token)).length;
-        if (!polaDikelompokkan[jumlahDigit]) polaDikelompokkan[jumlahDigit] = [];
-        polaDikelompokkan[jumlahDigit].push(pola);
-    });
+const KELAS_SLOT = new Set(["N", "V", "ADJ", "NUM", "P", "PRON"]);
+const AWALAN = new Set(["aṅ", "paṅ", "ka", "sa", "ma"]);
+const SISIPAN = new Set(["-in-", "-um-"]);
+const AKHIRAN = new Set(["niṅ", "iṅ", "èṅ", "akĕn", "an", "i", "é", "ṅ"]);
 
-    // Event Listener Generator
-    document.getElementById('tahun').addEventListener('input', perbaruiUI);
-    document.getElementById('jumlahKata').addEventListener('input', perbaruiUI);
-    document.getElementById('btnSubmit').addEventListener('click', generateSengkalanUI);
+const BOBOT = { dasar: 1, turunan: 1, berimbuhan: 2, korpus: 3 };
 
-    // Event Listener Dekoder
-    if(document.getElementById('btnDekode')) {
-        document.getElementById('btnDekode').addEventListener('click', prosesDekodeSengkalan);
-    }
+// ----------------------------------------------------------------------------
+// Ejaan
+// ----------------------------------------------------------------------------
 
-    perbaruiUI();
+// Kunci pencarian: huruf kecil, ejaan Latin biasa disamakan dengan ejaan proyek
+// (ng -> ṅ, ny -> ñ, dh -> ḍ, th -> ṭ), lalu tanda diakritik vokal dan huruf
+// retrofleks dilebur (å = a, é = è = ĕ = e, ḍ = d, …), tanda ulang dibuang.
+function kunciKata(kata) {
+    return kata.normalize("NFC").toLowerCase()
+        .replace(/[⹝\-'’]/g, "")
+        .replace(/ŋ/g, "ṅ").replace(/ng/g, "ṅ").replace(/ny/g, "ñ").replace(/dh/g, "ḍ").replace(/th/g, "ṭ")
+        .replace(/[åâā]/g, "a").replace(/[éèêĕë]/g, "e").replace(/[òô]/g, "o")
+        .replace(/ḍ/g, "d").replace(/ṭ/g, "t").replace(/ṣ/g, "s").replace(/ṇ/g, "n").replace(/ṛ|r̥/g, "r");
 }
 
-function perbaruiUI() {
-    const tahunInput = document.getElementById('tahun').value.trim();
-    const tahunLength = tahunInput.length > 0 ? tahunInput.length : 1;
-    const jumlahKataInput = document.getElementById('jumlahKata');
-    
-    jumlahKataInput.min = tahunLength;
-    if (parseInt(jumlahKataInput.value) < tahunLength) {
-        jumlahKataInput.value = tahunLength;
+const _VOKAL_AWAL = /^[aiueoåéèĕò]/;
+const _VOKAL_AKHIR = /[aiueoåéèĕò]$/;
+
+// Vokal å berubah menjadi a bila kata mendapat akhiran (suku kata menjadi terbuka/bertambah)
+const _bukaA = kata => kata.replace(/å/g, "a");
+
+// ----------------------------------------------------------------------------
+// Pola
+// ----------------------------------------------------------------------------
+
+// Satu token pola: "aṅ+V+akĕn", "-in-+N+an", "NUM+ṅ", atau kata biasa ("iṅ").
+//   -> { kelas, awalan[], sisipan, akhiran[] } atau { literal }
+function uraiToken(token) {
+    const bagian = token.replace(/^\[um\]/, "-um-+").split("+");
+    const iKelas = bagian.findIndex(b => /^[A-Z]+$/.test(b));
+    if (iKelas < 0) return { literal: token };
+    const hasil = { kelas: bagian[iKelas], awalan: [], sisipan: null, akhiran: [] };
+    for (const b of bagian.slice(0, iKelas)) {
+        if (SISIPAN.has(b)) hasil.sisipan = b;
+        else if (b === "in") hasil.sisipan = "-in-";          // anotasi korpus lama
+        else if (b === "rin" || b === "sin") hasil.sisipan = "-in-";
+        else if (AWALAN.has(b)) hasil.awalan.push(b);
+        else hasil.tidakDikenal = b;
     }
-
-    const currentLen = parseInt(jumlahKataInput.value);
-    const polaSelect = document.getElementById('pola');
-    
-    polaSelect.innerHTML = '<option value="RANDOM">-- Acak (Pilih Pola Bermacam-macam) --</option>';
-    
-    const polaTersedia = polaDikelompokkan[currentLen] || [];
-    polaTersedia.forEach(pola => {
-        const opt = document.createElement('option');
-        opt.value = pola;
-        opt.textContent = pola;
-        polaSelect.appendChild(opt);
-    });
-
-    if (polaTersedia.length === 0) {
-        const opt = document.createElement('option');
-        opt.value = "";
-        opt.textContent = "[Tidak ada pola untuk " + currentLen + " digit]";
-        opt.disabled = true;
-        polaSelect.appendChild(opt);
+    for (const b of bagian.slice(iKelas + 1)) {
+        if (AKHIRAN.has(b)) hasil.akhiran.push(b);
+        else hasil.tidakDikenal = b;
     }
-}
-
-function ekstrakKelasKata(polaToken) {
-    const match = polaToken.match(/[A-Z]+/);
-    const coreTag = match ? match[0] : 'N';
-    return mapKelasKata[coreTag] || 'Nomina';
-}
-
-function cekPolaBisaDiterapkan(digitReverse, polaString) {
-    let polaTokens = polaString.split(' ');
-    let digitIndex = 0;
-
-    for (let i = 0; i < polaTokens.length; i++) {
-        let tokenPola = polaTokens[i];
-        
-        if (/[A-Z]/.test(tokenPola)) {
-            if (digitIndex >= digitReverse.length) return false;
-            
-            let targetKelas = ekstrakKelasKata(tokenPola);
-            let kamus = kamusData[`nilai${digitReverse[digitIndex]}`];
-            
-            if (!kamus || !kamus.some(k => k.kelas_kata === targetKelas)) {
-                return false;
-            }
-            digitIndex++;
-        }
-    }
-    return digitIndex === digitReverse.length; 
-}
-
-// Helper Asimilasi Nasal
-function applyNasal(prefixType, word) {
-    let h = word.charAt(0).toLowerCase();
-    let res = word;
-    if (h === 't') res = 'n' + word.slice(1);
-    else if (h === 'm') res = 'm' + word.slice(1);
-    else if (h === 'k') res = 'ṅ' + word.slice(1);
-    else if (h === 'w') res = 'm' + word.slice(1);
-    else if (h === 'j') res = 'ñ' + word;
-    else if (h === 'p') res = 'm' + word.slice(1);
-    else if (h === 's') res = 'ñ' + word.slice(1);
-    else if (h === 'd') res = 'n' + word;
-    else if (h === 'b') res = 'm' + word;
-    else if (h === 'c') {
-        if (word === 'candrå' || word === 'cåndrå') res = 'ñåndrå';
-        else res = 'ñ' + word.slice(1);
-    } 
-    else res = 'ṅ' + word;
-    
-    return prefixType + res;
-}
-
-function terapkanImbuhan(kataDasar, polaToken) {
-    let hasil = kataDasar;
-
-    if (polaToken.includes('aṅ+')) hasil = applyNasal('a', hasil);
-    if (polaToken.includes('paṅ+')) hasil = applyNasal('pa', hasil);
-
-    if (polaToken.includes('ka+')) hasil = 'ka' + hasil;
-    if (polaToken.includes('sa+')) hasil = 'sa' + hasil;
-    if (polaToken.includes('ma+')) hasil = 'ma' + hasil;
-    if (polaToken.includes('rin+')) hasil = 'rin' + hasil;
-    if (polaToken.includes('sin+')) hasil = 'sin' + hasil;
-    
-    if (polaToken.includes('in+') || polaToken.includes('-in-+')) {
-        if (/^[aiueoåéèĕ]/i.test(hasil)) hasil = 'in' + hasil; 
-        else hasil = hasil.charAt(0) + 'in' + hasil.slice(1); 
-    }
-
-    if (polaToken.includes('[um]') || polaToken.includes('-um-+')) {
-        if (/^[aiueoåéèĕ]/i.test(hasil)) hasil = 'um' + hasil;
-        else hasil = hasil.charAt(0) + 'um' + hasil.slice(1);
-    }
-
-    let hasSuffix = polaToken.includes('+niṅ') || polaToken.includes('+akĕn') || polaToken.includes('+èṅ') || polaToken.includes('+iṅ');
-    
-    if (hasSuffix && hasil.endsWith('å')) {
-        hasil = hasil.replace(/å/g, 'a');
-    }
-
-    if (polaToken.includes('+niṅ')) {
-        let isKonsonan = /[^aiueoåéèĕ]$/i.test(hasil);
-        if (isKonsonan) hasil = hasil + 'iṅ'; 
-        else hasil = hasil + 'niṅ'; 
-    }
-
-    if (polaToken.includes('+akĕn')) {
-        if (hasil.endsWith('i')) hasil = hasil.slice(0, -1) + 'èkakĕn'; 
-        else hasil = hasil + 'akĕn'; 
-    }
-
-    if (polaToken.includes('+èṅ')) {
-        if (hasil.endsWith('a')) hasil = hasil.slice(0, -1) + 'èṅ'; 
-        else hasil = hasil + 'èṅ';
-    }
-    
-    if (polaToken.includes('+iṅ') && !polaToken.includes('+niṅ')) { 
-        if (hasil.endsWith('a')) hasil = hasil.slice(0, -1) + 'èṅ';
-        else hasil = hasil + 'iṅ';
-    }
-
     return hasil;
 }
 
-function buatSengkalanSatuKalimat(digitReverse, polaString) {
-    let polaTokens = polaString.split(' ');
-    let kalimatAkhir = [];
-    let digitIndex = 0;
-
-    for (let i = 0; i < polaTokens.length; i++) {
-        let tokenPola = polaTokens[i];
-        
-        if (/[A-Z]/.test(tokenPola)) {
-            let digit = digitReverse[digitIndex];
-            let targetKelasKata = ekstrakKelasKata(tokenPola);
-            let kandidatKata = kamusData[`nilai${digit}`];
-            
-            let kataSesuaiPola = kandidatKata.filter(k => k.kelas_kata === targetKelasKata);
-            let kataTerpilih = kataSesuaiPola[Math.floor(Math.random() * kataSesuaiPola.length)];
-            let kataBerimbuhan = terapkanImbuhan(kataTerpilih.kata_dasar, tokenPola);
-            
-            kalimatAkhir.push(kataBerimbuhan);
-            digitIndex++;
-        } else {
-            kalimatAkhir.push(tokenPola);
-        }
-    }
-
-    return { hasil: kalimatAkhir.join(' '), polaAsli: polaString };
+function uraiPola(pola) {
+    return pola.trim().split(/\s+/).map(uraiToken);
 }
 
-function generateSengkalanUI() {
-    const tahun = document.getElementById('tahun').value;
-    const jumlahKataInput = parseInt(document.getElementById('jumlahKata').value);
-    const polaSelected = document.getElementById('pola').value;
-    const jumlahOpsi = parseInt(document.getElementById('opsi').value) || 1;
-    
-    const resultContainer = document.getElementById('resultContainer');
-    const resultList = document.getElementById('resultList');
-    
-    resultList.innerHTML = '';
-
-    if(!tahun) {
-        alert("Harap masukkan angka tahun.");
-        return;
-    }
-
-    let tahunStr = tahun.toString().padStart(jumlahKataInput, '0');
-    let digitReverse = tahunStr.split('').reverse().map(Number).slice(0, jumlahKataInput);
-
-    const polaTersedia = polaDikelompokkan[jumlahKataInput] || [];
-    const polaValid = polaTersedia.filter(pola => cekPolaBisaDiterapkan(digitReverse, pola));
-
-    if (polaSelected === 'RANDOM') {
-        if (polaValid.length === 0) {
-            alert(`Kamus tidak memiliki kombinasi kelas kata yang cukup untuk membentuk sengkalan ${jumlahKataInput} digit dari tahun ${tahun}.`);
-            return;
-        }
-    } else {
-        if (!cekPolaBisaDiterapkan(digitReverse, polaSelected)) {
-            alert(`Pola [${polaSelected}] gagal. Kelas kata tidak tersedia di kamus untuk digit tahun ${tahun}.`);
-            return;
-        }
-    }
-
-    for(let i = 0; i < jumlahOpsi; i++) {
-        let currentPola = polaSelected;
-        if (polaSelected === 'RANDOM') {
-            currentPola = polaValid[Math.floor(Math.random() * polaValid.length)];
-        }
-
-        let sengkalan = buatSengkalanSatuKalimat(digitReverse, currentPola);
-        
-        const li = document.createElement('li');
-        li.innerHTML = `${sengkalan.hasil} <span class="pattern-badge">[${sengkalan.polaAsli}]</span>`;
-        resultList.appendChild(li);
-    }
-
-    resultContainer.style.display = 'block';
+function jumlahSlot(token) {
+    return token.filter(t => !t.literal).length;
 }
 
-// =========================================================================
-// DEKODER SENGKALAN
-// =========================================================================
+// ----------------------------------------------------------------------------
+// Imbuhan
+// ----------------------------------------------------------------------------
 
-// Heuristic Stemmer untuk menebak nilai & kata dasar dari kata yang dimasukkan
-function tebakNilaiKata(kataInput) {
-    // 1. Abaikan kata hubung/sandang murni yang tidak memiliki nilai
-    if (/^(iṅ|ing|kaṅ|kang|lan|ya|iku|punika|riṅ|ring|i|mriṅ|mring)$/i.test(kataInput)) return null;
-
-    // Normalisasi: kecilkan huruf, samakan å/a dan é/è/ĕ/e untuk mempermudah pencarian
-    let normalInput = kataInput.toLowerCase().replace(/å/g, 'a').replace(/[éèĕ]/g, 'e');
-    
-    let bestMatch = { nilai: "?", kata_dasar: "?" };
-    let bestLength = 0;
-
-    // 2. Cek Persis (Exact Match)
-    for (let i = 0; i <= 9; i++) {
-        if (!kamusData[`nilai${i}`]) continue;
-        for (let obj of kamusData[`nilai${i}`]) {
-            let dasar = obj.kata_dasar.toLowerCase().replace(/å/g, 'a').replace(/[éèĕ]/g, 'e');
-            if (dasar === normalInput) {
-                return { nilai: i, kata_dasar: obj.kata_dasar };
-            }
-        }
-    }
-
-    // 3. Lucuti Akhiran (Suffix Stripping)
-    let stripped = normalInput
-            .replace(/niṅ$/, '').replace(/ning$/, '')
-            .replace(/ekakĕn$/, 'i').replace(/ekaken$/, 'i')
-            .replace(/aakĕn$/, 'a').replace(/aaken$/, 'a')
-            .replace(/akĕn$/, '').replace(/aken$/, '')
-            .replace(/èṅ$/, 'a').replace(/eṅ$/, 'a').replace(/eng$/, 'a')
-            .replace(/aniṅ$/, 'a').replace(/aning$/, 'a')
-            .replace(/iṅ$/, '').replace(/ing$/, '');
-
-    // 4. Lucuti Awalan Non-Nasal & Seselan
-    let dePrefixed = stripped.replace(/^(ka|sa|ma|rin|sin|in|um)/, '');
-    let deInfixed = dePrefixed.replace(/^([b-df-hj-np-tv-z])(in|um)([a-z]+)/, '$1$3');
-
-    // Identifikasi apakah kata memiliki awalan Nasal (a / pa)
-    let nasalPrefixRemoved = stripped;
-    let hasNasalPrefix = false;
-    if (stripped.startsWith('a')) { nasalPrefixRemoved = stripped.substring(1); hasNasalPrefix = true; }
-    else if (stripped.startsWith('pa')) { nasalPrefixRemoved = stripped.substring(2); hasNasalPrefix = true; }
-
-    // 5. Pencocokan Heuristik Tingkat Lanjut
-    for (let i = 0; i <= 9; i++) {
-        if (!kamusData[`nilai${i}`]) continue;
-
-        for (let obj of kamusData[`nilai${i}`]) {
-            let dasar = obj.kata_dasar.toLowerCase().replace(/å/g, 'a').replace(/[éèĕ]/g, 'e');
-            
-            // Jika setelah dilucuti biasa, kata dasar ketemu secara persis
-            if (dasar === stripped || dasar === dePrefixed || dasar === deInfixed) {
-                return { nilai: i, kata_dasar: obj.kata_dasar };
-            }
-
-            // Fallback (Substring Match)
-            if (normalInput.includes(dasar) && dasar.length > bestLength) {
-                bestLength = dasar.length;
-                bestMatch = { nilai: i, kata_dasar: obj.kata_dasar };
-            }
-
-            // 6. Pencocokan Khusus Aturan Asimilasi Nasal (Sandhi Wyanjana)
-            if (hasNasalPrefix && nasalPrefixRemoved.length > 0) {
-                let firstNasal = nasalPrefixRemoved.charAt(0);
-                let isNg = nasalPrefixRemoved.startsWith('ng');
-                let restAfterNasal = isNg ? nasalPrefixRemoved.substring(2) : nasalPrefixRemoved.substring(1);
-                
-                let firstCharDasar = dasar.charAt(0);
-                let restDasar = dasar.substring(1);
-
-                let isValidNasal = false;
-
-                // KASUS 1: Huruf Luluh (k, t, s, c, p, w)
-                // Huruf depan kata dasar hilang digantikan huruf nasal
-                if (restAfterNasal === restDasar) {
-                    if (firstNasal === 'ṅ' || isNg) { if (firstCharDasar === 'k') isValidNasal = true; }
-                    else if (firstNasal === 'n') { if (firstCharDasar === 't') isValidNasal = true; }
-                    else if (firstNasal === 'ñ') { if (['s', 'c'].includes(firstCharDasar)) isValidNasal = true; }
-                    else if (firstNasal === 'm') { if (['p', 'w'].includes(firstCharDasar)) isValidNasal = true; }
-                }
-                
-                // KASUS 2: Huruf Tetap (g, d, j, b, m) atau Berawalan Vokal
-                // Huruf dasar tidak hilang, melainkan sekadar ditempeli nasal di depannya
-                if (restAfterNasal === dasar) {
-                    if (firstNasal === 'ṅ' || isNg) { if (['g', 'a', 'i', 'u', 'e', 'o', 'å', 'é', 'è', 'ĕ'].includes(firstCharDasar)) isValidNasal = true; }
-                    else if (firstNasal === 'n') { if (firstCharDasar === 'd') isValidNasal = true; }
-                    else if (firstNasal === 'ñ') { if (firstCharDasar === 'j') isValidNasal = true; }
-                    else if (firstNasal === 'm') { if (['b', 'm'].includes(firstCharDasar)) isValidNasal = true; }
-                }
-
-                if (isValidNasal && dasar.length > bestLength) {
-                    bestLength = dasar.length;
-                    bestMatch = { nilai: i, kata_dasar: obj.kata_dasar };
-                }
-            }
-        }
-    }
-    
-    return bestMatch;
+// Awalan nasal (aṅ-/paṅ-): awal = "a" atau "pa"
+function imbuhNasal(awal, kata) {
+    const h = kata.charAt(0), sisa = kata.slice(1);
+    let hasil;
+    if (h === "k") hasil = "ṅ" + sisa;
+    else if (h === "t" || h === "ṭ") hasil = "n" + sisa;
+    else if (h === "s" || h === "c") hasil = "ñ" + sisa;
+    else if (h === "p" || h === "w") hasil = "m" + sisa;
+    else if (h === "b") hasil = "m" + kata;
+    else if (h === "d" || h === "ḍ") hasil = "n" + kata;
+    else if (h === "j") hasil = "ñ" + kata;
+    else if (h === "h") hasil = "ṅ" + sisa;
+    else if ("mnñṅ".includes(h)) hasil = kata;               // sudah nasal
+    else hasil = "ṅ" + kata;                                  // g, vokal, r, l, y
+    return awal + hasil;
 }
 
-function prosesDekodeSengkalan() {
-    const inputTeks = document.getElementById('inputSengkalan').value.trim();
-    const divHasil = document.getElementById('hasilDekode');
-    
-    if (!inputTeks) {
-        alert("Harap masukkan kalimat sengkalan terlebih dahulu.");
-        return;
-    }
-
-    let tokens = inputTeks.replace(/[.,]/g, '').split(/\s+/);
-    let hasilDigitArray = [];
-    let rincianKata = [];
-
-    tokens.forEach(token => {
-        let hasilTebak = tebakNilaiKata(token);
-        
-        if (hasilTebak !== null) { 
-            let nilai = hasilTebak.nilai;
-            let dasar = hasilTebak.kata_dasar;
-
-            if (nilai !== "?") {
-                hasilDigitArray.push(nilai);
-                rincianKata.push(`• <strong>${token}</strong> ➔ dasar: <em>${dasar}</em> = <strong>[${nilai}]</strong>`);
-            } else {
-                hasilDigitArray.push("?");
-                rincianKata.push(`• <strong style="color:red;">${token}</strong> ➔ dasar: <em>?</em> = <strong>[?]</strong>`);
-            }
-        } else {
-            rincianKata.push(`• <span style="color:#7f8c8d;">${token} ➔ [Diabaikan/Kata Hubung]</span>`);
-        }
-    });
-
-    if (hasilDigitArray.length === 0) {
-        divHasil.innerHTML = `<span style="color:red;">Tidak ada kata bernilai sengkalan yang dikenali.</span>`;
-        return;
-    }
-
-    let angkaTahun = hasilDigitArray.reverse().join('');
-    
-    divHasil.innerHTML = `
-        Tahun: <strong style="font-size: 1.5em; color: #d35400;">${angkaTahun}</strong><br>
-        <div style="margin-top: 15px; font-size: 0.85em; color: #333; background: #fff; padding: 10px; border-radius: 4px; border: 1px solid #ccc;">
-            <strong style="display:block; margin-bottom: 5px;">Rincian Penguraian Kata:</strong>
-            ${rincianKata.join('<br>')}
-        </div>
-    `;
+function imbuhSisipan(kata, sisipan) {
+    const s = sisipan.replace(/-/g, "");
+    return _VOKAL_AWAL.test(kata) ? s + kata : kata.charAt(0) + s + kata.slice(1);
 }
 
-// ----------------------------------------------------
-// BARIS INI YANG PALING PENTING AGAR APLIKASINYA JALAN
-// ----------------------------------------------------
-document.addEventListener('DOMContentLoaded', init);
+function imbuhAkhiran(kata, akhiran) {
+    const vokal = _VOKAL_AKHIR.test(kata);
+    const dasar = _bukaA(kata);
+    const akhir = dasar.slice(-1), tanpaAkhir = dasar.slice(0, -1);
+    switch (akhiran) {
+        case "niṅ":
+        case "iṅ":  return dasar + (vokal ? "niṅ" : "iṅ");
+        case "èṅ":  return akhir === "a" ? tanpaAkhir + "èṅ" : dasar + (vokal ? "nèṅ" : "èṅ");
+        case "akĕn":
+            if (akhir === "i") return tanpaAkhir + "èkakĕn";
+            if (akhir === "a") return dasar + "kĕn";
+            return dasar + (vokal ? "nakĕn" : "akĕn");
+        case "an":
+            if (akhir === "a") return dasar + "n";
+            if (akhir === "i") return tanpaAkhir + "èn";
+            if (akhir === "u") return tanpaAkhir + "on";
+            return dasar + (vokal ? "nan" : "an");
+        case "i":   return dasar + (vokal ? "ni" : "i");
+        case "é":   return dasar + (vokal ? "né" : "é");
+        case "ṅ":   return dasar + (vokal ? "ṅ" : "iṅ");
+    }
+    return kata;
+}
+
+// Bentuk berimbuhan dari kata dasar menurut satu token pola (atau uraiannya)
+function terapkanImbuhan(kata, token) {
+    const t = typeof token === "string" ? uraiToken(token) : token;
+    if (t.literal) return t.literal;
+    let hasil = kata;
+    if (t.sisipan) hasil = imbuhSisipan(hasil, t.sisipan);
+    for (const a of t.awalan) {
+        if (a === "aṅ") hasil = imbuhNasal("a", hasil);
+        else if (a === "paṅ") hasil = imbuhNasal("pa", hasil);
+        else hasil = a + hasil;
+    }
+    for (const a of t.akhiran) hasil = imbuhAkhiran(hasil, a);
+    return hasil;
+}
+
+// ----------------------------------------------------------------------------
+// Kamus
+// ----------------------------------------------------------------------------
+
+// Kata bernilai sebuah kalimat korpus dipasangkan dengan digit tahunnya (dibalik,
+// diberi nol bila katanya lebih banyak). null bila jumlah kata kurang dari digit.
+function pasanganKorpus(baris) {
+    const kata = baris.kalimat.split(/\s+/).filter(k => !KATA_TANPA_NILAI.has(kunciKata(k)));
+    const digit = [...String(baris.tahun)].reverse();
+    if (kata.length < digit.length) return null;
+    while (digit.length < kata.length) digit.push("0");
+    return kata.map((k, i) => ({ kata: k, watak: Number(digit[i]) }));
+}
+
+// Indeks: kunci -> Map(watak -> { skor, contoh: {bentuk, dasar, sumber} })
+function bangunKamus(data, { korpus = data.korpus } = {}) {
+    const indeks = new Map();
+    const tambah = (bentuk, watak, sumber, dasar, bobot = BOBOT[sumber]) => {
+        const k = kunciKata(bentuk);
+        if (!indeks.has(k)) indeks.set(k, new Map());
+        const m = indeks.get(k);
+        const e = m.get(watak);
+        if (!e) m.set(watak, { skor: bobot, contoh: { bentuk, dasar, sumber } });
+        else {
+            e.skor += bobot;
+            if (BOBOT[sumber] > BOBOT[e.contoh.sumber]) e.contoh = { bentuk, dasar, sumber };
+        }
+    };
+
+    // bentuk imbuhan yang dipakai pola (tanpa kelasnya)
+    const templat = new Map();
+    for (const p of data.pola) for (const t of uraiPola(p)) {
+        if (t.literal || t.tidakDikenal) continue;
+        const kunci = `${t.awalan.join()}|${t.sisipan}|${t.akhiran.join()}`;
+        if (kunci !== "||") templat.set(kunci, t);
+    }
+
+    const turunan = new Set();
+    for (const d of data.dasar) {
+        for (const w of d.watak) tambah(d.kata, w, "dasar", d.kata);
+        for (const t of templat.values()) {
+            const bentuk = terapkanImbuhan(d.kata, t);
+            for (const w of d.watak) {
+                const id = `${kunciKata(bentuk)}|${w}`;
+                if (turunan.has(id) || bentuk === d.kata) continue;
+                turunan.add(id);
+                tambah(bentuk, w, "turunan", d.kata);
+            }
+        }
+    }
+    for (const b of data.bentuk) for (const w of b.watak) tambah(b.kata, w, "berimbuhan", b.imbuhan);
+    for (const baris of korpus) {
+        const pasangan = pasanganKorpus(baris);
+        if (pasangan) for (const p of pasangan) tambah(p.kata, p.watak, "korpus", null);
+    }
+
+    // kunci kata dasar, untuk tebakan bila bentuknya tidak dikenal
+    const indeksDasar = new Map();
+    for (const d of data.dasar) {
+        const k = kunciKata(d.kata);
+        if (!indeksDasar.has(k)) indeksDasar.set(k, []);
+        indeksDasar.get(k).push(d);
+    }
+
+    const perWatak = Array.from({ length: 10 }, () => ({}));
+    for (const d of data.dasar) for (const w of d.watak) (perWatak[w][d.kelas] ??= []).push(d);
+
+    return { data, indeks, indeksDasar, perWatak };
+}
+
+// ----------------------------------------------------------------------------
+// Pembaca
+// ----------------------------------------------------------------------------
+
+// Bentuk dasar yang mungkin dari kata tak dikenal: lucuti akhiran, awalan, sisipan,
+// dan kembalikan nasal. Hanya kunci (ejaan dilebur).
+function _calonDasar(k) {
+    const hasil = new Set();
+    const akhiran = [k];
+    for (const [pola, ganti] of [[/niṅ$/, ""], [/iṅ$/, ""], [/eṅ$/, "a"], [/ekaken$/, "i"], [/aken$/, ""],
+                                 [/kaken$/, ""], [/an$/, ""], [/en$/, "i"], [/on$/, "u"], [/ni$/, ""], [/i$/, ""],
+                                 [/ne$/, ""], [/e$/, ""], [/ṅ$/, ""]]) {
+        if (pola.test(k)) akhiran.push(k.replace(pola, ganti));
+    }
+    for (const a of akhiran) {
+        hasil.add(a);
+        for (const p of ["ka", "sa", "ma"]) if (a.startsWith(p)) hasil.add(a.slice(p.length));
+        const sisip = a.match(/^([^aiueo])(in|um)(.+)$/);
+        if (sisip) hasil.add(sisip[1] + sisip[3]);
+        if (/^(in|um)/.test(a)) hasil.add(a.slice(2));
+        // nasal dengan atau tanpa awalan a-/pa- (aṅuni, nĕmbah, ñandra)
+        const nasal = a.match(/^(?:p?a)?(ṅ|n|ñ|m)(.*)$/);
+        if (nasal) {
+            const [, n, sisa] = nasal;
+            const awal = { "ṅ": ["k", "", "h"], "n": ["t", "s", ""], "ñ": ["s", "c", ""], "m": ["p", "w", ""] }[n];
+            for (const h of awal) hasil.add(h + sisa);
+        }
+    }
+    hasil.delete(k);
+    return [...hasil].filter(x => x.length >= 2);
+}
+
+// Calon watak satu kata: [{ watak, peluang, skor, contoh }], urut dari yang terbesar.
+// abaikan: true untuk kata tanpa nilai; tebakan: true bila hanya dari pelucutan imbuhan.
+function bacaKata(kata, kamus) {
+    const k = kunciKata(kata);
+    if (KATA_TANPA_NILAI.has(k)) return { kata, abaikan: true, calon: [] };
+
+    let m = kamus.indeks.get(k), tebakan = false;
+    if (!m) {
+        m = new Map();
+        for (const c of _calonDasar(k)) for (const d of kamus.indeksDasar.get(c) ?? []) {
+            for (const w of d.watak) if (!m.has(w)) m.set(w, { skor: 1, contoh: { bentuk: d.kata, dasar: d.kata, sumber: "tebakan" } });
+        }
+        tebakan = m.size > 0;
+    }
+    const jumlah = [...m.values()].reduce((s, e) => s + e.skor, 0);
+    const calon = [...m.entries()]
+        .map(([watak, e]) => ({ watak, skor: e.skor, peluang: e.skor / jumlah, contoh: e.contoh }))
+        .sort((a, b) => b.skor - a.skor || a.watak - b.watak);
+    return { kata, abaikan: false, tebakan, calon };
+}
+
+// Semua kemungkinan angka tahun sebuah kalimat sengkalan.
+//   -> { kata: [hasil bacaKata], bacaan: [{ digit ("0005"), tahun (5), peluang }] }
+// Kata tak dikenal menjadi digit "?".
+function bacaSengkalan(kalimat, kamus, { maksGabungan = 4096 } = {}) {
+    const kata = kalimat.normalize("NFC").replace(/[.,;:!?"“”]/g, " ").trim().split(/\s+/).filter(Boolean)
+        .map(k => bacaKata(k, kamus));
+    let pilihan = kata.filter(k => !k.abaikan)
+        .map(k => k.calon.length ? k.calon.map(c => ({ d: String(c.watak), p: c.peluang })) : [{ d: "?", p: 1 }]);
+    if (!pilihan.length) return { kata, bacaan: [] };
+
+    // batasi ledakan gabungan: pangkas calon tiap kata dari yang paling kecil peluangnya
+    const banyak = () => pilihan.reduce((n, c) => n * c.length, 1);
+    for (let maks = 3; banyak() > maksGabungan && maks >= 1; maks--) pilihan = pilihan.map(c => c.slice(0, maks));
+
+    let gabungan = [{ digit: "", p: 1 }];
+    for (const c of pilihan) gabungan = gabungan.flatMap(g => c.map(x => ({ digit: x.d + g.digit, p: g.p * x.p })));
+
+    const perDigit = new Map();
+    for (const g of gabungan) perDigit.set(g.digit, (perDigit.get(g.digit) ?? 0) + g.p);
+    const bacaan = [...perDigit.entries()]
+        .map(([digit, peluang]) => ({ digit, tahun: digit.includes("?") ? null : Number(digit), peluang }))
+        .sort((a, b) => b.peluang - a.peluang);
+    return { kata, bacaan };
+}
+
+// ----------------------------------------------------------------------------
+// Pembuat
+// ----------------------------------------------------------------------------
+
+// Digit tahun dari belakang, diberi nol di depan sampai sepanjang jumlah kata
+function digitTerbalik(tahun, jumlahKata) {
+    return String(tahun).padStart(jumlahKata, "0").split("").reverse().map(Number);
+}
+
+// Pola yang setiap slotnya punya kata dasar dengan kelas dan watak yang diminta
+function polaBisaDipakai(token, digit, kamus) {
+    if (jumlahSlot(token) !== digit.length) return false;
+    let i = 0;
+    for (const t of token) {
+        if (t.literal) continue;
+        if (t.tidakDikenal || !kamus.perWatak[digit[i]][t.kelas]?.length) return false;
+        i++;
+    }
+    return true;
+}
+
+function daftarPola(kamus) {
+    return kamus.data.pola.map(teks => ({ teks, token: uraiPola(teks) }));
+}
+
+// Sengkalan tercatat di korpus untuk tahun itu
+function sengkalanTercatat(tahun, data) {
+    return data.korpus.filter(b => Number(b.tahun) === Number(tahun));
+}
+
+// Buat sejumlah sengkalan untuk tahun itu.
+//   opsi: { jumlahKata, pola (teks; null = acak dari yang bisa), jumlah, acak }
+//   -> { hasil: [{ kalimat, pola, kata: [{bentuk, dasar, watak, kelas, arti} | {bentuk}], cocok, bacaan }],
+//        polaBisa (banyaknya pola yang bisa dipakai), pesan (bila gagal) }
+// cocok: bacaan teratas kalimat itu sama dengan tahun yang diminta.
+function buatSengkalan(tahun, kamus, { jumlahKata, pola = null, jumlah = 10, acak = Math.random } = {}) {
+    const teksTahun = String(tahun);
+    if (!/^\d+$/.test(teksTahun)) return { hasil: [], polaBisa: 0, pesan: "Angka tahun harus bilangan bulat tidak negatif." };
+    jumlahKata = Math.max(jumlahKata || teksTahun.length, teksTahun.length);
+    const digit = digitTerbalik(teksTahun, jumlahKata);
+    const ambil = daftar => daftar[Math.floor(acak() * daftar.length)];
+
+    const semua = daftarPola(kamus);
+    const bisa = (pola ? semua.filter(p => p.teks === pola) : semua).filter(p => polaBisaDipakai(p.token, digit, kamus));
+    if (!bisa.length) {
+        return {
+            hasil: [], polaBisa: 0,
+            pesan: pola
+                ? `Pola "${pola}" tidak bisa diisi: kamus tidak punya kata dengan kelas dan watak yang diminta untuk tahun ${teksTahun}.`
+                : `Tidak ada pola ${jumlahKata} kata yang bisa diisi untuk tahun ${teksTahun}. Coba ubah jumlah kata.`,
+        };
+    }
+
+    const cocok = [], tidakCocok = [], terpakai = new Set();
+    for (let coba = 0; coba < jumlah * 40 && cocok.length < jumlah; coba++) {
+        const p = ambil(bisa);
+        const dipakai = new Set(), kata = [];
+        let i = 0, gagal = false;
+        for (const t of p.token) {
+            if (t.literal) { kata.push({ bentuk: t.literal }); continue; }
+            const calon = kamus.perWatak[digit[i]][t.kelas].filter(d => !dipakai.has(d.kata));
+            if (!calon.length) { gagal = true; break; }
+            const d = ambil(calon);
+            dipakai.add(d.kata);
+            kata.push({ bentuk: terapkanImbuhan(d.kata, t), dasar: d.kata, watak: digit[i], kelas: d.kelas, arti: d.arti });
+            i++;
+        }
+        if (gagal) continue;
+        const kalimat = kata.map(k => k.bentuk).join(" ");
+        if (terpakai.has(kalimat)) continue;
+        terpakai.add(kalimat);
+
+        const bacaan = bacaSengkalan(kalimat, kamus).bacaan;
+        const hasil = { kalimat, pola: p.teks, kata, bacaan, cocok: bacaan[0]?.digit === digit.slice().reverse().join("") };
+        (hasil.cocok ? cocok : tidakCocok).push(hasil);
+    }
+    return { hasil: [...cocok, ...tidakCocok].slice(0, jumlah), polaBisa: bisa.length };
+}

@@ -1,0 +1,123 @@
+/* =============================================================================
+   Gaya khusus sengkalan/index.html (dimuat setelah dasar.css)
+   ============================================================================= */
+
+.halaman-sengkalan {
+    max-width: 1300px;
+}
+
+.judul-halaman {
+    font-size: 1.8rem;
+    margin-bottom: 0.25rem;
+}
+
+.keterangan,
+.kecil {
+    font-size: 0.9rem;
+}
+
+.kotak {
+    height: 100%;
+    padding: 1.25rem;
+    border: 1px solid #d8d9ee;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.judul-bagian {
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-bottom: 2px solid #cdcff6;
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.75rem;
+}
+
+.pesan:empty {
+    display: none;
+}
+
+.pesan {
+    padding: 0.5rem 0.75rem;
+    border-left: 4px solid #e73057;
+    background: #fde7ec;
+}
+
+/* ---------- hasil pembuat ---------- */
+.daftar-hasil {
+    padding-left: 1.6rem;
+}
+
+.daftar-hasil > li {
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed #cdcff6;
+}
+
+.kalimat {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.6rem;
+    font-size: 1.2rem;
+}
+
+/* satu kata dengan digit di bawahnya */
+.kata {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+    cursor: help;
+}
+
+.kata .digit {
+    font-size: 0.7rem;
+    color: #3942df;
+}
+
+.kata.tanpa-nilai {
+    color: #888;
+    cursor: default;
+}
+
+.lencana {
+    font-size: 0.75rem;
+    background: #eef0fb;
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: #555;
+}
+
+.cocok {
+    color: #1a7f37;
+}
+
+.tidak-cocok {
+    color: #b35900;
+}
+
+/* ---------- hasil pembaca ---------- */
+.tahun-utama {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #3942df;
+}
+
+.tabel-baca {
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+.tabel-baca th,
+.tabel-baca td {
+    border: 1px solid #ccc;
+    padding: 2px 8px;
+    vertical-align: top;
+}
+
+.tabel-baca thead th {
+    background: #eef0fb;
+}
+
+.tebakan {
+    color: #b35900;
+}

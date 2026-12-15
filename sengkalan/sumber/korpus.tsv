@@ -1,0 +1,540 @@
+# tahun	kalimat	pola (anotasi kelas kata, boleh kosong)
+1	jĕbug awuk	N ADJ
+2	kacaksuh iṅ siluman	ka+N P N
+3	gĕni tibå malĕtik iṅ laṅit	N V ma+V P N
+4	toyå muluk iṅ gĕgånå	N V P N
+5	tåtå suñå tanpå barakan	N ADJ P N
+6	aṅgas pĕjah iṅ awaṅ⹝awaṅ	N V P N
+7	gorå sirnå	N ADJ
+8	någå murcå	N V
+9	cèlèṅ mati	N V
+10	sirnå rupaniṅ ḍuwur	ADJ N+niṅ ADJ
+11	priṅ saḍapur	N sa+N
+29	déwaniṅ panĕmbah	N+niṅ N
+31	janmå gunå muksèṅ gĕgånå	N N V+èṅ N
+32	anĕmbah gĕni malĕtik	aṅ+V N ma+V
+33	wĕḍå tri aṅambårå	N NUM aṅ+N
+34	toyå katon iṅ gĕgånå	N ka+V P N
+40	satiṅ samudrå	N N
+41	janmå suci	N ADJ
+52	panĕmbahiṅ driyå	N+iṅ N
+53	katon tataniṅ gĕgånå	ka+V N+niṅ N
+68	någå amåṅså bomå	N aṅ+V N
+70	sirnaniṅ wiku	ADJ+niṅ N
+71	ikuniṅ turåṅgå	PRON+niṅ N
+75	tataniṅ prawåtå	N+niṅ N
+77	paṇḍitå kaswarèŋ doh	N ka+N+èṅ ADJ
+100	barakan aṅrusak janmå	N aṅ+V N
+103	katon rusakiṅ bumi	ka+V ADJ+iṅ N
+104	dadi ḍĕḍuwuraniṅ janmå	V N+niṅ N
+102	carånå tanpå rupå	N P N
+105	tåtå barakaniṅ janmå	N N+niṅ N
+139	gåtrå ujwalaniṅ bumi	N N+niṅ N
+143	atri caturiṅ janmå	N NUM+iṅ N
+140	barakan warnaniṅ janmå	N N+niṅ N
+144	yogå dadi råjå	N V N
+141	tuṅgal warnå rupå	NUM N N
+145	tåtå wahananiṅ bumi	N N+niṅ N
+142	bojå amarnå rupå	N aṅ+N N
+146	mobah pakartiniṅ janmå	V N+niṅ N
+143	wĕlut dadi janmå	N V N
+147	swårå warnå tuṅgal	N N NUM
+144	suci warnaniṅ bumi	ADJ N+niṅ N
+148	sarirå rogå anuṅgal barakan	N N aṅ+NUM N
+146	aṅgas marnå rupaniṅ swargå	N N N+niṅ N
+150	sirna wisayaniṅ bumi	ADJ N+niṅ N
+147	sabdå wahånå tuṅgal	N N NUM
+151	rupaniṅ wisåyå wuṅkul	N+niṅ N ADJ
+148	brahmånå marnå rupå	N N N
+152	anĕmbah warastraniṅ rat	aṅ+V N+niṅ N
+149	truṣṭå pakartiniṅ janmå	ADJ N+niṅ N
+153	uniṅå tataniṅ bumi	V N+niṅ N
+150	barakaniṅ wisikan tuṅgal	N+niṅ N NUM
+154	dadi marganiṅ rupå	V N+niṅ N
+155	påñcå butå tuṅgal kamuksan	NUM N NUM N
+160	barakan ébahiṅ janmå	N V+iṅ N
+156	rasaniṅ gati tuṅgal barakan	N+niṅ N NUM N
+161	janmå aṅgoñjiṅ bumi	N aṅ+ADJ N
+162	katiṅal paṅrasaniṅ janmå	ka+V paṅ+N+niṅ N
+167	swårå karĕṅèṅ jagad	N ka+V+èṅ N
+163	wéḍaniṅ måså budå	N+niṅ N N
+164	karyå obahiṅ jĕjanmå	N N+iṅ N
+169	rudrå aṅgånå rupå	N N N
+165	butå måṅså janmå	N N N
+170	rusak goraniṅ bumi	ADJ ADJ+niṅ N
+166	aṅgas aṅobahakĕn bumi	N aṅ+V+akĕn N
+171	tuṅgal swaraniṅ janmå	NUM N+niṅ N
+167	swårå karĕṅèṅ jagad	N ka+V+èṅ N
+172	panĕmbahiṅ paṇḍitå råjå	N+iṅ N N
+168	någå aṅébahakĕn bumi	N aṅ+V+akĕn N
+173	tri swaraniṅ janmå	NUM N+niṅ N
+169	déwå rĕtu nuṅgal kamuksan	N N NUM N
+174	wahananiṅ wiku tuṅgal	N+niṅ N NUM
+175	påñcå aṅratoni wiyat	NUM aṅ+N+oni N
+171	rupå rĕsi nuṅgal barakan	N N NUM N
+176	karĕṅå sukaniṅ bumi	ka+V ADJ+niṅ N
+173	gunaniṅ rĕsi tuṅgal	N+niṅ N NUM
+178	sariraniṅ paṇḍitå råjå	N+niṅ N N
+180	barakaniṅ sarirå råjå	N+niṅ N N
+185	tåtå samadyaniṅ bumi	N N+niṅ N
+182	kalih kasarirèṅ råjå	NUM ka+N+èṅ N
+187	rĕsi murti rupå bomå	N N N N
+183	gunaniṅ brahmånå råjå	N+niṅ N N
+184	pakartiniṅ någå bumi	N+niṅ N N
+189	trus någå naréndrå	V N N
+185	butå murti wani mati	N N ADJ V
+190	sirnå ragoniṅ bumi	ADJ N+niṅ N
+186	rĕtuniṅ brahmånå tuṅgal kamuksan	N+niṅ N NUM N
+191	rupå anrusiṅ bumi	N aṅ+V+iṅ N
+187	paṇḍitå aṅèṣṭi surå	N aṅ+V N
+192	pakså anrusiṅ bumi	N aṅ+V+iṅ N
+188	brahmånå wolu tuṅgal kamuksan	N NUM NUM N
+193	wĕlut aṅlèṅ iṅ siti	N aṅ+V iṅ N
+189	gåtrå samadyaniṅ bumi	N N+niṅ N
+194	karyå truṣṭaniṅ janmå	N ADJ+niṅ N
+190	suñå ragoniṅ bumi	ADJ N+niṅ N
+195	påñcå trusiṅ lĕmah	NUM V+iṅ N
+191	rupå gatraniṅ bumi	N N+niṅ N
+196	karĕṅå truṣṭaniṅ janmå	ka+V ADJ+niṅ N
+193	murub mukaniṅ janmå	V N+niṅ N
+199	anrus babahaniṅ bumi	V N+niṅ N
+194	pakartiniṅ déwå ratu	N+niṅ N N
+200	bomå suñå pakṣå mukṣå	N ADJ N V
+195	dityå rinago iṅ janmå	N rin+N P N
+201	janmå tanpå nétrå	N P N
+196	oyag gapuraniṅ ratu	V N+niṅ N
+202	karoyå sĕmpal paṅñå	N V N
+197	swårå anrus pratålå	N V N
+203	katon mukṣå kapĕkså	ka+V V ka+V
+198	kèṣṭi truṣṭaniṅ ratu	ka+N ADJ+niṅ N
+204	warnå mukså kasikårå	N V ka+N
+199	gatrå gapuraniṅ ratu	N N+niṅ N
+205	kalimå mukså kapĕkså	ka+NUM V ka+V
+200	tanpå barakan pakså mukså	P N N V
+206	aṅgas mati kasikårå	N V ka+N
+201	janmå ambubrah panĕmbah	N aṅ+V N
+207	paṇḍitå mukså kapĕkså	N V ka+V
+202	anĕmbah tanpå astå	aṅ+V P N
+208	èṣṭi sirnaniṅ ḍĕṣṭi	N ADJ+niṅ N
+203	uniṅå barakaniṅ panĕmbah	V N+niṅ N
+209	gapurå tanpå timbaṅ	N P ADJ
+204	warnå tanpå bojå	N P N
+210	patiniṅ janmå kacaksuh	N+niṅ N ka+N
+205	tåtå barakaniṅ panĕmbah	N N+niṅ N
+211	rupå kĕñå kasikårå	N N ka+N
+206	råså barakan kĕmbar	N N ADJ
+212	kalih tuṅgal bojå	NUM NUM N
+207	swårå amĕliṅi karnå	N aṅ+V+i N
+213	triniṅ bumi kacaksuh	NUM+iṅ N ka+N
+208	tinĕṅĕran brahmånå sirnå kaḍĕṣṭi	in+N+an N ADJ ka+N
+214	yogå wani kapĕkså	N ADJ ka+V
+209	trus sirnaniṅ ḍĕṣṭi	V ADJ+niṅ N
+215	warastraniṅ rat sinĕmbah	N+niṅ N sin+V
+210	tanpå rupå panĕmbahiṅ kamuksan	P N N+iṅ N
+216	råså tuṅgal kacaksuh iṅ laṅit	N NUM ka+N P N
+211	janmå rupå kĕmbar	N N ADJ
+217	prawåtå sutå kapĕkså	N N ka+V
+212	kalih tuṅgal panĕmbah	NUM NUM N
+218	någå rupå bojå	N N N
+219	truṣṭaniṅ janmå nĕmbah iṅ kamuksan	ADJ+niṅ N aṅ+V P N
+225	tåtå bojaniṅ panĕmbah	N N+niṅ N
+220	sirnå agamaniṅ panĕmbah	ADJ N+niṅ N
+226	obahiṅ astå kalih	N+iṅ N NUM
+221	rupå kalih pakså malĕtik	N NUM N ma+V
+227	paṇḍitå pakså sinĕmbah	N N sin+V
+222	panĕmbahiṅ asta kalih	N+iṅ N NUM
+228	någå pakså sikårå	N N N
+223	gunå ḍĕṣṭi nĕmbah iṅ gĕgånå	N N aṅ+V P N
+229	rudrå kalih kĕmbariṅ barakan	
+224	warnå bau añikårå wiyat	N N aṅ+N N
+230	tanpå latu pakså malĕtik	P N N ma+V
+225	butå kalih pakṣå rumusak	N NUM N V
+231	tuṅgal gunaniṅ panĕmbah	NUM N+niṅ N
+226	ébahiṅ ḍĕṣṭi pakså aṅrusak	V+iṅ N N aṅ+V
+232	sikårå anaut bau	N aṅ+V N
+229	gapurå kalih kĕmbar	N NUM ADJ
+236	oyagé wéḍå kapĕkså	V+é N ka+V
+230	bomå katon bojå	N ka+V N
+237	swårå tri iṅ karnå	N NUM P N
+231	rupå wĕḍaniṅ panĕmbah	N N+niṅ N
+238	någå katiṅal bojå	N ka+V N
+232	panĕmbahiṅ gunå ḍĕṣṭi	N+iṅ N N
+239	wiwårå katon kĕmbar	N ka+V ADJ
+237	goraniṅ agni carånå	ADJ+niṅ N N
+244	wédaṅ dadi sikårå	N V N
+238	sarirå tri binojå	N NUM in+N
+245	margå yoganiṅ suku	N N+niṅ N
+245	tåtå kartiniṅ panĕmbah	N N+niṅ N
+252	bojaniṅ butå kacaksuh iṅ siluman	N+niṅ N ka+N P N
+246	aṅgånå warnå bojå	N N N
+253	katon tataniṅ panĕmbah	ka+V N+niṅ N
+247	rĕsi karyå panĕmbah	N N N
+254	dadi gatiniṅ bojå	V N+niṅ N
+248	brahmånå karyå panĕmbah	N N N
+255	butå anåtå carånå	N aṅ+V N
+251	rupå butå nĕmbah iṅ wiyat	N N aṅ+V P N
+259	truṣṭaniṅ butå ḍĕṣṭi	ADJ+niṅ N N
+253	agni wiyåså pakså malĕtik	N N N ma+V
+261	janmå aṅobahakĕn panĕmbah	N aṅ+V+akĕn N
+254	gati pakså mukså	N N V
+262	kalih agånå bojå	NUM N N
+255	marganiṅ kawisåyå kalih	N+niṅ ka+N NUM
+263	wéḍå ṅråså sinikårå	N aṅ+V sin+N
+256	rarasiṅ tåtå kĕmbar	N+iṅ N ADJ
+264	warnå aṅobahakĕn nétrå	N aṅ+V+akĕn N
+257	sukå tataniṅ panĕmbah	ADJ N+niṅ N
+265	gatiniṅ råså kapĕkså	N+niṅ N ka+V
+258	sarirå tinåtå bojå	N in+N N
+266	karåså oyag kapĕkså	ka+V V ka+V
+259	trus marganiṅ panĕmbah	V N+niṅ N
+267	swårå karĕṅèṅ iṅ karnå	N ka+V+èṅ P N
+260	barakan rasaniṅ karnå	N N+niṅ N
+268	murti karĕṅèṅ taliṅan	N ka+V+èṅ N
+261	tuṅgal paṅråså kalih	NUM paṅ+N NUM
+269	rudrå obah pakså mukså	N V N V
+262	bau obah kacaksuh	N V ka+N
+270	patiniṅ rĕsi pakså mukså	N+niṅ N N V
+263	katon aṅgånå rĕṅganiṅ kamuksan	ka+V N N+niṅ N
+271	råjå paṇḍitå pakså mukså	N N N V
+264	dadi rasaniṅ panĕmbah	V N+niṅ N
+272	sukuniṅ paṇḍitå sinĕmbah	N+niṅ N sin+V
+268	brahmånå aṅraras panĕmbah	N aṅ+V N
+276	råså gorå kacaksuh	N ADJ ka+N
+269	truṣṭå rarasiṅ karnå	ADJ N+iṅ N
+277	swårå muni iṅ taliṅan	N V P N
+279	babahaniṅ swårå aṅrĕṅgani swargå	N+niṅ N aṅ+V+i N
+287	swårå matĕṅgèṅ karnå	N N+èṅ N
+282	bojaniṅ sarirå sinĕmbah	N+niṅ N sin+V
+290	sirnaniṅ guwå kacaksuh	ADJ+niṅ N ka+N
+283	gunaniṅ brahmånå sinĕmbah	N+niṅ N sin+V
+291	janmå truṣṭå anĕmbah iṅ wiyat	N ADJ aṅ+V P N
+284	pakartiniṅ brahmånå ambojå	N+niṅ N aṅ+N
+292	sikaraniṅ gapurå tinĕmbah	N+niṅ N in+V
+288	brahmånå ṅèṣṭi panĕmbah	N aṅ+V N
+296	måṅså kasaṅå amaṅlar	N ka+NUM aṅ+N
+291	janmå sasaṅå sinĕmbah	N NUM sin+V
+299	trus ragoniṅ panĕmbah	V N+niṅ N
+291	rupå déwå sinĕmbah	N N sin+V
+300	barakaniṅ gĕgånå katon suñå	N+niṅ N ka+V ADJ
+299	wiwaraniṅ guwå rinĕṅgå	N+niṅ N rin+V
+308	liman pĕjah iṅ wantilan	N V P N
+453	uniṅå marganiṅ yogå	V N+niṅ N
+467	rĕsi rasaniṅ catur	N N+niṅ NUM
+454	dadi tataniṅ pakarti	V N+niṅ N
+468	sarirå aṅråså suci	N aṅ+V ADJ
+455	amisayèṅ marganiṅ pakarti	aṅ+N+èṅ N+niṅ N
+469	tĕrus rasaniṅ dadi	V N+niṅ V
+457	kaswarèṅ marganiṅ catur	ka+N+èṅ N+niṅ NUM
+471	nåtå mañabdå karyå	N ma+N N
+460	barakan obahiṅ toyå	N N+iṅ N
+474	dadi swaraniṅ samudrå	V N+niṅ N
+461	sutå aṅråså suci	N aṅ+V ADJ
+475	tåtå sukaniṅ yogå	N ADJ+niṅ N
+462	sinikårå obahiṅ samudrå	sin+N N+iṅ N
+476	obahiṅ wukir dadi mukså	N+iṅ N V V
+463	katon rarasiṅ dumadi	ka+V N+iṅ [um]V
+477	kaswarèṅ paṇḍitå suci	ka+N+èṅ N ADJ
+464	warnå aṅråså suci	N aṅ+V ADJ
+478	murti swaraniṅ pakarti	N N+niṅ N
+465	tåtå råså dadi barakan	N N V N
+479	gatraniṅ argå catur	N+niṅ N NUM
+466	rĕtu obah dadi mukså	N V V V
+480	muksaniṅ brahmånå suci	V+niṅ N ADJ
+467	swårå aṅobahakĕn samudrå	N aṅ+V+akĕn N
+481	putrå madyå iṅ warnå	N N P N
+468	brahmånå aṅråså suci	N aṅ+V ADJ
+482	pakså murti dadi mukså	N N V V
+469	trus rarasiṅ pakarti	
+483	gunaniṅ brahmånå dadi bomå	N+niṅ N V N
+470	mukså kaswarèṅ samudrå	V ka+N+èṅ N
+484	warnå murti dadi sirnå	N N V ADJ
+471	rupå rĕsi dadi mukså	N N V V
+485	tåtå maṅgalaniṅ yogå	N N+niṅ N
+472	pakså ṅåṅså dadi mukså	N N V V
+486	obah madyaniṅ hèrnåwå	V N+niṅ N
+473	gunaniṅ paṇḍitå suci	N+niṅ N ADJ
+487	swaraniṅ dwipåṅgå dadi mukså	N+niṅ N V V
+474	dadi goraniṅ samudrå	V ADJ+niṅ N
+488	basu murti dadi barakan	N N V N
+480	sirnå maṅgalaniṅ pakarti	ADJ N+niṅ N
+495	danåwå sĕsåṅå karyå risak	N NUM N ADJ
+481	rupå någå warnå mukså	N N N V
+496	rĕtu gatraniṅ toyå	N N+niṅ N
+482	anĕmbah murtiniṅ warnå	aṅ+V N+niṅ N
+497	sukå truṣṭaniṅ yogå	ADJ ADJ+niṅ N
+483	atri samadyaniṅ pakarti	N N+niṅ N
+495	sarirå anrus iṅ yogå	N V P N
+484	dadi paṅèṣṭiniṅ yogå	V paṅ+V+niṅ N
+499	truṣṭå mukaniṅ dadi	ADJ N+niṅ V
+485	tåtå murti dadi barakan	N N V N
+500	bomå tanpå wisåyå	N P N
+486	rarasiṅ sarirå suci	N+iṅ N ADJ
+501	janmå kacidrèṅ paprĕman	N ka+V+èṅ N
+487	sukå maṅgalaniṅ warnå	ADJ N+niṅ N
+502	anĕmbah iṅ barakan tåtå	aṅ+V P N N
+488	sarirå murti dadi barakan	N N V N
+503	ujwålå tanpå margå	N P N
+489	truṣṭaniṅ bramånå suci	ADJ N+niṅ ADJ
+504	warnå bomaniṅ gati	N N+niṅ N
+490	tanpå gåtrå dadi wiyat	P N V N
+505	tåtå barakaniṅ wisikan	N N+niṅ N
+491	rupå rodrå dadi malĕtik	N N V ma+V
+506	aṅgas mati iṅ paguliṅan	N V P N
+492	ḍĕṣṭi anrus dadi sirnå	N V V ADJ
+507	swårå tanpå wisåyå	N P N
+493	maṅgalaniṅ siluman amĕmisik	N+niṅ N aṅ+V
+494	catur pramukaniṅ dadi	NUM N+niṅ V
+509	truṣṭå tanpå margå	ADJ P N
+495	tilam gåtrå kawarnå	N N ka+N
+510	barakan anuṅgal paguliṅan	N aṅ+NUM N
+496	obah babahaniṅ toyå	V N+niṅ N
+511	ratu añåndrå paguliṅan	N aṅ+V N
+497	rĕsi truṣṭå karyå bomå	N ADJ N N
+512	panĕmbahiṅ janmå tinåtå	N+iṅ N in+N
+498	brahmånå aṅgåtrå yogå	N aṅ+N N
+513	gunaniṅ ratu amĕmisik	N+niṅ N aṅ+V
+499	truṣṭaniṅ mukå dadi luṅå	ADJ+niṅ N V V
+514	karyå råjå marganiṅ mukså	N N N+niṅ V
+500	bomå mukså margèṅ wiyat	N V N+èṅ N
+515	gumuliṅ kismå marganiṅ mukså	[um]V N N+niṅ V
+501	bumi soñå tinåtå	N ADJ in+N
+516	obah rupaniṅ gati	V N+niṅ N
+502	kalih mukså gumuliṅ iṅ tawaṅ	NUM V [um]V P N
+517	kaswarèṅ bumi måñcå	ka+N+èṅ N NUM
+503	katon barakaniṅ paguliṅan	ka+V N+niṅ N
+518	sarirå tuṅgal gati	N NUM N
+519	gatraniṅ bumi wisåyå sirnå	N+niṅ N N ADJ
+505	wisåyå sirnå iṅ paguliṅan	N ADJ P N
+520	muksaniṅ ḍĕṣṭi margèṅ wiyat	V+niṅ N N+èṅ N
+506	rĕtu barakaniṅ gati	N N+niṅ N
+521	ratu kalih gumuliṅ iṅ tawaṅ	N NUM [um]V P N
+507	wukir gugur marganiṅ mukså	N V N+niṅ V
+522	astå kalih amisåyå	N NUM aṅ+N
+508	brahmånå mukså iṅ paguliṅan	N V P N
+523	tigaṅ caråkå tinåtå	NUM+ṅ N in+N
+509	truṣṭå barakan tinåtå	ADJ N in+N
+524	catur bujå anåtå barakan	NUM N aṅ+V N
+510	tanpå putrå wisikan sirnå	P N N ADJ
+525	tåtå kaṇṭiniṅ margå	N N+niṅ N
+511	ratu tuṅgal panåtå	N NUM paṅ+N
+526	rarasiṅ panĕmbah tinåtå	N+iṅ N in+N
+512	pakså anuṅgal gati	N aṅ+NUM N
+527	rĕsi kalih anåtå barakan	N NUM aṅ+V N
+513	gunaniṅ ratu anåtå bomå	N+niṅ N aṅ+V N
+528	maṅgalaniṅ panĕmbah tinåtå windu	N+niṅ N in+N N
+514	toyå anuṅgal wisåyå	N aṅ+NUM N
+529	guwå kalih margèṅ tawaṅ	N NUM N+èṅ N
+515	saré anuṅgal paprĕman	V aṅ+NUM N
+530	barakan gunaniṅ gati	N N+niṅ N
+516	obahiṅ bumi prahårå limĕṅan	N+iṅ N N N
+531	putrå tigå tinåtå barakan	N NUM in+N N
+517	rĕsi tuṅgal panåtå	N NUM paṅ+N
+532	caraniṅ gunå tinåtå barakan	N+niṅ N in+N N
+518	paṅèṣṭi ayu winisåyå	paṅ+V ADJ in+N
+533	murub wéḍaniṅ gati	V N+niṅ N
+523	gunå ḍĕṣṭi amisåyå bomå	N N aṅ+N N
+538	maṅgalaniṅ rånå margèṅ wiyat	N+niṅ N N+èṅ N
+524	warnå bujå anåtå barakan	N N aṅ+V N
+539	gåtrå gunaniṅ gati	N N+niṅ N
+525	margå kĕkalih tinåtå	N NUM in+N
+541	rupå pakartiniṅ bånå	N N+niṅ N
+526	rarasiṅ paṅantèn tinåtå bomå	N+iṅ N in+N N
+542	kalih kawarnå iṅ paguliṅan	NUM ka+N P N
+527	rĕsi pakså amisåyå	N N aṅ+N
+543	gunå dadi wisayaniṅ bomå	N V N+niṅ N
+528	aṅèṣṭi kĕmbar paguliṅan	aṅ+V ADJ N
+544	warnå dadi pranåtå	N V paṅ+N
+529	truṣṭå bojaniṅ margå	ADJ N+niṅ N
+545	tataniṅ pakarti wisåyå sirnå	N+niṅ N N ADJ
+530	tanpå gunå marganiṅ barakan	P N N+niṅ N
+546	rĕtuniṅ pakarti tåtå sirnå	N+niṅ N N ADJ
+531	janmå gunå gumuliṅ iṅ tawaṅ	N N [um]V P N
+547	rĕsi karyå margånå	N N N
+532	anĕmbah wéḍaniṅ gati	aṅ+V N+niṅ N
+548	brahmånå amarnå tåtå	N aṅ+N N
+533	wéḍå uniṅèṅ gati	N V+èṅ N
+549	mukaniṅ yogå tinåtå barakan	N+niṅ N in+N N
+534	karyå triniṅ paprĕman	N NUM+iṅ N
+550	barakan tataniṅ gati	N N+niṅ N
+540	tanpå karyå wisåyå mukså	P N N V
+556	aṅgånå tinåtå gati	N in+N N
+541	putrå dadi wisåyå	N V N
+557	rĕsi gati anåtå barakan	N N aṅ+V N
+542	pakså karyå tåtå	N N N
+558	maṅgålå tinåtå gati	N in+N N
+543	gunå karyå tåtå	N N N
+559	truṣṭå marganiṅ gati	ADJ N+niṅ N
+544	warnå dadi samirånå	N V N
+560	barakan aṅråså tåtå	N aṅ+V N
+545	tåtå suci marganiṅ mukså	N ADJ N+niṅ V
+561	bumi obah guliṅan rĕbah	N V N V
+546	rarasiṅ pakarti tinåtå iṅ gĕgånå	N+iṅ N in+N P N
+562	bojå obah iṅ paguliṅan	N V P N
+550	tanpå margå guliṅan mukså	P N N V
+567	sukå rarasiṅ gati	ADJ N+iṅ N
+551	ratu anåtå gati	N aṅ+V N
+568	sarirå aṅråså tåtå	N aṅ+V N
+552	bujå tinåtå iṅ margå	N in+N P N
+569	truṣṭå aṅråså tåtå	ADJ aṅ+V N
+553	gunå anåtå gati	N aṅ+V N
+570	barakan swaraniṅ aṅin	N N+niṅ N
+554	karyå gati marganiṅ mukså	N N N+niṅ V
+571	tuṅgal swaraniṅ marutå	NUM N+niṅ N
+555	tataniṅ margå pinåñcå bomå	N+niṅ N in+NUM N
+572	panĕmbahiṅ rĕsi tinåtå barakan	N+iṅ N in+N N
+556	mapaniṅ gati anåtå barakan	ADJ+niṅ N aṅ+V N
+573	gunaniṅ rĕsi anåtå wiyat	N+niṅ N aṅ+V N
+557	rĕsi gati anåtå wiyat	N N aṅ+V N
+574	karyå swaraniṅ butå	N N+niṅ N
+558	maṅgalaniṅ butå kawisåyå	N+niṅ N ka+N
+575	wisikaniṅ paṇḍitå anåtå barakan	N+niṅ N aṅ+V N
+559	mĕṅå marganiṅ paguliṅan	V N+niṅ N
+576	karĕṅå swaraniṅ gati	ka+V N+niṅ N
+560	tanpå raras tataniṅ barakan	P N N+niṅ N
+577	sorå swaraniṅ butå	N N+niṅ N
+561	janmå aṅråså tåtå	N aṅ+V N
+578	aṅèṣṭi sukaniṅ gati	aṅ+V ADJ+niṅ N
+562	bau aṅoyag paguliṅan	N aṅ+V N
+579	guwaniṅ wukir tinåtå barakan	N+niṅ N in+N N
+564	samudrå obah gumuliṅan	N V [um]V+an
+581	tinĕṅĕran rupå någå winisåyå	in+N+an N N in+N
+565	tåtå rĕtu marganiṅ mukså	N N N+niṅ V
+582	panĕmbahiṅ maṅgålå gati	N+iṅ N N
+566	aṅraras paṅråså marganiṅ mukså	aṅ+V paṅ+N N+niṅ V
+583	uniṅå paṅèṣṭiniṅ gati	V paṅ+V+niṅ N
+571	tuṅgal swårå tataniṅ barakan	NUM N N+niṅ N
+588	sarirå murti gumuluṅ awiyat	N N [um]V N
+572	kinĕmbar swaraniṅ gati	in+ADJ N+niṅ N
+589	truṣṭå aṅèṣṭi paguliṅan	ADJ aṅ+V N
+573	gunaniṅ rĕsi gumuliṅ awiyat	N+niṅ N [um]V N
+590	mukså truṣṭaniṅ paguliṅan	V ADJ+niṅ N
+574	warnå kudå amisåyå barakan	N N aṅ+N N
+591	ratu truṣṭå gumuliṅ awiyat	N ADJ [um]V N
+575	tata swaraniṅ margå	N N+niṅ N
+592	karo truṣṭå iṅ paguliṅan	NUM ADJ P N
+576	oyagiṅ wukir kawisåyå	V+iṅ N ka+N
+593	gunå anrus wisikan	N V N
+577	rĕsi saptå anåtå wiyat	N NUM aṅ+V N
+594	warnaniṅ gapurå tinåtå	N+niṅ N in+N
+578	kaèṣṭi swaraniṅ paguliṅan	ka+V N+niṅ N
+595	tåtå rudrå marganiṅ mukså	N N N+niṅ V
+579	anrus sukaniṅ gati	V ADJ+niṅ N
+596	karĕṅå truṣṭaniṅ paguliṅan	ka+V ADJ+niṅ N
+580	muksaniṅ sarirå winisayèṅ barakan	V+niṅ N in+N+èṅ N
+597	swaraniṅ gapurå gumuliṅ sirnå	N+niṅ N [um]V ADJ
+598	kaèṣṭi truṣṭaniṅ gati	ka+V ADJ+niṅ N
+582	kapèṣṭi madyaniṅ paguliṅan	ka+V N+niṅ N
+599	låwå uwå marganiṅ mukså	N N N+niṅ V
+583	gunå nuksmå marganiṅ ṅambårå	N ADJ N+niṅ aṅ+N
+601	ratu mukså aṅoyag aṅin	N V aṅ+V N
+584	dadi maṅgålå marganiṅ sirnå	V N N+niṅ ADJ
+602	paṅantèn ñĕluman karåså kombul	N aṅ+N ka+V V
+585	marganiṅ aṅèṣṭi påñcå muluk	N+niṅ aṅ+V NUM V
+603	gunå tanpå råså	N P N
+586	obah samadyaniṅ margå	V sa+N+niṅ N
+604	karyå barakaniṅ råså	N N+niṅ N
+587	rĕsi aṅèṣṭi tåtå	N aṅ+V N
+605	marganiṅ tanpå rĕtu	N+niṅ P N
+588	brahmånå aṅèṣṭi tåtå	N aṅ+V N
+606	obah barakaniṅ råså	V N+niṅ N
+587	truṣṭaniṅ brahmånå anåtå barakan	ADJ+niṅ N aṅ+V N
+607	rĕsi gånå aṅraras wiyat	N N aṅ+V N
+590	tanpå babahan marganiṅ mukså	P N N+niṅ V
+608	brahmånå tanpå ṅråså	N P aṅ+V
+591	rupå gatraniṅ paguliṅan	N N+niṅ N
+609	truṣṭå barakaniṅ paṅråså	ADJ N+niṅ paṅ+N
+592	kĕmbar mukå anåtå wiyat	ADJ N aṅ+V N
+610	barakaniṅ putrå aṅråså suñå	N+niṅ N aṅ+V ADJ
+593	uniṅå tĕrusiṅ tåtå	V V+iṅ N
+611	rupå janmå aṅoyag laṅit	N N aṅ+V N
+594	karyå raṅgoniṅ margå	N N+niṅ N
+612	bau tuṅgal aṅoyag laṅit	N NUM aṅ+V N
+595	marganiṅ truṣṭå wisåyå sirnå	N+niṅ ADJ N ADJ
+613	gunaniṅ woṅ karĕṅèṅ wiyat	N+niṅ N ka+V+èṅ N
+596	aṅråså trus tataniṅ barakan	aṅ+V V N+niṅ N
+614	warnå janmå aṅraras kasuñan	N N aṅ+V ka+N+an
+597	rĕsi truṣṭå marganiṅ mukså	N ADJ N+niṅ V
+615	gati tuṅgal paṅråså	N NUM paṅ+N
+601	tuṅgal barakaniṅ råså	NUM N+niṅ N
+619	gapuraniṅ ratu rinårå	N+niṅ N rin+N
+602	karoyå sĕmpal aṅobahakĕn wiyat	N V aṅ+V+akĕn N
+603	uniṅå barakaniṅ råså	V N+niṅ N
+621	janmå nĕmbah obahiṅ laṅit	N aṅ+V N+iṅ N
+604	karyå soñaniṅ rĕtu	N ADJ+niṅ N
+622	pakså anĕmbah rarasiṅ gĕgånå	N aṅ+V N+iṅ N
+605	wisikan tanpå ṅråså	N P aṅ+V
+623	gunaniṅ panĕmbah aṅraras kamuksan	N+niṅ N aṅ+V N
+606	karĕṅèṅ wiyat rarasiṅ kamuksan	ka+V+èṅ N N+iṅ N
+624	warnå bau aṅoyag laṅit	N N aṅ+V N
+607	sukå barakaniṅ måså	ADJ N+niṅ N
+625	tåtå tiṅaliṅ wrĕkså	N N+iṅ N
+608	sarirå mukså aṅobahakĕn gĕgånå	N V aṅ+V+akĕn N
+626	aṅgas pakså aṅoyag laṅit	N N aṅ+V N
+609	gåtrå barakaniṅ paṅraras	N N+niṅ paṅ+N
+627	swårå pakså karĕṅèṅ tawaṅ	N N ka+V+èṅ N
+610	tanpå rupå aṅraras barakan	P N aṅ+V N
+628	brahmånå pakså aṅoyag laṅit	N N aṅ+V N
+611	janmå anuṅgal rarasiṅ barakan	N aṅ+NUM N+iṅ N
+629	rudrå sinĕmbah iṅ aṅgas	N sin+V P N
+612	kĕmbaraniṅ putrå rinaras barakan	ADJ+niṅ N rin+V N
+630	malĕtikiṅ agni aṅobahakĕn gĕgånå	V+iṅ N aṅ+V+akĕn N
+613	gunaniṅ janmå aṅråså barakan	N+niṅ N aṅ+V N
+613	tuṅgal wéḍaniṅ rĕtu	NUM N+niṅ N
+614	warnå anuṅgal warså	N aṅ+NUM N
+633	gunå wéḍå aṅébahakĕn wiyat	N N aṅ+V+akĕn N
+614	tataniṅ janmå aṅraras barakan	N+niṅ N aṅ+V N
+634	amarnå gunaniṅ wrĕkså	aṅ+N N+niṅ N
+616	karĕṅèṅ janmå obahiṅ wiyat	ka+V+èṅ N N+iṅ N
+635	yakså tri aṅoyag laṅit	N NUM aṅ+V N
+617	paṇḍitå råjå aṅråså malĕtik	N N aṅ+V ma+V
+636	aṅgas gunå aṅraras swargå	N N aṅ+V N
+621	janmå sinĕmbah iṅ aṅgas	N sin+V P N
+640	tanpå warnå aṅråså barakan	P N aṅ+V N
+622	anĕmbah bojaniṅ wrĕkså	aṅ+V N+niṅ N
+641	janmå catur aṅoyag laṅit	N NUM aṅ+V N
+623	agni añikårå wrĕkså	N aṅ+N N
+642	bojå amawarnå aṅgas	N aṅ+V N
+624	warnå bau aṅoyag laṅit	N N aṅ+V N
+643	gunå dadi rĕtuniṅ barakan	N V N+niṅ N
+625	tåtå bojaniṅ rĕtu	N N+niṅ N
+644	dadi pakartiniṅ ṅraras barakan	V N+niṅ aṅ+V N
+626	aṅgas pakså aṅobahakĕn wiyat	N N aṅ+V+akĕn N
+645	gatiniṅ samudrå karĕṅå iṅ gĕgånå	N+niṅ N ka+V P N
+627	swaraniṅ carånå karĕṅèṅ wiyat	N+niṅ N ka+V+èṅ N
+646	aṅraras warnaniṅ wrĕkså	aṅ+V N+niṅ N
+628	ṅèṣṭi anĕmbah tahĕn	aṅ+V aṅ+V N
+647	kaswarèṅ samodrå obahiṅ laṅit	ka+N+èṅ N N+iṅ N
+628	truṣṭaniṅ panĕmbah aṅraras barakan	ADJ+niṅ N aṅ+V N
+648	brahmånå catur aṅrasani kamuksan	N NUM aṅ+V+i N
+630	sirnaniṅ agni aṅĕbahakĕn wiyat	ADJ+niṅ N aṅ+V+akĕn N
+649	mukaniṅ pakarti aṅråså barakan	N+niṅ N aṅ+V N
+631	janmå tri aṅraras kasuñan	N NUM aṅ+V ka+N+an
+650	tanpå bayu aṅoyag laṅit	P N aṅ+V N
+632	pakså uniṅå rarasiṅ swargå	N V N+iṅ N
+651	ratu butå aṅobahakĕn barakan	N N aṅ+V+akĕn N
+633	wéḍaniṅ gunå aṅrasani kamuksan	N+niṅ N aṅ+V+i N
+652	panĕmbahiṅ gati karĕṅèṅ wiyat	N+iṅ N ka+V+èṅ N
+634	warnå bahni miyat iṅ laṅit	N N V P N
+653	uniṅå gatiniṅ råså	V N+niṅ N
+635	tåtå gunå aṅråså suñå	N N aṅ+V ADJ
+654	pakartiniṅ bayu aṅébahakĕn laṅit	N+niṅ N aṅ+V+akĕn N
+636	aṅråså uniṅå maṅsaniṅ mukså	aṅ+V V N+niṅ V
+655	tåtå gati aṅraras kasuñan	N N aṅ+V ka+N+an
+637	swaraniṅ agni karĕṅå iṅ gĕgånå	N+niṅ N ka+V P N
+656	ébahiṅ gati aṅraras kamuksan	V+iṅ N aṅ+V N
+638	brahmånå uniṅå rarasiṅ kamuksan	N V N+iṅ N
+657	rĕsi amisik rasaniṅ kasampurnan	N aṅ+V N+niṅ ka+ADJ+an
+639	truṣṭå uniṅå iṅ råså	ADJ V P N
+658	sarirå gumuliṅ aṅébahakĕn gĕgånå	N [um]V aṅ+V+akĕn N
+640	tanpå warnå rarasiṅ wiyat	P N N+iṅ N
+659	rudraniṅ butå aṅoyag laṅit	N+niṅ N aṅ+V N
+641	tinĕṅĕran rupå catur aṅraras wiyat	in+N+an N NUM aṅ+V N
+660	barakan aṅoyag wrĕkså	N aṅ+V N
+642	pakså dadi obahiṅ barakan	N V N+iṅ N
+661	ratu aṅgas aṅébahakĕn gĕgånå	N N aṅ+V+akĕn N
+643	gunaniṅ pakarti kumilat sirnå	N+niṅ N [um]N ADJ
+662	pakså karĕṅå oyagiṅ laṅit	N ka+V V+iṅ N
+644	catur yogå paṅråså mukså	NUM N paṅ+N V
+663	triniṅ rĕtu karĕṅèṅ wiyat	NUM+iṅ N ka+V+èṅ N
+645	wisåyå karyå rĕtu	N N N
+664	warnå aṅgas aṅråså barakan	N N aṅ+V N

@@ -79,7 +79,14 @@ js/
 tests/                    uji Node tanpa dependensi
   rujukan/                kode pembanding uji (balinese-date-js-lib, rowot-sasak.js,
                           wewaran-sunda.csv)
-sengkalan/                aplikasi sengkalan (terpisah)
+sengkalan/                pembuat dan pembaca sengkalan (berdiri sendiri)
+  index.html, halaman.js   halaman dan penyusunnya (DOM)
+  sengkalan.js            imbuhan, kamus, pembaca, pembuat (tanpa DOM)
+  sengkalan.css           gaya halaman
+  data-sengkalan.js       DIBUAT dari sumber/ oleh alat/bangun-data.js
+  sumber/                 satu-satunya tempat menyunting data: kamus-dasar.json,
+                          kata-berimbuhan.json, korpus.tsv (tahun, kalimat, pola), pola.txt
+  alat/bangun-data.js     node sengkalan/alat/bangun-data.js
 assets/                   logo, data sengkalan
 ```
 
@@ -191,6 +198,7 @@ contoh perhitungan, dan keterbatasannya) dijelaskan di [docs/hari-baik.md](docs/
 ```
 node tests/uji-kalender-jawa.js   # konversi kalender Jawa & titik acuan
 node tests/uji-struktur.js        # skrip termuat, DAFTAR_PRIMBON, global bocor, dll.
+node tests/uji-sengkalan.js       # imbuhan, ketepatan pembaca pada korpus, pembuat
 ```
 
 `tests/muat.js` membaca urutan `<script>` langsung dari HTML, jadi uji selalu
