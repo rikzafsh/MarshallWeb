@@ -133,17 +133,38 @@ function htmlKolomJawaKuno(jdAwal, jdAkhir) {
     `;
 }
 
-// Kolom 3: par̀wwéṣa astronomis (par̀wwa dari pūrṇimā gerhana ke pūrṇimā gerhana).
-// Satu par̀wwéṣa: "⁷yama"; bila berganti: "⁷yama (17/8/2027 14:29) → ¹bꭉahmā".
-// Di bawahnya r̥̈tu bulan amānta yang tampil.
+// Kolom 3: par̀wwéṣa astronomis (par̀wwa dari pūrṇimā gerhana ke pūrṇimā gerhana),
+// r̥̈tu, äyana, dan saŋkꭉānti pada bulan tampilan, masing-masing satu baris:
+//   "<b>par̀wwéṣa:</b> ⁶ägni" atau, bila berganti, "⁷yama (17/8/2027 14:29) → ¹bꭉahmā"
 function htmlKolomParwesa(jdAwal, jdAkhir) {
     const mulai = jdTengahMalamUT(jdAwal, lokasi), selesai = jdTengahMalamUT(jdAkhir + 1, lokasi);
-    const bagian = [];
+    const baris = (label, teks) => `<b>${label}:</b> ${teks}`;
+
+    const parwa = [];
     for (let p = jd2parwaAstronomis(mulai); p.jdAwal < selesai; p = parwaAstronomis(p.parwa + 1)) {
-        const nama = `<span class="judul-jawa-kuno bold">${bernomor(daftar_parwesa, p.parwesa)}</span>`;
-        bagian.push(p.jdAkhir < selesai ? `${nama} (${saatLokal(p.jdAkhir)})` : nama);
+        const nama = bernomor(daftar_parwesa, p.parwesa);
+        parwa.push(p.jdAkhir < selesai ? `${nama} (${saatLokal(p.jdAkhir)})` : nama);
     }
-    return `${bagian.join(" &rarr; ")}<br>${htmlRtu(jdAwal, jdAkhir)}`;
+
+    // saŋkꭉānti dan äyana: keadaan di awal bulan, lalu tiap pergantian
+    const rasi = r => `${simbol_rasi[r]}${daftar_rasi[r]}`;
+    const sankranti = saatSankranti(mulai, selesai);
+    const teksRasi = [rasi(jd2rasiMatahari(mulai))];
+    sankranti.forEach(x => teksRasi.push(`(${saatLokal(x.jdUT)}) &rarr; ${rasi(x.rasi)}`));
+    let ayana = rasi2ayana(jd2rasiMatahari(mulai));
+    const teksAyana = [daftar_ayana[ayana]];
+    for (const x of sankranti) {
+        if (rasi2ayana(x.rasi) === ayana) continue;
+        ayana = rasi2ayana(x.rasi);
+        teksAyana.push(`(${saatLokal(x.jdUT)}) &rarr; ${daftar_ayana[ayana]}`);
+    }
+
+    return [
+        baris(daftar_parwesa[0], parwa.join(" &rarr; ")),
+        htmlRtu(jdAwal, jdAkhir),
+        baris(daftar_ayana[0], teksAyana.join(" ")),
+        baris(nama_sankranti, teksRasi.join(" ")),
+    ].join("<br>");
 }
 
 // R̥̈tu bulan-bulan amānta pada bulan tampilan (bulan kṣaya membawa r̥̈tu bulan

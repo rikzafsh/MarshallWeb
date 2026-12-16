@@ -42,6 +42,10 @@ const daftar_parwesa = ["par̀wwéṣa", "bꭉahmā", "šaši", "ïndꭉa", "kuw
 // R̥̈tu (musim), dua bulan amānta tiap r̥̈tu mulai cꜽtꭉa
 const daftar_rtu = ["r̥̈tu", "wasanta", "gꭉīṣma", "war̀ṣā", "šarad", "hemanta", "šišira"];
 
+// Äyana (lihat rasi2ayana) dan nama saṅkrānti
+const daftar_ayana = ["äyana", "üttarâyana", "dakṣiṇâyana"];
+const nama_sankranti = "saŋkꭉānti";
+
 // Era tahun lain (lihat tahunSaka2eraJawaKuno)
 const nama_eraJawaKuno = { sanjaya: "sañjaya", wikrama: "wikꭉama", kaliyuga: "kali⹝yuga" };
 

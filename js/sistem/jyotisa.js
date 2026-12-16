@@ -214,6 +214,33 @@ function bulanJawaKuno2rtu(bulan) {
   return Math.ceil(bulan / 2);
 }
 
+// ---- Saṅkrānti dan äyana ----
+
+// Rāśi sideris Matahari (1 meša … 12 mīna) pada saat jdUT
+function jd2rasiMatahari(jdUT) {
+  return Math.floor(jd2bujurSiderisMatahari(jdUT) / 30) + 1;
+}
+
+// Saṅkrānti (Matahari masuk rāśi baru) dalam [jdAwal, jdAkhir), JD UT:
+//   [{ rasi (rāśi yang dimasuki), jdUT }]
+function saatSankranti(jdAwal, jdAkhir) {
+  const hasil = [];
+  let rasi = jd2rasiMatahari(jdAwal), jd = jdAwal;
+  for (;;) {
+    const masuk = rasi % 12 + 1;
+    jd = saatBujurSiderisMatahari((masuk - 1) * 30, jd);
+    if (jd >= jdAkhir) return hasil;
+    hasil.push({ rasi: masuk, jdUT: jd });
+    rasi = masuk;
+  }
+}
+
+// Äyana menurut rāśi sideris Matahari: 1 üttarâyana (makara … miŧuna, mulai makara
+// saṅkrānti), 2 dakṣiṇâyana (kar̀kka … đanuḥ, mulai kar̀kka saṅkrānti)
+function rasi2ayana(rasi) {
+  return rasi >= 4 && rasi <= 9 ? 2 : 1;
+}
+
 // ---- Par̀wwa dan par̀wwéṣa (Khaṇḍakhādyaka) ----
 //
 // Kaidah Khaṇḍakhādyaka menurut al-Bīrūnī (India, bab LX):

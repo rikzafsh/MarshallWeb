@@ -198,6 +198,13 @@ function jd2bujurSiderisMatahari(jdUT) {
   return _n360(jd2bujurMatahari(jdUT) - _nutasiBujur(jdUT) - jd2ayanamsa(jdUT));
 }
 
+// Saat bujur sideris Matahari mencapai sudut (derajat) terdekat sesudah jdUT, JD UT
+function saatBujurSiderisMatahari(sudut, jdUT) {
+  let jd = jdUT + _n360(sudut - jd2bujurSiderisMatahari(jdUT)) / 0.9856;
+  for (let i = 0; i < 4; i++) jd += _n180(sudut - jd2bujurSiderisMatahari(jd)) / 0.9856;
+  return jd;
+}
+
 function jd2bujurSiderisBulan(jdUT) {
   return _n360(jd2bujurBulan(jdUT) - _nutasiBujur(jdUT) - jd2ayanamsa(jdUT));
 }

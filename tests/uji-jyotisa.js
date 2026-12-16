@@ -259,5 +259,18 @@ const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h 
         [1, 2, 9, 12].map(c.bulanJawaKuno2rtu).join() === "1,1,5,6");
 }
 
+// 10. Saṅkrānti dan äyana
+{
+    const s = c.saatSankranti(c.greg2JD(2026, 1, 1), c.greg2JD(2027, 1, 1));
+    const urut = s.every((x, i) => i === 0 || x.rasi === s[i - 1].rasi % 12 + 1);
+    const tepat = s.every(x => { const d = ((c.jd2bujurSiderisMatahari(x.jdUT) - (x.rasi - 1) * 30) % 360 + 540) % 360 - 180; return Math.abs(d) < 1e-5; });
+    cek("12 saṅkrānti dalam 2026, berurutan, tepat di batas rāśi", s.length === 12 && urut && tepat);
+    const makara = s.find(x => x.rasi === 10), g = c.jd2greg(makara.jdUT);
+    cek("makara saṅkrānti 2026 jatuh 14-1-2026 (Lahiri)", g.year === 2026 && g.month === 1 && g.day === 14,
+        `${g.day}/${g.month}`);
+    cek("äyana: makara-miŧuna üttarâyana, kar̀kka-đanuḥ dakṣiṇâyana",
+        [10, 12, 3, 4, 9].map(c.rasi2ayana).join() === "1,1,1,2,2");
+}
+
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
 process.exit(gagal === 0 ? 0 : 1);
