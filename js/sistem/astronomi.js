@@ -72,6 +72,84 @@ function jdBulanBaru(k) {
   return _astro().newMoon(k);
 }
 
+// Saat purnama sesudah bulan baru ke-k, JD UT
+function jdPurnama(k) {
+  return _astro().moonPhase(k + 0.5).jd;
+}
+
+// ---- Gerhana Bulan (Meeus, Astronomical Algorithms, bab 54) ----
+//
+// Unsur rata-rata purnama ke-(k + 0,5) sejak 6-1-2000 (Meeus 49.1 dst.). F adalah
+// argumen lintang Bulan: F ≡ 0 atau 180 berarti Bulan di simpul; dibiarkan tanpa
+// mod agar bisa dipakai untuk menomori musim gerhana (F / 180).
+function _unsurPurnama(k) {
+  const x = k + 0.5, T = x / 1236.85, T2 = T * T, T3 = T2 * T, T4 = T3 * T;
+  return {
+    x, T,
+    jde: 2451550.09766 + 29.530588861 * x + 0.00015437 * T2 - 0.00000015 * T3 + 0.00000000073 * T4,
+    M: 2.5534 + 29.1053567 * x - 0.0000014 * T2 - 0.00000011 * T3,
+    Mp: 201.5643 + 385.81693528 * x + 0.0107582 * T2 + 0.00001238 * T3 - 0.000000058 * T4,
+    F: 160.7108 + 390.67050284 * x - 0.0016118 * T2 - 0.00000227 * T3 + 0.000000011 * T4,
+    Om: 124.7746 - 1.56375588 * x + 0.0020672 * T2 + 0.00000215 * T3,
+    E: 1 - 0.002516 * T - 0.0000074 * T2,
+  };
+}
+
+// Jarak rata-rata Matahari dari simpul naik Bulan (derajat, tanpa mod) pada purnama
+// sesudah bulan baru ke-k: argumen lintang Bulan F dikurangi 180° (Bulan berseberangan
+// dengan Matahari) dan 360° tiap bulan sinodis. Bertambah ±30,67° per bulan; kelipatan
+// 180° = Matahari di simpul (musim gerhana).
+function jarakSimpulPurnama(k) {
+  const u = _unsurPurnama(k);
+  return u.F - 180 - 360 * u.x;
+}
+
+// Gerhana Bulan pada purnama sesudah bulan baru ke-k, atau null bila tidak ada.
+//   { jdUT (puncak), jenis ("total" | "sebagian" | "penumbra"), magnitudoUmbra,
+//     magnitudoPenumbra, gamma (jarak terdekat poros bayangan, jari-jari Bumi),
+//     setengahDurasi: { penumbra, sebagian, total } (menit; 0 bila tidak ada) }
+// Ketelitian saat puncak beberapa menit, magnitudo ±0,005.
+function gerhanaBulan(k) {
+  const u0 = _unsurPurnama(k), r = _ASTRO_RAD, E = u0.E;
+  const F = u0.F * r;
+  if (Math.abs(Math.sin(F)) > 0.36) return null;
+  const M = u0.M * r, Mp = u0.Mp * r, Om = u0.Om * r;
+  const F1 = F - 0.02665 * r * Math.sin(Om);
+  const A1 = (299.77 + 0.107408 * u0.x - 0.009173 * u0.T * u0.T) * r;
+  const sin = Math.sin, cos = Math.cos;
+
+  const jde = u0.jde - 0.4065 * sin(Mp) + 0.1727 * E * sin(M) + 0.0161 * sin(2 * Mp) - 0.0097 * sin(2 * F1)
+    + 0.0073 * E * sin(Mp - M) - 0.0050 * E * sin(Mp + M) - 0.0023 * sin(Mp - 2 * F1) + 0.0021 * E * sin(2 * M)
+    + 0.0012 * sin(Mp + 2 * F1) + 0.0006 * E * sin(2 * Mp + M) - 0.0004 * sin(3 * Mp) - 0.0003 * E * sin(M + 2 * F1)
+    + 0.0003 * sin(A1) - 0.0002 * E * sin(M - 2 * F1) - 0.0002 * E * sin(2 * Mp - M) - 0.0002 * sin(Om);
+
+  const P = 0.2070 * E * sin(M) + 0.0024 * E * sin(2 * M) - 0.0392 * sin(Mp) + 0.0116 * sin(2 * Mp)
+    - 0.0073 * E * sin(Mp + M) + 0.0067 * E * sin(Mp - M) + 0.0118 * sin(2 * F1);
+  const Q = 5.2207 - 0.0048 * E * cos(M) + 0.0020 * E * cos(2 * M) - 0.3299 * cos(Mp)
+    - 0.0060 * E * cos(Mp + M) + 0.0041 * E * cos(Mp - M);
+  const W = Math.abs(cos(F1));
+  const gamma = (P * cos(F1) + Q * sin(F1)) * (1 - 0.0048 * W);
+  const u = 0.0059 + 0.0046 * E * cos(M) - 0.0182 * cos(Mp) + 0.0004 * cos(2 * Mp) - 0.0005 * cos(M + Mp);
+
+  const g = Math.abs(gamma);
+  const magnitudoPenumbra = (1.5573 + u - g) / 0.5450;
+  const magnitudoUmbra = (1.0128 - u - g) / 0.5450;
+  if (magnitudoPenumbra <= 0) return null;
+
+  const n = 0.5458 + 0.0400 * cos(Mp);
+  const durasi = a => (a > g ? 60 / n * Math.sqrt(a * a - g * g) : 0);
+  const p = 1.0128 - u, t = 0.4678 - u, h = 1.5573 + u;
+
+  // jde dalam TT; ΔT (detik) dihitung pada perkiraan UT
+  const jdUT = jde - jd2deltaT(jde) / 86400;
+  return {
+    jdUT,
+    jenis: magnitudoUmbra >= 1 ? "total" : magnitudoUmbra > 0 ? "sebagian" : "penumbra",
+    magnitudoUmbra, magnitudoPenumbra, gamma,
+    setengahDurasi: { penumbra: durasi(h), sebagian: durasi(p), total: durasi(t) },
+  };
+}
+
 // ---- Zodiak sideris (ayanāṃśa Lahiri) ----
 
 // Ayanāṃśa Lahiri rata-rata (derajat): 23°15′00,658″ pada 22-9-1956 + presesi umum

@@ -234,6 +234,21 @@ function jd2parwesaJawaKuno(jd) {
   return { ahargana: A, parwa, parwesa: modulo(parwa, 7) + 1, lewat, sisa: 180 - lewat, grahana: 180 - lewat < 15 };
 }
 
+// Rentang hari sebuah par̀wwa: { jdAwal, jdAkhir, jdGrahana (hari pertama dengan
+// sisa < 15, sampai jdAkhir) }
+function parwaJawaKuno2rentang(parwa) {
+  const S = A => A + Math.floor(A * 50 / 1296 + 0.5) + 1063;
+  // hari pertama yang S-nya mencapai batas b (S naik 1 atau 2 per hari)
+  const hariPertama = b => {
+    let A = Math.floor((b - 1063) * 1296 / 1346);
+    while (S(A) < b) A++;
+    while (S(A - 1) >= b) A--;
+    return KHANDAKHADYAKA_EPOCH_JD + A;
+  };
+  const jdAwal = hariPertama(parwa * 180), jdAkhir = hariPertama((parwa + 1) * 180) - 1;
+  return { jdAwal, jdAkhir, jdGrahana: hariPertama(parwa * 180 + 166) };
+}
+
 // ---- Bulan amānta dalam satu tahun Šaka ----
 
 const _jyotisaSimpananTahun = new Map();

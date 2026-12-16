@@ -133,10 +133,19 @@ function htmlKolomJawaKuno(jdAwal, jdAkhir) {
     `;
 }
 
-// Kolom 3: wuku di awal dan akhir bulan
-function htmlKolomPawukon(jdAwal, jdAkhir) {
-    const wuku = jd => bernomor(daftar_wukuJawaKuno, jd2wuku(jd));
-    return `<b>wuku:</b> ${rentangNilai(wuku(jdAwal), wuku(jdAkhir))}`;
+// Kolom 3: par̀wwa yang beririsan dengan bulan tampilan, par̀wwéṣa, rentangnya,
+// dan masa gerhana Bulan mungkin (sisa par̀wwa < 15) menurut Khaṇḍakhādyaka
+function htmlKolomParwesa(jdAwal, jdAkhir) {
+    const tgl = jd => { const g = jd2greg(jd); return `${g.day}/${g.month}/${g.year}`; };
+    const baris = [];
+    for (let k = jd2parwesaJawaKuno(jdAwal).parwa; k <= jd2parwesaJawaKuno(jdAkhir).parwa; k++) {
+        const r = parwaJawaKuno2rentang(k);
+        const gerhana = r.jdGrahana <= jdAkhir && r.jdAkhir >= jdAwal
+            ? `<br><b>gerhana Bulan mungkin:</b> ${tgl(r.jdGrahana)} &ndash; ${tgl(r.jdAkhir)}` : "";
+        baris.push(`<span class="judul-jawa-kuno bold">${bernomor(daftar_parwesa, modulo(k, 7) + 1)}</span>
+            (par̀wwa ke-${k})<br>${tgl(r.jdAwal)} &ndash; ${tgl(r.jdAkhir)}${gerhana}`);
+    }
+    return baris.join("<br>");
 }
 
 // Kolom 4: lokasi pengamat
@@ -412,7 +421,7 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     // 1. Tabel periode
     isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
     isiElemen("jawa-kuno-range", htmlKolomJawaKuno(jdAwal, jdAkhir));
-    isiElemen("pawukon-range", htmlKolomPawukon(jdAwal, jdAkhir));
+    isiElemen("parwesa-range", htmlKolomParwesa(jdAwal, jdAkhir));
     isiElemen("lokasi-range", htmlKolomLokasi());
 
     // 2. Grid

@@ -174,6 +174,14 @@ const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h 
         }
         lalu = p;
     }
+    let salahRentang = 0;
+    for (let k = 2860; k < 2890; k++) {
+        const r = c.parwaJawaKuno2rentang(k);
+        const p = jd => c.jd2parwesaJawaKuno(jd);
+        if (p(r.jdAwal).parwa !== k || p(r.jdAwal - 1).parwa !== k - 1 || p(r.jdAkhir).parwa !== k
+            || p(r.jdAkhir + 1).parwa !== k + 1 || !p(r.jdGrahana).grahana || p(r.jdGrahana - 1).grahana) salahRentang++;
+    }
+    cek("rentang par̀wwa dan awal masa gerhana sesuai jd2parwesaJawaKuno", !salahRentang, `(${salahRentang})`);
     cek("par̀wwa bersambung, par̀wwéṣa bergiliran 1-7, panjang 173/174 hari",
         !salah && panjang.every(n => n === 173 || n === 174), `${salah} ${[...new Set(panjang)]}`);
 }
