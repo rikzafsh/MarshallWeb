@@ -39,4 +39,7 @@ const simbol_rasi = ["", "♈\uFE0E", "♉\uFE0E", "♊\uFE0E", "♋\uFE0E", "�
 // bergiliran tujuh (Bṛhatsaṃhitā V.19-23, lihat jd2parwesaJawaKuno)
 const daftar_parwesa = ["par̀wwéṣa", "bꭉahmā", "šaši", "ïndꭉa", "kuwéra", "baruṇa", "ägni", "yama"];
 
+// Gerhana Bulan dan Matahari
+const nama_gerhanaJawaKuno = { bulan: "candꭉa gꭉahaṇa", matahari: "sūr̀yỿa gꭉahaṇa" };
+
 const daftar_muhurta = ["muhūr̀tta", "rꜷdꭉa", "šwéta", "mꜽtꭉa", "sāraƀaṭa", "sāwitꭉa", "wꜽrājỿa", "wišwāwasu", "äƀijit⸝", "rꜷhiṇa", "bala", "wijaya", "nꜽriti", "baruṇa", "somỿa", "bago"];

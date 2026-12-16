@@ -79,11 +79,11 @@ function jdPurnama(k) {
 
 // ---- Gerhana Bulan (Meeus, Astronomical Algorithms, bab 54) ----
 //
-// Unsur rata-rata purnama ke-(k + 0,5) sejak 6-1-2000 (Meeus 49.1 dst.). F adalah
-// argumen lintang Bulan: F ≡ 0 atau 180 berarti Bulan di simpul; dibiarkan tanpa
-// mod agar bisa dipakai untuk menomori musim gerhana (F / 180).
-function _unsurPurnama(k) {
-  const x = k + 0.5, T = x / 1236.85, T2 = T * T, T3 = T2 * T, T4 = T3 * T;
+// Unsur rata-rata fase ke-x sejak 6-1-2000 (x bulat = bulan baru, x + 0,5 = purnama;
+// Meeus 49.1 dst.). F adalah argumen lintang Bulan: F ≡ 0 atau 180 berarti Bulan
+// di simpul.
+function _unsurFase(x) {
+  const T = x / 1236.85, T2 = T * T, T3 = T2 * T, T4 = T3 * T;
   return {
     x, T,
     jde: 2451550.09766 + 29.530588861 * x + 0.00015437 * T2 - 0.00000015 * T3 + 0.00000000073 * T4,
@@ -100,25 +100,23 @@ function _unsurPurnama(k) {
 // dengan Matahari) dan 360° tiap bulan sinodis. Bertambah ±30,67° per bulan; kelipatan
 // 180° = Matahari di simpul (musim gerhana).
 function jarakSimpulPurnama(k) {
-  const u = _unsurPurnama(k);
+  const u = _unsurFase(k + 0.5);
   return u.F - 180 - 360 * u.x;
 }
 
-// Gerhana Bulan pada purnama sesudah bulan baru ke-k, atau null bila tidak ada.
-//   { jdUT (puncak), jenis ("total" | "sebagian" | "penumbra"), magnitudoUmbra,
-//     magnitudoPenumbra, gamma (jarak terdekat poros bayangan, jari-jari Bumi),
-//     setengahDurasi: { penumbra, sebagian, total } (menit; 0 bila tidak ada) }
-// Ketelitian saat puncak beberapa menit, magnitudo ±0,005.
-function gerhanaBulan(k) {
-  const u0 = _unsurPurnama(k), r = _ASTRO_RAD, E = u0.E;
+// Inti Meeus bab 54 untuk fase ke-x (bulan baru: gerhana Matahari, purnama: gerhana
+// Bulan): saat puncak (JD UT), gamma, u. null bila Bulan terlalu jauh dari simpul.
+function _gerhanaInti(x, matahari) {
+  const u0 = _unsurFase(x), r = _ASTRO_RAD, E = u0.E;
   const F = u0.F * r;
   if (Math.abs(Math.sin(F)) > 0.36) return null;
   const M = u0.M * r, Mp = u0.Mp * r, Om = u0.Om * r;
   const F1 = F - 0.02665 * r * Math.sin(Om);
-  const A1 = (299.77 + 0.107408 * u0.x - 0.009173 * u0.T * u0.T) * r;
+  const A1 = (299.77 + 0.107408 * x - 0.009173 * u0.T * u0.T) * r;
   const sin = Math.sin, cos = Math.cos;
 
-  const jde = u0.jde - 0.4065 * sin(Mp) + 0.1727 * E * sin(M) + 0.0161 * sin(2 * Mp) - 0.0097 * sin(2 * F1)
+  const jde = u0.jde + (matahari ? -0.4075 * sin(Mp) + 0.1721 * E * sin(M) : -0.4065 * sin(Mp) + 0.1727 * E * sin(M))
+    + 0.0161 * sin(2 * Mp) - 0.0097 * sin(2 * F1)
     + 0.0073 * E * sin(Mp - M) - 0.0050 * E * sin(Mp + M) - 0.0023 * sin(Mp - 2 * F1) + 0.0021 * E * sin(2 * M)
     + 0.0012 * sin(Mp + 2 * F1) + 0.0006 * E * sin(2 * Mp + M) - 0.0004 * sin(3 * Mp) - 0.0003 * E * sin(M + 2 * F1)
     + 0.0003 * sin(A1) - 0.0002 * E * sin(M - 2 * F1) - 0.0002 * E * sin(2 * Mp - M) - 0.0002 * sin(Om);
@@ -131,23 +129,56 @@ function gerhanaBulan(k) {
   const gamma = (P * cos(F1) + Q * sin(F1)) * (1 - 0.0048 * W);
   const u = 0.0059 + 0.0046 * E * cos(M) - 0.0182 * cos(Mp) + 0.0004 * cos(2 * Mp) - 0.0005 * cos(M + Mp);
 
+  // jde dalam TT; ΔT (detik) dihitung pada perkiraan UT
+  return { jdUT: jde - jd2deltaT(jde) / 86400, gamma, u, Mp };
+}
+
+// Gerhana Bulan pada purnama sesudah bulan baru ke-k, atau null bila tidak ada.
+//   { jdUT (puncak), jenis ("total" | "sebagian" | "penumbra"), magnitudoUmbra,
+//     magnitudoPenumbra, gamma (jarak terdekat poros bayangan, jari-jari Bumi),
+//     setengahDurasi: { penumbra, sebagian, total } (menit; 0 bila tidak ada) }
+// Ketelitian saat puncak beberapa menit, magnitudo ±0,005.
+function gerhanaBulan(k) {
+  const g0 = _gerhanaInti(k + 0.5, false);
+  if (!g0) return null;
+  const { jdUT, gamma, u, Mp } = g0;
   const g = Math.abs(gamma);
   const magnitudoPenumbra = (1.5573 + u - g) / 0.5450;
   const magnitudoUmbra = (1.0128 - u - g) / 0.5450;
   if (magnitudoPenumbra <= 0) return null;
 
-  const n = 0.5458 + 0.0400 * cos(Mp);
+  const n = 0.5458 + 0.0400 * Math.cos(Mp * _ASTRO_RAD);
   const durasi = a => (a > g ? 60 / n * Math.sqrt(a * a - g * g) : 0);
-  const p = 1.0128 - u, t = 0.4678 - u, h = 1.5573 + u;
-
-  // jde dalam TT; ΔT (detik) dihitung pada perkiraan UT
-  const jdUT = jde - jd2deltaT(jde) / 86400;
   return {
     jdUT,
     jenis: magnitudoUmbra >= 1 ? "total" : magnitudoUmbra > 0 ? "sebagian" : "penumbra",
     magnitudoUmbra, magnitudoPenumbra, gamma,
-    setengahDurasi: { penumbra: durasi(h), sebagian: durasi(p), total: durasi(t) },
+    setengahDurasi: { penumbra: durasi(1.5573 + u), sebagian: durasi(1.0128 - u), total: durasi(0.4678 - u) },
   };
+}
+
+// Gerhana Matahari pada bulan baru ke-k (geosentris: ada di suatu tempat di Bumi),
+// atau null.
+//   { jdUT (puncak), jenis ("total" | "cincin" | "hibrida" | "sebagian"),
+//     sentral (poros bayangan mengenai Bumi), magnitudo (hanya gerhana sebagian), gamma }
+function gerhanaMatahari(k) {
+  const g0 = _gerhanaInti(k, true);
+  if (!g0) return null;
+  const { jdUT, gamma, u } = g0;
+  const g = Math.abs(gamma);
+  if (g > 1.5433 + u) return null;
+  let jenis, magnitudo = null;
+  if (g > 0.9972 + Math.abs(u)) {
+    jenis = "sebagian";
+    magnitudo = (1.5433 + u - g) / (0.5461 + 2 * u);
+  } else if (u < 0) {
+    jenis = "total";
+  } else if (u > 0.0047) {
+    jenis = "cincin";
+  } else {
+    jenis = u < 0.00464 * Math.sqrt(1 - gamma * gamma) ? "hibrida" : "cincin";
+  }
+  return { jdUT, jenis, sentral: g < 0.9972, magnitudo, gamma };
 }
 
 // ---- Zodiak sideris (ayanāṃśa Lahiri) ----

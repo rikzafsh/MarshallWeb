@@ -204,6 +204,24 @@ const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h 
             salah.push(`${y}-${m}-${d}: ${g ? `${g.jenis} ${g.magnitudoUmbra.toFixed(3)} ${((g.jdUT - jd) * 1440).toFixed(1)} mnt` : "tidak ada"}`);
     }
     cek("gerhana Bulan: jenis, magnitudo (±0,01), puncak (±5 menit) sesuai NASA", !salah.length, salah.join("; "));
+    // gerhana Matahari: [tanggal UT, jenis, puncak UT (jam pecahan), gamma] menurut NASA
+    const NASA_M = [
+        [[2023, 4, 20], "hibrida", 4 + 17 / 60, -0.3952], [[2024, 4, 8], "total", 18 + 17 / 60, 0.3431],
+        [[2024, 10, 2], "cincin", 18 + 45 / 60, -0.3509], [[2025, 3, 29], "sebagian", 10 + 48 / 60, 1.0405],
+        [[2025, 9, 21], "sebagian", 19 + 42 / 60, -1.0651], [[2026, 2, 17], "cincin", 12 + 12 / 60, -0.9743],
+        [[2026, 8, 12], "total", 17 + 47 / 60, 0.8977], [[2027, 2, 6], "cincin", 16 + 0 / 60, -0.2952],
+        [[2027, 8, 2], "total", 10 + 7 / 60, 0.1421], [[2028, 7, 22], "total", 2 + 56 / 60, -0.6056],
+    ];
+    const salahM = [];
+    for (const [[y, m, d], jenis, jam, gamma] of NASA_M) {
+        const jd = c.greg2JD(y, m, d) + jam / 24;
+        const g = c.gerhanaMatahari(Math.round(c.jd2nomorBulanBaru(jd + 15) - 0.5));
+        if (!g || g.jenis !== jenis || Math.abs(g.jdUT - jd) * 1440 > 5 || Math.abs(g.gamma - gamma) > 0.005)
+            salahM.push(`${y}-${m}-${d}: ${g ? `${g.jenis} ${g.gamma.toFixed(4)} ${((g.jdUT - jd) * 1440).toFixed(1)} mnt` : "tidak ada"}`);
+    }
+    cek("gerhana Matahari: jenis, gamma (±0,005), puncak (±5 menit) sesuai NASA", !salahM.length, salahM.join("; "));
+    cek("magnitudo gerhana Matahari sebagian 29-3-2025 = 0,938 (±0,01)",
+        Math.abs(c.gerhanaMatahari(c.jd2nomorBulanBaru(c.greg2JD(2025, 4, 10))).magnitudo - 0.938) < 0.01);
     cek("purnama 24-12-2026 tanpa gerhana", c.gerhanaBulan(c.jd2nomorBulanBaru(c.greg2JD(2026, 12, 14))) === null);
 
     // par̀wwa astronomis 1950-2050: bersambung, 5/6 bulan, dekat par̀wwa Khaṇḍakhādyaka,

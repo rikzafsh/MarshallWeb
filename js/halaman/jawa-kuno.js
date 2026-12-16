@@ -133,34 +133,41 @@ function htmlKolomJawaKuno(jdAwal, jdAkhir) {
     `;
 }
 
-// Kolom 3: par̀wwa yang beririsan dengan bulan tampilan, menurut dua cara:
-//   Khaṇḍakhādyaka  par̀wwéṣa, rentang hari, masa gerhana Bulan mungkin (sisa < 15)
-//   astronomis      par̀wwéṣa, dari pūrṇimā gerhana ke pūrṇimā gerhana (jam setempat),
-//                   dan gerhana Bulan yang menutupnya (Meeus)
+// Kolom 3: par̀wwéṣa astronomis (par̀wwa dari pūrṇimā gerhana ke pūrṇimā gerhana).
+// Satu par̀wwéṣa: "⁷yama"; bila berganti: "⁷yama (17/8/2027 14:29) → ¹bꭉahmā".
 function htmlKolomParwesa(jdAwal, jdAkhir) {
-    const tgl = jd => { const g = jd2greg(jd); return `${g.day}/${g.month}/${g.year}`; };
-    const saat = jdUT => `${tgl(jdUT2tanggal(jdUT, lokasi))} ${teksJam(jdUT)}`;
-    const nama = k => `<b>${bernomor(daftar_parwesa, modulo(k, 7) + 1)}</b> (ke-${k})`;
-
-    const kk = [];
-    for (let k = jd2parwesaJawaKuno(jdAwal).parwa; k <= jd2parwesaJawaKuno(jdAkhir).parwa; k++) {
-        const r = parwaJawaKuno2rentang(k);
-        const gerhana = r.jdGrahana <= jdAkhir && r.jdAkhir >= jdAwal
-            ? `; gerhana mungkin ${tgl(r.jdGrahana)} &ndash; ${tgl(r.jdAkhir)}` : "";
-        kk.push(`${nama(k)} ${tgl(r.jdAwal)} &ndash; ${tgl(r.jdAkhir)}${gerhana}`);
-    }
-
-    const astro = [];
     const mulai = jdTengahMalamUT(jdAwal, lokasi), selesai = jdTengahMalamUT(jdAkhir + 1, lokasi);
+    const bagian = [];
     for (let p = jd2parwaAstronomis(mulai); p.jdAwal < selesai; p = parwaAstronomis(p.parwa + 1)) {
-        const g = p.gerhana.find(x => x.penutup);
-        const penutup = g
-            ? `ditutup gerhana Bulan ${g.jenis} ${saat(g.jdUT)} (magnitudo ${(g.jenis === "penumbra"
-                ? g.magnitudoPenumbra : g.magnitudoUmbra).toFixed(2).replace(".", ",")})`
-            : "ditutup purnama tanpa gerhana";
-        astro.push(`${nama(p.parwa)} ${saat(p.jdAwal)} &ndash; ${saat(p.jdAkhir)}; ${penutup}`);
+        const nama = `<span class="judul-jawa-kuno bold">${bernomor(daftar_parwesa, p.parwesa)}</span>`;
+        bagian.push(p.jdAkhir < selesai ? `${nama} (${saatLokal(p.jdAkhir)})` : nama);
     }
-    return `<b>Khaṇḍakhādyaka:</b><br>${kk.join("<br>")}<br><b>astronomis:</b><br>${astro.join("<br>")}`;
+    return bagian.join(" &rarr; ");
+}
+
+// Tanggal dan jam setempat sebuah saat: "17/8/2027 14:29"
+function saatLokal(jdUT) {
+    const g = jd2greg(jdUT2tanggal(jdUT, lokasi));
+    return `${g.day}/${g.month}/${g.year} ${teksJam(jdUT)}`;
+}
+
+// Gerhana Bulan dan Matahari yang puncaknya jatuh pada bulan tampilan, berurutan:
+//   "candꭉa gꭉahaṇa (penumbra) 17/8/2027 14:14 (magnitudo 0,54)"
+// Magnitudo gerhana Bulan: umbra, atau penumbra bila gerhana penumbra; gerhana
+// Matahari hanya untuk gerhana sebagian. Gerhana Matahari bersifat geosentris
+// (terjadi di suatu tempat di Bumi, belum tentu tampak dari lokasi).
+function daftarGerhana(jdAwal, jdAkhir) {
+    const mulai = jdTengahMalamUT(jdAwal, lokasi), selesai = jdTengahMalamUT(jdAkhir + 1, lokasi);
+    const hasil = [];
+    for (let k = jd2nomorBulanBaru(mulai) - 1; k <= jd2nomorBulanBaru(selesai) + 1; k++) {
+        const m = gerhanaMatahari(k), b = gerhanaBulan(k);
+        if (m) hasil.push({ jdUT: m.jdUT, nama: nama_gerhanaJawaKuno.matahari, jenis: m.jenis, magnitudo: m.magnitudo });
+        if (b) hasil.push({ jdUT: b.jdUT, nama: nama_gerhanaJawaKuno.bulan, jenis: b.jenis,
+                            magnitudo: b.jenis === "penumbra" ? b.magnitudoPenumbra : b.magnitudoUmbra });
+    }
+    return hasil.filter(g => g.jdUT >= mulai && g.jdUT < selesai).sort((a, b) => a.jdUT - b.jdUT)
+        .map(g => `<i>${g.nama}</i> (${g.jenis}) ${saatLokal(g.jdUT)}`
+                + (g.magnitudo === null ? "" : ` (magnitudo ${g.magnitudo.toFixed(2).replace(".", ",")})`));
 }
 
 // Kolom 4: lokasi pengamat
@@ -305,8 +312,10 @@ function htmlKolomWuku(jd) {
         `;
 }
 
-// Blok keterangan yang mengisi sel-sel di luar bulan, berurutan dari sel kosong pertama.
-function blokKeterangan({ tahunSaka, utama }) {
+// Blok keterangan yang mengisi sel-sel di luar bulan, berurutan dari sel kosong pertama:
+// logo, legenda, gerhana pada bulan itu (bila ada), ringkasan tahun Šaka.
+function blokKeterangan({ tahunSaka, utama, jdAwal, jdAkhir }) {
+    const gerhana = daftarGerhana(jdAwal, jdAkhir);
     const daftar = bulanTahunSakaJawaKuno(tahunSaka, lokasi);
     const awal = daftar[0].jdHariAwal, akhir = daftar[daftar.length - 1].jdHariAkhir;
     const sisipan = daftar.filter(b => b.adhika || b.ksaya).map(namaBulanJawaKuno);
@@ -320,6 +329,7 @@ function blokKeterangan({ tahunSaka, utama }) {
             </div>
         </div>`,
         htmlLegenda(utama),
+        ...(gerhana.length ? [`<div class="blok-info blok-info-tengah"><div>${gerhana.join("<br>")}</div></div>`] : []),
         `<div class="blok-info blok-info-tengah">
             <div>
                 <b>TAHUN ŠAKA ${tahunSaka}</b><br>
