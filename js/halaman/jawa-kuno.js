@@ -147,7 +147,7 @@ function htmlKolomParwesa(jdAwal, jdAkhir) {
     }
 
     // saŋkꭉānti dan äyana: keadaan di awal bulan, lalu tiap pergantian
-    const rasi = r => `${simbol_rasi[r]}${daftar_rasi[r]}`;
+    const rasi = r => `${simbol_rasi[r]} ${bernomor(daftar_rasi, r)}`;     // "♐︎ ⁹đanuḥ"
     const sankranti = saatSankranti(mulai, selesai);
     const teksRasi = [rasi(jd2rasiMatahari(mulai))];
     sankranti.forEach(x => teksRasi.push(`(${saatLokal(x.jdUT)}) &rarr; ${rasi(x.rasi)}`));
