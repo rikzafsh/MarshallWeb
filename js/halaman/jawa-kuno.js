@@ -133,19 +133,34 @@ function htmlKolomJawaKuno(jdAwal, jdAkhir) {
     `;
 }
 
-// Kolom 3: par̀wwa yang beririsan dengan bulan tampilan, par̀wwéṣa, rentangnya,
-// dan masa gerhana Bulan mungkin (sisa par̀wwa < 15) menurut Khaṇḍakhādyaka
+// Kolom 3: par̀wwa yang beririsan dengan bulan tampilan, menurut dua cara:
+//   Khaṇḍakhādyaka  par̀wwéṣa, rentang hari, masa gerhana Bulan mungkin (sisa < 15)
+//   astronomis      par̀wwéṣa, dari pūrṇimā gerhana ke pūrṇimā gerhana (jam setempat),
+//                   dan gerhana Bulan yang menutupnya (Meeus)
 function htmlKolomParwesa(jdAwal, jdAkhir) {
     const tgl = jd => { const g = jd2greg(jd); return `${g.day}/${g.month}/${g.year}`; };
-    const baris = [];
+    const saat = jdUT => `${tgl(jdUT2tanggal(jdUT, lokasi))} ${teksJam(jdUT)}`;
+    const nama = k => `<b>${bernomor(daftar_parwesa, modulo(k, 7) + 1)}</b> (ke-${k})`;
+
+    const kk = [];
     for (let k = jd2parwesaJawaKuno(jdAwal).parwa; k <= jd2parwesaJawaKuno(jdAkhir).parwa; k++) {
         const r = parwaJawaKuno2rentang(k);
         const gerhana = r.jdGrahana <= jdAkhir && r.jdAkhir >= jdAwal
-            ? `<br><b>gerhana Bulan mungkin:</b> ${tgl(r.jdGrahana)} &ndash; ${tgl(r.jdAkhir)}` : "";
-        baris.push(`<span class="judul-jawa-kuno bold">${bernomor(daftar_parwesa, modulo(k, 7) + 1)}</span>
-            (par̀wwa ke-${k})<br>${tgl(r.jdAwal)} &ndash; ${tgl(r.jdAkhir)}${gerhana}`);
+            ? `; gerhana mungkin ${tgl(r.jdGrahana)} &ndash; ${tgl(r.jdAkhir)}` : "";
+        kk.push(`${nama(k)} ${tgl(r.jdAwal)} &ndash; ${tgl(r.jdAkhir)}${gerhana}`);
     }
-    return baris.join("<br>");
+
+    const astro = [];
+    const mulai = jdTengahMalamUT(jdAwal, lokasi), selesai = jdTengahMalamUT(jdAkhir + 1, lokasi);
+    for (let p = jd2parwaAstronomis(mulai); p.jdAwal < selesai; p = parwaAstronomis(p.parwa + 1)) {
+        const g = p.gerhana.find(x => x.penutup);
+        const penutup = g
+            ? `ditutup gerhana Bulan ${g.jenis} ${saat(g.jdUT)} (magnitudo ${(g.jenis === "penumbra"
+                ? g.magnitudoPenumbra : g.magnitudoUmbra).toFixed(2).replace(".", ",")})`
+            : "ditutup purnama tanpa gerhana";
+        astro.push(`${nama(p.parwa)} ${saat(p.jdAwal)} &ndash; ${saat(p.jdAkhir)}; ${penutup}`);
+    }
+    return `<b>Khaṇḍakhādyaka:</b><br>${kk.join("<br>")}<br><b>astronomis:</b><br>${astro.join("<br>")}`;
 }
 
 // Kolom 4: lokasi pengamat

@@ -44,8 +44,10 @@ js/
     sunda.js              kalender Sunda: Saka Sunda (surya), Caka Sunda (candra), induṅ poé,
                           pawukon dan wewaran Sunda
     astronomi.js          pintu ke vendor/persis: bujur Matahari/Bulan, bulan baru, ΔT,
-                          ayanāṃśa, Matahari terbit; LOKASI_BAWAAN (Yogyakarta)
+                          ayanāṃśa, Matahari terbit, purnama, gerhana Bulan (Meeus 54);
+                          LOKASI_BAWAAN (Yogyakarta)
     jyotisa.js            kalender Jawa Kuno: pañcāṅga saat terbit, bulan amānta, tahun Šaka
+                          par̀wwa/par̀wwéṣa (Khaṇḍakhādyaka dan astronomis)
   data/                   daftar nama dan teks (tanpa logika)
     nama-jawa.js          nama unsur kalender Jawa, wariga gĕmĕt, alamat
     nama-bugis.js         nama unsur kalender Bugis

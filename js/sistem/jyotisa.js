@@ -26,7 +26,8 @@
 // siddhānta, dan ketidakpastian ΔT membuat batas dekat terbit bisa bergeser.
 //
 // Par̀wwéṣa (penguasa par̀wwa) dihitung dengan kaidah Khaṇḍakhādyaka yang dikutip
-// al-Bīrūnī (India, bab LX), lihat jd2parwesaJawaKuno.
+// al-Bīrūnī (India, bab LX), lihat jd2parwesaJawaKuno, dan secara astronomis
+// (batas pada pūrṇimā gerhana, gerhana Bulan menurut Meeus), lihat parwaAstronomis.
 //
 // Butuh: inti/tanggal.js (greg2JD, julian2JD), sistem/astronomi.js
 // Nama: data/nama-jyotisa.js
@@ -247,6 +248,76 @@ function parwaJawaKuno2rentang(parwa) {
   };
   const jdAwal = hariPertama(parwa * 180), jdAkhir = hariPertama((parwa + 1) * 180) - 1;
   return { jdAwal, jdAkhir, jdGrahana: hariPertama(parwa * 180 + 166) };
+}
+
+// ---- Par̀wwa astronomis ----
+//
+// Padanan modern par̀wwa adalah setengah tahun gerhana (173,31 hari): Matahari
+// berpindah dari satu simpul Bulan ke simpul lainnya, dan di sekitar tiap
+// lintasan simpul ada musim gerhana. Mengikuti definisi al-Bīrūnī (par̀wwa = selang
+// yang di awal dan akhirnya terjadi gerhana Bulan), batas par̀wwa astronomis adalah
+// saat PŪRṆIMĀ GERHANA tiap musim, yaitu purnama yang paling dekat dengan simpul
+// (jarak Matahari dari simpul paling dekat 0/180°), baik gerhananya terjadi maupun
+// tidak. Gerhana pada purnama itu menutup par̀wwa yang berakhir di situ, seperti
+// "sisa < 15" Khaṇḍakhādyaka; gerhana lain dalam musim yang sama (purnama
+// sebelum/sesudahnya, jarang, selalu penumbra) ikut par̀wwa tempat ia jatuh.
+//
+// Nomor par̀wwa (dan par̀wwéṣa) diambil dari par̀wwa Khaṇḍakhādyaka yang batasnya
+// paling dekat dengan pūrṇimā gerhana itu, sehingga giliran bꭉahmā … yama sama.
+// Panjang par̀wwa astronomis 5 atau 6 bulan sinodis.
+
+// Purnama penutup musim gerhana ke-m (jarak simpul / 180 dibulatkan):
+// nomor bulan baru k (purnama sesudahnya) dan saatnya
+const _musimGerhana = new Map();
+function _purnamaMusim(m) {
+  if (_musimGerhana.has(m)) return _musimGerhana.get(m);
+  const laju = 390.67050284 - 360;                         // derajat per bulan sinodis
+  let k = Math.round((180 * m - jarakSimpulPurnama(0)) / laju);
+  const jarak = j => Math.abs(jarakSimpulPurnama(j) - 180 * m);
+  while (jarak(k - 1) < jarak(k)) k--;
+  while (jarak(k + 1) < jarak(k)) k++;
+  const hasil = { k, jdUT: jdPurnama(k) };
+  _musimGerhana.set(m, hasil);
+  return hasil;
+}
+
+// Nomor par̀wwa Khaṇḍakhādyaka yang batas akhirnya paling dekat dengan saat jdUT
+function _parwaKhandakhadyakaTerdekat(jdUT) {
+  const p = jd2parwesaJawaKuno(jdUT);
+  return Math.round((p.parwa * 180 + p.lewat) / 180) - 1;
+}
+
+// Musim gerhana tempat par̀wwa ke-parwa berakhir
+function _musimParwa(parwa) {
+  const kk = parwaJawaKuno2rentang(parwa).jdAkhir;
+  let m = Math.round(jarakSimpulPurnama(jd2nomorBulanBaru(kk)) / 180);
+  while (_parwaKhandakhadyakaTerdekat(_purnamaMusim(m).jdUT) > parwa) m--;
+  while (_parwaKhandakhadyakaTerdekat(_purnamaMusim(m).jdUT) < parwa) m++;
+  return m;
+}
+
+// Par̀wwa astronomis ke-parwa:
+//   { parwa, parwesa (1 bꭉahmā … 7 yama), jdAwal, jdAkhir (saat pūrṇimā gerhana
+//     pembuka dan penutup, JD UT), gerhana: [hasil gerhanaBulan + { k }] dalam
+//     (jdAwal, jdAkhir] berurutan; yang terakhir, bila jdUT-nya penutup, adalah
+//     gerhana penutup par̀wwa }
+function parwaAstronomis(parwa) {
+  const m = _musimParwa(parwa);
+  const awal = _purnamaMusim(m - 1), akhir = _purnamaMusim(m);
+  const gerhana = [];
+  for (let k = awal.k + 1; k <= akhir.k; k++) {
+    const g = gerhanaBulan(k);
+    if (g) gerhana.push({ ...g, k, penutup: k === akhir.k });
+  }
+  return { parwa, parwesa: modulo(parwa, 7) + 1, jdAwal: awal.jdUT, jdAkhir: akhir.jdUT, gerhana };
+}
+
+// Par̀wwa astronomis yang berlaku pada saat jdUT (par̀wwa = (pūrṇimā pembuka, pūrṇimā penutup])
+function jd2parwaAstronomis(jdUT) {
+  let p = _parwaKhandakhadyakaTerdekat(jdUT) + 1;
+  while (parwaAstronomis(p - 1).jdAkhir >= jdUT) p--;
+  while (parwaAstronomis(p).jdAkhir < jdUT) p++;
+  return parwaAstronomis(p);
 }
 
 // ---- Bulan amānta dalam satu tahun Šaka ----

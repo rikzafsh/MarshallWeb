@@ -186,5 +186,52 @@ const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h 
         !salah && panjang.every(n => n === 173 || n === 174), `${salah} ${[...new Set(panjang)]}`);
 }
 
+// 8. Gerhana Bulan (Meeus 54) dan par̀wwa astronomis
+{
+    // [tanggal UT, jenis, magnitudo umbra, puncak UT (jam pecahan)] menurut katalog NASA (Espenak)
+    const NASA = [
+        [[1997, 9, 16], "total", 1.187, 18 + 47 / 60], [[2025, 3, 14], "total", 1.178, 6 + 59 / 60],
+        [[2025, 9, 7], "total", 1.362, 18 + 12 / 60], [[2026, 3, 3], "total", 1.151, 11 + 33 / 60],
+        [[2026, 8, 28], "sebagian", 0.930, 4 + 13 / 60], [[2028, 1, 12], "sebagian", 0.066, 4 + 13 / 60],
+        [[2028, 7, 6], "sebagian", 0.389, 18 + 20 / 60], [[2028, 12, 31], "total", 1.246, 16 + 52 / 60],
+        [[2027, 2, 20], "penumbra", null, 23 + 13 / 60],
+    ];
+    const salah = [];
+    for (const [[y, m, d], jenis, mag, jam] of NASA) {
+        const jd = c.greg2JD(y, m, d) + jam / 24;
+        const g = c.gerhanaBulan(c.jd2nomorBulanBaru(jd - 10));
+        if (!g || g.jenis !== jenis || Math.abs(g.jdUT - jd) * 1440 > 5 || (mag !== null && Math.abs(g.magnitudoUmbra - mag) > 0.01))
+            salah.push(`${y}-${m}-${d}: ${g ? `${g.jenis} ${g.magnitudoUmbra.toFixed(3)} ${((g.jdUT - jd) * 1440).toFixed(1)} mnt` : "tidak ada"}`);
+    }
+    cek("gerhana Bulan: jenis, magnitudo (±0,01), puncak (±5 menit) sesuai NASA", !salah.length, salah.join("; "));
+    cek("purnama 24-12-2026 tanpa gerhana", c.gerhanaBulan(c.jd2nomorBulanBaru(c.greg2JD(2026, 12, 14))) === null);
+
+    // par̀wwa astronomis 1950-2050: bersambung, 5/6 bulan, dekat par̀wwa Khaṇḍakhādyaka,
+    // setiap gerhana umbra menutup par̀wwanya
+    let salahP = 0, umbraBukanPenutup = 0, info = "";
+    const p0 = c.jd2parwaAstronomis(c.greg2JD(1950, 1, 1)).parwa;
+    let lalu = c.parwaAstronomis(p0);
+    for (let p = p0 + 1; c.parwaAstronomis(p).jdAwal < c.greg2JD(2050, 1, 1); p++) {
+        const a = c.parwaAstronomis(p);
+        const bulan = Math.round((a.jdAkhir - a.jdAwal) / 29.530589);
+        const kk = c.parwaJawaKuno2rentang(p).jdAkhir;
+        if (a.jdAwal !== lalu.jdAkhir || (bulan !== 5 && bulan !== 6) || Math.abs(a.jdAkhir - kk) > 40
+            || a.parwesa !== lalu.parwesa % 7 + 1) { salahP++; info ||= `par̀wwa ${p}`; }
+        for (const g of a.gerhana) if (g.magnitudoUmbra > 0 && !g.penutup) umbraBukanPenutup++;
+        lalu = a;
+    }
+    cek("par̀wwa astronomis 1950-2050 bersambung, 5/6 bulan, dekat Khaṇḍakhādyaka", !salahP, info);
+    cek("setiap gerhana Bulan umbra menutup par̀wwanya", !umbraBukanPenutup, `(${umbraBukanPenutup})`);
+    const t = c.greg2JD(2026, 12, 15);
+    const pa = c.jd2parwaAstronomis(t);
+    cek("jd2parwaAstronomis: 15-12-2026 = ägni ke-2875, di dalam rentangnya",
+        pa.parwa === 2875 && pa.parwesa === 6 && pa.jdAwal < t && t <= pa.jdAkhir);
+    // masa prasasti: pemasangan nomor tetap rapi
+    let lompat = 0;
+    for (let p = c.jd2parwaAstronomis(c.julian2JD(700, 1, 1)).parwa, n = 0; n < 200; p++, n++)
+        if (c.parwaAstronomis(p + 1).jdAwal !== c.parwaAstronomis(p).jdAkhir) lompat++;
+    cek("par̀wwa astronomis abad VIII bersambung", !lompat, `(${lompat})`);
+}
+
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
 process.exit(gagal === 0 ? 0 : 1);
