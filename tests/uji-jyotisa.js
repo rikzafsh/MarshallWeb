@@ -251,5 +251,13 @@ const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h 
     cek("par̀wwa astronomis abad VIII bersambung", !lompat, `(${lompat})`);
 }
 
+// 9. Era tahun dan r̥̈tu
+{
+    const e = c.tahunSaka2eraJawaKuno(1948);
+    cek("Šaka 1948 = sañjaya 1310, wikꭉama 2083, kali⹝yuga 5128", e.sanjaya === 1310 && e.wikrama === 2083 && e.kaliyuga === 5128);
+    cek("r̥̈tu: cꜽtꭉa, wꜽšākha = wasanta; mār̀ggašira = hemanta; phalguna = šišira",
+        [1, 2, 9, 12].map(c.bulanJawaKuno2rtu).join() === "1,1,5,6");
+}
+
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
 process.exit(gagal === 0 ? 0 : 1);

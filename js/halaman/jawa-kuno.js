@@ -124,17 +124,18 @@ function htmlKolomJawaKuno(jdAwal, jdAkhir) {
     const judul = a.tahunSaka === b.tahunSaka
         ? `${rentangNilai(bulan(a), bulan(b))} ${b.tahunSaka}`
         : `${bulan(a)} ${a.tahunSaka} &ndash; ${bulan(b)} ${b.tahunSaka}`;
-    const jumlahBulan = t => `${bulanTahunSakaJawaKuno(t, lokasi).length} bulan`;
-    const panjang = x => x.jdHariAkhir - x.jdHariAwal + 1;
+    const ea = tahunSaka2eraJawaKuno(a.tahunSaka), eb = tahunSaka2eraJawaKuno(b.tahunSaka);
+    const era = ["sanjaya", "wikrama", "kaliyuga"]
+        .map(k => `<b>${nama_eraJawaKuno[k]}:</b> ${rentangNilai(ea[k], eb[k])}`).join("; ");
     return `
         <span class="judul-jawa-kuno bold">${judul}</span><br>
-        <b>panjang:</b> ${rentangNilai(`${panjang(a)} hari`, `${panjang(b)} hari`)};
-        <b>tahun Šaka:</b> ${rentangNilai(jumlahBulan(a.tahunSaka), jumlahBulan(b.tahunSaka))}
+        ${era}
     `;
 }
 
 // Kolom 3: par̀wwéṣa astronomis (par̀wwa dari pūrṇimā gerhana ke pūrṇimā gerhana).
 // Satu par̀wwéṣa: "⁷yama"; bila berganti: "⁷yama (17/8/2027 14:29) → ¹bꭉahmā".
+// Di bawahnya r̥̈tu bulan amānta yang tampil.
 function htmlKolomParwesa(jdAwal, jdAkhir) {
     const mulai = jdTengahMalamUT(jdAwal, lokasi), selesai = jdTengahMalamUT(jdAkhir + 1, lokasi);
     const bagian = [];
@@ -142,7 +143,19 @@ function htmlKolomParwesa(jdAwal, jdAkhir) {
         const nama = `<span class="judul-jawa-kuno bold">${bernomor(daftar_parwesa, p.parwesa)}</span>`;
         bagian.push(p.jdAkhir < selesai ? `${nama} (${saatLokal(p.jdAkhir)})` : nama);
     }
-    return bagian.join(" &rarr; ");
+    return `${bagian.join(" &rarr; ")}<br>${htmlRtu(jdAwal, jdAkhir)}`;
+}
+
+// R̥̈tu bulan-bulan amānta pada bulan tampilan (bulan kṣaya membawa r̥̈tu bulan
+// yang hilang juga): "<b>r̥̈tu:</b> šarad" atau "šarad → hemanta"
+function htmlRtu(jdAwal, jdAkhir) {
+    const rtu = [];
+    const tambah = b => { const r = bulanJawaKuno2rtu(b); if (rtu[rtu.length - 1] !== r) rtu.push(r); };
+    for (const x of [jd2bulanJawaKuno(jdAwal, lokasi), jd2bulanJawaKuno(jdAkhir, lokasi)]) {
+        tambah(x.bulan);
+        if (x.bulanHilang) tambah(x.bulanHilang);
+    }
+    return `<b>${daftar_rtu[0]}:</b> ${rtu.map(r => daftar_rtu[r]).join(" &rarr; ")}`;
 }
 
 // Tanggal dan jam setempat sebuah saat: "17/8/2027 14:29"

@@ -39,6 +39,12 @@ const simbol_rasi = ["", "♈\uFE0E", "♉\uFE0E", "♊\uFE0E", "♋\uFE0E", "�
 // bergiliran tujuh (Bṛhatsaṃhitā V.19-23, lihat jd2parwesaJawaKuno)
 const daftar_parwesa = ["par̀wwéṣa", "bꭉahmā", "šaši", "ïndꭉa", "kuwéra", "baruṇa", "ägni", "yama"];
 
+// R̥̈tu (musim), dua bulan amānta tiap r̥̈tu mulai cꜽtꭉa
+const daftar_rtu = ["r̥̈tu", "wasanta", "gꭉīṣma", "war̀ṣā", "šarad", "hemanta", "šišira"];
+
+// Era tahun lain (lihat tahunSaka2eraJawaKuno)
+const nama_eraJawaKuno = { sanjaya: "sañjaya", wikrama: "wikꭉama", kaliyuga: "kali⹝yuga" };
+
 // Gerhana Bulan dan Matahari
 const nama_gerhanaJawaKuno = { bulan: "candꭉa gꭉahaṇa", matahari: "sūr̀yỿa gꭉahaṇa" };
 

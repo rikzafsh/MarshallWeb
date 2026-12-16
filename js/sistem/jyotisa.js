@@ -200,6 +200,20 @@ function jdHariSesudah(jdUT, lokasi = LOKASI_BAWAAN) {
   return terbit > jdUT ? tanggal : tanggal + 1;
 }
 
+// ---- Era tahun dan r̥̈tu ----
+
+// Angka tahun era lain dari tahun Šaka (berjalan): sañjaya = Šaka - 638,
+// wikꭉama = Šaka + 135, kali⹝yuga = Šaka + 3180
+function tahunSaka2eraJawaKuno(tahunSaka) {
+  return { sanjaya: tahunSaka - 638, wikrama: tahunSaka + 135, kaliyuga: tahunSaka + 3180 };
+}
+
+// R̥̈tu bulan amānta ke-bulan (1 cꜽtꭉa … 12 phalguna): dua bulan tiap r̥̈tu
+// (1 wasanta … 6 šišira); bulan adhika ikut bulan yang diulangnya
+function bulanJawaKuno2rtu(bulan) {
+  return Math.ceil(bulan / 2);
+}
+
 // ---- Par̀wwa dan par̀wwéṣa (Khaṇḍakhādyaka) ----
 //
 // Kaidah Khaṇḍakhādyaka menurut al-Bīrūnī (India, bab LX):
