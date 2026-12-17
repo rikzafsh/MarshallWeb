@@ -281,31 +281,25 @@ function blokRahinan(jdAwal, jdAkhir, utama) {
     return blok;
 }
 
-// Ala-ayuning dewasa tiap hari (primbon/dewasa-bali.js): ayu, campur, lalu ala;
-// warnanya menurut sifat (css/kalender-bali.css)
+// Ala-ayuning dewasa tiap hari: tiŧi dengan urip, nama hari menurut taṅgal, saptawara
+// dan ṅuñă dină, ratu, rasi harian (primbon/wariga-krimping.js), lalu dewasa:
+// ayu, khas Wariga Krimping, campur, ala; warnanya menurut sifat (css/kalender-bali.css)
 function blokDewasaHarian(jdAwal, jdAkhir, utama) {
     const blok = [`<b>ala-ayuning dewasa</b>`];
     for (let jd = jdAwal; jd <= jdAkhir; jd++) {
-        const dewasa = jd2dewasaBali(jd);
-        if (!dewasa.length) continue;
-        const nama = ["ayu", "campur", "ala"]
-            .flatMap(sifat => dewasa.filter(d => d.sifat === sifat).map(d => `<span class="dewasa-${sifat}">${d.nama}</span>`));
-        blok.push(`<b>${htmlTanggalUtama(jd, utama)}</b> (${formatGreg(jd2greg(jd))}): ${nama.join(", ")}`);
-    }
-    return blok;
-}
-
-// Wariga Krimping tiap hari (primbon/wariga-krimping.js): ngunya dina, ratu, rasi
-// harian, dan dewasa khas lontar itu
-function blokWarigaKrimping(jdAwal, jdAkhir, utama) {
-    const blok = [`<b>wariga krimpiṅ</b>`];
-    for (let jd = jdAwal; jd <= jdAkhir; jd++) {
-        const w = jd2warigaKrimping(jd);
-        const isi = [`ṅuñă ${daftar_saptawaraBali[w.ngunya]}`];
-        if (w.ratu) isi.push(`ratu ${w.ratu}`);
-        isi.push(`rasi ${daftar_rasiHarianBali[w.rasi]}`);
-        if (w.dewasa.length) isi.push(w.dewasa.join(", "));
-        blok.push(`<b>${htmlTanggalUtama(jd, utama)}</b> (${formatGreg(jd2greg(jd))}): ${isi.join("; ")}`);
+        const g = jd2greg(jd), wk = jd2warigaKrimping(jd), dewasa = jd2dewasaBali(jd);
+        const tithi = sakaBali2tanggalParo(jd2sakaBali(jd)).map(tanggalParo2tithi);
+        const isi = [
+            tithi.map(t => t.nama + subscript(t.urip)).join("/"),
+            `hari ${tithi.map(t => daftar_hariTanggalBali[t.hari]).join("/")}`,
+            `${daftar_saptawaraBali[jd2w7(jd)]} ṅuñă ${daftar_saptawaraBali[wk.ngunya]}`,
+        ];
+        if (wk.ratu) isi.push(`ratu ${wk.ratu}`);
+        isi.push(`rasi ${daftar_rasiHarianBali[wk.rasi]}`);
+        const html = d => `<span class="dewasa-${d.sifat}">${d.nama}</span>`;
+        isi.push(...dewasa.filter(d => d.sifat === "ayu").map(html), ...wk.dewasa,
+            ...dewasa.filter(d => d.sifat === "campur").map(html), ...dewasa.filter(d => d.sifat === "ala").map(html));
+        blok.push(`<b>${htmlTanggalUtama(jd, utama)}</b> (${g.day}/${g.month}): ${isi.join(", ")}`);
     }
     return blok;
 }
@@ -345,7 +339,6 @@ function renderBlokTeks(ctx) {
         ...blokRahinan(jdAwal, jdAkhir, utama),
         ...blokDaftarSasih(tahunSaka, jdAwal, jdAkhir),
         ...blokDewasaHarian(jdAwal, jdAkhir, utama),
-        ...blokWarigaKrimping(jdAwal, jdAkhir, utama),
         ...blokDewasaAyu(jdAwal, jdAkhir, utama),
     ]);
 }

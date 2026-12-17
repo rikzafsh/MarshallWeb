@@ -62,6 +62,20 @@ const daftar_sasihBali = ["sasih",
   "kapitu", "kawolu", "kasaṅă", "kadasă", "dĕṣṭă", "sadă"];
 const daftar_sisipanSasihBali = ["", "mală", "nampih"];
 const daftar_keteranganTanggalBali = ["", "pĕnaṅgal", "paṅĕloṅ", "purnamă", "tilĕm"];
+// Nama tiŧi (taṅgal 1-15) pĕnaṅgal dan paṅĕloṅ, urip taṅgal, dan nama hari menurut
+// taṅgal (1-15 pĕnaṅgal, 16-30 paṅĕloṅ 1-15)
+const daftar_tithiPenanggalBali = ["tiŧi pĕnaṅgal",
+  "pratipadă", "dwityă", "tritiyă", "caturŧi", "pañcami", "sadwi", "saptami", "aṣṭami",
+  "nawami", "dašami", "ékadaši", "dwidaši", "triyodaši", "caturdaši", "pañcadaši"];
+const daftar_tithiPangelongBali = ["tiŧi paṅĕloṅ",
+  "ékăkalpă", "dwiklikă", "trimukă", "caturtiñcă", "pañcănétră", "sadgaṇă", "saptăƀuwană", "aṣṭăgaṇă",
+  "nawăđipă", "dašăƀujă", "ékădašăkală", "dwidašăkală", "tridašăguṇă", "caturdašănètri", "pañcădašăƀujă"];
+const urip_tanggalBali = [0, 5, 1, 4, 6, 5, 8, 9, 3, 7, 1, 4, 6, 5, 8, 9];
+const daftar_hariTanggalBali = ["hari",
+  "kuda", "kidaṅ", "macan", "kuciṅ", "sampi", "kĕrbꜷ", "tikus", "dĕbu", "añjiṅ", "naga",
+  "kambiṅ", "mayaṅ", "gajah", "siṅa", "ikan",
+  "lilin", "uluṅ", "kĕlapa", "bantèṅ", "hantu", "arĕṅ", "uḍaṅ", "samudra", "paré", "madu",
+  "kala", "ular", "paḍi", "ulat", "lidi"];
 const daftar_pratithiSamutpada = ["pratithi samut padă",
   "trĕsnă", "upadană", "bhawă", "jati", "jaramarană", "awidyă",
   "saskară", "widnyană", "namarupă", "sadayatană", "sĕparsă", "wédană"];

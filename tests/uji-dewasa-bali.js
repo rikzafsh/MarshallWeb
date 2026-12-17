@@ -140,6 +140,29 @@ function cek(nama, kondisi, info = "") {
     cek("nama wariga krimpiṅ huruf kecil, tidak mengulang dewasa program", semua.every(n => n === n.toLowerCase() && !/\s{2}/.test(n)) && !WK.some(([, , dw]) => dw.some(n => namaProgram.has(n))));
 }
 
+// 2d. Tiŧi, urip taṅgal, nama hari menurut taṅgal
+{
+    const P = ambil("daftar_tithiPenanggalBali"), G = ambil("daftar_tithiPangelongBali"), U = ambil("urip_tanggalBali"), H = ambil("daftar_hariTanggalBali");
+    cek("daftar tiŧi, urip, dan nama hari lengkap", P.length === 16 && G.length === 16 && U.length === 16 && H.length === 31);
+    const URIP = { 1: 5, 5: 5, 13: 5, 6: 8, 14: 8, 7: 9, 15: 9, 8: 3, 9: 7, 2: 1, 10: 1, 3: 4, 11: 4, 4: 6, 12: 6 };
+    cek("urip taṅgal", Object.entries(URIP).every(([t, u]) => U[t] === u));
+    const t1 = c.tanggalParo2tithi({ paro: 1, tanggal: 1 }), t30 = c.tanggalParo2tithi({ paro: 2, tanggal: 15 });
+    cek("pĕnaṅgal 1 = pratipadă₅ hari kuda, paṅĕloṅ 15 = pañcădašăƀujă hari lidi",
+        t1.nama === "pratipadă" && t1.urip === 5 && H[t1.hari] === "kuda" && t30.nama === "pañcădašăƀujă" && H[t30.hari] === "lidi");
+    let salah = 0, ngun = 0;
+    for (let jd = c.greg2JD(2020, 1, 1); jd < c.greg2JD(2030, 1, 1); jd++) {
+        const s = c.jd2sakaBali(jd), tp = c.sakaBali2tanggalParo(s);
+        if (tp.length !== (s.tanggalNgunaratri ? 2 : 1)) salah++;
+        if (tp.length === 2) {
+            ngun++;
+            // taṅgal kedua ṅunaratri: 15 → 1 berpindah paro, selain itu paro sama dan taṅgal berurutan
+            if (tp[0].tanggal === 15 ? !(tp[1].tanggal === 1 && tp[1].paro !== tp[0].paro) : !(tp[1].paro === tp[0].paro && tp[1].tanggal === tp[0].tanggal + 1)) salah++;
+        }
+        if (tp[0].paro !== ((s.keteranganTanggal === 2 || s.keteranganTanggal === 4) ? 2 : 1)) salah++;
+    }
+    cek(`taṅgal dan paro tiap hari, termasuk ${ngun} hari ṅunaratri 2020-2029`, !salah && ngun > 0, `(${salah})`);
+}
+
 // 3. Pemilihan dewasa ayu
 {
     const a = c.greg2JD(2026, 1, 1), b = c.greg2JD(2026, 12, 31);

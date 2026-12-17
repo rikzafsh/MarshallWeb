@@ -27,7 +27,8 @@
 //
 // Butuh: inti/format.js (modulo), inti/tanggal.js (greg2JD, jd2midnight)
 // Nama: data/nama-bali.js (daftar_sasihBali, daftar_sisipanSasihBali,
-//       daftar_keteranganTanggalBali, daftar_pratithiSamutpada)
+//       daftar_keteranganTanggalBali, daftar_pratithiSamutpada, daftar_tithiPenanggalBali,
+//       daftar_tithiPangelongBali, urip_tanggalBali)
 // =============================================================================
 
 const _SB_HARI_NGUNARATRI = 63;
@@ -170,6 +171,25 @@ function jd2sakaBali(jd) {
     tanggalSasih: tanggal,
     tanggalNgunaratri: ngunaratri ? (tanggal === 15 ? 1 : tanggal + 1) : 0,
     keteranganTanggal: keterangan,
+  };
+}
+
+// Taṅgal hari itu sebagai [{ paro: 1 pĕnaṅgal | 2 paṅĕloṅ, tanggal: 1-15 }]; dua taṅgal
+// pada hari ṅunaratri (taṅgal kedua sesudah 15 masuk paro berikutnya)
+function sakaBali2tanggalParo(s) {
+  const paro = s.keteranganTanggal === 2 || s.keteranganTanggal === 4 ? 2 : 1;
+  const hasil = [{ paro, tanggal: s.tanggalSasih }];
+  if (s.tanggalNgunaratri) hasil.push({ paro: s.tanggalSasih === 15 ? 3 - paro : paro, tanggal: s.tanggalNgunaratri });
+  return hasil;
+}
+
+// Tiŧi untuk satu taṅgal: { nama, urip, hari (1-30, daftar_hariTanggalBali) }
+// Nama: data/nama-bali.js (daftar_tithiPenanggalBali, daftar_tithiPangelongBali, urip_tanggalBali)
+function tanggalParo2tithi({ paro, tanggal }) {
+  return {
+    nama: (paro === 1 ? daftar_tithiPenanggalBali : daftar_tithiPangelongBali)[tanggal],
+    urip: urip_tanggalBali[tanggal],
+    hari: (paro - 1) * 15 + tanggal,
   };
 }
 
