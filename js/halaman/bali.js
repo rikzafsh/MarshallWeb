@@ -36,10 +36,12 @@ function ujungGreg(jd) {
     return `${g.day} ${superscript(g.month)}${daftar_bulanGreg[g.month]} ${g.year}`;
 }
 
-// Rah dan tĕṅgĕk tahun Saka (duodesimal); rentang bila bulan tampilan melintasi tahun
+// Rah, tĕṅgĕk, dan windu tahun Saka; rentang bila bulan tampilan melintasi tahun
 function htmlRahTenggek(tAwal, tAkhir) {
     const a = tahunSakaBali2rahTenggek(tAwal), b = tahunSakaBali2rahTenggek(tAkhir);
-    return `<b>rah:</b> ${rentangNilai(a.rah, b.rah)}, <b>tĕṅgĕk:</b> ${rentangNilai(a.tenggek, b.tenggek)}`;
+    const windu = x => bernomor(daftar_winduBali, x.windu);
+    return `<b>rah:</b> ${rentangNilai(a.rah, b.rah)}, <b>tĕṅgĕk:</b> ${rentangNilai(a.tenggek, b.tenggek)},
+        <b>windu:</b> ${rentangNilai(windu(a), windu(b))}`;
 }
 
 // Kolom 2: sasih dan tahun Saka (rentang bila bulan tampilan melintasi dua sasih)

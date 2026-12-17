@@ -156,10 +156,10 @@ function proyek(jd) {
 }
 
 {
-    const rt = t => { const x = c.tahunSakaBali2rahTenggek(t); return `${x.rah}/${x.tenggek}`; };
-    cek("rah/tĕṅgĕk duodesimal: 1948 = 1164₁₂ → 4/6; 1944 → 12/6; 1945 → 1/6; 1956 → 12/7",
-        rt(1948) === "4/6" && rt(1944) === "12/6" && rt(1945) === "1/6" && rt(1956) === "12/7",
-        [1948, 1944, 1945, 1956].map(rt).join(" "));
+    const rt = t => { const x = c.tahunSakaBali2rahTenggek(t); return `${x.rah}/${x.tenggek}/${x.windu}`; };
+    cek("rah/tĕṅgĕk/windu: 1948 → 4/3/4; 1944 → 12/2/4; 1945 → 1/3/4; 1 → 1/1/1; 121 → 1/1/4",
+        rt(1948) === "4/3/4" && rt(1944) === "12/2/4" && rt(1945) === "1/3/4" && rt(1) === "1/1/1" && rt(121) === "1/1/4",
+        [1948, 1944, 1945, 1, 121].map(rt).join(" "));
 }
 
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);

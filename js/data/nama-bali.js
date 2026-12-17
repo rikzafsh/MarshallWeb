@@ -74,3 +74,6 @@ const daftar_rahinanBali = ["rahinan",
   "pĕnampahan kuniṅan", "kuniṅan", "pĕgat uwakan", "tumpĕk kandaṅ", "tumpĕk wayaṅ",
   "saraswati", "bañu pinaruh", "siwă ratri", "tawur aguṅ kasaṅă", "ñĕpi",
   "ṅĕmbak gĕni", "budă cĕmĕṅ", "aṅgară kasih", "kajĕṅ kliwon", "purnamă", "tilĕm"];
+
+// Windu tahun Saka (lihat tahunSakaBali2rahTenggek)
+const daftar_winduBali = ["windu", "adi", "kuṇṭară", "sĕṅară", "sañcayă"];

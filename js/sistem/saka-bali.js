@@ -204,14 +204,20 @@ function jd2pratithiSamutpada(jd) {
   return modulo(s.sasih - 1 - geser, 12) + 1;
 }
 
-// ---- Rah dan tĕṅgĕk ----
+// ---- Rah, tĕṅgĕk, dan windu ----
 
-// Rah dan tĕṅgĕk tahun Saka dalam bilangan duodesimal (basis 12):
-//   rah     = ((tahun - 1) mod 12) + 1, yaitu satuan basis 12 dengan 12 sebagai ganti 0
-//   tĕṅgĕk  = angka puluhan tahun itu dalam basis 12 (0-11)
-// mis. 1948 = 1164₁₂ → rah 4, tĕṅgĕk 6.
+// Rah, tĕṅgĕk, dan windu tahun Saka:
+//   rah     = ((tahun - 1) mod 12) + 1                 putaran 12 tahun
+//   tĕṅgĕk  = ((tahun - 1) div 12) mod 10 + 1          naik satu tiap rah habis, putaran 10
+//           = MOD(INT((tahun + 11) / 12) - 1; 10) + 1
+//   windu   = MOD(INT((tahun + 9) / 8) - 1; 4) + 1     1 adi … 4 sañcayă
+// Rah × tĕṅgĕk = 120 tahun. mis. 1948 → rah 4, tĕṅgĕk 3, windu 4 (sañcayă).
 function tahunSakaBali2rahTenggek(tahun) {
-  return { rah: modulo(tahun - 1, 12) + 1, tenggek: modulo(Math.floor(tahun / 12), 12) };
+  return {
+    rah: modulo(tahun - 1, 12) + 1,
+    tenggek: modulo(Math.floor((tahun - 1) / 12), 10) + 1,
+    windu: modulo(Math.floor((tahun + 9) / 8) - 1, 4) + 1,
+  };
 }
 
 // ---- Sasih dalam satu tahun Saka ----
