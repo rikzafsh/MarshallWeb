@@ -7,7 +7,15 @@
     line-height: 1;
 }
 
-/* Tanggal yang memuat rahinan */
+/* Tanggal (Masehi) yang memuat rahinan */
 .angka-rahinan {
     color: #c0392b;
+}
+
+/* Taṅgal sasih: pĕnaṅgal merah, paṅĕloṅ hitam */
+.tanggal-penanggal {
+    color: #e73057;
+}
+.tanggal-pangelong {
+    color: #000;
 }

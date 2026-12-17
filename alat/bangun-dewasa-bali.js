@@ -173,6 +173,31 @@ function kegunaan(ket) {
 
 // ---- Menulis berkas ----
 
+// ---- Ejaan nama dewasa ----
+// Gaya data/nama-bali.js: huruf kecil, ĕ pĕpĕt, é taliṅ, ṅ, ñ, retrofleks untuk
+// kata Sanskerta, a terbuka pada suku kata terakhir ditulis ă. Kata yang memuat e
+// (pĕpĕt atau taliṅ tidak bisa ditebak) dan kata khusus ditulis lengkap di sini;
+// kata lain diubah dengan aturan ng → ṅ, ny → ñ, -a → -ă.
+const EJAAN = {
+    amerta: "amĕrtă", amertayoga: "amĕrtayogă", asuajeg: "asuajĕg", beser: "bĕsĕr", bregala: "brĕgală",
+    cepitan: "cĕpitan", demit: "dĕmit", derman: "dĕrman", dewa: "déwă", dewasa: "déwasă", dewata: "déwată",
+    empas: "ĕmpas", enyitan: "ĕñitan", garuda: "garuḍă", geger: "gĕgĕr", geheng: "gĕhĕṅ", geni: "gĕni",
+    ingkel: "iṅkĕl", ireng: "irĕṅ", jejepan: "jĕjĕpan", jenek: "jĕnĕk", jengkang: "jĕṅkaṅ", jengking: "jĕṅkiṅ",
+    kajeng: "kajĕṅ", kaleburau: "kalĕburau", katemu: "katĕmu", keciran: "kĕciran", ketah: "kĕtah",
+    kundalini: "kuṇḍalini", lebur: "lĕbur", macekan: "macĕkan", magelung: "magĕluṅ", magelut: "magĕlut",
+    manguneb: "maṅunĕb", mangure: "maṅuré", manyinget: "mañiṅĕt", megambahan: "mĕgambahan",
+    megandong: "mĕgandoṅ", menganti: "mĕṅanti", menge: "mĕṅĕ", mentas: "mĕntas", mereng: "mĕrĕṅ",
+    miled: "milĕd", mreta: "mrĕtă", mretyu: "mrĕtyu", ngadeg: "ṅadĕg", ngelayang: "ṅĕlayaṅ", ngemban: "ṅĕmban",
+    pacekan: "pacĕkan", pageh: "pagĕh", pagelangan: "pagĕlaṅan", pager: "pagĕr", pamacekan: "pamacĕkan",
+    panca: "pañcă", panyeneng: "pañĕnĕṅ", papageran: "papagĕran", paten: "patĕn", pegat: "pĕgat",
+    pendah: "pĕndah", pepedan: "pĕpĕdan", prangewa: "praṅéwă", rangkep: "raṅkĕp", rebutan: "rĕbutan",
+    rekatadala: "rĕkatadală", rendetan: "rĕndĕtan", sedana: "sĕdană", sedulur: "sĕdulur", semut: "sĕmut",
+    taliwangke: "taliwaṅké", temah: "tĕmah", tumapel: "tumapĕl", wangke: "waṅké", werdi: "wĕrdi",
+    wisesa: "wisésă", wredhi: "wrĕdi",
+};
+const ejaKata = k => EJAAN[k] ?? k.replace(/ng/g, "ṅ").replace(/ny/g, "ñ").replace(/a$/, "ă");
+const ejaNama = nama => nama.toLowerCase().split(/([\s,/-]+)/).map((k, i) => i % 2 ? k : ejaKata(k)).join("");
+
 function main() {
     const [berkas, ...opsi] = process.argv.slice(2);
     if (!berkas) { console.error("pakai: node alat/bangun-dewasa-bali.js <halaman.mhtml>"); process.exit(1); }
@@ -182,10 +207,12 @@ function main() {
         const g = kegunaan(e.ket);
         const buruk = g.buruk.length || g.umum < 0, baik = g.baik.length || g.umum > 0;
         const sifat = baik && buruk ? "campur" : buruk ? "ala" : "ayu";
-        return { nama: e.nama, sifat, syarat: e.syarat.map(s => uraiSyarat(s, tidakDikenal)), ...g };
+        return { nama: ejaNama(e.nama), sifat, syarat: e.syarat.map(s => uraiSyarat(s, tidakDikenal)), ...g };
     });
 
     if (opsi.includes("--periksa")) {
+        const sisaE = new Set(data.flatMap(e => e.nama.split(/[\s,/-]+/)).filter(k => /e/.test(k)));
+        console.log("nama dengan e yang belum dieja:", [...sisaE]);
         console.log("kata tidak dikenal:", [...tidakDikenal]);
         for (const [i, e] of data.entries()) if (!e.baik.length && !e.buruk.length && !e.umum)
             console.log("TANPA KEGUNAAN:", e.nama, "|", tabel[i].ket);

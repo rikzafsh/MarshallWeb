@@ -102,6 +102,19 @@ function teksTanggalSasih(s) {
     return s.tanggalNgunaratri ? `${s.tanggalSasih}/${s.tanggalNgunaratri}` : `${s.tanggalSasih}`;
 }
 
+// Taṅgal sasih berwarna: pĕnaṅgal (dan purnamă) merah, paṅĕloṅ (dan tilĕm) hitam
+function kelasTanggalSasih(s) {
+    return s.keteranganTanggal === 2 || s.keteranganTanggal === 4 ? "tanggal-pangelong" : "tanggal-penanggal";
+}
+function htmlTanggalSasih(s, isi = teksTanggalSasih(s)) {
+    return `<span class="${kelasTanggalSasih(s)}">${isi}</span>`;
+}
+
+// Tanggal menurut kalender utama untuk blok teks
+function htmlTanggalUtama(jd, utama) {
+    return utama === "gregorian" ? `${jd2greg(jd).day}` : htmlTanggalSasih(jd2sakaBali(jd));
+}
+
 // Semua nilai yang tampil di satu sel hari. Angka besar adalah tanggal kalender
 // utama; petak "keterangan" dan "lain" melengkapi kalender yang satunya.
 function dataHari(jd, utama = "saka") {
@@ -114,8 +127,8 @@ function dataHari(jd, utama = "saka") {
     const rahinan = jd2rahinanBali(jd);
 
     return {
-        num: utamaGreg ? g.day : teksTanggalSasih(s),
-        rahinan: rahinan.length > 0,
+        num: utamaGreg ? g.day : htmlTanggalSasih(s),
+        rahinan: utamaGreg && rahinan.length > 0,
         ekawara: daftar_ekawaraBali[jd2w1Bali(jd)] || "",
         dwiwara: daftar_dwiwaraBali[jd2w2Bali(jd)],
         triwara: daftar_triwaraBali[jd2w3(jd)],
@@ -125,7 +138,7 @@ function dataHari(jd, utama = "saka") {
         sangawara: daftar_sangawaraBali[np2w9(np)],
         dasawara: daftar_dasawaraBali[np2w10Bali(np)],
         pancawara: `<b>${daftar_pancawaraBali[w5]}</b>${subscript(neptu_pancawara[w5])}`,
-        keterangan: utamaGreg ? (s.keteranganTanggal >= 3 ? ket : `${ket} ${teksTanggalSasih(s)}`) : ket,
+        keterangan: htmlTanggalSasih(s, utamaGreg && s.keteranganTanggal < 3 ? `${ket} ${teksTanggalSasih(s)}` : ket),
         lain: utamaGreg ? `${namaSasihBali(s.sasih, s.sisipan)} ${s.tahunSaka}` : formatGreg(g),
         pratithi: daftar_pratithiSamutpada[jd2pratithiSamutpada(jd)],
         urip: `urip ${neptu_saptawara[w7] + neptu_pancawara[w5]}`,
@@ -262,8 +275,7 @@ function blokRahinan(jdAwal, jdAkhir, utama) {
     for (let jd = jdAwal; jd <= jdAkhir; jd++) {
         const rahinan = jd2rahinanBali(jd);
         if (rahinan.length === 0) continue;
-        const s = jd2sakaBali(jd);
-        const tanggal = utama === "gregorian" ? jd2greg(jd).day : teksTanggalSasih(s);
+        const tanggal = htmlTanggalUtama(jd, utama);
         blok.push(`<b>${tanggal}</b> (${formatGreg(jd2greg(jd))}): ${rahinan.map(n => daftar_rahinanBali[n]).join(", ")}`);
     }
     return blok;
@@ -275,8 +287,7 @@ function blokDewasaHarian(jdAwal, jdAkhir, utama) {
     for (let jd = jdAwal; jd <= jdAkhir; jd++) {
         const dewasa = jd2dewasaBali(jd);
         if (!dewasa.length) continue;
-        const s = jd2sakaBali(jd);
-        const tanggal = utama === "gregorian" ? jd2greg(jd).day : teksTanggalSasih(s);
+        const tanggal = htmlTanggalUtama(jd, utama);
         const kelompok = ["ayu", "campur", "ala"]
             .map(sifat => [sifat, dewasa.filter(d => d.sifat === sifat).map(d => d.nama)])
             .filter(([, nama]) => nama.length)
@@ -287,14 +298,15 @@ function blokDewasaHarian(jdAwal, jdAkhir, utama) {
 }
 
 // Pemilihan dewasa ayu: hari baik tiap kegiatan (primbon/dewasa-bali-mesin.js),
-// tanggal Masehi diurutkan dari skor terbesar; kategori tanpa hari baik tidak ditulis
-function blokDewasaAyu(jdAwal, jdAkhir) {
+// tanggal menurut kalender utama, diurutkan dari skor terbesar; kategori tanpa
+// hari baik tidak ditulis
+function blokDewasaAyu(jdAwal, jdAkhir, utama) {
     const blok = [];
     for (const grup of DAFTAR_KEGIATAN_BALI) {
         const isi = [];
         for (const k of grup.items) {
             const hari = cariDewasaAyu(k.id, jdAwal, jdAkhir);
-            if (hari.length) isi.push(`${k.label}: ${hari.map(h => { const g = jd2greg(h.jd); return `${g.day}/${g.month}`; }).join(", ")}.`);
+            if (hari.length) isi.push(`${k.label}: ${hari.map(h => htmlTanggalUtama(h.jd, utama)).join(", ")}.`);
         }
         if (isi.length) blok.push(`<b>${grup.kategori}</b>`, ...isi);
     }
@@ -320,7 +332,7 @@ function renderBlokTeks(ctx) {
         ...blokRahinan(jdAwal, jdAkhir, utama),
         ...blokDaftarSasih(tahunSaka, jdAwal, jdAkhir),
         ...blokDewasaHarian(jdAwal, jdAkhir, utama),
-        ...blokDewasaAyu(jdAwal, jdAkhir),
+        ...blokDewasaAyu(jdAwal, jdAkhir, utama),
     ]);
 }
 

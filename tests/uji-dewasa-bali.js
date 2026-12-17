@@ -42,6 +42,8 @@ function cek(nama, kondisi, info = "") {
     const id = new Set(K.flatMap(g => g.items.map(k => k.id)));
     const asing = D.flatMap(d => [...d.baik, ...d.buruk]).filter(x => !id.has(x));
     cek("semua kegiatan dewasa terdaftar di DAFTAR_KEGIATAN_BALI", !asing.length, asing.slice(0, 5).join());
+    const ejaanLama = D.map(d => d.nama).filter(n => /[A-Z]|e|ng|ny|a(?!\p{L})/u.test(n));
+    cek("nama dewasa berejaan Bali (huruf kecil, ĕ/é, ṅ, ñ, -ă)", !ejaanLama.length, ejaanLama.slice(0, 5).join("; "));
     cek("induk kegiatan terdaftar", K.flatMap(g => g.items).every(k => !k.induk || id.has(k.induk)));
     cek("sifat sesuai kegunaan (ala tanpa kegunaan baik, ayu tanpa kegunaan buruk)",
         D.every(d => (d.sifat !== "ala" || (!d.baik.length && d.umum <= 0)) && (d.sifat !== "ayu" || (!d.buruk.length && d.umum >= 0))));
@@ -50,33 +52,33 @@ function cek(nama, kondisi, info = "") {
 // 2. Pencocokan syarat terhadap unsur kalender
 {
     const ada = (jd, nama) => c.jd2dewasaBali(jd).some(d => d.nama === nama);
-    let salah = 0, cocok = { "Buda Suka": 0, "Purnama Danta": 0, "Sri Tumpuk": 0, "Naga Naut": 0, "Kala Jangkut": 0 };
+    let salah = 0, cocok = { "budă sukă": 0, "purnamă dantă": 0, "sri tumpuk": 0, "nagă naut": 0, "kală jaṅkut": 0 };
     for (let jd = c.greg2JD(2020, 1, 1); jd < c.greg2JD(2030, 1, 1); jd++) {
         const s = c.jd2sakaBali(jd);
         const budaKliwon = c.jd2w7(jd) === 4 && c.jd2w5(jd) === 5;
         const harap = {
-            "Buda Suka": budaKliwon && s.keteranganTanggal === 4,
-            "Purnama Danta": budaKliwon && s.keteranganTanggal === 3,
-            "Sri Tumpuk": c.jd2w8Bali(jd) === 1 && c.jd2w10Bali(jd) === 5,
-            "Naga Naut": s.tanggalSasih === s.sasih || s.tanggalNgunaratri === s.sasih,
-            "Kala Jangkut": c.jd2w2Bali(jd) === 2 && c.jd2w3(jd) === 3,
+            "budă sukă": budaKliwon && s.keteranganTanggal === 4,
+            "purnamă dantă": budaKliwon && s.keteranganTanggal === 3,
+            "sri tumpuk": c.jd2w8Bali(jd) === 1 && c.jd2w10Bali(jd) === 5,
+            "nagă naut": s.tanggalSasih === s.sasih || s.tanggalNgunaratri === s.sasih,
+            "kală jaṅkut": c.jd2w2Bali(jd) === 2 && c.jd2w3(jd) === 3,
         };
         for (const [nama, h] of Object.entries(harap)) {
             if (ada(jd, nama) !== h) salah++;
             if (h) cocok[nama]++;
         }
     }
-    cek("Buda Suka, Purnama Danta, Sri Tumpuk, Naga Naut, Kala Jangkut tepat pada harinya 2020-2029",
+    cek("budă sukă, purnamă dantă, sri tumpuk, nagă naut, kală jaṅkut tepat pada harinya 2020-2029",
         !salah && Object.values(cocok).every(n => n > 0), `${salah} ${JSON.stringify(cocok)}`);
-    // Amerta Bumi: soma wagé penanggal 1 atau buda pon penanggal 10
+    // amĕrtă bumi: soma wagé penanggal 1 atau buda pon penanggal 10
     let salahAB = 0;
     for (let jd = c.greg2JD(2024, 1, 1); jd < c.greg2JD(2027, 1, 1); jd++) {
         const s = c.jd2sakaBali(jd), pn = s.keteranganTanggal === 1 || s.keteranganTanggal === 3;
         const t = [s.tanggalSasih, s.tanggalNgunaratri];
         const h = pn && ((c.jd2w7(jd) === 2 && c.jd2w5(jd) === 4 && t.includes(1)) || (c.jd2w7(jd) === 4 && c.jd2w5(jd) === 3 && t.includes(10)));
-        if (ada(jd, "Amerta Bumi") !== h) salahAB++;
+        if (ada(jd, "amĕrtă bumi") !== h) salahAB++;
     }
-    cek("Amerta Bumi (saptawara + pañcawara + penanggal, termasuk ṅunaratri)", !salahAB, `(${salahAB})`);
+    cek("amĕrtă bumi (saptawara + pañcawara + penanggal, termasuk ṅunaratri)", !salahAB, `(${salahAB})`);
 }
 
 // 3. Pemilihan dewasa ayu
