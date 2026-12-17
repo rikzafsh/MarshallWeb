@@ -87,6 +87,7 @@ const detik = (jd, y, m, d, h, mi, s) => Math.abs(jd - (c.greg2JD(y, m, d) + (h 
 {
     const sudut = { tithi: [jd => c.jd2elongasi(jd), 12], karana: [jd => c.jd2elongasi(jd), 6],
                     naksatra: [jd => c.jd2bujurSiderisBulan(jd), 40 / 3],
+                    rasiBulan: [jd => c.jd2bujurSiderisBulan(jd), 30],
                     yoga: [jd => (c.jd2bujurSiderisMatahari(jd) + c.jd2bujurSiderisBulan(jd)) % 360, 40 / 3] };
     const n180 = x => { x = ((x % 360) + 360) % 360; return x > 180 ? x - 360 : x; };
     let salah = 0, batas = 0, selisihMaks = 0;

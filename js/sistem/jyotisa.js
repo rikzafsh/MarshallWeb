@@ -50,6 +50,7 @@ function jdUT2pancanga(jdUT) {
     tithiPaksa: ((tithi - 1) % 15) + 1,
     karana: Math.floor(elongasi / 6) + 1,
     naksatra: Math.floor(bulan / _JYOTISA_LEBAR_27) + 1,
+    rasiBulan: Math.floor(bulan / 30) + 1,
     yoga: Math.floor(yoga / _JYOTISA_LEBAR_27) + 1,
     sudut: { elongasi, bulan, yoga },
   };
@@ -88,6 +89,7 @@ const _UNSUR_JYOTISA = {
   tithi:    { sudut: "elongasi", lebar: 12, jumlah: 30 },
   karana:   { sudut: "elongasi", lebar: 6, jumlah: 60 },
   naksatra: { sudut: "bulan", lebar: _JYOTISA_LEBAR_27, jumlah: 27 },
+  rasiBulan: { sudut: "bulan", lebar: 30, jumlah: 12 },       // candꭉa⹝rāšī
   yoga:     { sudut: "yoga", lebar: _JYOTISA_LEBAR_27, jumlah: 27 },
 };
 
@@ -112,7 +114,8 @@ function _lagrange(x, y, t) {
 const _jyotisaSimpananRangkaian = new Map();
 
 // Unsur-unsur yang berlaku dari Matahari terbit hari itu sampai terbit berikutnya:
-//   { jdTerbit, jdTerbitBerikut, tithi: [{ nomor, jdAkhir }], naksatra: […], yoga: […], karana: […] }
+//   { jdTerbit, jdTerbitBerikut, tithi: [{ nomor, jdAkhir }], naksatra: […], rasiBulan: […],
+//     yoga: […], karana: […] }
 // jdAkhir null untuk unsur yang masih berlaku saat terbit berikutnya.
 // Saat batas diperkirakan dari interpolasi kubik sudut pada empat terbit
 // berurutan, lalu dikoreksi sekali dengan sudut presisi (ketelitian beberapa detik).

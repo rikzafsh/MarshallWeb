@@ -254,6 +254,8 @@ function teksRangkaian(daftar, nama, jdTanggal) {
 // Huruf berbingkai (U+1F130-U+1F149) penanda unsur
 const LABEL_UNSUR = { T: "\u{1F143}", N: "\u{1F13D}", D: "\u{1F133}", M: "\u{1F13C}", Y: "\u{1F148}", K: "\u{1F13A}" };
 const labelUnsur = huruf => `<span class="label-unsur">${LABEL_UNSUR[huruf]}</span>`;
+// Penanda candꭉa⹝rāšī (rāśi sideris Bulan)
+const TANDA_RASI_BULAN = "☾\uFE0E";
 
 // Semua nilai yang tampil di satu sel hari. Angka besar adalah tanggal kalender
 // utama (tithi dalam pakṣa, atau tanggal Gregorian); petak "lain" berisi yang satunya.
@@ -271,6 +273,7 @@ function dataHari(jd, utama = "jawaKuno") {
     // spasi tak terputus supaya label tidak terpisah dari namanya di ujung baris
     const naksatra = n => `${superscript(n)}${daftar_naksatra[n]}&nbsp;${labelUnsur("N")}, `
         + `${daftar_dewata[n]}&nbsp;${labelUnsur("D")}, ${daftar_mandala[n]}&nbsp;${labelUnsur("M")}`;
+    const rasiBulan = n => `${simbol_rasi[n]} ${bernomor(daftar_rasi, n)}`;   // "♏ ⁸mr̥cꞓika"
     return {
         num: utamaGreg ? g.day : htmlTithi(p.tithi),
         sadwara: tebalSukuAwal(daftar_sadwaraJawaKuno[np2w6(np)], sukuAwal_sadwaraJawaKuno[np2w6(np)]),
@@ -282,6 +285,7 @@ function dataHari(jd, utama = "jawaKuno") {
         unsur: [
             `${labelUnsur("T")} ${teksRangkaian(r.tithi, tithi, jd)}`,
             teksRangkaian(r.naksatra, naksatra, jd),
+            `${TANDA_RASI_BULAN} ${teksRangkaian(r.rasiBulan, rasiBulan, jd)}`,
             `${labelUnsur("Y")} ${teksRangkaian(r.yoga, n => `${superscript(n)}${daftar_yoga[n]}`, jd)}`,
             `${labelUnsur("K")} ${teksRangkaian(r.karana, n => `${superscript(n)}${daftar_karana[n]}`, jd)}`,
         ],
@@ -290,7 +294,8 @@ function dataHari(jd, utama = "jawaKuno") {
 
 // Isi satu sel: tabel 3 kolom; teks dipaskan oleh ui/pas-teks.js.
 //   atas  : sadwāra, pañcawāra, saptawāra | tanggal | tanggal lain, kṣaya/äđika, terbit ☼ terbenam
-//   bawah : teks mengalir berisi rangkaian tiŧī, nakṣatꭉa (déwatā, maṇḍala), yoga, dan karaṇa
+//   bawah : teks mengalir berisi rangkaian tiŧī, nakṣatꭉa (déwatā, maṇḍala), candꭉa⹝rāšī, yoga,
+//           dan karaṇa
 //           dari terbit ke terbit berikutnya, dengan jam berakhirnya; ukuran huruf tetap,
 //           tinggi baris kalender mengikuti isi terpanjang
 function htmlTabelHari(f, lainTebal = true) {
@@ -330,6 +335,7 @@ function htmlLegenda(utama = "jawaKuno") {
         unsur: [
             `${labelUnsur("T")} tiŧī (berakhir) &rarr; berikutnya`,
             `nakṣatꭉa&nbsp;${labelUnsur("N")}, déwatā&nbsp;${labelUnsur("D")}, maṇḍala&nbsp;${labelUnsur("M")} (berakhir) &rarr; berikutnya`,
+            `${TANDA_RASI_BULAN} candꭉa⹝rāšī (berakhir) &rarr; berikutnya`,
             `${labelUnsur("Y")} yoga (berakhir) &rarr; berikutnya`,
             `${labelUnsur("K")} karaṇa (berakhir) &rarr; berikutnya`,
         ],
