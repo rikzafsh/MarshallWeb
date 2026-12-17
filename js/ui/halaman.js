@@ -22,6 +22,8 @@ function isiElemen(id, html) {
 //       namaBulan       nama bulan ke-1..n untuk pilihan bulan, atau fungsi(tahun)
 //                       bila banyak/nama bulannya berbeda tiap tahun (mis. sasih
 //                       nampih dalam kalender Saka Bali)
+//       namaBernomor    (opsional) true bila namaBulan sudah memuat nomornya sendiri;
+//                       bawaan: pilihan diberi nomor urut "1. nama"
 //       awalBulan(bulan, tahun) -> JD hari pertama bulan itu
 //       jd2bulan(jd)    -> { bulan, tahun } tempat JD itu berada
 //       tahunMin        (opsional) tahun terkecil, bawaan 1
@@ -68,7 +70,7 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
         // pilihan bulan diisi ulang hanya bila daftarnya berubah (kalender atau tahun lain)
         let isiPilihan = "";
         const isiPilihanBulan = tahun => {
-            const html = namaBulan(tahun).map((nama, i) => `<option value="${i + 1}">${i + 1}. ${nama}</option>`).join("");
+            const html = namaBulan(tahun).map((nama, i) => `<option value="${i + 1}">${def().namaBernomor ? "" : `${i + 1}. `}${nama}</option>`).join("");
             if (html !== isiPilihan) { elBulan.innerHTML = html; isiPilihan = html; }
         };
 
