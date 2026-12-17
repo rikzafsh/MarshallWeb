@@ -127,6 +127,20 @@ function htmlTanggalTenganan(jd) {
     return `<span class="${kelas}">${t.tanggal} ${daftar_sasihTenganan[t.sasih]}</span>`;
 }
 
+// Tanggal pranată masă untuk sel: "21 kanĕm" (sistem/masa.js; nama sasih Bali)
+function htmlTanggalMangsa(jd) {
+    const m = jd2pranataMangsa(jd);
+    return `${m.tanggalMangsa} ${daftar_sasihBali[m.bulanMangsa]}`;
+}
+
+// Pranată masă di awal dan akhir bulan tampilan: "⁶kanĕm 172 → ⁷kapitu 172"
+function htmlPranataMasa(jdAwal, jdAkhir) {
+    const a = jd2pranataMangsa(jdAwal), b = jd2pranataMangsa(jdAkhir);
+    const teks = m => `${bernomor(daftar_sasihBali, m.bulanMangsa)} ${m.tahunMangsa}`;
+    const awal = teks(a), akhir = teks(b);
+    return `<b>pranată masă:</b> ${awal === akhir ? awal : `${awal} &rarr; ${akhir}`}`;
+}
+
 // Tanggal menurut kalender utama untuk blok teks
 function htmlTanggalUtama(jd, utama) {
     return utama === "gregorian" ? `${jd2greg(jd).day}` : htmlTanggalSasih(jd2sakaBali(jd));
@@ -167,15 +181,16 @@ function dataHari(jd, utama = "saka") {
         pararasan: daftar_paarasanBali[np2paarasan(np)],
         jejepan: daftar_jejepan[np2jejepan(np)],
         lintang: daftar_lintangBali[np2lintangBali(np)],
-        watekAlit: daftar_watekAlit[np2watekAlit(np)],
-        watekMadya: daftar_watekMadya[np2watekMadya(np)],
+        watek: `${daftar_watekAlit[np2watekAlit(np)]}-${daftar_watekMadya[np2watekMadya(np)]}`,
+        mangsa: htmlTanggalMangsa(jd),
         ekaJalaRsi: daftar_ekaJalaRsi[np2ekaJalaRsi(np)],
     };
 }
 
 // Isi satu sel: tabel 3 kolom x 8 baris; teks dipaskan oleh ui/pas-teks.js.
 //   kiri  : wara 1-4, 6, 8, 9, 10        tengah: tanggal, pañcawara, tanggal lain, tanggal Tĕṅanan, …
-//   kanan : pañcasudă, rakam, pararasan, jĕjĕpan, lintaṅ, watĕk, éka jală rsi
+//   kanan : pañcasudă, rakam, pararasan, jĕjĕpan, lintaṅ, watĕk alit-madyă,
+//           tanggal pranată masă, éka jală rsi
 function htmlTabelHari(f, lainTebal = true) {
     const p = isi => `<span class="pas">${isi ?? ""}</span>`;
     return `
@@ -207,12 +222,12 @@ function htmlTabelHari(f, lainTebal = true) {
         <tr>
             <td class="kolom-kiri">${p(f.astawara)}</td>
             <td>${p(lainTebal ? `<b>${f.lain}</b>` : f.lain)}</td>
-            <td class="kolom-kanan">${p(f.watekAlit)}</td>
+            <td class="kolom-kanan">${p(f.watek)}</td>
         </tr>
         <tr>
             <td class="kolom-kiri">${p(f.sangawara)}</td>
             <td>${p(f.pratithi)}</td>
-            <td class="kolom-kanan">${p(f.watekMadya)}</td>
+            <td class="kolom-kanan">${p(f.mangsa)}</td>
         </tr>
         <tr>
             <td class="kolom-kiri">${p(f.dasawara)}</td>
@@ -232,7 +247,7 @@ function htmlLegenda(utama = "saka") {
         pancawara: "pañcawară", keterangan: utamaGreg ? "taṅgal sasih" : "grégorian",
         lain: "tĕṅanan", pratithi: "pratithi", urip: "urip",
         pancasuda: "pañcasudă", rakam: "rakam", pararasan: "pararasan", jejepan: "jĕjĕpan",
-        lintang: "lintaṅ", watekAlit: "watĕk alit", watekMadya: "watĕk madyă", ekaJalaRsi: "éka jală rsi",
+        lintang: "lintaṅ", watek: "watĕk", mangsa: "pranată masă", ekaJalaRsi: "éka jală rsi",
     }, false);
 }
 
@@ -363,7 +378,7 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     // 1. Tabel periode
     isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
     isiElemen("saka-range", htmlKolomSaka(jdAwal, jdAkhir));
-    isiElemen("wuku-range", `${htmlTahunWuku(jdAwal, jdAkhir)}<br>${htmlTenganan(jdAwal, jdAkhir)}`);
+    isiElemen("wuku-range", `${htmlTahunWuku(jdAwal, jdAkhir)}<br>${htmlTenganan(jdAwal, jdAkhir)}<br>${htmlPranataMasa(jdAwal, jdAkhir)}`);
     isiElemen("pawukon-range", htmlKolomPawukon(jdAwal, jdAkhir));
 
     // 2. Grid
