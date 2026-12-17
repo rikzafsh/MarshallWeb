@@ -11,6 +11,9 @@
 //   - kegunaan: penjelasan halaman dicocokkan dengan kata kunci tiap kegiatan
 //     (KEGIATAN) dan dipilah menjadi baik/buruk menurut kalimatnya. Teks
 //     penjelasannya sendiri tidak disalin.
+// Dewasa yang tidak ada di halaman itu ditambahkan dari alat/dewasa-bali-tambahan.json
+// (buku WARIGA dan Wariga Siddhi; diberi kolom sumber). Bila berbeda, halaman web
+// didahulukan.
 // --periksa  menampilkan entri yang tidak punya kegiatan maupun sifat umum,
 //            dan kata penyusun yang tidak dikenal.
 // =============================================================================
@@ -48,7 +51,7 @@ function uraiTabel(html) {
 }
 
 // ---- Kata penyusun -> syarat bernomor ----
-// w2 dwiwara Bali, w3 triwara, w5 pañcawara, w6 ṣaḍwara, w7 saptawara, w8 aṣṭawara Bali,
+// w2 dwiwara Bali, w3 triwara, w4 caturwara, w5 pañcawara, w6 ṣaḍwara, w7 saptawara, w8 aṣṭawara Bali,
 // w9 saṅawara, w10 dasawara Bali, wuku, sasih; penanggal/pangelong (1-15),
 // purnama/tilem (1), tanggalSasih (1: nomor taṅgal = nomor sasih)
 const daftar = (kunci, nama) => Object.fromEntries(nama.map((n, i) => [n, [kunci, i + 1]]));
@@ -56,6 +59,7 @@ const KATA = {
     ...daftar("w7", ["redite", "soma", "anggara", "buda", "wraspati", "sukra", "saniscara"]),
     ...daftar("w5", ["umanis", "paing", "pon", "wage", "keliwon"]),
     ...daftar("w3", ["pasah", "beteng", "kajeng"]),
+    laba: ["w4", 2], jaya: ["w4", 3], menala: ["w4", 4],
     ...daftar("w6", ["tungleh", "aryang", "urukung", "paniron", "was", "maulu"]),
     ...daftar("w8", ["sri", "indra", "guru", "yama", "ludra", "brahma", "kala", "uma"]),
     ...daftar("w9", ["dangu", "jangur", "gigis", "nohan", "ogan", "erangan", "urungan", "tulus", "dadi"]),
@@ -79,8 +83,9 @@ function uraiSyarat(teks, tidakDikenal) {
         const k = kata[i];
         // "penanggal"/"pangelong" tanpa angka: sembarang taṅgal pada paro itu (0)
         if (k === "penanggal" || k === "pangelong") { s[k] = /^\d+$/.test(kata[i + 1] ?? "") ? Number(kata[++i]) : 0; continue; }
-        // "sri" kedua dalam satu syarat (Sri Tumpuk: sri sri) adalah dasawara
-        if (k === "sri" && s.w8) { s.w10 = 5; continue; }
+        // "sri" kedua dalam satu syarat (Sri Tumpuk: sri sri) adalah caturwara
+        // (buku WARIGA dan Wariga Siddhi: Sri caturwara + Sri aṣṭawara)
+        if (k === "sri" && s.w8) { s.w4 = 1; continue; }
         const m = KATA[k];
         if (!m) { tidakDikenal.add(`${k} (${teks})`); continue; }
         s[m[0]] = m[1];
@@ -103,7 +108,7 @@ const KEGIATAN = [
     ]],
     ["pertanian", [
         ["menanam", "menanam (umum)", /menanam|bercocok tanam|tanam|bibit|benih|bertani|perkebunan|pertanian|berkebun/],
-        ["menanam_padi", "menanam padi", /padi|nandur|ngurit/, "menanam"],
+        ["menanam_padi", "menanam padi", /(?<!pengikat )padi|nandur|ngurit/, "menanam"],
         ["menanam_palawija", "menanam palawija, umbi, tebu", /palawija|kacang|jagung|ketela|umbi|ubi|tebu|mentimun|ketimun|labu|semangka/, "menanam"],
         ["menanam_pohon", "menanam pohon, kelapa, pisang, bunga", /pohon|kelapa|pisang|buah|bunga|kayu|bambu|kepaya|pepaya/, "menanam"],
         ["panen", "panen, memetik hasil", /panen|memotong padi|memetik|menuai|mengetam|memungut hasil|nyangket|menyadap|ngirisin/],
@@ -137,14 +142,15 @@ const KEGIATAN = [
 ];
 
 // Kalimat "umum": berlaku untuk semua kegiatan
-const UMUM = /dewasa ayu|karya ayu|dipakai dewasa|untuk dewasa|keunggulan|segala (macam )?(pekerjaan|kegiatan|kerja|usaha|sesuatu|upacara|yadnya)|semua (jenis )?(pekerjaan|perkerjaan|kegiatan|upacara|yadnya)|segala jenis|panca yadnya|pekerjaan (yang dianggap )?penting|dianggap penting/;
+const UMUM = /dewasa ayu|karya ayu|dipakai dewasa|untuk dewasa|keunggulan|segala (macam )?(pekerjaan|kegiatan|kerja|usaha|sesuatu|upacara|yadnya)|semua (jenis )?(pekerjaan|perkerjaan|kegiatan|upacara|yadnya)|segala jenis|panca yadnya|pekerjaan (yang dianggap )?penting|dianggap penting|pekerjaan yang lain/;
 const UPACARA = /segala (macam )?(upacara|yadnya)|semua (macam |jenis )?(upacara|yadnya)|panca yadnya|(ayu|atau|dan) yadnya$/;
 const NEGATIF = /tidka baik|kepanasan|kesakitan|mengecewakan|diwaspadai|waspada|buas|perombakan|terbalik|bertentangan|tidak baik|kurang baik|jangan|pantang|dihindari|tidak boleh|hindari|tidak bagus|tidak cocok|berbahaya|sial|celaka|buruk|tidak dapat|kurang bagus/;
 
 // Pecah penjelasan menjadi klausa, tiap klausa diberi tanda positif/negatif
 function klausa(ket) {
     const hasil = [];
-    for (const kal of ket.toLowerCase().split(/[.;]|\btetapi\b|\bnamun\b|\bsedangkan\b|,\s*(?=(?:tidak|kurang|jangan)\b)|,\s*(?=baik\b)/)) {
+    // "dll." bukan akhir kalimat (Salah Wadi: "... potong rambut dll.) Pitra Yadnya ...")
+    for (const kal of ket.toLowerCase().replace(/\b(dll|dsb|dst)\./g, "$1").split(/[.;]|\btetapi\b|\bnamun\b|\bsedangkan\b|,\s*(?=(?:tidak|kurang|jangan)\b)|,\s*(?=baik\b)/)) {
         const t = kal.trim();
         if (!t) continue;
         hasil.push({ teks: t, negatif: NEGATIF.test(t) });
@@ -173,6 +179,33 @@ function kegunaan(ket) {
 
 // ---- Menulis berkas ----
 
+// ---- Koreksi syarat ----
+// Di halaman web beberapa syarat gabungan tertulis sebagai baris terpisah sehingga
+// terbaca sebagai pilihan. Buku WARIGA menuliskannya sebagai satu syarat.
+const KOREKSI_SYARAT = {
+    "Kaleburau": d => ["Soma Beteng Tilem", ...d.filter(s => !/^Soma (Tilem|Beteng)$/.test(s))],   // Soma Bĕtĕṅ nuju Tilĕm
+    "Amerta Papageran": () => ["Saniscara Yama Purnama"],
+    "Agni Agung Doyan Basmi": () => ["Anggara Brahma Purnama"],
+    "Amerta Dadi": () => ["Soma Beteng Purnama", "Soma Kajeng Purnama"],   // web: Soma Bĕtĕṅ / Purnama Kajĕṅ; buku: Soma nuju Purnama
+};
+
+// ---- Dewasa tambahan (buku) ----
+const KEGIATAN_YADNYA = () => KEGIATAN[0][1].map(x => x[0]);
+function bacaTambahan(tidakDikenal) {
+    const sumber = JSON.parse(fs.readFileSync(path.join(__dirname, "dewasa-bali-tambahan.json"), "utf8"));
+    const id = new Set(KEGIATAN.flatMap(([, it]) => it.map(([i]) => i)));
+    const urai = daftarId => [...new Set((daftarId ?? []).flatMap(x => x === "*yadnya" ? KEGIATAN_YADNYA() : [x]))]
+        .map(x => { if (!id.has(x)) throw new Error(`kegiatan tidak dikenal: ${x}`); return x; });
+    return sumber.dewasa.map(e => ({
+        nama: e.nama, sumber: e.sumber, syarat: e.syarat.map(s => uraiSyarat(s, tidakDikenal)),
+        baik: urai(e.baik), buruk: urai(e.buruk), umum: e.umum ?? 0,
+    }));
+}
+const sifatDari = g => {
+    const buruk = g.buruk.length || g.umum < 0, baik = g.baik.length || g.umum > 0;
+    return baik && buruk ? "campur" : buruk ? "ala" : "ayu";
+};
+
 // ---- Ejaan nama dewasa ----
 // Gaya data/nama-bali.js: huruf kecil, ĕ pĕpĕt, é taliṅ, ṅ, ñ, retrofleks untuk
 // kata Sanskerta, a terbuka pada suku kata terakhir ditulis ă. Kata yang memuat e
@@ -194,6 +227,9 @@ const EJAAN = {
     rekatadala: "rĕkatadală", rendetan: "rĕndĕtan", sedana: "sĕdană", sedulur: "sĕdulur", semut: "sĕmut",
     taliwangke: "taliwaṅké", temah: "tĕmah", tumapel: "tumapĕl", wangke: "waṅké", werdi: "wĕrdi",
     wisesa: "wisésă", wredhi: "wrĕdi",
+    // dewasa tambahan (buku)
+    kekeran: "kĕkĕran", pamelastali: "pamĕlastali", werdibakti: "wĕrdibakti", pagerwesi: "pagĕrwĕsi",
+    setra: "sĕtră", waspanganten: "waspaṅantĕn", angsa: "aṅsă",
 };
 const ejaKata = k => EJAAN[k] ?? k.replace(/ng/g, "ṅ").replace(/ny/g, "ñ").replace(/a$/, "ă");
 const ejaNama = nama => nama.toLowerCase().split(/([\s,/-]+)/).map((k, i) => i % 2 ? k : ejaKata(k)).join("");
@@ -205,10 +241,17 @@ function main() {
     const tidakDikenal = new Set();
     const data = tabel.map(e => {
         const g = kegunaan(e.ket);
-        const buruk = g.buruk.length || g.umum < 0, baik = g.baik.length || g.umum > 0;
-        const sifat = baik && buruk ? "campur" : buruk ? "ala" : "ayu";
-        return { nama: ejaNama(e.nama), sifat, syarat: e.syarat.map(s => uraiSyarat(s, tidakDikenal)), ...g };
+        const syarat = (KOREKSI_SYARAT[e.nama] ? KOREKSI_SYARAT[e.nama](e.syarat) : e.syarat).map(s => uraiSyarat(s, tidakDikenal));
+        return { nama: ejaNama(e.nama), sifat: sifatDari(g), syarat, ...g };
     });
+    const adaKoreksi = Object.keys(KOREKSI_SYARAT).filter(n => !tabel.some(e => e.nama === n));
+    if (adaKoreksi.length) throw new Error(`KOREKSI_SYARAT untuk nama yang tidak ada: ${adaKoreksi}`);
+    const namaWeb = new Set(data.map(e => e.nama));
+    for (const e of bacaTambahan(tidakDikenal)) {
+        const nama = ejaNama(e.nama);
+        if (namaWeb.has(nama)) continue;                              // web didahulukan
+        data.push({ nama, sumber: e.sumber, sifat: sifatDari(e), syarat: e.syarat, baik: e.baik, buruk: e.buruk, umum: e.umum });
+    }
 
     if (opsi.includes("--periksa")) {
         const sisaE = new Set(data.flatMap(e => e.nama.split(/[\s,/-]+/)).filter(k => /e/.test(k)));
@@ -232,13 +275,14 @@ function main() {
         "// primbon/dewasa-bali.js - ala-ayuning dewasa Bali (DIBUAT OTOMATIS)",
         "//",
         "// Dibuat oleh alat/bangun-dewasa-bali.js dari tabel \"Wewaran Penyusun Ala-Ayuning",
-        "// Dewasa\" Kalender Bali Digital (kalenderbali.org/referensialaayu.php). Jangan",
-        "// disunting langsung; perbaiki kata kunci di alat itu lalu bangun ulang.",
+        "// Dewasa\" Kalender Bali Digital (kalenderbali.org/referensialaayu.php), ditambah",
+        "// dewasa dari buku WARIGA dan Wariga Siddhi (alat/dewasa-bali-tambahan.json; kolom",
+        "// sumber). Jangan disunting langsung; perbaiki alat itu lalu bangun ulang.",
         "//",
-        "// DEWASA_BALI: [{ nama, sifat (ayu | ala | campur), syarat: [alternatif], baik: [id],",
+        "// DEWASA_BALI: [{ nama, sumber?, sifat (ayu | ala | campur), syarat: [alternatif], baik: [id],",
         "//                buruk: [id], umum (1 baik untuk semua kegiatan, -1 buruk untuk semua) }]",
         "//   Satu alternatif syarat terpenuhi bila semua unsurnya cocok: w2 dwiwara, w3",
-        "//   triwara, w5 pañcawara, w6 ṣaḍwara, w7 saptawara, w8 aṣṭawara, w9 saṅawara, w10",
+        "//   triwara, w4 caturwara, w5 pañcawara, w6 ṣaḍwara, w7 saptawara, w8 aṣṭawara, w9 saṅawara, w10",
         "//   dasawara (nomor Bali), wuku, sasih, penanggal/pangelong (taṅgal 1-15; 0 = sembarang",
         "//   taṅgal pada paro itu), purnama,",
         "//   tilem, tanggalSasih (nomor taṅgal sama dengan nomor sasih).",

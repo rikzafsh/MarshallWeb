@@ -84,6 +84,8 @@ js/
 alat/                     skrip penyusun data
   bangun-dewasa-bali.js   node alat/bangun-dewasa-bali.js <halaman.mhtml>: dari tabel
                           "Wewaran Penyusun Ala-Ayuning Dewasa" kalenderbali.org
+  dewasa-bali-tambahan.json  dewasa dari buku WARIGA dan Wariga Siddhi yang tidak ada
+                          di web (ikut dibangun; bila berbeda, web didahulukan)
 tests/                    uji Node tanpa dependensi
   rujukan/                kode pembanding uji (balinese-date-js-lib, rowot-sasak.js,
                           wewaran-sunda.csv)

@@ -28,7 +28,7 @@ function cek(nama, kondisi, info = "") {
 
 // 1. Data
 {
-    const BATAS = { w2: 2, w3: 3, w5: 5, w6: 6, w7: 7, w8: 8, w9: 9, w10: 10, wuku: 30, sasih: 12,
+    const BATAS = { w2: 2, w3: 3, w4: 4, w5: 5, w6: 6, w7: 7, w8: 8, w9: 9, w10: 10, wuku: 30, sasih: 12,
                     penanggal: 15, pangelong: 15, purnama: 1, tilem: 1, tanggalSasih: 1 };
     const salah = [];
     for (const d of D) for (const s of d.syarat) {
@@ -38,7 +38,9 @@ function cek(nama, kondisi, info = "") {
             if (!(k in BATAS) || !(v >= min && v <= BATAS[k])) salah.push(`${d.nama}: ${k}=${v}`);
         }
     }
-    cek(`${D.length} dewasa, semua syarat sah`, D.length === 220 && !salah.length, salah.slice(0, 5).join("; "));
+    const web = D.filter(d => !d.sumber).length, buku = D.filter(d => d.sumber).length;
+    cek(`${web} dewasa dari web + ${buku} dari buku, semua syarat sah`, web === 220 && buku === 30 && !salah.length, salah.slice(0, 5).join("; "));
+    cek("nama dewasa tidak kembar", new Set(D.map(d => d.nama)).size === D.length);
     const id = new Set(K.flatMap(g => g.items.map(k => k.id)));
     const asing = D.flatMap(d => [...d.baik, ...d.buruk]).filter(x => !id.has(x));
     cek("semua kegiatan dewasa terdaftar di DAFTAR_KEGIATAN_BALI", !asing.length, asing.slice(0, 5).join());
@@ -59,7 +61,7 @@ function cek(nama, kondisi, info = "") {
         const harap = {
             "budă sukă": budaKliwon && s.keteranganTanggal === 4,
             "purnamă dantă": budaKliwon && s.keteranganTanggal === 3,
-            "sri tumpuk": c.jd2w8Bali(jd) === 1 && c.jd2w10Bali(jd) === 5,
+            "sri tumpuk": c.jd2w8Bali(jd) === 1 && c.jd2w4(jd) === 1,        // Sri caturwara + Sri aṣṭawara
             "nagă naut": s.tanggalSasih === s.sasih || s.tanggalNgunaratri === s.sasih,
             "kală jaṅkut": c.jd2w2Bali(jd) === 2 && c.jd2w3(jd) === 3,
         };
@@ -79,6 +81,48 @@ function cek(nama, kondisi, info = "") {
         if (ada(jd, "amĕrtă bumi") !== h) salahAB++;
     }
     cek("amĕrtă bumi (saptawara + pañcawara + penanggal, termasuk ṅunaratri)", !salahAB, `(${salahAB})`);
+}
+
+// 2b. Koreksi syarat gabungan dan dewasa dari buku
+{
+    const ada = (jd, nama) => c.jd2dewasaBali(jd).some(d => d.nama === nama);
+    let salah = 0, n = 0;
+    for (let jd = c.greg2JD(2020, 1, 1); jd < c.greg2JD(2030, 1, 1); jd++) {
+        const s = c.jd2sakaBali(jd), w7 = c.jd2w7(jd), pur = s.keteranganTanggal === 3, til = s.keteranganTanggal === 4;
+        const harap = {
+            "amĕrtă papagĕran": w7 === 7 && c.jd2w8Bali(jd) === 4 && pur,
+            "agni aguṅ doyan basmi": w7 === 3 && c.jd2w8Bali(jd) === 6 && pur,
+            "amĕrtă dadi": w7 === 2 && pur && c.jd2w3(jd) !== 1,
+            // tiap baris wuku Kalĕburau dari web tetap; Soma Bĕtĕṅ hanya bila tilĕm
+            "kalĕburau (soma bĕtĕṅ)": w7 === 2 && c.jd2w3(jd) === 2 && !til ? false : null,
+        };
+        for (const [nama, h] of Object.entries(harap)) {
+            if (h === null) continue;
+            const nm = nama.replace(/ \(.*/, "");
+            if (nama.startsWith("kalĕburau")) {
+                // Soma Bĕtĕṅ bukan tilĕm: kalĕburau hanya boleh muncul karena baris wukunya
+                if (ada(jd, nm) && !D.find(d => d.nama === nm).syarat.some(x => x.wuku && c._dewasaCocok(x, c._dewasaUnsur(jd)))) salah++;
+                continue;
+            }
+            if (ada(jd, nm) !== h) salah++;
+            if (h) n++;
+        }
+    }
+    cek("syarat gabungan (amĕrtă papagĕran, agni aguṅ doyan basmi, amĕrtă dadi, kalĕburau) tidak terpecah", !salah && n > 0, `(${salah})`);
+    const kp = D.find(d => d.nama === "kală pati"), sw = D.find(d => d.nama === "salah wadi"), tw = D.find(d => d.nama === "taliwaṅké");
+    cek("kegunaan: salah wadi buruk untuk pitra yadnya, kală pati ala-umum, taliwaṅké tanpa menanam padi",
+        sw.buruk.includes("pitra_yadnya") && !sw.baik.includes("pitra_yadnya") && kp.umum === -1 && !tw.baik.includes("menanam_padi"));
+    // dewasa buku: prok tawok = tumpek/aṅgară kasih tertentu pada sasih tertentu
+    let salahPT = 0, nPT = 0;
+    const PT = { 1: [12, 14], 7: [12, 14], 2: [17, 19], 8: [17, 19], 3: [22, 24], 9: [22, 24], 4: [27, 29], 10: [27, 29], 5: [2, 4], 11: [2, 4], 6: [7, 9], 12: [7, 9] };
+    for (let jd = c.greg2JD(2000, 1, 1); jd < c.greg2JD(2040, 1, 1); jd++) {
+        const s = c.jd2sakaBali(jd), w = c.jd2wuku(jd), w7 = c.jd2w7(jd), kl = c.jd2w5(jd) === 5;
+        const h = kl && ((w7 === 7 && w === PT[s.sasih][0]) || (w7 === 3 && w === PT[s.sasih][1]));
+        if (ada(jd, "prok tawok") !== h) salahPT++;
+        if (h) nPT++;
+    }
+    cek(`prok tawok (buku) tepat pada harinya (${nPT} hari 2000-2039)`, !salahPT && nPT > 0, `(${salahPT})`);
+    cek("dewasa buku bertanda sumber", D.filter(d => d.sumber).every(d => /WARIGA|Wariga Siddhi/.test(d.sumber)));
 }
 
 // 3. Pemilihan dewasa ayu

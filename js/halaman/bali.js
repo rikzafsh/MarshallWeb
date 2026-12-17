@@ -281,15 +281,16 @@ function blokRahinan(jdAwal, jdAkhir, utama) {
     return blok;
 }
 
-// Ala-ayuning dewasa tiap hari (primbon/dewasa-bali.js), dikelompokkan menurut sifatnya
+// Ala-ayuning dewasa tiap hari (primbon/dewasa-bali.js), dikelompokkan menurut sifatnya;
+// dewasa yang hanya ada di buku (kolom sumber) diberi tanda *
 function blokDewasaHarian(jdAwal, jdAkhir, utama) {
-    const blok = [`<b>ala-ayuning dewasa</b>`];
+    const blok = [`<b>ala-ayuning dewasa</b> (* dari buku)`];
     for (let jd = jdAwal; jd <= jdAkhir; jd++) {
         const dewasa = jd2dewasaBali(jd);
         if (!dewasa.length) continue;
         const tanggal = htmlTanggalUtama(jd, utama);
         const kelompok = ["ayu", "campur", "ala"]
-            .map(sifat => [sifat, dewasa.filter(d => d.sifat === sifat).map(d => d.nama)])
+            .map(sifat => [sifat, dewasa.filter(d => d.sifat === sifat).map(d => d.sumber ? `${d.nama}*` : d.nama)])
             .filter(([, nama]) => nama.length)
             .map(([sifat, nama]) => `<i>${sifat}:</i> ${nama.join(", ")}`);
         blok.push(`<b>${tanggal}</b> (${formatGreg(jd2greg(jd))}): ${kelompok.join("; ")}`);

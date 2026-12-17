@@ -23,7 +23,7 @@ function _dewasaUnsur(jd) {
   const s = jd2sakaBali(jd);
   const pangelong = s.keteranganTanggal === 2 || s.keteranganTanggal === 4;
   return {
-    w2: jd2w2Bali(jd), w3: jd2w3(jd), w5: jd2w5(jd), w6: jd2w6(jd), w7: jd2w7(jd),
+    w2: jd2w2Bali(jd), w3: jd2w3(jd), w4: jd2w4(jd), w5: jd2w5(jd), w6: jd2w6(jd), w7: jd2w7(jd),
     w8: jd2w8Bali(jd), w9: jd2w9(jd), w10: jd2w10Bali(jd), wuku: jd2wuku(jd),
     sasih: s.sasih, pangelong,
     // pada hari ṅunaratri satu hari memuat dua taṅgal

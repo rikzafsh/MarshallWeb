@@ -1,0 +1,86 @@
+{
+  "keterangan": [
+    "Dewasa tambahan yang tidak ada di tabel kalenderbali.org, digabung oleh alat/bangun-dewasa-bali.js.",
+    "Sumber: WARIGA (bahan ajar, Bab III Padewasaan) dan Wariga Siddhi (Yayasan Puri Kauhan Ubud, 2023).",
+    "Hanya aturannya yang dicatat; kegunaan ditulis sebagai id kegiatan, '*yadnya' = semua upacara yadnya.",
+    "syarat memakai kata penyusun yang sama dengan halaman web (lihat KATA); bila berbeda dengan web, web didahulukan.",
+    "Prok Tawok: buku menulis 'Sasih IX,X - Tumpek Wayang', dibaca IV,X (pola pasangan sasih n dan n+6)."
+  ],
+  "dewasa": [
+    { "nama": "Sona Angsa", "sumber": "WARIGA; Wariga Siddhi", "syarat": ["Kajeng Urukung", "Kajeng Maulu"], "baik": ["menanam_padi", "lumbung_dapur"] },
+    { "nama": "Sri Kula Kuli", "sumber": "WARIGA", "syarat": ["Manusa Pon"], "baik": ["panen"] },
+    { "nama": "Dina Kekeran", "sumber": "WARIGA", "syarat": [
+        "Redite Wariga", "Redite Warigadean", "Redite Pujut", "Redite Uye", "Redite Menail", "Redite Kulawu",
+        "Soma Landep", "Soma Gumbreg", "Soma Julungwangi", "Soma Langkir", "Soma Medangsia", "Soma Pahang", "Soma Medangkungan", "Soma Prangbakat",
+        "Anggara Sinta", "Anggara Landep", "Anggara Sungsang", "Anggara Kuningan", "Anggara Krulut", "Anggara Tambir", "Anggara Wayang",
+        "Buda Dunggulan", "Buda Merakih", "Buda Ugu",
+        "Wraspati Landep", "Wraspati Sungsang", "Wraspati Dunggulan", "Wraspati Kuningan", "Wraspati Krulut", "Wraspati Tambir", "Wraspati Bala", "Wraspati Wayang",
+        "Sukra Landep", "Sukra Gumbreg", "Sukra Langkir", "Sukra Medangsia", "Sukra Pahang", "Sukra Matal", "Sukra Prangbakat",
+        "Saniscara Landep", "Saniscara Julungwangi", "Saniscara Pujut", "Saniscara Medangkungan", "Saniscara Uye", "Saniscara Menail", "Saniscara Kulawu"],
+      "buruk": ["*yadnya"] },
+    { "nama": "Kala Busah", "sumber": "WARIGA", "syarat": ["Sukra Watugunung"], "baik": ["ternak"] },
+    { "nama": "Kala Lunglungan", "sumber": "WARIGA", "syarat": ["Anggara Wayang"], "baik": ["senjata_alat"] },
+    { "nama": "Kala Malanalan", "sumber": "WARIGA", "syarat": ["Soma Kulantir"], "baik": ["lumbung_dapur"] },
+    { "nama": "Kala Ngarabin", "sumber": "WARIGA", "syarat": ["Buda Krulut", "Saniscara Merakih"], "baik": ["pekerjaan_api"] },
+    { "nama": "Kala Singal", "sumber": "WARIGA", "syarat": ["Sukra Uye"], "baik": ["menanam_pohon"] },
+    { "nama": "Kala Tigapasah", "sumber": "WARIGA", "syarat": ["Redite Warigadean"], "baik": ["manusa_yadnya"], "buruk": ["pawiwahan"] },
+    { "nama": "Pamelastali", "sumber": "WARIGA", "syarat": ["Redite Watugunung"], "baik": ["tapa_semadi"] },
+    { "nama": "Wuku Katadah Kalarau", "sumber": "WARIGA", "syarat": [
+        "Redite Julungwangi", "Redite Kulawu", "Soma Pahang", "Soma Prangbakat", "Anggara Ukir", "Anggara Krulut", "Anggara Bala",
+        "Buda Kulantir", "Wraspati Langkir", "Sukra Tolu", "Sukra Gumbreg", "Sukra Ugu", "Saniscara Pujut", "Saniscara Matal", "Saniscara Dukut"],
+      "buruk": ["*yadnya"], "umum": -1 },
+    { "nama": "Amerta Sedana", "sumber": "WARIGA", "syarat": ["Wraspati Wage Penanggal 3"], "baik": ["pawiwahan"] },
+    { "nama": "Amerta Wibuh", "sumber": "WARIGA", "syarat": ["Soma Paing Penanggal 11"], "baik": ["pawiwahan"] },
+    { "nama": "Sukadanta", "sumber": "WARIGA", "syarat": ["Buda Wage Penanggal 1"], "baik": ["pawiwahan"] },
+    { "nama": "Werdibakti", "sumber": "WARIGA", "syarat": ["Soma Wage Guru Penanggal 5"], "baik": ["dewa_yadnya"] },
+    { "nama": "Pagerwesi", "sumber": "WARIGA", "syarat": ["Sukra Paing Penanggal 3"], "baik": ["membangun_rumah"] },
+    { "nama": "Pageh Bumi", "sumber": "WARIGA", "syarat": ["Buda Landep Penanggal 13"], "baik": ["pindah_rumah", "pertemuan"] },
+    { "nama": "Kala Anda", "sumber": "WARIGA", "syarat": [
+        "Redite Sinta Penanggal 1", "Redite Sinta Penanggal 5", "Redite Sinta Penanggal 7", "Buda Tolu Penanggal 2", "Buda Tolu Penanggal 12",
+        "Redite Dunggulan Penanggal 1", "Redite Dunggulan Penanggal 13", "Buda Pujut Penanggal 1", "Buda Pujut Penanggal 5",
+        "Buda Medangkungan Penanggal 1", "Buda Medangkungan Penanggal 7",
+        "Sukra Watugunung Penanggal 1", "Sukra Watugunung Penanggal 5", "Sukra Watugunung Penanggal 14"],
+      "baik": ["menangkap", "kerajinan"] },
+    { "nama": "Gagak Anunggu Ring Setra", "sumber": "WARIGA", "syarat": ["Pangelong 9"], "buruk": ["pitra_yadnya"] },
+    { "nama": "Gotong Pati", "sumber": "WARIGA; Wariga Siddhi", "syarat": [
+        "Desta Wage", "Sadha Wage", "Kasa Wage", "Karo Pon", "Katiga Pon", "Kapat Pon",
+        "Kalima Umanis", "Kanem Umanis", "Kapitu Umanis", "Kawolu Keliwon", "Kasanga Keliwon", "Kedasa Keliwon"],
+      "umum": -1 },
+    { "nama": "Guruning Wulan", "sumber": "WARIGA; Wariga Siddhi", "syarat": [
+        "Kasa Beteng Wraspati Guru", "Karo Kajeng Saniscara Guru", "Katiga Pasah Soma Guru", "Kapat Beteng Redite Guru",
+        "Kalima Kajeng Anggara Guru", "Kanem Pasah Wraspati Guru", "Kapitu Beteng Saniscara Guru", "Kawolu Kajeng Redite Guru",
+        "Kasanga Pasah Buda Guru", "Kedasa Beteng Sukra Guru", "Desta Kajeng Redite Guru", "Sadha Pasah Anggara Guru"],
+      "buruk": ["*yadnya"], "umum": -1 },
+    { "nama": "Pati Pata", "sumber": "WARIGA; Wariga Siddhi", "syarat": [
+        "Kasa Penanggal 10", "Karo Penanggal 7", "Katiga Penanggal 3", "Kapat Penanggal 4", "Kalima Penanggal 8", "Kalima Pangelong 10",
+        "Kanem Penanggal 6", "Kanem Pangelong 8", "Kapitu Penanggal 11", "Kapitu Pangelong 11", "Kawolu Penanggal 13", "Kawolu Pangelong 13",
+        "Kasanga Penanggal 7", "Kasanga Pangelong 6", "Kedasa Penanggal 6", "Kedasa Pangelong 6", "Desta Penanggal 1", "Sadha Penanggal 4"],
+      "buruk": ["*yadnya"] },
+    { "nama": "Prok Tawok", "sumber": "WARIGA; Wariga Siddhi", "syarat": [
+        "Kasa Saniscara Keliwon Kuningan", "Kapitu Saniscara Keliwon Kuningan", "Kasa Anggara Keliwon Medangsia", "Kapitu Anggara Keliwon Medangsia",
+        "Karo Saniscara Keliwon Krulut", "Kawolu Saniscara Keliwon Krulut", "Karo Anggara Keliwon Tambir", "Kawolu Anggara Keliwon Tambir",
+        "Katiga Saniscara Keliwon Uye", "Kasanga Saniscara Keliwon Uye", "Katiga Anggara Keliwon Prangbakat", "Kasanga Anggara Keliwon Prangbakat",
+        "Kapat Saniscara Keliwon Wayang", "Kedasa Saniscara Keliwon Wayang", "Kapat Anggara Keliwon Dukut", "Kedasa Anggara Keliwon Dukut",
+        "Kalima Saniscara Keliwon Landep", "Desta Saniscara Keliwon Landep", "Kalima Anggara Keliwon Kulantir", "Desta Anggara Keliwon Kulantir",
+        "Kanem Saniscara Keliwon Wariga", "Sadha Saniscara Keliwon Wariga", "Kanem Anggara Keliwon Julungwangi", "Sadha Anggara Keliwon Julungwangi"],
+      "buruk": ["*yadnya"], "umum": -1 },
+    { "nama": "Purwanin Sasih", "sumber": "WARIGA", "syarat": [
+        "Kasa Penanggal 10", "Karo Penanggal 7", "Katiga Penanggal 6", "Kapat Penanggal 6", "Kalima Pangelong 10", "Kanem Pangelong 4",
+        "Kapitu Pangelong 12", "Kawolu Pangelong 13", "Kasanga Pangelong 8", "Kedasa Pangelong 6", "Desta Penanggal 1", "Sadha Penanggal 14"],
+      "buruk": ["*yadnya"] },
+    { "nama": "Purwanin Wuku", "sumber": "WARIGA", "syarat": ["Pujut Purnama", "Watugunung Tilem"], "umum": -1 },
+    { "nama": "Taliwangke Sasih", "sumber": "WARIGA", "syarat": [
+        "Redite Kasa Penanggal", "Redite Kawolu Penanggal", "Soma Sadha Penanggal", "Anggara Kapat Penanggal", "Anggara Kedasa Penanggal",
+        "Buda Karo Penanggal", "Buda Kasanga Penanggal", "Wraspati Kalima Penanggal", "Sukra Katiga Penanggal", "Sukra Kanem Penanggal",
+        "Saniscara Kawolu Penanggal", "Saniscara Desta Penanggal"],
+      "umum": -1 },
+    { "nama": "Tanpaguru", "sumber": "WARIGA; Wariga Siddhi", "syarat": ["Gumbreg", "Kuningan", "Medangkungan", "Kulawu"],
+      "buruk": ["belajar", "*yadnya"], "umum": -1 },
+    { "nama": "Waspanganten", "sumber": "WARIGA; Wariga Siddhi", "syarat": ["Tolu", "Dunggulan", "Krulut", "Menail", "Dukut"],
+      "baik": ["senjata_alat", "pertemuan"], "buruk": ["pawiwahan", "pitra_yadnya"] },
+    { "nama": "Wuku Lanus", "sumber": "Wariga Siddhi", "syarat": ["Ukir", "Sungsang", "Dunggulan", "Kuningan", "Krulut", "Merakih", "Uye", "Menail", "Prangbakat", "Kulawu", "Dukut"],
+      "baik": ["menanam_padi"] },
+    { "nama": "Untal Galung", "sumber": "Wariga Siddhi", "syarat": ["Dunggulan", "Kuningan", "Langkir", "Medangsia", "Pujut", "Pahang"],
+      "buruk": ["pawiwahan"] }
+  ]
+}
