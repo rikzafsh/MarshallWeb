@@ -269,6 +269,38 @@ function blokRahinan(jdAwal, jdAkhir, utama) {
     return blok;
 }
 
+// Ala-ayuning dewasa tiap hari (primbon/dewasa-bali.js), dikelompokkan menurut sifatnya
+function blokDewasaHarian(jdAwal, jdAkhir, utama) {
+    const blok = [`<b>ala-ayuning dewasa</b>`];
+    for (let jd = jdAwal; jd <= jdAkhir; jd++) {
+        const dewasa = jd2dewasaBali(jd);
+        if (!dewasa.length) continue;
+        const s = jd2sakaBali(jd);
+        const tanggal = utama === "gregorian" ? jd2greg(jd).day : teksTanggalSasih(s);
+        const kelompok = ["ayu", "campur", "ala"]
+            .map(sifat => [sifat, dewasa.filter(d => d.sifat === sifat).map(d => d.nama)])
+            .filter(([, nama]) => nama.length)
+            .map(([sifat, nama]) => `<i>${sifat}:</i> ${nama.join(", ")}`);
+        blok.push(`<b>${tanggal}</b> (${formatGreg(jd2greg(jd))}): ${kelompok.join("; ")}`);
+    }
+    return blok;
+}
+
+// Pemilihan dewasa ayu: hari baik tiap kegiatan (primbon/dewasa-bali-mesin.js),
+// tanggal Masehi diurutkan dari skor terbesar; kategori tanpa hari baik tidak ditulis
+function blokDewasaAyu(jdAwal, jdAkhir) {
+    const blok = [];
+    for (const grup of DAFTAR_KEGIATAN_BALI) {
+        const isi = [];
+        for (const k of grup.items) {
+            const hari = cariDewasaAyu(k.id, jdAwal, jdAkhir);
+            if (hari.length) isi.push(`${k.label}: ${hari.map(h => { const g = jd2greg(h.jd); return `${g.day}/${g.month}`; }).join(", ")}.`);
+        }
+        if (isi.length) blok.push(`<b>${grup.kategori}</b>`, ...isi);
+    }
+    return blok.length ? [`<div class="koran-judul"><b>pemilihan dewasa ayu</b></div>`, ...blok] : [];
+}
+
 // Sasih-sasih tahun Saka itu dengan awal Masehi dan panjangnya; yang tampil ditebalkan
 function blokDaftarSasih(tahunSaka, jdAwal, jdAkhir) {
     const blok = [`<b>sasih tahun Saka ${tahunSaka}</b>`];
@@ -287,6 +319,8 @@ function renderBlokTeks(ctx) {
     wadah.innerHTML = htmlKoran([
         ...blokRahinan(jdAwal, jdAkhir, utama),
         ...blokDaftarSasih(tahunSaka, jdAwal, jdAkhir),
+        ...blokDewasaHarian(jdAwal, jdAkhir, utama),
+        ...blokDewasaAyu(jdAwal, jdAkhir),
     ]);
 }
 

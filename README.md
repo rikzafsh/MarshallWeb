@@ -61,6 +61,9 @@ js/
     hari-baik-mesin.js    penilaian hari baik (SAW)
     daftar-kegiatan.js    kegiatan yang ditampilkan
     rahinan-bali.js       rahinan (hari raya) Bali
+    dewasa-bali.js        ala-ayuning dewasa Bali + DAFTAR_KEGIATAN_BALI (DIBUAT oleh
+                          alat/bangun-dewasa-bali.js)
+    dewasa-bali-mesin.js  jd2dewasaBali, pemilihan dewasa ayu (cariDewasaAyu)
   ui/                     komponen tampilan umum
     halaman.js            isiElemen, pasangFormKalender
     grid-bulan.js         renderGridBulan, htmlKoran
@@ -78,6 +81,9 @@ js/
     khgt-browser.js       tabel KHGT (26-6-2025 s.d. 10-7-2317)
     persis/               PERSIS TIMES JS (Abu Sabda, MIT): VSOP87D, ELPMPP02, ΔT, nutasi,
                           fase Bulan; hanya dimuat halaman yang memerlukan (4,3 MB)
+alat/                     skrip penyusun data
+  bangun-dewasa-bali.js   node alat/bangun-dewasa-bali.js <halaman.mhtml>: dari tabel
+                          "Wewaran Penyusun Ala-Ayuning Dewasa" kalenderbali.org
 tests/                    uji Node tanpa dependensi
   rujukan/                kode pembanding uji (balinese-date-js-lib, rowot-sasak.js,
                           wewaran-sunda.csv)
@@ -201,6 +207,7 @@ contoh perhitungan, dan keterbatasannya) dijelaskan di [docs/hari-baik.md](docs/
 node tests/uji-kalender-jawa.js   # konversi kalender Jawa & titik acuan
 node tests/uji-struktur.js        # skrip termuat, DAFTAR_PRIMBON, global bocor, dll.
 node tests/uji-sengkalan.js       # imbuhan, ketepatan pembaca pada korpus, pembuat
+node tests/uji-dewasa-bali.js     # syarat ala-ayuning dewasa Bali, pemilihan dewasa ayu
 ```
 
 `tests/muat.js` membaca urutan `<script>` langsung dari HTML, jadi uji selalu
