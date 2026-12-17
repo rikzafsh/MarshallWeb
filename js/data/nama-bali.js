@@ -12,6 +12,13 @@
 // ---- Pawukon ----
 // Bulan tahun wuku (35 hari), dinamai menurut tumpĕk yang menutupnya; tahun dimulai
 // sesudah tumpĕk kuniṅan (sistem/pawukon-bali.js jd2tahunWukuBali)
+// Sasih kalender Tĕṅanan Pĕgriṅsiṅan (sistem/tenganan.js); kapat sep hanya pada
+// tahun III; nomor_sasihTenganan = nomor sasih yang ditulis (0 = tanpa nomor)
+const daftar_sasihTenganan = ["sasih",
+  "kasă", "karo", "katigă", "kapat", "kapat sep", "kalimă", "kanĕm",
+  "kapitu", "kawolu", "kasaṅă", "kadasă", "dĕṣṭă", "sadă"];
+const nomor_sasihTenganan = [0, 1, 2, 3, 4, 0, 5, 6, 7, 8, 9, 10, 11, 12];
+const daftar_jenisTahunTenganan = ["", "tahun I", "tahun II", "tahun III"];
 const daftar_bulanWukuBali = ["tumpĕk",
   "tumpĕk krulut", "tumpĕk uyé", "tumpĕk wayaṅ", "tumpĕk landĕp", "tumpĕk warigă", "tumpĕk kuniṅan",
   "tumpĕk krulut", "tumpĕk uyé", "tumpĕk wayaṅ", "tumpĕk landĕp", "tumpĕk warigă", "tumpĕk kuniṅan"];

@@ -65,6 +65,18 @@ function htmlTahunWuku(jdAwal, jdAkhir) {
     return `<b>tahun wuku:</b> ${rentangNilai(a.tahun, b.tahun)}, ${bulan}`;
 }
 
+// Sasih Tĕṅanan Pĕgriṅsiṅan (sistem/tenganan.js); bila bulan tampilan melintasi
+// pergantian sasih, tanggal pergantiannya ditulis
+function htmlTenganan(jdAwal, jdAkhir) {
+    const a = jd2tenganan(jdAwal), b = jd2tenganan(jdAkhir);
+    const sasih = x => `${superscript(nomor_sasihTenganan[x.sasih] || "")}${daftar_sasihTenganan[x.sasih]} ${x.tahun}`;
+    let teks = sasih(a);
+    if (a.sasih !== b.sasih || a.tahun !== b.tahun) {
+        teks += ` (${formatGreg(jd2greg(jd2awalSasihTenganan(jdAkhir)))}) &rarr; ${sasih(b)}`;
+    }
+    return `<b>tĕṅanan:</b> ${teks}, ${daftar_jenisTahunTenganan[b.jenisTahun]}`;
+}
+
 // Kolom 2: sasih dan tahun Saka (rentang bila bulan tampilan melintasi dua sasih)
 function htmlKolomSaka(jdAwal, jdAkhir) {
     const sasih = jd => {
@@ -79,7 +91,8 @@ function htmlKolomSaka(jdAwal, jdAkhir) {
     return `
         <span class="judul-bali bold">${judul}</span><br>
         ${htmlNgunya(jdAwal, jdAkhir)}<br>
-        ${htmlRahTenggek(tAwal, tAkhir)}
+        ${htmlRahTenggek(tAwal, tAkhir)}<br>
+        ${htmlTenganan(jdAwal, jdAkhir)}
     `;
 }
 

@@ -34,6 +34,7 @@ js/
     pawukon-bali.js       jejepan, ingkel, lintang Bali, watek, eka jala rsi, urip Bali
     saka-bali.js          kalender Saka Bali: sasih, mala/nampih, pĕnaṅgal/paṅĕloṅ, pratithi,
                           sasih dalam satu tahun Saka
+    tenganan.js           kalender Tenganan Pegringsingan: tahun I/II/III, kapat sep
     jawa.js               jawa2jd/jd2jawa, windu, kurup, jaman, siklus tahun, naga
     masa.js               måså wuku, pranåtå måṅså, saṅgråhå, pali, purwå måså
     hijriah.js            Hijriah dari tabel KHGT
@@ -212,6 +213,7 @@ node tests/uji-kalender-jawa.js   # konversi kalender Jawa & titik acuan
 node tests/uji-struktur.js        # skrip termuat, DAFTAR_PRIMBON, global bocor, dll.
 node tests/uji-sengkalan.js       # imbuhan, ketepatan pembaca pada korpus, pembuat
 node tests/uji-dewasa-bali.js     # syarat ala-ayuning dewasa Bali, pemilihan dewasa ayu
+node tests/uji-tenganan.js        # kalender Tenganan: panjang tahun, Agustus 2014, perang pandan
 ```
 
 `tests/muat.js` membaca urutan `<script>` langsung dari HTML, jadi uji selalu
