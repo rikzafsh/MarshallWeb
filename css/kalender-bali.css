@@ -19,3 +19,14 @@
 .tanggal-pangelong {
     color: #000;
 }
+
+/* Ala-ayuning dewasa: ala merah, campur merah tua, ayu hitam */
+.dewasa-ala {
+    color: #e73057;
+}
+.dewasa-campur {
+    color: #8b1a2e;
+}
+.dewasa-ayu {
+    color: #000;
+}
