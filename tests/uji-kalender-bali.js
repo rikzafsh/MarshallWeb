@@ -155,5 +155,12 @@ function proyek(jd) {
         nama(1946).includes("nampih sadă") && nama(1949).includes("nampih dĕṣṭă") && c.sasihTahunSakaBali(1948).length === 12);
 }
 
+{
+    const rt = t => { const x = c.tahunSakaBali2rahTenggek(t); return `${x.rah}/${x.tenggek}`; };
+    cek("rah/tĕṅgĕk duodesimal: 1948 = 1164₁₂ → 4/6; 1944 → 12/6; 1945 → 1/6; 1956 → 12/7",
+        rt(1948) === "4/6" && rt(1944) === "12/6" && rt(1945) === "1/6" && rt(1956) === "12/7",
+        [1948, 1944, 1945, 1956].map(rt).join(" "));
+}
+
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
 process.exit(gagal === 0 ? 0 : 1);

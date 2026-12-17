@@ -36,6 +36,12 @@ function ujungGreg(jd) {
     return `${g.day} ${superscript(g.month)}${daftar_bulanGreg[g.month]} ${g.year}`;
 }
 
+// Rah dan tĕṅgĕk tahun Saka (duodesimal); rentang bila bulan tampilan melintasi tahun
+function htmlRahTenggek(tAwal, tAkhir) {
+    const a = tahunSakaBali2rahTenggek(tAwal), b = tahunSakaBali2rahTenggek(tAkhir);
+    return `<b>rah:</b> ${rentangNilai(a.rah, b.rah)}, <b>tĕṅgĕk:</b> ${rentangNilai(a.tenggek, b.tenggek)}`;
+}
+
 // Kolom 2: sasih dan tahun Saka (rentang bila bulan tampilan melintasi dua sasih)
 function htmlKolomSaka(jdAwal, jdAkhir) {
     const sasih = jd => {
@@ -43,18 +49,13 @@ function htmlKolomSaka(jdAwal, jdAkhir) {
         return `${superscript(jd2urutanSasihBali(jd))}${namaSasihBali(s.sasih, s.sisipan)}`;
     };
     const tahun = jd => jd2tahunSakaBali(jd);
-    const panjangTahun = t => {
-        const daftar = sasihTahunSakaBali(t);
-        const hari = daftar.reduce((n, s) => n + s.panjang, 0);
-        return `${daftar.length} sasih, ${hari} hari`;
-    };
     const tAwal = tahun(jdAwal), tAkhir = tahun(jdAkhir);
     const judul = tAwal === tAkhir
         ? `${rentangNilai(sasih(jdAwal), sasih(jdAkhir))} ${tAkhir}`
         : `${sasih(jdAwal)} ${tAwal} &ndash; ${sasih(jdAkhir)} ${tAkhir}`;
     return `
         <span class="judul-bali bold">${judul}</span><br>
-        <b>tahun:</b> ${rentangNilai(`${tAwal}: ${panjangTahun(tAwal)}`, `${tAkhir}: ${panjangTahun(tAkhir)}`)}
+        ${htmlRahTenggek(tAwal, tAkhir)}
     `;
 }
 
