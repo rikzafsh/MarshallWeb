@@ -211,12 +211,15 @@ function jd2pratithiSamutpada(jd) {
 //   tĕṅgĕk  = ((tahun - 1) div 12) mod 10 + 1          naik satu tiap rah habis, putaran 10
 //           = MOD(INT((tahun + 11) / 12) - 1; 10) + 1
 //   windu   = MOD(INT((tahun + 9) / 8) - 1; 4) + 1     1 adi … 4 sañcayă
+//   dasa    = angka terakhir tahun (0 = 10)             nama: daftar_tahunDasaBali
+// Nama tahun putaran 12 (daftar_tahunRolasBali) mengikuti rah pĕṅuñan.
 // Rah × tĕṅgĕk = 120 tahun. mis. 1948 → rah 4, tĕṅgĕk 3, windu 4 (sañcayă).
 function tahunSakaBali2rahTenggek(tahun) {
   return {
     rah: modulo(tahun - 1, 12) + 1,
     tenggek: modulo(Math.floor((tahun - 1) / 12), 10) + 1,
     windu: modulo(Math.floor((tahun + 9) / 8) - 1, 4) + 1,
+    dasa: modulo(tahun - 1, 10) + 1,
   };
 }
 

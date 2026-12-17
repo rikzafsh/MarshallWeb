@@ -77,3 +77,9 @@ const daftar_rahinanBali = ["rahinan",
 
 // Windu tahun Saka (lihat tahunSakaBali2rahTenggek)
 const daftar_winduBali = ["windu", "adi", "kuṇṭară", "sĕṅară", "sañcayă"];
+
+// Nama tahun putaran 10 (angka terakhir tahun Saka, 0 = 10) dan putaran 12 (rah pĕṅuñan)
+const daftar_tahunDasaBali = ["tahun",
+  "gajah", "tikus", "lĕmbu", "macan", "sasab", "sarpa", "ulă", "kudă", "mésă", "oré"];
+const daftar_tahunRolasBali = ["tahun",
+  "mésă", "wrisabă", "mintună", "rĕkată", "siṅă", "kanyă", "tulă", "mĕrcikă", "danuh", "ĕmpas", "kumbă", "mină"];

@@ -164,6 +164,10 @@ function proyek(jd) {
 
 {
     // tabel ṅuña: rah 1 kasă → kapat; rah 12 sadă → kasaṅă; 1948 (rah 4) kapitu → karo
+    const nt = t => { const x = c.tahunSakaBali2rahTenggek(t);
+        return `${ambil("daftar_tahunDasaBali")[x.dasa]}-${ambil("daftar_tahunRolasBali")[x.rah]}`; };
+    cek("nama tahun: 1948 kudă-rĕkată, 1950 oré-kanyă, 1944 macan-mină",
+        nt(1948) === "kudă-rĕkată" && nt(1950) === "oré-kanyă" && nt(1944) === "macan-mină", [1948, 1950, 1944].map(nt).join(" "));
     cek("ṅuña sasih menurut tabel rah pĕṅuñan",
         c.sasihBali2ngunya(1, 1945) === 4 && c.sasihBali2ngunya(12, 1944) === 9 && c.sasihBali2ngunya(7, 1948) === 2);
 }

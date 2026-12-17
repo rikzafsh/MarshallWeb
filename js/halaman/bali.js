@@ -45,12 +45,14 @@ function htmlNgunya(jdAwal, jdAkhir) {
     return rentangNilai(teks(jdAwal), teks(jdAkhir));
 }
 
-// Rah, tĕṅgĕk, dan windu tahun Saka; rentang bila bulan tampilan melintasi tahun
+// Rah, tĕṅgĕk, windu, dan nama tahun putaran 10–12 tahun Saka; rentang bila bulan tampilan melintasi tahun
 function htmlRahTenggek(tAwal, tAkhir) {
     const a = tahunSakaBali2rahTenggek(tAwal), b = tahunSakaBali2rahTenggek(tAkhir);
     const windu = x => bernomor(daftar_winduBali, x.windu);
+    const tahun = x => `${bernomor(daftar_tahunDasaBali, x.dasa)}&ndash;${bernomor(daftar_tahunRolasBali, x.rah)}`;
     return `<b>rah pĕṅuñan:</b> ${rentangNilai(a.rah, b.rah)}, <b>tĕṅgĕk:</b> ${rentangNilai(a.tenggek, b.tenggek)},
-        <b>windu:</b> ${rentangNilai(windu(a), windu(b))}`;
+        <b>windu:</b> ${rentangNilai(windu(a), windu(b))}<br>
+        <b>tahun:</b> ${rentangNilai(tahun(a), tahun(b))}`;
 }
 
 // Kolom 2: sasih dan tahun Saka (rentang bila bulan tampilan melintasi dua sasih)
