@@ -10,6 +10,11 @@
 // =============================================================================
 
 // ---- Pawukon ----
+// Bulan tahun wuku (35 hari), dinamai menurut tumpĕk yang menutupnya; tahun dimulai
+// sesudah tumpĕk kuniṅan (sistem/pawukon-bali.js jd2tahunWukuBali)
+const daftar_bulanWukuBali = ["tumpĕk",
+  "tumpĕk krulut", "tumpĕk uyé", "tumpĕk wayaṅ", "tumpĕk landĕp", "tumpĕk warigă", "tumpĕk kuniṅan",
+  "tumpĕk krulut", "tumpĕk uyé", "tumpĕk wayaṅ", "tumpĕk landĕp", "tumpĕk warigă", "tumpĕk kuniṅan"];
 const daftar_wukuBali = ["wuku",
   "sintă", "landĕp", "ukir", "kulantir", "tolu", "gumbrĕg", "warigă", "warigadéan",
   "juluṅwaṅi", "suṅsaṅ", "duṅulan", "kuniṅan", "laṅkir", "mĕdaṅsiă", "pujut",

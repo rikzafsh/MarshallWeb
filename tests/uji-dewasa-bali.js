@@ -163,6 +163,25 @@ function cek(nama, kondisi, info = "") {
     cek(`taṅgal dan paro tiap hari, termasuk ${ngun} hari ṅunaratri 2020-2029`, !salah && ngun > 0, `(${salah})`);
 }
 
+// 2e. Tahun dan bulan wuku
+{
+    const tw = (y, m, d) => c.jd2tahunWukuBali(c.greg2JD(y, m, d));
+    const sama = (x, t, b, h) => x.tahun === t && x.bulan === b && x.hari === h;
+    cek("tahun wuku Chatterjee: Februari 1997 = 4433, September 1997 = 4434",
+        sama(tw(1997, 2, 15), 4433, 6, 21) && sama(tw(1997, 9, 27), 4433, 12, 35) && sama(tw(1997, 9, 28), 4434, 1, 1));
+    cek("awal hitungan: Rĕdité Laṅkir sebelum awal Kaliyuga (Sukra Pahaṅ)",
+        c.jd2np(588439.5) === 85 && c.jd2np(588465.5) === 111 && c.jd2tahunWukuBali(588465.5).tahun === 0);
+    const B = ambil("daftar_bulanWukuBali"), WK = ambil("daftar_wukuBali");
+    let salah = 0;
+    for (let jd = c.greg2JD(2000, 1, 1); jd < c.greg2JD(2030, 1, 1); jd++) {
+        const t = c.jd2tahunWukuBali(jd);
+        if (t.hari === 1 && c.jd2w7(jd) !== 1) salah++;
+        if (t.hari === 35 && !(c.jd2w7(jd) === 7 && c.jd2w5(jd) === 5 && B[t.bulan] === "tumpĕk " + WK[c.jd2wuku(jd)])) salah++;
+        if (c.jd2awalBulanWukuBali(jd) !== jd - t.hari + 1) salah++;
+    }
+    cek("bulan wuku mulai Rĕdité dan berakhir pada tumpĕk yang menamainya", !salah && B.length === 13, `(${salah})`);
+}
+
 // 3. Pemilihan dewasa ayu
 {
     const a = c.greg2JD(2026, 1, 1), b = c.greg2JD(2026, 12, 31);

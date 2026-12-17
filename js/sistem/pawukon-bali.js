@@ -12,7 +12,7 @@
 // (http://www.apache.org/licenses/LICENSE-2.0). Perubahan: ditulis ulang
 // sebagai fungsi np2…/jd2… berbasis JD dengan nomor mulai 1.
 //
-// Butuh: sistem/pawukon.js (jd2np, np2wuku, np2neptu75w, np2ringkelWuku)
+// Butuh: inti/tanggal.js (jd2midnight), sistem/pawukon.js (jd2np, np2wuku, np2neptu75w, np2ringkelWuku)
 // Nama: data/nama-bali.js
 // =============================================================================
 
@@ -106,4 +106,28 @@ function jd2ekaJalaRsi(jd){
 
 function jd2uripWuku(jd){
   return np2uripWuku(jd2np(jd));
+}
+
+// ---- Tahun dan bulan wuku ----
+// Rekonstruksi dari Chatterjee (1997, Indian Journal of History of Science 32(4)):
+// tahun wuku = 60 wuku = 420 hari, Februari 1997 = 4433, September 1997 = 4434;
+// dan Ramadhani (Ilmu Falak Multi Dimensi, hlm. 163): 12 bulan × 35 hari, bulan
+// disebut tumpĕk. Tahun dihitung (tahun lewat) dari bulan tumpĕk yang memuat awal
+// Kaliyuga (Sukra Pahaṅ, 18 Februari 3102 SM Julian, JD 588465,5): bulan itu mulai
+// Rĕdité Laṅkir 26 hari sebelumnya. Bulan berjalan dari Rĕdité sesudah tumpĕk sampai
+// tumpĕk berikutnya; tahun baru jatuh sehari sesudah tumpĕk kuniṅan
+// (mis. 28/9/1997 → 4434).
+const TAHUN_WUKU_EPOCH_JD = 588439.5;
+
+// { tahun, bulan (1-12, daftar_bulanWukuBali), hari (1-35) }
+function jd2tahunWukuBali(jd) {
+  const d = jd2midnight(jd) - TAHUN_WUKU_EPOCH_JD;
+  const tahun = Math.floor(d / 420);
+  const sisa = d - tahun * 420;
+  return { tahun, bulan: Math.floor(sisa / 35) + 1, hari: (sisa % 35) + 1 };
+}
+
+// JD awal bulan wuku yang memuat jd
+function jd2awalBulanWukuBali(jd) {
+  return jd2midnight(jd) - (jd2tahunWukuBali(jd).hari - 1);
 }

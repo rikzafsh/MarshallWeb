@@ -55,6 +55,17 @@ function htmlRahTenggek(tAwal, tAkhir) {
         <b>tahun:</b> ${rentangNilai(tahun(a), tahun(b))}`;
 }
 
+// Tahun dan bulan wuku; bila bulan tampilan melintasi pergantian bulan wuku,
+// tanggal pergantiannya ditulis: "4459, ⁵tumpĕk warigă (4/1/2027) → ⁶tumpĕk kuniṅan"
+function htmlTahunWuku(jdAwal, jdAkhir) {
+    const a = jd2tahunWukuBali(jdAwal), b = jd2tahunWukuBali(jdAkhir);
+    let bulan = bernomor(daftar_bulanWukuBali, a.bulan);
+    if (a.bulan !== b.bulan) {
+        bulan += ` (${formatGreg(jd2greg(jd2awalBulanWukuBali(jdAkhir)))}) &rarr; ${bernomor(daftar_bulanWukuBali, b.bulan)}`;
+    }
+    return `<b>tahun wuku:</b> ${rentangNilai(a.tahun, b.tahun)}, ${bulan}`;
+}
+
 // Kolom 2: sasih dan tahun Saka (rentang bila bulan tampilan melintasi dua sasih)
 function htmlKolomSaka(jdAwal, jdAkhir) {
     const sasih = jd => {
@@ -69,7 +80,8 @@ function htmlKolomSaka(jdAwal, jdAkhir) {
     return `
         <span class="judul-bali bold">${judul}</span><br>
         ${htmlNgunya(jdAwal, jdAkhir)}<br>
-        ${htmlRahTenggek(tAwal, tAkhir)}
+        ${htmlRahTenggek(tAwal, tAkhir)}<br>
+        ${htmlTahunWuku(jdAwal, jdAkhir)}
     `;
 }
 
