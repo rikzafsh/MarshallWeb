@@ -220,6 +220,32 @@ function tahunSakaBali2rahTenggek(tahun) {
   };
 }
 
+// ---- Ṅuña sasih ----
+
+// Sasih yang di-ṅuña tiap sasih (baris: sasih 1 kasă … 12 sadă) menurut rah
+// pĕṅuñan (kolom 1-12; = rah di atas, sisa Saka dibagi 12 dengan 12 untuk 0).
+const _SB_NGUNYA = [
+  null,
+  [4, 5, 6, 7, 8, 9, 10, 11, 10, 1, 2, 3],
+  [5, 4, 3, 6, 7, 8, 9, 12, 2, 12, 10, 11],
+  [10, 3, 4, 5, 6, 7, 8, 1, 9, 2, 11, 12],
+  [11, 5, 5, 4, 5, 6, 7, 2, 9, 3, 7, 12],
+  [12, 4, 7, 4, 8, 5, 6, 3, 4, 9, 8, 2],
+  [1, 8, 8, 3, 3, 4, 6, 4, 5, 5, 9, 3],
+  [2, 1, 9, 2, 2, 3, 5, 5, 6, 6, 10, 4],
+  [3, 9, 10, 12, 1, 2, 4, 6, 7, 7, 11, 5],
+  [4, 2, 11, 11, 10, 2, 3, 7, 8, 8, 12, 6],
+  [5, 4, 12, 10, 11, 2, 1, 8, 9, 9, 9, 7],
+  [6, 6, 9, 1, 12, 3, 12, 9, 12, 10, 2, 8],
+  [7, 3, 3, 2, 1, 4, 1, 10, 11, 12, 3, 9],
+];
+
+// Nomor sasih yang di-ṅuña sasih itu pada tahun Saka itu ("kasă ṅuña kapat");
+// sasih sisipan ikut sasih yang diulangnya
+function sasihBali2ngunya(sasih, tahun) {
+  return _SB_NGUNYA[sasih][tahunSakaBali2rahTenggek(tahun).rah - 1];
+}
+
 // ---- Sasih dalam satu tahun Saka ----
 
 const _sbSimpananTahun = new Map();

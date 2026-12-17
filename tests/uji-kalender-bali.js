@@ -162,5 +162,11 @@ function proyek(jd) {
         [1948, 1944, 1945, 1, 121].map(rt).join(" "));
 }
 
+{
+    // tabel ṅuña: rah 1 kasă → kapat; rah 12 sadă → kasaṅă; 1948 (rah 4) kapitu → karo
+    cek("ṅuña sasih menurut tabel rah pĕṅuñan",
+        c.sasihBali2ngunya(1, 1945) === 4 && c.sasihBali2ngunya(12, 1944) === 9 && c.sasihBali2ngunya(7, 1948) === 2);
+}
+
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
 process.exit(gagal === 0 ? 0 : 1);

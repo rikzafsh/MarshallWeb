@@ -36,11 +36,20 @@ function ujungGreg(jd) {
     return `${g.day} ${superscript(g.month)}${daftar_bulanGreg[g.month]} ${g.year}`;
 }
 
+// Ṅuña sasih pada bulan tampilan: "kasă ṅuña kapat" (dua sasih bila melintasi sasih)
+function htmlNgunya(jdAwal, jdAkhir) {
+    const teks = jd => {
+        const s = jd2sakaBali(jd);
+        return `${namaSasihBali(s.sasih, s.sisipan)} ṅuña ${daftar_sasihBali[sasihBali2ngunya(s.sasih, s.tahunSaka)]}`;
+    };
+    return rentangNilai(teks(jdAwal), teks(jdAkhir));
+}
+
 // Rah, tĕṅgĕk, dan windu tahun Saka; rentang bila bulan tampilan melintasi tahun
 function htmlRahTenggek(tAwal, tAkhir) {
     const a = tahunSakaBali2rahTenggek(tAwal), b = tahunSakaBali2rahTenggek(tAkhir);
     const windu = x => bernomor(daftar_winduBali, x.windu);
-    return `<b>rah:</b> ${rentangNilai(a.rah, b.rah)}, <b>tĕṅgĕk:</b> ${rentangNilai(a.tenggek, b.tenggek)},
+    return `<b>rah pĕṅuñan:</b> ${rentangNilai(a.rah, b.rah)}, <b>tĕṅgĕk:</b> ${rentangNilai(a.tenggek, b.tenggek)},
         <b>windu:</b> ${rentangNilai(windu(a), windu(b))}`;
 }
 
@@ -57,6 +66,7 @@ function htmlKolomSaka(jdAwal, jdAkhir) {
         : `${sasih(jdAwal)} ${tAwal} &ndash; ${sasih(jdAkhir)} ${tAkhir}`;
     return `
         <span class="judul-bali bold">${judul}</span><br>
+        ${htmlNgunya(jdAwal, jdAkhir)}<br>
         ${htmlRahTenggek(tAwal, tAkhir)}
     `;
 }
