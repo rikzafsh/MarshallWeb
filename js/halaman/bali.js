@@ -50,12 +50,11 @@ function htmlRahTenggek(tAwal, tAkhir) {
     const a = tahunSakaBali2rahTenggek(tAwal), b = tahunSakaBali2rahTenggek(tAkhir);
     const windu = x => bernomor(daftar_winduBali, x.windu);
     const tahun = x => `${bernomor(daftar_tahunDasaBali, x.dasa)}&ndash;${bernomor(daftar_tahunRolasBali, x.rah)}`;
-    return `<b>rah pĕṅuñan:</b> ${rentangNilai(a.rah, b.rah)}, <b>tĕṅgĕk:</b> ${rentangNilai(a.tenggek, b.tenggek)},
-        <b>windu:</b> ${rentangNilai(windu(a), windu(b))}<br>
-        <b>tahun:</b> ${rentangNilai(tahun(a), tahun(b))}`;
+    return `<b>rah pĕṅuñan:</b> ${rentangNilai(a.rah, b.rah)}, <b>tĕṅgĕk:</b> ${rentangNilai(a.tenggek, b.tenggek)}<br>
+        <b>tahun:</b> ${rentangNilai(tahun(a), tahun(b))}, <b>windu:</b> ${rentangNilai(windu(a), windu(b))}`;
 }
 
-// Tahun dan bulan wuku; bila bulan tampilan melintasi pergantian bulan wuku,
+// Kolom 3: tahun dan bulan wuku; bila bulan tampilan melintasi pergantian bulan wuku,
 // tanggal pergantiannya ditulis: "4459, ⁵tumpĕk warigă (4/1/2027) → ⁶tumpĕk kuniṅan"
 function htmlTahunWuku(jdAwal, jdAkhir) {
     const a = jd2tahunWukuBali(jdAwal), b = jd2tahunWukuBali(jdAkhir);
@@ -80,18 +79,8 @@ function htmlKolomSaka(jdAwal, jdAkhir) {
     return `
         <span class="judul-bali bold">${judul}</span><br>
         ${htmlNgunya(jdAwal, jdAkhir)}<br>
-        ${htmlRahTenggek(tAwal, tAkhir)}<br>
-        ${htmlTahunWuku(jdAwal, jdAkhir)}
+        ${htmlRahTenggek(tAwal, tAkhir)}
     `;
-}
-
-// Kolom 3: rentang tanggal Jawa
-function htmlKolomJawa(jdAwal, jdAkhir) {
-    const ujung = jd => {
-        const { tanggalJawa, bulanJawa, tahunJawa } = jd2jawa(jd);
-        return `${tanggalJawa} ${superscript(bulanJawa)}${daftar_bulanJawa[bulanJawa]} ${tahunJawa}`;
-    };
-    return `${ujung(jdAwal)} &ndash; ${ujung(jdAkhir)}`;
 }
 
 // Kolom 4: wuku dan ingkel di awal dan akhir bulan
@@ -332,24 +321,12 @@ function blokDewasaAyu(jdAwal, jdAkhir, utama) {
     return blok.length ? [`<div class="koran-judul"><b>pemilihan dewasa ayu</b></div>`, ...blok] : [];
 }
 
-// Sasih-sasih tahun Saka itu dengan awal Masehi dan panjangnya; yang tampil ditebalkan
-function blokDaftarSasih(tahunSaka, jdAwal, jdAkhir) {
-    const blok = [`<b>sasih tahun Saka ${tahunSaka}</b>`];
-    sasihTahunSakaBali(tahunSaka).forEach((s, i) => {
-        const tampil = s.jdAwal <= jdAkhir && s.jdAwal + s.panjang - 1 >= jdAwal;
-        const teks = `${superscript(i + 1)}${namaSasihBali(s.sasih, s.sisipan)}: ${formatGreg(jd2greg(s.jdAwal))}, ${s.panjang} hari`;
-        blok.push(tampil ? `<b>${teks}</b>` : teks);
-    });
-    return blok;
-}
-
 function renderBlokTeks(ctx) {
-    const { utama, tahunSaka, jdAwal, jdAkhir } = ctx;
+    const { utama, jdAwal, jdAkhir } = ctx;
     const wadah = document.getElementById("primbon-flow-container");
     if (!wadah) return;
     wadah.innerHTML = htmlKoran([
         ...blokRahinan(jdAwal, jdAkhir, utama),
-        ...blokDaftarSasih(tahunSaka, jdAwal, jdAkhir),
         ...blokDewasaHarian(jdAwal, jdAkhir, utama),
         ...blokDewasaAyu(jdAwal, jdAkhir, utama),
     ]);
@@ -367,7 +344,7 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     // 1. Tabel periode
     isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
     isiElemen("saka-range", htmlKolomSaka(jdAwal, jdAkhir));
-    isiElemen("jawa-range", htmlKolomJawa(jdAwal, jdAkhir));
+    isiElemen("wuku-range", htmlTahunWuku(jdAwal, jdAkhir));
     isiElemen("pawukon-range", htmlKolomPawukon(jdAwal, jdAkhir));
 
     // 2. Grid
