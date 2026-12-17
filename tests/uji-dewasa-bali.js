@@ -13,7 +13,7 @@ ctx.window = ctx;
 vm.createContext(ctx);
 for (const f of ["js/inti/format.js", "js/inti/tanggal.js", "js/sistem/pawukon.js", "js/sistem/pawukon-bali.js",
                  "js/sistem/saka-bali.js", "js/data/nama-bali.js",
-                 "js/primbon/dewasa-bali.js", "js/primbon/dewasa-bali-mesin.js"]) {
+                 "js/primbon/dewasa-bali.js", "js/primbon/dewasa-bali-mesin.js", "js/primbon/wariga-krimping.js"]) {
     vm.runInContext(fs.readFileSync(path.join(AKAR, f), "utf8"), ctx, { filename: f });
 }
 const ambil = nama => vm.runInContext(nama, ctx);
@@ -123,6 +123,21 @@ function cek(nama, kondisi, info = "") {
     }
     cek(`prok tawok (buku) tepat pada harinya (${nPT} hari 2000-2039)`, !salahPT && nPT > 0, `(${salahPT})`);
     cek("dewasa buku bertanda sumber", D.filter(d => d.sumber).every(d => /WARIGA|Wariga Siddhi/.test(d.sumber)));
+}
+
+// 2c. Wariga Krimping
+{
+    const WK = ambil("_WARIGA_KRIMPING"), R = ambil("daftar_rasiHarianBali");
+    cek("wariga krimpiṅ: 210 hari, rasi 1-12", WK.length === 210 && WK.every(([, r]) => r >= 1 && r <= 12) && R.length === 13);
+    // ngunya dina: sintă rĕdité..saniscară = budă, aṅgară, saniscară, wraspati, rĕdité, sukră, somă; landĕp rĕdité = sukră
+    const harap = [4, 3, 7, 5, 1, 6, 2, 6], ok = harap.every((n, i) => c.np2ngunyaDina(i + 1) === n) && c.np2ngunyaDina(210) === c.np2ngunyaDina(2);
+    cek("ngunya dina berputar 8 hari menurut nomor pawukon", ok);
+    const jd = c.greg2JD(2026, 1, 1); let j = jd; while (c.jd2np(j) !== 1) j++;
+    const w = c.jd2warigaKrimping(j);
+    cek("rĕdité sintă: ratu mĕndĕm raré, rasi kumbă, mrĕtă punjă", w.ratu === "mĕndĕm raré" && R[w.rasi] === "kumbă" && w.dewasa.includes("mrĕtă punjă"));
+    const namaProgram = new Set(D.map(d => d.nama));
+    const semua = WK.flatMap(([ratu, , dw]) => [ratu, ...dw]).filter(Boolean);
+    cek("nama wariga krimpiṅ huruf kecil, tidak mengulang dewasa program", semua.every(n => n === n.toLowerCase() && !/\s{2}/.test(n)) && !WK.some(([, , dw]) => dw.some(n => namaProgram.has(n))));
 }
 
 // 3. Pemilihan dewasa ayu

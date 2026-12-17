@@ -295,6 +295,21 @@ function blokDewasaHarian(jdAwal, jdAkhir, utama) {
     return blok;
 }
 
+// Wariga Krimping tiap hari (primbon/wariga-krimping.js): ngunya dina, ratu, rasi
+// harian, dan dewasa khas lontar itu
+function blokWarigaKrimping(jdAwal, jdAkhir, utama) {
+    const blok = [`<b>wariga krimpiṅ</b>`];
+    for (let jd = jdAwal; jd <= jdAkhir; jd++) {
+        const w = jd2warigaKrimping(jd);
+        const isi = [`ṅuñă ${daftar_saptawaraBali[w.ngunya]}`];
+        if (w.ratu) isi.push(`ratu ${w.ratu}`);
+        isi.push(`rasi ${daftar_rasiHarianBali[w.rasi]}`);
+        if (w.dewasa.length) isi.push(w.dewasa.join(", "));
+        blok.push(`<b>${htmlTanggalUtama(jd, utama)}</b> (${formatGreg(jd2greg(jd))}): ${isi.join("; ")}`);
+    }
+    return blok;
+}
+
 // Pemilihan dewasa ayu: hari baik tiap kegiatan (primbon/dewasa-bali-mesin.js),
 // tanggal menurut kalender utama, diurutkan dari skor terbesar; kategori tanpa
 // hari baik tidak ditulis
@@ -330,6 +345,7 @@ function renderBlokTeks(ctx) {
         ...blokRahinan(jdAwal, jdAkhir, utama),
         ...blokDaftarSasih(tahunSaka, jdAwal, jdAkhir),
         ...blokDewasaHarian(jdAwal, jdAkhir, utama),
+        ...blokWarigaKrimping(jdAwal, jdAkhir, utama),
         ...blokDewasaAyu(jdAwal, jdAkhir, utama),
     ]);
 }

@@ -64,6 +64,8 @@ js/
     dewasa-bali.js        ala-ayuning dewasa Bali + DAFTAR_KEGIATAN_BALI (DIBUAT oleh
                           alat/bangun-dewasa-bali.js)
     dewasa-bali-mesin.js  jd2dewasaBali, pemilihan dewasa ayu (cariDewasaAyu)
+    wariga-krimping.js    ngunya dina, ratu, rasi harian, dewasa khas lontar Wariga
+                          Krimping tiap hari pawukon
   ui/                     komponen tampilan umum
     halaman.js            isiElemen, pasangFormKalender
     grid-bulan.js         renderGridBulan, htmlKoran
