@@ -279,8 +279,69 @@ function blokDaftarBulan(judul, daftarNama, awalBulan, panjangBulan, jdAwal, jdA
     return [`${baris[0]}<br>${baris[1]}`, ...baris.slice(2)];
 }
 
+// Hitungan poé Kampung Kuta tiap hari: jejem dan numbuk, naptu (sistem/sunda.js)
+function blokPoeKuta(jdAwal, jdAkhir, utama) {
+    const blok = [`<b>jejem jeung naptu (Kampung Kuta)</b>`];
+    for (let jd = jdAwal; jd <= jdAkhir; jd++) {
+        const { jejem, numbuk } = jd2jejemKuta(jd);
+        const nama = `${daftar_hariPekanSunda[jd2w7(jd)]} ${daftar_pancawaraSunda[jd2w5(jd)]}`;
+        const tumbuk = numbuk === 2 ? `<b>${daftar_numbukKuta[numbuk]}</b>` : daftar_numbukKuta[numbuk];
+        blok.push(`<b>${htmlTanggalUtamaSunda(jd, utama)}</b> ${nama}: jejem ${jejem} numbuk ${tumbuk}, naptu ${jd2naptuKuta(jd)}`);
+    }
+    return blok;
+}
+
+// Kolenjer indit-inditan Baduy: pilih weton, lalu hasil tiap hari bulan tampilan.
+// Isi daftar diisi ulang oleh pasangKolenjer() saat weton diganti.
+function blokKolenjer() {
+    const pilihan = (id, nama, banyak, terpilih) => `<select id="${id}" class="form-select form-select-sm d-inline-block w-auto">
+        ${Array.from({ length: banyak }, (_, i) => `<option value="${i + 1}"${i + 1 === terpilih ? " selected" : ""}>${nama[i + 1]}</option>`).join("")}</select>`;
+    return [{
+        kelas: "lh-sm",
+        html: `<b>kolenjer indit-inditan (Baduy)</b><br>weton:
+            ${pilihan("kolenjer-hari", daftar_hariPekanSunda, 7, 5)} ${pilihan("kolenjer-pasaran", daftar_pancawaraSunda, 5, 4)}
+            <div id="kolenjer-isi" class="mt-1"></div>`,
+    }];
+}
+
+function isiKolenjer({ jdAwal, jdAkhir, utama }) {
+    const hari = parseInt(document.getElementById("kolenjer-hari").value);
+    const pasaran = parseInt(document.getElementById("kolenjer-pasaran").value);
+    const kelompok = {};
+    for (let jd = jdAwal; jd <= jdAkhir; jd++) (kelompok[kolenjerInditBaduy(hari, pasaran, jd)] ??= []).push(htmlTanggalUtamaSunda(jd, utama));
+    isiElemen("kolenjer-isi", `nilai weton ${nilaiKolenjerBaduy(hari, pasaran)}; ` + [1, 2, 3, 4, 5].map(n =>
+        `<span class="${n >= 4 ? "kolenjer-ala" : ""}">${daftar_kolenjerBaduy[n]}</span> (${arti_kolenjerBaduy[n]}): ${(kelompok[n] ?? []).join(", ") || "-"}`).join("; "));
+}
+
+function pasangKolenjer(ctx) {
+    for (const id of ["kolenjer-hari", "kolenjer-pasaran"]) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("change", () => { isiKolenjer(ctx); pasSelKalender(); });
+    }
+    if (document.getElementById("kolenjer-isi")) isiKolenjer(ctx);
+}
+
+// Nama bulan Kampung Kuta dan Baduy (dicatat sumber, tidak dihitung)
+function blokNamaLain() {
+    return [{
+        kelas: "lh-sm small",
+        html: `<b>catatan</b><br><b>bulan bilangan peteuy (Kampung Kuta):</b> ${daftar_bulanPeteuy.slice(1).join(", ")}.
+            <b>Bulan Baduy:</b> ${daftar_bulanBaduy.slice(1).join(", ")}; <b>taun:</b> ${daftar_tahunBaduy.slice(1).join(", ")}.
+            Tanggalnya tidak dihitung: awal tahun Baduy ditandai bĕntaṅ kidaṅ dan kartika, dan kelebihan hari
+            diwagékĕun menurut musyawarah adat. Jejem, numbuk, dan naptu menurut Fendi Rizal dkk.; kolenjer menurut
+            Maulida Inayah. Hari dan pasaran yang dipakai adalah pasaran sehari-hari, bukan pañcawara pawukon Sunda.`,
+    }];
+}
+
+// Tanggal menurut kalender utama untuk blok teks
+function htmlTanggalUtamaSunda(jd, utama) {
+    if (utama === "saka") return `${jd2sakaSunda(jd).tanggalSakaSunda}`;
+    if (utama === "gregorian") return `${jd2greg(jd).day}`;
+    return htmlTanggalCaka(jd2cakaSunda(jd).tanggalCakaSunda);
+}
+
 function renderBlokTeks(ctx) {
-    const { tahunCaka, tahunSaka, jdAwal, jdAkhir } = ctx;
+    const { tahunCaka, tahunSaka, jdAwal, jdAkhir, utama } = ctx;
     const wadah = document.getElementById("primbon-flow-container");
     if (!wadah) return;
     wadah.innerHTML = htmlKoran([
@@ -289,7 +350,11 @@ function renderBlokTeks(ctx) {
             jdAwal, jdAkhir, b => `, naktu ${teksNaktu(naktuBulanCakaSunda(b))}`),
         ...blokDaftarBulan(`bulan tahun Saka ${tahunSaka}`, daftar_bulanSakaSunda,
             b => sakaSunda2jd(1, b, tahunSaka), b => panjangBulanSakaSunda(b, tahunSaka), jdAwal, jdAkhir),
+        ...blokKolenjer(),
+        ...blokPoeKuta(jdAwal, jdAkhir, utama),
+        ...blokNamaLain(),
     ]);
+    pasangKolenjer(ctx);
 }
 
 

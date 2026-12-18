@@ -332,3 +332,49 @@ function tahunCakaSunda2indungPoe(tahun) {
 function jd2indungPoeCakaSunda(jd) {
   return tahunCakaSunda2indungPoe(jd2tahunCakaSunda(jd));
 }
+
+// ---- Hitungan poé Kampung Kuta (Ciamis) dan Baduy (Kanekes) ----
+// Memakai hari sepekan dan pasaran sehari-hari (sama dengan pasaran Jawa,
+// jd2w7/jd2w5 di sistem/pawukon.js), bukan pañcawara pawukon Sunda.
+//
+// Kampung Kuta, kalender bilangan peteuy (Fendi Rizal dkk., "Study
+// Ethnomathematics: Eksplorasi Sistem Penanggalan pada Kalender Bilangan
+// Peteuy", Jurnal Unsil, dari wawancara dengan Aki Warja):
+//   jejem  = nilai hari (ahad 5, sĕnin 4, salasa 3, rĕbo 7, kĕmis 8, jumaʿah 6,
+//            saptu 9) + nilai pasaran (manis 5, paiṅ 9, pon 7, wagé 4,
+//            kaliwon 8); numbuk = jejem mod 4: 1 nini, 2 aki, 3 indung, 0 bapak
+//   naptu  = urutan hari mulai jumaʿah (1 … kĕmis 7) + urutan pasaran mulai
+//            kaliwon (1 … wagé 5)
+// Baduy, kolenjer indit-inditan (Maulida Inayah, tesis UIN Walisongo, dari
+// Sucipto & Limbeng 2007): nilai hari sama dengan di atas, nilai pasaran
+// paiṅ 8, pon 4, wagé 7, kaliwon 9, manis 5. Untuk bepergian: nilai weton orang
+// + nilai hari tujuan, sisa bagi 5 (0 dihitung 5): 1 sri, 2 luṅguh, 3 gĕdoṅ,
+// 4 lara, 5 pati.
+
+// Indeks = jd2w7 (1 ahad … 7 saptu) dan jd2w5 (1 manis … 5 kaliwon)
+const nilai_hariKuta = [0, 5, 4, 3, 7, 8, 6, 9];
+const nilai_pasaranKuta = [0, 5, 9, 7, 4, 8];
+const nilai_pasaranBaduy = [0, 5, 8, 4, 7, 9];
+const _NAPTU_HARI_KUTA = [0, 3, 4, 5, 6, 7, 1, 2];
+const _NAPTU_PASARAN_KUTA = [0, 2, 3, 4, 5, 1];
+
+// Jejem dan numbuk (1 nini, 2 aki, 3 indung, 4 bapak) hari itu
+function jd2jejemKuta(jd) {
+  const jejem = nilai_hariKuta[jd2w7(jd)] + nilai_pasaranKuta[jd2w5(jd)];
+  return { jejem, numbuk: modulo(jejem - 1, 4) + 1 };
+}
+
+// Naptu Kampung Kuta (2-12)
+function jd2naptuKuta(jd) {
+  return _NAPTU_HARI_KUTA[jd2w7(jd)] + _NAPTU_PASARAN_KUTA[jd2w5(jd)];
+}
+
+// Nilai kolenjer Baduy untuk hari (1-7) dan pasaran (1-5)
+const nilaiKolenjerBaduy = (hari, pasaran) => nilai_hariKuta[hari] + nilai_pasaranBaduy[pasaran];
+
+// Kolenjer indit-inditan: weton orang (hari, pasaran) bepergian pada JD itu
+//   → 1 sri, 2 luṅguh, 3 gĕdoṅ, 4 lara, 5 pati
+function kolenjerInditBaduy(hariWeton, pasaranWeton, jd) {
+  const jumlah = nilaiKolenjerBaduy(hariWeton, pasaranWeton) + nilaiKolenjerBaduy(jd2w7(jd), jd2w5(jd));
+  return modulo(jumlah - 1, 5) + 1;
+}

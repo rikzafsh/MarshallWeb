@@ -175,5 +175,19 @@ cek("1948 Caka = kalabaṅ", TC[c.tahunCakaSunda2taun(1948)] === "kalabaṅ");
         tgl.join(", "));
 }
 
+// Hitungan poé Kampung Kuta (Fendi Rizal dkk.) dan kolenjer Baduy (Maulida Inayah)
+{
+    const N = ambil("daftar_numbukKuta"), K = ambil("daftar_kolenjerBaduy");
+    // cari hari dengan saptawara (1 ahad … 7 saptu) dan pasaran (1 manis … 5 kaliwon) tertentu
+    const cari = (w7, w5) => { let x = c.greg2JD(2026, 12, 1); while (c.jd2w7(x) !== w7 || c.jd2w5(x) !== w5) x++; return x; };
+    const senenPon = c.jd2jejemKuta(cari(2, 3)), saptuPahing = c.jd2jejemKuta(cari(7, 2));
+    cek("jejem sĕnin pon = 11, saptu paiṅ = 18 numbuk aki", senenPon.jejem === 11 && saptuPahing.jejem === 18 && N[saptuPahing.numbuk] === "aki",
+        `${senenPon.jejem} ${saptuPahing.jejem} ${N[saptuPahing.numbuk]}`);
+    cek("naptu sĕnin paiṅ = 7", c.jd2naptuKuta(cari(2, 2)) === 7, c.jd2naptuKuta(cari(2, 2)));
+    // lahir kĕmis wagé (8 + 7), bepergian ahad kaliwon (5 + 9): 29, sisa 4 = lara
+    cek("kolenjer: weton kĕmis wagé bepergian ahad kaliwon = lara", K[c.kolenjerInditBaduy(5, 4, cari(1, 5))] === "lara",
+        K[c.kolenjerInditBaduy(5, 4, cari(1, 5))]);
+}
+
 console.log(gagal ? `\n${gagal} uji gagal.` : "\nSemua uji lulus.");
 process.exitCode = gagal ? 1 : 0;

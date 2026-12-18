@@ -54,3 +54,22 @@ const daftar_sangawaraSunda = ["sangawara",
   "daṅu", "jagur", "gigis", "kĕraṅan", "nohan", "wogan", "tulus", "wuruṅ", "dadi"];
 const daftar_dasawaraSunda = ["dasawara",
   "pĕndita", "pati", "suka", "duka", "sri", "manuh", "manusa", "raja", "déwa", "rasĕksa"];
+
+// ---- Kampung Kuta dan Baduy (sistem/sunda.js, bagian hitungan poé) ----
+// Numbuk jejem (Kampung Kuta): aki = baik ("suka memberi nasihat")
+const daftar_numbukKuta = ["numbuk", "nini", "aki", "indung", "bapak"];
+// Kolenjer indit-inditan (Baduy); lara dan pati buruk
+const daftar_kolenjerBaduy = ["kolenjer", "sri", "luṅguh", "gĕdoṅ", "lara", "pati"];
+const arti_kolenjerBaduy = ["", "padi, rezeki", "kedudukan", "kekayaan", "sengsara", "kematian"];
+
+// Nama bulan dan tahun yang dicatat sumber, tidak dihitung tanggalnya:
+// kalender bilangan peteuy Kampung Kuta (12 bulan, nama Jawa-Islam) dan Baduy
+// (12 bulan 30 hari mulai sapar/kapat; awal tahun dari kemunculan bĕntaṅ kidaṅ
+// dan kartika, kelebihan hari "diwagékĕun" menurut musyawarah adat)
+const daftar_bulanPeteuy = ["bulan",
+  "muharam", "sapar", "mulud", "silih mulud", "jumadil awal", "jumadil ahir",
+  "rajab", "rĕwah", "puasa", "sawal", "hapit", "haji"];
+const daftar_bulanBaduy = ["bulan",
+  "kapat (sapar)", "kalima", "kanĕm", "katujuh (kapitu)", "kadalapan", "kasalapan",
+  "kasapuluh", "hapit lĕmah", "hapit kayu", "kasa", "karo", "katiga"];
+const daftar_tahunBaduy = ["taun", "alif", "hé", "jim awal", "jé", "dal", "bé", "wawu", "jim ahir"];
