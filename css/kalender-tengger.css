@@ -25,6 +25,14 @@
     color: #e73057;
 }
 
+/* Titik pada kalender cetak: merah = tanda bahaya (mecak), hitam = berkaitan dengan gaib (tilĕm) */
+.titik-bahaya {
+    color: #e73057;
+}
+.titik-gaib {
+    color: #000;
+}
+
 /* Balungan yang dicantumkan sebagai hari baik */
 .balungan-baik {
     font-weight: bold;

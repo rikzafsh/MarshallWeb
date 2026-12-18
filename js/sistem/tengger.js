@@ -4,7 +4,10 @@
 //
 // Sumber utama: Maftukhah Ihtiyati (2021), "Sistem Penanggalan Kalender Tengger
 // dalam Perspektif Astronomi", skripsi UIN Walisongo, dari wawancara dengan
-// tokoh adat Misjono dan Giono. Data upacara (Kasada, Karo, Unan-unan) dari
+// tokoh adat Misjono dan Giono; Ani Uswatun Hasanah (2023), skripsi UIN
+// Walisongo tentang kalender Tengger Desa Gubugklakah (Malang), dengan tabel
+// mecak 2023 (Tabel 3.13) dan kalender cetak Ngadas Mei 2023 (Gambar 3.2),
+// yang cocok hari demi hari. Data upacara (Kasada, Karo, Unan-unan) dari
 // pemberitaan 2012-2026 (lihat tests/uji-tengger.js).
 //
 // 1. Taṅgal dan mecak. Satu sasih = 30 taṅgal (pĕnaṅgal 1-15, paṅloṅ 1-15).
@@ -35,8 +38,10 @@
 //    1945), dengan sasih kasĕpuluh dua kali ("kadĕsta dén kasĕpuluhakĕn",
 //    skripsi hlm. 96; Unan-unan 23-25/4/2024 jatuh pada sasih itu). Skripsi
 //    juga menyebut sisipan karo (kasa dua kali) dan kalima (kapat dua kali)
-//    yang aturannya belum diketahui. Aturan ini membuat Kasada maju ±5 hari
-//    tiap tahun Masehi (Agustus 2012 → Juni 2026), sesuai data.
+//    yang aturannya belum diketahui; Hasanah (2023) juga menyebut sasih 30 hari
+//    yang disisipkan pada karo, kalima, atau dĕsta tiap 5 tahun. Aturan ini
+//    membuat Kasada maju ±5 hari tiap tahun Masehi (Agustus 2012 → Juni 2026),
+//    sesuai data.
 // 3. Wuku, saptawara, pañcawara, sadwara, astawara: pawukon Bali/Jawa
 //    (sistem/pawukon.js). Balungan = nilai hari (Jumat 1 … Kamis 7) + nilai
 //    pasaran (Kliwon 1 … Wage 5).
@@ -205,6 +210,9 @@ function jd2balunganTengger(jd) {
 }
 
 // Taliwaṅké: Soma Uyé, Aṅgara Wayaṅ, Buda Landĕp, Waraspati Wariga, Sukra Kuniṅan
+// (Ihtiyati). Hasanah menulisnya sebagai Senin Kliwon, Selasa Lĕgi, Rabu Pahiṅ,
+// Kamis Pon, Jumat Wagé, yaitu pasaran kelima hari itu tanpa wukunya; kalender
+// cetak Mei 2023 hanya menandai TW pada Rabu Pahiṅ Landĕp (31/5), sesuai versi wuku.
 const _TGR_TALIWANGKE = { 2: 22, 3: 27, 4: 2, 5: 7, 6: 12 };   // saptawara: wuku
 function jd2taliwangkeTengger(jd) {
   const np = jd2np(jd);
@@ -215,8 +223,10 @@ function jd2taliwangkeTengger(jd) {
 // Nomor = indeks daftar_hariRayaTengger. Yang berdasarkan sasih:
 //   karo (purnama karo, taṅgal 15), kasada (malam purnama kasada, "taṅgal 15
 //   malam 16"; puncak larung dini hari berikutnya, cocok dengan 2012-2026),
-//   awal wulan kapitu (pĕnaṅgal 1 kapitu, masa pantangan sebulan), siwaratri
-//   (tilĕm kapitu, skripsi hlm. 110), purnama dan tilĕm. Yang berdasarkan pawukon (skripsi hlm. 105-108):
+//   pujan kapitu (pĕnaṅgal 1 kapitu, awal masa pantangan sebulan), siwaratri
+//   (tilĕm kapitu, Ihtiyati hlm. 110), pujan kasaṅa atau pujan mubĕṅ (sore
+//   paṅloṅ 9 kasaṅa; Hasanah hlm. 63 hanya menyebut "paṅloṅ kasaṅa"),
+//   purnama dan tilĕm. Yang berdasarkan pawukon (skripsi hlm. 105-108):
 //   galuṅan (Buda Kliwon Duṅulan), kuniṅan (Saniscara Kliwon Kuniṅan),
 //   pagĕrwĕsi (Buda Kliwon Sinta), saraswati (Saniscara Lĕgi Watugunuṅ).
 function jd2hariRayaTengger(jd) {
@@ -232,7 +242,11 @@ function jd2hariRayaTengger(jd) {
   if (w7 === 7 && w5 === 5 && wuku === 12) hasil.push(6);
   if (w7 === 4 && w5 === 5 && wuku === 1) hasil.push(7);
   if (w7 === 7 && w5 === 1 && wuku === 30) hasil.push(8);
+  if (t.sasih === 9 && ada(9, 2)) hasil.push(11);
   if (t.keterangan === 3) hasil.push(9);
   if (t.keterangan === 4) hasil.push(10);
   return hasil;
 }
+
+// Hari raya yang bukan sekadar purnama atau tilĕm
+const hariRayaUtamaTengger = jd => jd2hariRayaTengger(jd).filter(n => n !== 9 && n !== 10);

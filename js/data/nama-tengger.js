@@ -46,5 +46,5 @@ const balunganBaikTengger = n => n === 4 || n === 5 || n === 9;
 
 // Hari raya (sistem/tengger.js jd2hariRayaTengger)
 const daftar_hariRayaTengger = ["",
-  "hari raya karo", "yadnya kasada (malam; larung dini hari)", "awal wulan kapitu", "siwaratri",
-  "galuṅan", "kuniṅan", "pagĕrwĕsi", "saraswati", "purnama", "tilĕm"];
+  "hari raya karo", "yadnya kasada (malam; larung dini hari)", "pujan kapitu (awal wulan kapitu)", "siwaratri",
+  "galuṅan", "kuniṅan", "pagĕrwĕsi", "saraswati", "purnama", "tilĕm", "pujan kasaṅa (pujan mubĕṅ)"];

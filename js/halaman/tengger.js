@@ -106,9 +106,6 @@ function htmlTanggalBali(jd) {
     return `<span class="${kelas}">${t} ${daftar_sasihBali[s.sasih]}</span>`;
 }
 
-// Hari raya selain purnama dan tilĕm (nomor 9, 10)
-const hariRayaUtamaTengger = jd => jd2hariRayaTengger(jd).filter(n => n < 9);
-
 // Semua nilai yang tampil di satu sel hari
 function dataHari(jd, utama = "tengger") {
     const utamaGreg = utama === "gregorian";
@@ -131,7 +128,11 @@ function dataHari(jd, utama = "tengger") {
             ? `<span class="balungan-baik">${daftar_balunganTengger[balungan]}</span>`
             : daftar_balunganTengger[balungan],
         neptu: `nĕptu ${neptu_saptawara[w7] + neptu_pancawara[w5]}`,
-        mecak: t.mecak ? `mecak ${daftar_sangkerTengger[t.mecak.sangker]}${subscript(t.mecak.lingkar)}` : "",
+        // seperti kalender cetak Ngadas (Hasanah 2023, Gambar 3.2): mecak ditulis
+        // lingkaran-urutan saṅkĕr ("mecak 3-3") dengan titik merah (tanda bahaya),
+        // tilĕm diberi titik hitam (berkaitan dengan gaib)
+        mecak: t.mecak ? `<span class="titik-bahaya">●</span> mecak ${t.mecak.lingkar}-${t.mecak.sangker}`
+            : t.keterangan === 4 ? `<span class="titik-gaib">●</span> tilĕm` : "",
         pancawara: `<b>${daftar_pancawaraTengger[w5]}</b>`,
         keterangan: utamaGreg
             ? `<b>${htmlTanggalTengger(t, `${t.keterangan >= 3 ? daftar_keteranganTanggalTengger[t.keterangan] : teksTanggalTengger(t)} ${namaSasihTengger(t.sasih, t.sisipan)} ${t.tahun}`)}</b>`
@@ -250,7 +251,7 @@ function blokMecak(jdAwal, jdAkhir, utama) {
     const blok = [`<b>mecak</b>`];
     for (const m of daftarMecakTengger(jdAwal, jdAkhir)) {
         const np = jd2np(m.jd);
-        blok.push(`<b>${htmlTanggalUtama(m.jd, utama)}</b> (${formatGreg(jd2greg(m.jd))}): ${teksSangkerTengger(m)},
+        blok.push(`<b>${htmlTanggalUtama(m.jd, utama)}</b> (${formatGreg(jd2greg(m.jd))}): ${m.lingkar}-${m.sangker} ${teksSangkerTengger(m)},
             ${daftar_lingkarTengger[m.lingkar]}, ${daftar_saptawaraTengger[np2w7(np)]} ${daftar_pancawaraTengger[np2w5(np)]}`);
     }
     if (blok.length === 1) blok.push("tidak ada mecak bulan ini");

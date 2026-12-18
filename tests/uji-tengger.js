@@ -63,6 +63,34 @@ const tgl = x => { const g = c.jd2greg(x); return `${g.day}/${g.month}/${g.year}
     cek("Unan-unan 23/4/2024 pada purnama kasĕpuluh landuṅ 1945", u.sisipan === 1 && u.sasih === 10 && u.keterangan === 3, teks(u));
 }
 
+// 3b. Skripsi Hasanah (2023): kalender cetak Ngadas Mei 2023 (Gambar 3.2) dan mecak 2023 (Tabel 3.13)
+{
+    const P = ambil("daftar_pancawaraTengger"), W = ambil("daftar_wukuTengger");
+    const gambar = [["pahiṅ", "10"], ["pon", "11"], ["wagé", "12"], ["kliwon", "13"], ["lĕgi", "14/15"], ["pahiṅ", "16"],
+        ["pon", "17"], ["wagé", "18"], ["kliwon", "19"], ["lĕgi", "20"], ["pahiṅ", "21"], ["pon", "22"], ["wagé", "23"],
+        ["kliwon", "24"], ["lĕgi", "25"], ["pahiṅ", "26"], ["pon", "27"], ["wagé", "28"], ["kliwon", "29"], ["lĕgi", "30"],
+        ["pahiṅ", "1"], ["pon", "2"], ["wagé", "3"], ["kliwon", "4"], ["lĕgi", "5"], ["pahiṅ", "6"], ["pon", "7"],
+        ["wagé", "8"], ["kliwon", "9"], ["lĕgi", "10"], ["pahiṅ", "11"]];
+    const beda = gambar.filter(([p, t], i) => {
+        const x = jd(2023, 5, i + 1), h = c.jd2tengger(x);
+        const tt = h.tanggalMecak ? `${h.tanggal30}/${h.tanggal30 + 1}` : `${h.tanggal30}`;
+        return P[c.jd2w5(x)] !== p || tt !== t;
+    }).length;
+    cek("kalender cetak Mei 2023: pasaran dan taṅgal 31 hari sama (mecak 14/15 pada 5/5, kasada mulai 21/5)", !beda, `(${beda} beda)`);
+    const m = c.jd2tengger(jd(2023, 5, 5)).mecak;
+    cek("mecak 5/5/2023 = 3-3 (lingkaran 3, tri kulawu)", m && m.lingkar === 3 && m.sangker === 3);
+    // Tabel 3.13; "pujut" pada mecak ke-4 dibaca pahaṅ (Tabel 3.10, sengker pañca)
+    const harap = ["2/3 tambir 9", "5/5 kulawu 14", "8/7 wariga 19", "5/9 pahaṅ 19", "8/11 bala 24"];
+    const hasil = c.daftarMecakTengger(jd(2023, 1, 1), jd(2023, 12, 31))
+        .map(x => { const g = c.jd2greg(x.jd); return `${g.day}/${g.month} ${W[c.jd2wuku(x.jd)]} ${x.tanggal}`; });
+    cek("mecak 2023 sama dengan Tabel 3.13 (5 mecak)", hasil.join() === harap.join(), hasil.join("; "));
+    const tw = Array.from({ length: 31 }, (_, i) => i + 1).filter(d => c.jd2taliwangkeTengger(jd(2023, 5, d)));
+    cek("taliwaṅké Mei 2023 hanya 31/5 (TW pada kalender cetak)", tw.join() === "31", tw.join());
+    let pk = jd(2026, 1, 1); while (!c.jd2hariRayaTengger(pk).includes(11)) pk++;
+    const t = c.jd2tengger(pk);
+    cek("pujan kasaṅa pada paṅloṅ 9 kasaṅa", t.sasih === 9 && t.paro === 2 && (t.tanggal === 9 || t.tanggalMecak === 9), teks(t));
+}
+
 // 4. Struktur: taṅgal bersambung, sasih 29/30 hari, tahun 12/13 sasih, windu 61 sasih
 {
     let salah = 0, lompat = 0, lalu = c._tgrTanggalMutlak(jd(1900, 1, 1));

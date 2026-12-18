@@ -63,7 +63,7 @@ function kiniTengger(jd) {
     const ket = daftar_keteranganTanggalTengger[t.keterangan];
     const tanggal = t.keterangan >= 3 ? ket : `${ket} ${t.tanggalMecak ? `${t.tanggal}/${t.tanggalMecak}` : t.tanggal}`;
     const sisipan = daftar_sisipanSasihTengger[t.sisipan];
-    const hari = jd2hariRayaTengger(jd).filter(n => n < 9).map(n => daftar_hariRayaTengger[n]);
+    const hari = hariRayaUtamaTengger(jd).map(n => daftar_hariRayaTengger[n]);
     return `${tanggal}, sasih ${daftar_sasihTengger[t.sasih]}${sisipan ? " " + sisipan : ""} ${t.tahun};
         ${daftar_saptawaraTengger[jd2w7(jd)]} ${daftar_pancawaraTengger[jd2w5(jd)]},
         wuku ${daftar_wukuTengger[jd2wuku(jd)]}${hari.length ? `; <b>${hari.join(", ")}</b>` : ""}`;
