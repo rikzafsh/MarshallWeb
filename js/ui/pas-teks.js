@@ -111,14 +111,19 @@ function pasangPasTeks(jalankan) {
 //      supaya tinggi baris kalender tidak bertambah;
 //   3. teks mengalir (.alir) dikecilkan bila lebih tinggi dari wadahnya.
 // Mengembalikan fungsi yang dipanggil halaman setiap selesai menggambar grid.
+// Grid salinan untuk cetak setahun (#cetak-tahunan, ui/halaman.js) ikut dipaskan.
+function pasGrid(kalender) {
+    if (!kalender) return;
+    pasTeks(kalender);
+    const contohSel = kalender.querySelector("td.kolom-harian:not(.sel-info) .inner-table");
+    const blok = kalender.querySelectorAll("td.sel-info .sel-info-isi > *");
+    pasTinggi(blok, contohSel ? contohSel.getBoundingClientRect().height : 0);
+    for (const el of kalender.querySelectorAll(".alir")) pasTinggi([el], el.parentElement.clientHeight);
+}
+
 function pasangPasGrid(idTabel) {
     return pasangPasTeks(() => {
-        const kalender = document.getElementById(idTabel);
-        if (!kalender) return;
-        pasTeks(kalender);
-        const contohSel = kalender.querySelector("td.kolom-harian:not(.sel-info) .inner-table");
-        const blok = kalender.querySelectorAll("td.sel-info .sel-info-isi > *");
-        pasTinggi(blok, contohSel ? contohSel.getBoundingClientRect().height : 0);
-        for (const el of kalender.querySelectorAll(".alir")) pasTinggi([el], el.parentElement.clientHeight);
+        pasGrid(document.getElementById(idTabel));
+        document.querySelectorAll("#cetak-tahunan .outer-table").forEach(pasGrid);
     });
 }

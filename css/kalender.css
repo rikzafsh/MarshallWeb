@@ -210,7 +210,32 @@
 }
 
 /* ---------- 5. Cetak ---------- */
+/* Cetak setahun (ui/halaman.js cetakSetahun): wadah salinan semua bulan */
+#cetak-tahunan {
+    position: absolute;
+    left: -100000px;          /* di layar: tetap dirender (untuk pemasan teks) tetapi tak terlihat */
+    top: 0;
+    width: 277mm;             /* lebar isi kertas A3 tegak (297 mm − 2 × 10 mm) */
+}
+
+#cetak-tahunan .container {
+    max-width: none;          /* jangan ikut titik henti Bootstrap: lebarnya = kertas */
+}
+
 @media print {
+    body.mode-cetak-tahunan > :not(#cetak-tahunan) {
+        display: none !important;
+    }
+    body.mode-cetak-tahunan #cetak-tahunan {
+        position: static;
+    }
+    .halaman-cetak {
+        break-after: page;
+    }
+    .halaman-cetak:last-child {
+        break-after: auto;
+    }
+
     /* satu baris kalender / satu blok teks tidak terpotong di pergantian halaman */
     #outer-calendar tr,
     .koran-blok {

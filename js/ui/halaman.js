@@ -42,6 +42,9 @@ function isiElemen(id, html) {
 //   data-kini                                                     bulan yang sedang berjalan
 // Pilihan tata letak grid (mendatar/menurun, ui/grid-bulan.js) disisipkan ke
 // form sebelum tombol data-kini; pilihannya berlaku untuk semua halaman.
+// Tombol "Cetak setahun" (juga hanya di halaman ber-grid) menggambar semua
+// bulan tahun yang dipilih menurut kalender utama aktif, lalu membuka dialog
+// cetak peramban (pilih "Simpan sebagai PDF"); lihat cetakSetahun di bawah.
 // Saat kalender utama diganti, halaman pindah ke bulan kalender baru yang
 // memuat hari ini (bila sedang tampil) atau pertengahan bulan yang tampil.
 function pasangFormKalender({ kalender, render, kunciSimpan = null,
@@ -171,6 +174,31 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
         const elTata = wadahTata.querySelector("select");
         elTata.value = tataLetakKalender();
         elTata.addEventListener("change", () => { simpanTataLetakKalender(elTata.value); tampilkan(); });
+
+        const tombolCetak = document.createElement("button");
+        tombolCetak.type = "button";
+        tombolCetak.className = "btn btn-sm btn-outline-secondary px-3";
+        tombolCetak.textContent = "Cetak setahun";
+        tombolCetak.title = "Semua bulan tahun ini dalam satu dokumen (pilih \u201cSimpan sebagai PDF\u201d)";
+        elForm.appendChild(tombolCetak);
+        tombolCetak.addEventListener("click", () => {
+            const [bulan, tahun] = baca();
+            if (!valid(bulan, tahun)) return;
+            tombolCetak.disabled = true;
+            tombolCetak.textContent = "Menyiapkan\u2026";
+            setTimeout(() => {      // beri kesempatan tombol berubah dulu
+                try {
+                    const daftarBulan = Array.from({ length: jumlahBulan(tahun) }, (_, i) => i + 1);
+                    cetakSetahun(daftarBulan.map(b => () => gambar(b, tahun)),
+                        `${def().nama} ${tahun}`);
+                } finally {
+                    gambar(bulan, tahun);       // kembalikan bulan yang sedang tampil
+                    tombolCetak.disabled = false;
+                    tombolCetak.textContent = "Cetak setahun";
+                }
+                window.print();
+            }, 30);
+        });
         }
 
         elForm.addEventListener("submit", e => { e.preventDefault(); tampilkan(); });
@@ -188,4 +216,54 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
             tombol.addEventListener("click", () => { keJd(jdHariIni()); tampilkan(); });
         });
     });
+}
+
+// Cetak setahun: setiap fungsi di `gambarBulan` menggambar satu bulan ke elemen
+// halaman yang biasa. Sesudah tiap bulan digambar (dan teksnya dipaskan),
+// semua <div class="container"> halaman (kecuali yang d-print-none) disalin ke
+// <div id="cetak-tahunan">, satu bulan satu "halaman-cetak". Salinan sengaja
+// memakai id yang sama agar gaya CSS ber-id tetap berlaku; karena wadah ini
+// diletakkan di akhir <body>, getElementById tetap menemukan elemen asli.
+// Saat dicetak, body.mode-cetak-tahunan hanya menampilkan wadah ini.
+// Kertas dikunci A3 tegak (margin 10 mm) dan wadah selebar isi kertas (277 mm)
+// sejak di layar, supaya teks salinan dipaskan pada lebar yang sama dengan
+// hasil cetak. Wadah dibuang setelah cetak selesai (afterprint).
+function cetakSetahun(gambarBulan, judul = "") {
+    document.getElementById("cetak-tahunan")?.remove();
+    const wadah = document.createElement("div");
+    wadah.id = "cetak-tahunan";
+    const sumber = () => [...document.body.children]
+        .filter(el => el.matches("div.container") && !el.matches(".d-print-none") && el !== wadah);
+
+    for (const gambar of gambarBulan) {
+        gambar();
+        const halaman = document.createElement("div");
+        halaman.className = "halaman-cetak";
+        for (const el of sumber()) {
+            const salinan = el.cloneNode(true);
+            // nilai <select>/<input> tidak ikut tersalin oleh cloneNode
+            const asli = el.querySelectorAll("select, input");
+            salinan.querySelectorAll("select, input").forEach((s, i) => { s.value = asli[i].value; });
+            halaman.appendChild(salinan);
+        }
+        wadah.appendChild(halaman);
+    }
+    const gayaKertas = document.createElement("style");
+    gayaKertas.textContent = "@page { size: A3 portrait; margin: 10mm; }";
+    document.head.appendChild(gayaKertas);
+    document.body.appendChild(wadah);
+    document.body.classList.add("mode-cetak-tahunan");
+    if (typeof pasGrid === "function") wadah.querySelectorAll(".outer-table").forEach(pasGrid);
+
+    const judulLama = document.title;
+    if (judul) document.title = judul;          // nama berkas PDF bawaan
+    const bersihkan = () => {
+        window.removeEventListener("afterprint", bersihkan);
+        document.body.classList.remove("mode-cetak-tahunan");
+        wadah.remove();
+        gayaKertas.remove();
+        document.title = judulLama;
+    };
+    window.addEventListener("afterprint", bersihkan);
+    return wadah;
 }
