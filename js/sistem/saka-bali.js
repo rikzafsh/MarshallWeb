@@ -174,6 +174,9 @@ function jd2sakaBali(jd) {
   };
 }
 
+// Urip sasih (indeks = nomor sasih 1-12; sasih sisipan memakai urip sasih yang diulangnya)
+const urip_sasihBali = [0, 4, 6, 6, 5, 8, 8, 9, 3, 3, 7, 1, 1];
+
 // Taṅgal hari itu sebagai [{ paro: 1 pĕnaṅgal | 2 paṅĕloṅ, tanggal: 1-15 }]; dua taṅgal
 // pada hari ṅunaratri (taṅgal kedua sesudah 15 masuk paro berikutnya)
 function sakaBali2tanggalParo(s) {

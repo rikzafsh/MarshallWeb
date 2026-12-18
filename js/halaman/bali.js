@@ -78,7 +78,7 @@ function htmlTenganan(jdAwal, jdAkhir) {
 function htmlKolomSaka(jdAwal, jdAkhir) {
     const sasih = jd => {
         const s = jd2sakaBali(jd);
-        return `${superscript(jd2urutanSasihBali(jd))}${namaSasihBali(s.sasih, s.sisipan)}`;
+        return `${superscript(jd2urutanSasihBali(jd))}${namaSasihBali(s.sasih, s.sisipan)}${subscript(urip_sasihBali[s.sasih])}`;
     };
     const tahun = jd => jd2tahunSakaBali(jd);
     const tAwal = tahun(jdAwal), tAkhir = tahun(jdAkhir);
@@ -156,30 +156,36 @@ function dataHari(jd, utama = "saka") {
     const w5 = np2w5(np), w7 = np2w7(np);
     const ket = daftar_keteranganTanggalBali[s.keteranganTanggal];
     const rahinan = jd2rahinanBali(jd);
+    const w1 = jd2w1Bali(jd), w3 = jd2w3(jd), kajengKliwon = w3 === 3 && w5 === 5;
+    const wara = (daftar, urip, n) => `${daftar[n]}${subscript(urip[n])}`;
+    const merah = (isi, ya) => ya ? `<span class="wara-merah">${isi}</span>` : isi;
 
     return {
         num: utamaGreg ? g.day : htmlTanggalSasih(s),
         rahinan: utamaGreg && rahinan.length > 0,
-        ekawara: daftar_ekawaraBali[jd2w1Bali(jd)] || "",
-        dwiwara: daftar_dwiwaraBali[jd2w2Bali(jd)],
-        triwara: daftar_triwaraBali[jd2w3(jd)],
-        caturwara: daftar_caturwaraBali[jd2w4(jd)],
-        sadwara: daftar_sadwaraBali[np2w6(np)],
-        astawara: daftar_astawaraBali[np2w8Bali(np)],
-        sangawara: daftar_sangawaraBali[np2w9(np)],
-        dasawara: daftar_dasawaraBali[np2w10Bali(np)],
-        pancawara: `<b>${daftar_pancawaraBali[w5]}</b>${subscript(neptu_pancawara[w5])}`,
+        ekawara: daftar_ekawaraBali[w1] ? wara(daftar_ekawaraBali, urip_ekawaraBali, w1) : "",
+        dwiwara: wara(daftar_dwiwaraBali, urip_dwiwaraBali, jd2w2Bali(jd)),
+        // triwara merah bila pasah atau kajĕṅ kliwon; pañcawara merah bila kajĕṅ kliwon
+        triwara: merah(wara(daftar_triwaraBali, urip_triwaraBali, w3), w3 === 1 || kajengKliwon),
+        caturwara: wara(daftar_caturwaraBali, urip_caturwaraBali, jd2w4(jd)),
+        sadwara: wara(daftar_sadwaraBali, urip_sadwaraBali, np2w6(np)),
+        astawara: wara(daftar_astawaraBali, urip_astawaraBali, np2w8Bali(np)),
+        sangawara: wara(daftar_sangawaraBali, urip_sangawaraBali, np2w9(np)),
+        dasawara: wara(daftar_dasawaraBali, urip_dasawaraBali, np2w10Bali(np)),
+        // pañcawara dengan urip-nya, lalu urip saptawara + pañcawara
+        pancawara: `${merah(`<b>${daftar_pancawaraBali[w5]}</b>${subscript(neptu_pancawara[w5])}`, kajengKliwon)} ${neptu_saptawara[w7] + neptu_pancawara[w5]}`,
         // baris 5: tanggal kalender yang bukan utama; baris 6: tanggal Tĕṅanan
         keterangan: utamaGreg
             ? `<b>${htmlTanggalSasih(s, `${s.keteranganTanggal >= 3 ? ket : teksTanggalSasih(s)} ${namaSasihBali(s.sasih, s.sisipan)} ${s.tahunSaka}`)}</b>`
             : `<b>${formatGreg(g)}</b>`,
         lain: htmlTanggalTenganan(jd),
         pratithi: daftar_pratithiSamutpada[jd2pratithiSamutpada(jd)],
-        urip: `urip ${neptu_saptawara[w7] + neptu_pancawara[w5]}`,
+        urip: "",
         pancasuda: daftar_pancasudaBali[np2pancasudaPawukon(np)],
         rakam: daftar_rakamBali[np2rakam(np)],
         pararasan: daftar_paarasanBali[np2paarasan(np)],
-        jejepan: daftar_jejepan[np2jejepan(np)],
+        // jĕjĕpan dan iṅkĕl adină (siklus 6 hari yang sama, urutan woṅ, sato, mină, manuk, taru, buku)
+        jejepan: `${daftar_jejepan[np2jejepan(np)]}-${daftar_ingkel[np2jejepan(np)]}`,
         lintang: daftar_lintangBali[np2lintangBali(np)],
         watek: `${daftar_watekAlit[np2watekAlit(np)]}-${daftar_watekMadya[np2watekMadya(np)]}`,
         mangsa: htmlTanggalMangsa(jd),
@@ -188,7 +194,7 @@ function dataHari(jd, utama = "saka") {
 }
 
 // Isi satu sel: tabel 3 kolom x 8 baris; teks dipaskan oleh ui/pas-teks.js.
-//   kiri  : wara 1-4, 6, 8, 9, 10        tengah: tanggal, pañcawara, tanggal lain, tanggal Tĕṅanan, …
+//   kiri  : wara 1-4, 6, 8, 9, 10 + urip  tengah: tanggal, pañcawara + urip hari, tanggal lain, tanggal Tĕṅanan, …
 //   kanan : pañcasudă, rakam, pararasan, jĕjĕpan, lintaṅ, watĕk alit-madyă,
 //           tanggal pranată masă, éka jală rsi
 function htmlTabelHari(f, lainTebal = true) {
@@ -245,8 +251,8 @@ function htmlLegenda(utama = "saka") {
         num: "t", ekawara: "ékawară", dwiwara: "dwiwară", triwara: "triwară", caturwara: "caturwară",
         sadwara: "ṣaḍwară", astawara: "aṣṭawară", sangawara: "saṅawară", dasawara: "dasawară",
         pancawara: "pañcawară", keterangan: utamaGreg ? "taṅgal sasih" : "grégorian",
-        lain: "tĕṅanan", pratithi: "pratithi", urip: "urip",
-        pancasuda: "pañcasudă", rakam: "rakam", pararasan: "pararasan", jejepan: "jĕjĕpan",
+        lain: "tĕṅanan", pratithi: "pratithi", urip: "",
+        pancasuda: "pañcasudă", rakam: "rakam", pararasan: "pararasan", jejepan: "jĕjĕpan-iṅkĕl",
         lintang: "lintaṅ", watek: "watĕk", mangsa: "pranată masă", ekaJalaRsi: "éka jală rsi",
     }, false);
 }
