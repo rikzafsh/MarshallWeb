@@ -268,12 +268,18 @@ function htmlLegenda(utama = "saka") {
     }, false);
 }
 
-// Kolom wuku di kiri tiap baris: nama wuku + iṅkĕl, ditulis vertikal
+// Kolom wuku di kiri tiap baris: nama wuku + iṅkĕl, ditulis vertikal; pada minggu
+// yang memuat ṅunaratri, saṅkĕr dan bagian pengalihannya ditulis di depan: "¹éka₃ ¹⁰suṅsaṅ₁"
 function htmlKolomWuku(jd) {
     const wuku = jd2wuku(jd);
+    let sangker = "";
+    for (let i = 0; i < 7; i++) {
+        const p = jd2pengalihanBali(jd + i);
+        if (p) sangker = `${superscript(p.sangker)}${daftar_sangkerBali[p.sangker]}${subscript(p.bagian)} `;
+    }
     return `
             <div class="vertikal">
-                <span class="fw-bold text-dark">${superscript(wuku)}${daftar_wukuBali[wuku]}${subscript(urip_wukuBali[wuku])}</span>
+                <span class="fw-bold text-dark">${sangker}${superscript(wuku)}${daftar_wukuBali[wuku]}${subscript(urip_wukuBali[wuku])}</span>
                 <span class="text-muted fst-italic ms-1">${daftar_ingkel[jd2ingkel(jd)]}</span>
             </div>
         `;

@@ -74,6 +74,11 @@ const daftar_sasihBali = ["sasih",
   "kapitu", "kawolu", "kasaṅă", "kadasă", "dĕṣṭă", "sadă"];
 const daftar_sisipanSasihBali = ["", "mală", "nampih"];
 const daftar_keteranganTanggalBali = ["", "pĕnaṅgal", "paṅĕloṅ", "purnamă", "tilĕm"];
+// Saṅkĕr pengalihan (urutan ṅunaratri tiap 63 hari, wuku maju 9): éka suṅsaṅ,
+// dwi tambir, tri klawu, catur warigă, pañca pahaṅ, sad bală, sapta kulantir,
+// aṣṭa laṅkir, nawa uyé, daša sintă (sistem/saka-bali.js jd2pengalihanBali)
+const daftar_sangkerBali = ["saṅkĕr", "éka", "dwi", "tri", "catur", "pañca", "sad", "sapta", "aṣṭa", "nawa", "daša"];
+
 // Nama tiŧi (taṅgal 1-15) pĕnaṅgal dan paṅĕloṅ, urip taṅgal, dan nama hari menurut
 // taṅgal (1-15 pĕnaṅgal, 16-30 paṅĕloṅ 1-15)
 const daftar_tithiPenanggalBali = ["tiŧi pĕnaṅgal",

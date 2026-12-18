@@ -174,6 +174,24 @@ function jd2sakaBali(jd) {
   };
 }
 
+// Saṅkĕr dan bagian pengalihan untuk hari ṅunaratri (null bila bukan ṅunaratri).
+// Ṅunaratri jatuh tiap 63 hari (= 9 wuku, 64 taṅgal); sepuluh saṅkĕr diberi nama
+// menurut wukunya mulai éka suṅsaṅ (wuku 10), satu bagian = 10 saṅkĕr = 630 hari
+// = 640 taṅgal, sehingga letak ṅunaratri éka suṅsaṅ maju 10 taṅgal tiap bagian:
+// bagian 1 pĕnaṅgal 14/15 (purnamă, seperti tabel Pengalihan Pangalantaka),
+// bagian 2 paṅĕloṅ 9/10, bagian 3 pĕnaṅgal 4/5; tiga bagian = 1890 hari.
+// Butuh: sistem/pawukon.js (jd2wuku)
+function jd2pengalihanBali(jd) {
+  const s = jd2sakaBali(jd);
+  if (!s.tanggalNgunaratri) return null;
+  const sangker = modulo((jd2wuku(jd) - 10) * 9, 10) + 1;       // 9 × 9 ≡ 1 (mod 10)
+  const paro = s.keteranganTanggal === 2 || s.keteranganTanggal === 4 ? 2 : 1;
+  const t30 = (paro - 1) * 15 + s.tanggalSasih;                 // taṅgal pertama hari itu, 1-30
+  const tEka = modulo(t30 - (sangker - 1) * 64, 30);            // taṅgal pada éka suṅsaṅ bagian ini
+  const bagian = { 14: 1, 24: 2, 4: 3 }[tEka] ?? 0;
+  return { sangker, bagian };
+}
+
 // Urip sasih (indeks = nomor sasih 1-12; sasih sisipan memakai urip sasih yang diulangnya)
 const urip_sasihBali = [0, 4, 6, 6, 5, 8, 8, 9, 3, 3, 7, 1, 1];
 

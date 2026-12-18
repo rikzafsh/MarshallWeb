@@ -182,6 +182,27 @@ function cek(nama, kondisi, info = "") {
     cek("bulan wuku mulai Rĕdité dan berakhir pada tumpĕk yang menamainya", !salah && B.length === 13, `(${salah})`);
 }
 
+// 2f. Saṅkĕr dan bagian pengalihan
+{
+    const p = (y, m, d) => JSON.stringify(c.jd2pengalihanBali(c.greg2JD(y, m, d)));
+    cek("éka suṅsaṅ: 17/9/2024 bagian 1 (14/15), 9/6/2026 bagian 2 (9/10), 27/12/2022 bagian 3 (4/5)",
+        p(2024, 9, 17) === '{"sangker":1,"bagian":1}' && p(2026, 6, 9) === '{"sangker":1,"bagian":2}' && p(2022, 12, 27) === '{"sangker":1,"bagian":3}');
+    let salah = 0, n = 0, lalu = null;
+    for (let jd = c.greg2JD(1975, 1, 1); jd < c.greg2JD(2040, 1, 1); jd++) {
+        const x = c.jd2pengalihanBali(jd);
+        if (!x) continue;
+        n++;
+        if (!x.bagian || c.jd2wuku(jd) !== ((10 + 9 * (x.sangker - 1) - 1) % 30) + 1) salah++;
+        // saṅkĕr maju satu tiap ṅunaratri; bagian maju sesudah daša
+        if (lalu && jd - lalu.jd === 63) {
+            const harapS = lalu.sangker % 10 + 1, harapB = lalu.sangker === 10 ? lalu.bagian % 3 + 1 : lalu.bagian;
+            if (x.sangker !== harapS || x.bagian !== harapB) salah++;
+        }
+        lalu = { jd, ...x };
+    }
+    cek(`saṅkĕr dan bagian berurutan untuk ${n} ṅunaratri 1975-2039`, !salah && n > 300, `(${salah})`);
+}
+
 // 3. Pemilihan dewasa ayu
 {
     const a = c.greg2JD(2026, 1, 1), b = c.greg2JD(2026, 12, 31);
