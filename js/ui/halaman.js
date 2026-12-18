@@ -225,9 +225,15 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
 // memakai id yang sama agar gaya CSS ber-id tetap berlaku; karena wadah ini
 // diletakkan di akhir <body>, getElementById tetap menemukan elemen asli.
 // Saat dicetak, body.mode-cetak-tahunan hanya menampilkan wadah ini.
-// Kertas dikunci A3 tegak (margin 10 mm) dan wadah selebar isi kertas (277 mm)
-// sejak di layar, supaya teks salinan dipaskan pada lebar yang sama dengan
-// hasil cetak. Wadah dibuang setelah cetak selesai (afterprint).
+// Setiap bulan disusun selebar tampilan web desktop (LEBAR_CETAK_PX) di dalam
+// .halaman-isi, lalu diperkecil seragam (transform: scale; .halaman-cetak di
+// luarnya diberi ukuran hasil skala) agar muat satu halaman A3 tegak (margin
+// 10 mm):
+// tata letak dan proporsinya sama dengan di web. Karena lebarnya tetap dalam
+// px, hasil cetak tidak bergantung pada lebar jendela atau kertas, dan teks
+// salinan cukup dipaskan sekali. Wadah dibuang setelah cetak selesai (afterprint).
+const LEBAR_CETAK_PX = 1320;          // lebar .container Bootstrap terlebar (≥ 1400 px)
+
 function cetakSetahun(gambarBulan, judul = "") {
     document.getElementById("cetak-tahunan")?.remove();
     const wadah = document.createElement("div");
@@ -239,12 +245,16 @@ function cetakSetahun(gambarBulan, judul = "") {
         gambar();
         const halaman = document.createElement("div");
         halaman.className = "halaman-cetak";
+        const isi = document.createElement("div");
+        isi.className = "halaman-isi";
+        isi.style.width = `${LEBAR_CETAK_PX}px`;
+        halaman.appendChild(isi);
         for (const el of sumber()) {
             const salinan = el.cloneNode(true);
             // nilai <select>/<input> tidak ikut tersalin oleh cloneNode
             const asli = el.querySelectorAll("select, input");
             salinan.querySelectorAll("select, input").forEach((s, i) => { s.value = asli[i].value; });
-            halaman.appendChild(salinan);
+            isi.appendChild(salinan);
         }
         wadah.appendChild(halaman);
     }
@@ -254,6 +264,20 @@ function cetakSetahun(gambarBulan, judul = "") {
     document.body.appendChild(wadah);
     document.body.classList.add("mode-cetak-tahunan");
     if (typeof pasGrid === "function") wadah.querySelectorAll(".outer-table").forEach(pasGrid);
+
+    // ukuran isi kertas dalam px (A3 tegak 297 × 420 mm dikurangi margin 2 × 10 mm)
+    const ukur = document.createElement("div");
+    ukur.style.cssText = "position:absolute; visibility:hidden; width:277mm; height:400mm";
+    document.body.appendChild(ukur);
+    const lebarKertas = ukur.offsetWidth, tinggiKertas = ukur.offsetHeight;
+    ukur.remove();
+    for (const isi of wadah.querySelectorAll(".halaman-isi")) {
+        const tinggi = isi.offsetHeight;
+        const skala = Math.floor(Math.min(lebarKertas / LEBAR_CETAK_PX, tinggiKertas / tinggi) * 0.99 * 1000) / 1000;
+        isi.style.transform = `scale(${skala})`;
+        isi.parentElement.style.width = `${LEBAR_CETAK_PX * skala}px`;
+        isi.parentElement.style.height = `${tinggi * skala}px`;
+    }
 
     const judulLama = document.title;
     if (judul) document.title = judul;          // nama berkas PDF bawaan

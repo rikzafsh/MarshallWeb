@@ -215,11 +215,21 @@
     position: absolute;
     left: -100000px;          /* di layar: tetap dirender (untuk pemasan teks) tetapi tak terlihat */
     top: 0;
-    width: 277mm;             /* lebar isi kertas A3 tegak (297 mm − 2 × 10 mm) */
+    /* lebar diatur ui/halaman.js (LEBAR_CETAK_PX, selebar tampilan web) */
 }
 
 #cetak-tahunan .container {
-    max-width: none;          /* jangan ikut titik henti Bootstrap: lebarnya = kertas */
+    max-width: none;          /* jangan ikut titik henti Bootstrap: lebarnya = wadah */
+}
+
+.halaman-cetak {
+    overflow: hidden;
+    margin: 0 auto;           /* bulan yang dibatasi tingginya diletakkan di tengah */
+}
+
+.halaman-isi {
+    display: flow-root;       /* margin isi ikut terhitung dalam tinggi halaman */
+    transform-origin: top left;
 }
 
 @media print {
@@ -231,6 +241,7 @@
     }
     .halaman-cetak {
         break-after: page;
+        break-inside: avoid;
     }
     .halaman-cetak:last-child {
         break-after: auto;

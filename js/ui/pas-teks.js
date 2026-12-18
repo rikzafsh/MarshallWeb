@@ -111,7 +111,7 @@ function pasangPasTeks(jalankan) {
 //      supaya tinggi baris kalender tidak bertambah;
 //   3. teks mengalir (.alir) dikecilkan bila lebih tinggi dari wadahnya.
 // Mengembalikan fungsi yang dipanggil halaman setiap selesai menggambar grid.
-// Grid salinan untuk cetak setahun (#cetak-tahunan, ui/halaman.js) ikut dipaskan.
+// pasGrid juga dipakai cetakSetahun (ui/halaman.js) untuk grid salinan.
 function pasGrid(kalender) {
     if (!kalender) return;
     pasTeks(kalender);
@@ -124,6 +124,5 @@ function pasGrid(kalender) {
 function pasangPasGrid(idTabel) {
     return pasangPasTeks(() => {
         pasGrid(document.getElementById(idTabel));
-        document.querySelectorAll("#cetak-tahunan .outer-table").forEach(pasGrid);
     });
 }
