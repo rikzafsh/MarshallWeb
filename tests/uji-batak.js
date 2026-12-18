@@ -19,16 +19,17 @@ function cek(nama, kondisi, info = "") {
 const jd = (y, m, d) => c.greg2JD(y, m, d);
 const tgl = x => { const g = c.jd2greg(x); return `${g.day}/${g.month}/${g.year}`; };
 
-// 1. Fase Bulan ringan (Meeus 49) dibandingkan dengan persis, 1900-2050
+// 1. Fase Bulan ringan (Meeus 49) dibandingkan dengan persis, 1800-2050 (sebelum perbaikan
+//    ΔT persis 1800-1920 di vendor/persis/core/dynamical_time.js, selisihnya sampai berjam-jam)
 {
     const { ctx: a } = muatHalaman("jawa-kuno.html");
     vm.runInContext(fs.readFileSync(path.join(AKAR, "js/sistem/astronomi-ringan.js"), "utf8"), a);
     let maks = 0, maksP = 0;
-    for (let k = a.jd2nomorBulanBaru(jd(1900, 1, 15)); k < a.jd2nomorBulanBaru(jd(2050, 1, 1)); k++) {
+    for (let k = a.jd2nomorBulanBaru(jd(1800, 1, 15)); k < a.jd2nomorBulanBaru(jd(2050, 1, 1)); k++) {
         maks = Math.max(maks, Math.abs(a.jdBulanBaruRingan(k) - a.jdBulanBaru(k)));
         maksP = Math.max(maksP, Math.abs(a.jdPurnamaRingan(k) - a.jdPurnama(k)));
     }
-    cek("ijtimak dan purnama 1900-2050 berselisih < 1 menit dari persis",
+    cek("ijtimak dan purnama 1800-2050 berselisih < 1 menit dari persis",
         maks * 1440 < 1 && maksP * 1440 < 1, `(${(maks * 1440).toFixed(2)}, ${(maksP * 1440).toFixed(2)} menit)`);
     let s = 0;
     for (let x = jd(1900, 1, 1); x < jd(2050, 1, 1); x += 41) {
@@ -36,6 +37,13 @@ const tgl = x => { const g = c.jd2greg(x); return `${g.day}/${g.month}/${g.year}
         s = Math.max(s, d > 180 ? 360 - d : d);
     }
     cek("bujur Matahari 1900-2050 berselisih < 0,02°", s < 0.02, `(${s.toFixed(4)}°)`);
+    // ΔT persis = Espenak-Meeus + koreksi percepatan pasang surut Bulan (-0,000012932 (y-1955)²)
+    let dt = 0;
+    for (let y = 1620; y < 2005; y += 1) {
+        const p = a.jd2deltaT(jd(y, 7, 1)), r = a.deltaTRingan(y + 0.5) + (y < 1955 ? -0.000012932 * (y + 0.5 - 1955) ** 2 : 0);
+        dt = Math.max(dt, Math.abs(p - r));
+    }
+    cek("ΔT persis 1620-2004 sama dengan rumus Espenak-Meeus (< 0,1 detik)", dt < 0.1, `(${dt.toFixed(2)} detik)`);
 }
 
 // 2. Tabel 4.1: Tahun Baru Batak 2008-2022

@@ -1,5 +1,11 @@
 /**
  * dynamical_time.js — ΔT (TT−UT) dari polinomial Espenak–Meeus, plus JDE dan abad Julian.
+ *
+ * Diperbaiki di MarshallWeb (2026): polinom memakai ku = t/100 (abad), sehingga
+ * koefisien rumus asli (t dalam tahun) dikali 100^n. Tiga koefisien salah:
+ * 1800-1860 suku ku⁶ (-1699000 → -169900), 1860-1900 suku ku⁵ (/0.00000233174
+ * → /0.0000233174), 1900-1920 suku ku⁴ (-0.000197 t⁴ = -19700 ku⁴) hilang.
+ * Akibatnya ΔT 1800-1920 meleset sampai puluhan ribu detik (tests/uji-batak.js).
  * Sumber Dart: core/astronomy/dynamical_time.dart
  * Kelas: DynamicalTime
  * Fungsi: deltaT, deltaT2, jde, jc, jce, jm, jme
@@ -88,7 +94,7 @@ class DynamicalTime {
           4111.6 * ku3 -
           37436 * ku4 +
           121272 * ku5 -
-          1699000 * ku6 +
+          169900 * ku6 +
           87500 * ku7;
     } else if (dY > 1860 && dY <= 1900) {
       ku = (dY - 1860) / 100;
@@ -103,13 +109,13 @@ class DynamicalTime {
           2517.54 * ku2 +
           16806.68 * ku3 -
           44736.24 * ku4 +
-          ku5 / 0.00000233174;
+          ku5 / 0.0000233174;
     } else if (dY > 1900 && dY <= 1920) {
       ku = (dY - 1900) / 100;
       const ku2 = ku * ku;
       const ku3 = ku2 * ku;
 
-      dltT = -2.79 + 149.4119 * ku - 598.939 * ku2 + 6196.6 * ku3;
+      dltT = -2.79 + 149.4119 * ku - 598.939 * ku2 + 6196.6 * ku3 - 19700 * ku3 * ku;
     } else if (dY > 1920 && dY <= 1941) {
       ku = (dY - 1920) / 100;
       const ku2 = ku * ku;
@@ -237,7 +243,7 @@ class DynamicalTime {
           4111.6 * ku3 -
           37436 * ku4 +
           121272 * ku5 -
-          1699000 * ku6 +
+          169900 * ku6 +
           87500 * ku7;
     } else if (dY > 1860 && dY <= 1900) {
       ku = (dY - 1860) / 100;
@@ -252,13 +258,13 @@ class DynamicalTime {
           2517.54 * ku2 +
           16806.68 * ku3 -
           44736.24 * ku4 +
-          ku5 / 0.00000233174;
+          ku5 / 0.0000233174;
     } else if (dY > 1900 && dY <= 1920) {
       ku = (dY - 1900) / 100;
       const ku2 = ku * ku;
       const ku3 = ku2 * ku;
 
-      dltT = -2.79 + 149.4119 * ku - 598.939 * ku2 + 6196.6 * ku3;
+      dltT = -2.79 + 149.4119 * ku - 598.939 * ku2 + 6196.6 * ku3 - 19700 * ku3 * ku;
     } else if (dY > 1920 && dY <= 1941) {
       ku = (dY - 1920) / 100;
       const ku2 = ku * ku;
@@ -326,4 +332,3 @@ class DynamicalTime {
     return jce / 10.0;
   }
 }
-
