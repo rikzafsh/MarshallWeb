@@ -34,6 +34,7 @@ js/
     pawukon-bali.js       jejepan, ingkel, lintang Bali, watek, eka jala rsi, urip Bali
     saka-bali.js          kalender Saka Bali: sasih, mala/nampih, pĕnaṅgal/paṅĕloṅ, pratithi,
                           sasih dalam satu tahun Saka
+                          pangalihan masa depan (aritmetis, tiap 709 selang ṅunaratri ≈ 122 tahun)
     tenganan.js           kalender Tenganan Pegringsingan: tahun I/II/III, kapat sep
     jawa.js               jawa2jd/jd2jawa, windu, kurup, jaman, siklus tahun, naga
     masa.js               måså wuku, pranåtå måṅså, saṅgråhå, pali, purwå måså

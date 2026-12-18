@@ -74,15 +74,21 @@ function proyek(jd) {
 }
 
 // 1. Sama dengan pustaka asal: setiap hari 1950-2050 (termasuk masa aturan khusus
-//    Saka 1914-1924), setiap 7 hari 1700-1950 dan 2050-2300
+//    Saka 1914-1924), setiap 7 hari 1700-1950 dan 2050-2300. Sejak pangalihan
+//    masa depan pertama (2122) unsur Saka sengaja berbeda; hanya unsur pawukon dibandingkan.
 {
     const beda = {};
     let hari = 0;
+    const batas = c._sbMulaiPangalihan(1);
+    const unsurSaka = ["tahunSaka", "sasih", "sisipan", "tanggalSasih", "tanggalNgunaratri", "keteranganTanggal", "pratithi", "rahinan"];
     const banding = jd => {
         const g = c.jd2greg(jd, true);
         const a = rujukan(g.year, g.month, g.day), b = proyek(jd);
         hari++;
-        for (const k in a) if (a[k] !== b[k]) (beda[k] ??= []).push(`${g.day}-${g.month}-${g.year}: ${a[k]} / ${b[k]}`);
+        for (const k in a) {
+            if (jd >= batas && unsurSaka.includes(k)) continue;
+            if (a[k] !== b[k]) (beda[k] ??= []).push(`${g.day}-${g.month}-${g.year}: ${a[k]} / ${b[k]}`);
+        }
     };
     for (let jd = c.greg2JD(1950, 1, 1); jd < c.greg2JD(2050, 1, 1); jd++) banding(jd);
     for (let jd = c.greg2JD(1700, 1, 1); jd < c.greg2JD(1950, 1, 1); jd += 7) banding(jd);
@@ -177,6 +183,35 @@ function proyek(jd) {
         nt(1948) === "kudă-rĕkată" && nt(1950) === "oré-kanyă" && nt(1944) === "macan-mină", [1948, 1950, 1944].map(nt).join(" "));
     cek("ṅuña sasih menurut tabel rah pĕṅuñan",
         c.sasihBali2ngunya(1, 1945) === 4 && c.sasihBali2ngunya(12, 1944) === 9 && c.sasihBali2ngunya(7, 1948) === 2);
+}
+
+// Pangalihan masa depan: tiap ±122 tahun satu taṅgal dilompati pada tilĕm dan
+// ṅunaratri maju satu hari dengan pasangan taṅgal yang sama
+{
+    const tg = jd => { const s = c.jd2sakaBali(jd);
+        return { t: ((s.keteranganTanggal === 2 || s.keteranganTanggal === 4) ? 15 : 0) + s.tanggalSasih, ng: !!s.tanggalNgunaratri, ket: s.keteranganTanggal }; };
+    const g1 = c.jd2greg(c._sbMulaiPangalihan(1)), g3 = c.jd2greg(c._sbMulaiPangalihan(3));
+    cek("pangalihan ke-1 pada tilĕm Juni 2122, ke-3 Januari 2367",
+        g1.year === 2122 && g1.month === 6 && g3.year === 2367 && g3.month === 1, `${g1.day}/${g1.month}/${g1.year} ${g3.day}/${g3.month}/${g3.year}`);
+    cek("sebelum 2122 tidak ada pangalihan", c.jd2pangalihanKeBali(c._sbMulaiPangalihan(1) - 1) === 0);
+    let salah = 0, lompat = 0, lalu = tg(c.greg2JD(2100, 1, 1)), ngLalu = null;
+    for (let jd = c.greg2JD(2100, 1, 2); jd < c.greg2JD(2700, 1, 1); jd++) {
+        const x = tg(jd), d = c.modulo(x.t - lalu.t, 30);
+        if (d !== (lalu.ng ? 2 : 1)) { if (d === 2 && !lalu.ng && x.ket === 4) lompat++; else salah++; }
+        if (x.ng) {
+            const selang = ngLalu === null ? 63 : jd - ngLalu;
+            if (selang !== 63 && selang !== 62) salah++;
+            if (!c.jd2pengalihanBali(jd).bagian) salah++;
+            ngLalu = jd;
+        }
+        lalu = x;
+    }
+    cek("2100-2700: taṅgal bersambung, 5 lompatan tepat di tilĕm, selang ṅunaratri 63/62, bagian terisi",
+        !salah && lompat === 5, `salah ${salah}, lompat ${lompat}`);
+    const p = (y, m, d) => JSON.stringify(c.jd2pengalihanBali(c.greg2JD(y, m, d)));
+    cek("éka: soma umanis suṅsaṅ 11-1-2123, saniscară wagé juluṅwaṅi 16-12-2367 (bagian 1, 2)",
+        p(2123, 1, 11) === '{"sangker":1,"bagian":1}' && p(2367, 12, 16) === '{"sangker":1,"bagian":2}'
+        && c.jd2wuku(c.greg2JD(2367, 12, 16)) === 9, `${p(2123, 1, 11)} ${p(2367, 12, 16)}`);
 }
 
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);

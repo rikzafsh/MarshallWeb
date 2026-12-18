@@ -18,6 +18,16 @@
 //   - tahun Saka bertambah saat masuk sasih Kadasa (sehari sesudah Tilem Kasaṅa);
 //   - sasih sisipan menurut tahun Saka mod 19, dengan aturan lain pada masa
 //     Saka 1914-1924 ("SK" di pustaka asal) dan beberapa pengecualian.
+//   - pangalihan masa depan (tambahan, bukan dari pustaka asal): sasih
+//     pangalantaka (63/64 × 30 = 29,53125 hari) lebih panjang 0,00066 hari
+//     daripada rata-rata bulan sinodis (29,530589 hari), sehingga taṅgal
+//     tertinggal satu hari dari Bulan tiap ±122 tahun. Seperti pangalihan 2000
+//     (Eka Suṅsaṅ ke Pon → ke Paiṅ), satu taṅgal dilompati pada hari tilĕm
+//     (paṅĕloṅ 13 → tilĕm) dan sejak itu seluruh hitungan maju satu hari, sehingga
+//     ṅunaratri jatuh sehari lebih awal dengan pasangan taṅgal yang sama.
+//     Aturannya aritmetis, tanpa hitungan astronomi: pangalihan ke-k berlaku
+//     mulai tilĕm pertama sesudah 709k selang ṅunaratri (709 × 63 hari ≈ 122,3
+//     tahun) dari acuan 2000; yang pertama 2122. Hari sebelumnya tidak berubah.
 // Aturan ini adalah aturan modern; hasil jauh sebelum/sesudah abad ke-20
 // adalah perpanjangan aturan itu, belum tentu praktik pada masanya.
 //
@@ -46,6 +56,40 @@ const _SB_SK_AKHIR = greg2JD(2003, 1, 3);
 const _SB = { KASA: 0, KARO: 1, KATIGA: 2, KAPITU: 6, KAWOLU: 7, KASANGA: 8, KADASA: 9, DESTHA: 10, SADHA: 11 };
 
 const _sbAcuan = jd => jd < _SB_BATAS_ACUAN ? _SB_ACUAN_1971 : _SB_ACUAN_2000;
+
+// ---- Pangalihan masa depan ----
+const _SB_SELANG_PANGALIHAN = 709;                // selang ṅunaratri antarpangalihan
+const _sbAwalPangalihan = [];                     // [k] = JD mulai pangalihan ke-k (k ≥ 1)
+
+// Hari tilĕm menurut hitungan dasar acuan 2000 (tanpa pangalihan)
+function _sbTilemDasar(jd) {
+  const [tanggal, pangelong, ngunaratri] = _sbInfoTanggal(_SB_ACUAN_2000, jd);
+  return pangelong && (tanggal === 15 || (tanggal === 14 && ngunaratri === 1));
+}
+const _sbNgunaratriDasar = jd => _sbInfoTanggal(_SB_ACUAN_2000, jd)[2] === 1;
+
+// JD hari pertama pangalihan ke-k: hari D pertama sesudah 709k selang ṅunaratri
+// yang menurut hitungan baru (D + k) tilĕm, tanpa ṅunaratri di sekitarnya,
+// sehingga hanya paṅĕloṅ 14 yang dilompati
+function _sbMulaiPangalihan(k) {
+  if (_sbAwalPangalihan[k] === undefined) {
+    let d = _SB_ACUAN_2000.jd + _SB_HARI_NGUNARATRI * _SB_SELANG_PANGALIHAN * k;
+    while (!(_sbTilemDasar(d + k) && !_sbNgunaratriDasar(d + k) &&
+             !_sbNgunaratriDasar(d + k - 1) && !_sbNgunaratriDasar(d + k - 2))) d++;
+    _sbAwalPangalihan[k] = d;
+  }
+  return _sbAwalPangalihan[k];
+}
+
+// Banyaknya pangalihan masa depan yang sudah berlaku pada JD itu (0 sebelum 2122)
+function jd2pangalihanKeBali(jd) {
+  const j = jd2midnight(jd);
+  if (j < _SB_BATAS_ACUAN) return 0;
+  let k = Math.max(0, Math.floor((j - _SB_ACUAN_2000.jd) / (_SB_HARI_NGUNARATRI * _SB_SELANG_PANGALIHAN)));
+  while (k > 0 && _sbMulaiPangalihan(k) > j) k--;
+  while (_sbMulaiPangalihan(k + 1) <= j) k++;
+  return k;
+}
 
 // Hasil _sbHitungSasih hanya bergantung pada acuan, banyaknya sasih dari acuan,
 // dan tanda selisih hari, sehingga semua hari dalam satu sasih berbagi hasil.
@@ -142,8 +186,9 @@ function _sbInfoTanggal(acuan, jd) {
 //     tanggalSasih (1-15), tanggalNgunaratri (taṅgal kedua pada hari ṅunaratri, selain itu 0),
 //     keteranganTanggal (1 pĕnaṅgal, 2 paṅĕloṅ, 3 purnamă, 4 tilĕm) }
 function jd2sakaBali(jd) {
-  const j = jd2midnight(jd);
-  const acuan = _sbAcuan(j);
+  const j0 = jd2midnight(jd);
+  const acuan = _sbAcuan(j0);
+  const j = j0 + jd2pangalihanKeBali(j0);      // hitungan maju satu hari tiap pangalihan
   const [saka, sasih0, adaSisipan] = _sbInfoSasih(acuan, j);
   const [tanggal, pangelong, ngunaratri] = _sbInfoTanggal(acuan, j);
 
@@ -180,14 +225,20 @@ function jd2sakaBali(jd) {
 // = 640 taṅgal, sehingga letak ṅunaratri éka suṅsaṅ maju 10 taṅgal tiap bagian:
 // bagian 1 pĕnaṅgal 14/15 (purnamă, seperti tabel Pengalihan Pangalantaka),
 // bagian 2 paṅĕloṅ 9/10, bagian 3 pĕnaṅgal 4/5; tiga bagian = 1890 hari.
+// Pangalihan masa depan memajukan ṅunaratri satu hari dengan pasangan taṅgal
+// yang sama: Aṅgară Paiṅ → Soma Umanis → Rĕdité Kliwon Suṅsaṅ, lalu Saniscară
+// Wagé Juluṅwaṅi, sehingga sejak pangalihan ke-3 (±2366) éka jatuh pada
+// juluṅwaṅi (dwi mĕrakih, tri wayaṅ, …); wuku éka mundur satu tiap 7 pangalihan.
 // Butuh: sistem/pawukon.js (jd2wuku)
 function jd2pengalihanBali(jd) {
   const s = jd2sakaBali(jd);
   if (!s.tanggalNgunaratri) return null;
-  const sangker = modulo((jd2wuku(jd) - 10) * 9, 10) + 1;       // 9 × 9 ≡ 1 (mod 10)
+  // Aṅgară Suṅsaṅ = hari ke-65 (mulai 0) pawukon, maju satu hari tiap pangalihan
+  const wukuEka = Math.floor(modulo(65 - jd2pangalihanKeBali(jd), 210) / 7) + 1;
+  const sangker = modulo((jd2wuku(jd) - wukuEka) * 9, 10) + 1;  // 9 × 9 ≡ 1 (mod 10)
   const paro = s.keteranganTanggal === 2 || s.keteranganTanggal === 4 ? 2 : 1;
   const t30 = (paro - 1) * 15 + s.tanggalSasih;                 // taṅgal pertama hari itu, 1-30
-  const tEka = modulo(t30 - (sangker - 1) * 64, 30);            // taṅgal pada éka suṅsaṅ bagian ini
+  const tEka = modulo(t30 - (sangker - 1) * 64, 30);            // taṅgal pada éka bagian ini
   const bagian = { 14: 1, 24: 2, 4: 3 }[tEka] ?? 0;
   return { sangker, bagian };
 }
