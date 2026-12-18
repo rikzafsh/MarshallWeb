@@ -78,6 +78,21 @@
     font-size: 18px;
 }
 
+/* Tata letak menurun: hari = baris (judul di kiri), pekan = kolom (wuku di atas) */
+.kolom-judul-hari {
+    text-align: center;
+    vertical-align: middle !important;
+    background-color: #f8f9fa;
+    border: 1px solid black;
+    font-weight: bold;
+    font-size: 1.1rem;
+    padding: 5px !important;
+}
+.grid-menurun .kolom-mingguan .vertikal {
+    writing-mode: horizontal-tb;
+    transform: none;
+}
+
 /* ---------- 3. Sel kalender ---------- */
 /* Ukuran sel tetap: lebar kolom dari <colgroup>, tiap baris satu baris saja.
    Teks yang tidak muat dipersempit/dikecilkan oleh ui/pas-teks.js. */

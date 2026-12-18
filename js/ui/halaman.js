@@ -40,6 +40,8 @@ function isiElemen(id, html) {
 // Tombol di dalam form:
 //   data-geser="bulan:-1" | "bulan:1" | "tahun:-1" | "tahun:1"   turun/naik
 //   data-kini                                                     bulan yang sedang berjalan
+// Pilihan tata letak grid (mendatar/menurun, ui/grid-bulan.js) disisipkan ke
+// form sebelum tombol data-kini; pilihannya berlaku untuk semua halaman.
 // Saat kalender utama diganti, halaman pindah ke bulan kalender baru yang
 // memuat hari ini (bila sedang tampil) atau pertengahan bulan yang tampil.
 function pasangFormKalender({ kalender, render, kunciSimpan = null,
@@ -156,6 +158,20 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
         siapkanForm();
         keJd(jdHariIni());
         tampilkan();
+
+        // pilihan tata letak grid (hanya di halaman yang memuat ui/grid-bulan.js)
+        if (typeof tataLetakKalender === "function") {
+        const wadahTata = document.createElement("div");
+        wadahTata.className = "d-flex align-items-center gap-2";
+        wadahTata.innerHTML = `<label for="select-tata-letak" class="form-label text-nowrap mb-0">Tata letak:</label>
+            <select id="select-tata-letak" class="form-select form-select-sm w-auto">
+                <option value="mendatar">mendatar</option><option value="menurun">menurun</option>
+            </select>`;
+        elForm.insertBefore(wadahTata, elForm.querySelector("[data-kini]"));
+        const elTata = wadahTata.querySelector("select");
+        elTata.value = tataLetakKalender();
+        elTata.addEventListener("change", () => { simpanTataLetakKalender(elTata.value); tampilkan(); });
+        }
 
         elForm.addEventListener("submit", e => { e.preventDefault(); tampilkan(); });
         elKalender.addEventListener("change", () => gantiKalender(elKalender.value));
