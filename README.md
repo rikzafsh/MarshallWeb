@@ -11,6 +11,7 @@ bugis.html                halaman Kalender Bugis
 bali.html                 halaman Kalender Bali
 sasak.html                halaman Kalender Sasak
 sunda.html                halaman Kalender Sunda
+tengger.html              halaman Kalender Tengger
 jawa-kuno.html            halaman Kalender Jawa Kuno (jyotiṣa)
 wara.html                 perbandingan wara, wuku, dan bilaṅ antarkalender
 index.html                halaman pilihan kalender (beranda)
@@ -23,6 +24,7 @@ css/
   kalender-bali.css       khusus bali.html
   kalender-sasak.css      khusus sasak.html
   kalender-sunda.css      khusus sunda.html
+  kalender-tengger.css    khusus tengger.html
   kalender-jawa-kuno.css  khusus jawa-kuno.html
   wara.css                khusus wara.html
 js/
@@ -45,6 +47,8 @@ js/
     sasak.js              kalender Rowot Sasak: tanggal Hijriah windon, ngandaṅ rowot, mangsĕ
     sunda.js              kalender Sunda: Saka Sunda (surya), Caka Sunda (candra), induṅ poé,
                           pawukon dan wewaran Sunda
+    tengger.js            kalender Tengger: mecak tiga lingkaran (nĕmu gĕlaṅ), sasih, tahun
+                          landuṅ tiap 5 tahun, koreksi 2024, balungan, taliwaṅké, hari raya
     astronomi.js          pintu ke vendor/persis: bujur Matahari/Bulan, bulan baru, ΔT,
                           ayanāṃśa, Matahari terbit, purnama, gerhana Bulan (Meeus 54);
                           LOKASI_BAWAAN (Yogyakarta)
@@ -56,6 +60,7 @@ js/
     nama-bali.js          nama unsur kalender Bali (yang berbeda dari versi Jawa)
     nama-sasak.js         nama unsur kalender Sasak
     nama-sunda.js         nama unsur kalender Sunda
+    nama-tengger.js       nama unsur kalender Tengger
     nama-jyotisa.js       nama Jawa Kuno/jyotisa (bulan, tithi, nakṣatra, yoga, karaṇa, wara, wuku)
   primbon/
     primbon.js            fungsi primbon + DAFTAR_PRIMBON
@@ -78,6 +83,7 @@ js/
     bali.js               penyusun bali.html (hanya bagian khusus Bali)
     sasak.js              penyusun sasak.html (hanya bagian khusus Sasak)
     sunda.js              penyusun sunda.html (hanya bagian khusus Sunda)
+    tengger.js            penyusun tengger.html (hanya bagian khusus Tengger)
     jawa-kuno.js          penyusun jawa-kuno.html (hanya bagian khusus Jawa Kuno)
     wara.js               penyusun wara.html (perbandingan wara satu hari dan satu siklus)
     beranda.js            tanggal hari ini di kartu-kartu index.html
@@ -215,6 +221,7 @@ node tests/uji-struktur.js        # skrip termuat, DAFTAR_PRIMBON, global bocor,
 node tests/uji-sengkalan.js       # imbuhan, ketepatan pembaca pada korpus, pembuat
 node tests/uji-dewasa-bali.js     # syarat ala-ayuning dewasa Bali, pemilihan dewasa ayu
 node tests/uji-tenganan.js        # kalender Tenganan: panjang tahun, Agustus 2014, perang pandan
+node tests/uji-tengger.js         # kalender Tengger: tabel mecak, Tabel 3.10, Kasada 2012-2026, Karo
 ```
 
 `tests/muat.js` membaca urutan `<script>` langsung dari HTML, jadi uji selalu

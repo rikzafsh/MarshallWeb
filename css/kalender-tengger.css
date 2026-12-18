@@ -1,0 +1,37 @@
+/* =============================================================================
+   Gaya khusus tengger.html (dimuat setelah kalender.css)
+   ============================================================================= */
+
+.judul-tengger {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Tanggal yang memuat hari raya (selain purnama dan tilĕm) */
+.angka-rahinan {
+    color: #c0392b;
+}
+
+/* Taṅgal: pĕnaṅgal merah, paṅloṅ hitam (seperti kalender Bali) */
+.tanggal-penanggal {
+    color: #e73057;
+}
+.tanggal-panglong {
+    color: #000;
+}
+
+/* Yang dianggap buruk: pĕguron kala, tiga wĕniṅan aryaṅ, taliwaṅké */
+.tengger-ala {
+    color: #e73057;
+}
+
+/* Balungan yang dicantumkan sebagai hari baik */
+.balungan-baik {
+    font-weight: bold;
+}
+
+/* Taṅgal mecak di sel: pecahan diagonal (fitur OpenType frac Junicode) */
+.pecahan {
+    font-variant-numeric: diagonal-fractions;
+    font-feature-settings: "frac" 1;
+}

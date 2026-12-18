@@ -57,6 +57,18 @@ function kiniSunda(jd) {
         wuku ${daftar_wukuSunda[jd2wukuSunda(jd)]}`;
 }
 
+// Tengger: taṅgal, sasih, tahun, hari pasaran, wuku, hari raya
+function kiniTengger(jd) {
+    const t = jd2tengger(jd);
+    const ket = daftar_keteranganTanggalTengger[t.keterangan];
+    const tanggal = t.keterangan >= 3 ? ket : `${ket} ${t.tanggalMecak ? `${t.tanggal}/${t.tanggalMecak}` : t.tanggal}`;
+    const sisipan = daftar_sisipanSasihTengger[t.sisipan];
+    const hari = jd2hariRayaTengger(jd).filter(n => n < 9).map(n => daftar_hariRayaTengger[n]);
+    return `${tanggal}, sasih ${daftar_sasihTengger[t.sasih]}${sisipan ? " " + sisipan : ""} ${t.tahun};
+        ${daftar_saptawaraTengger[jd2w7(jd)]} ${daftar_pancawaraTengger[jd2w5(jd)]},
+        wuku ${daftar_wukuTengger[jd2wuku(jd)]}${hari.length ? `; <b>${hari.join(", ")}</b>` : ""}`;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const jd = jdHariIni();
     const g = jd2greg(jd);
@@ -64,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // satu kartu yang gagal tidak menghentikan kartu lain
     for (const [id, fn] of [["kini-jawa", kiniJawa], ["kini-bugis", kiniBugis], ["kini-bali", kiniBali], ["kini-sasak", kiniSasak],
-                           ["kini-sunda", kiniSunda]]) {
+                           ["kini-sunda", kiniSunda], ["kini-tengger", kiniTengger]]) {
         try { isiElemen(id, fn(jd)); } catch { /* biarkan kosong */ }
     }
 });
