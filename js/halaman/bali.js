@@ -161,7 +161,9 @@ function dataHari(jd, utama = "saka") {
     const merah = (isi, ya) => ya ? `<span class="wara-merah">${isi}</span>` : isi;
 
     return {
-        num: utamaGreg ? g.day : htmlTanggalSasih(s),
+        // taṅgal ṅunaratri ditulis sebagai pecahan OpenType (frac) agar muat: ¹⁴⁄₁₅
+        num: utamaGreg ? g.day
+            : htmlTanggalSasih(s, s.tanggalNgunaratri ? `<span class="pecahan">${s.tanggalSasih}/${s.tanggalNgunaratri}</span>` : teksTanggalSasih(s)),
         rahinan: utamaGreg && rahinan.length > 0,
         ekawara: daftar_ekawaraBali[w1] ? wara(daftar_ekawaraBali, urip_ekawaraBali, w1) : "",
         dwiwara: wara(daftar_dwiwaraBali, urip_dwiwaraBali, jd2w2Bali(jd)),

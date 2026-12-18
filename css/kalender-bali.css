@@ -35,3 +35,9 @@
 .wara-merah {
     color: #e73057;
 }
+
+/* Taṅgal ṅunaratri di sel: pecahan diagonal (fitur OpenType frac Junicode) */
+.pecahan {
+    font-variant-numeric: diagonal-fractions;
+    font-feature-settings: "frac" 1;
+}
