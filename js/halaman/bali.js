@@ -116,8 +116,17 @@ function teksTanggalSasih(s) {
 function kelasTanggalSasih(s) {
     return s.keteranganTanggal === 2 || s.keteranganTanggal === 4 ? "tanggal-pangelong" : "tanggal-penanggal";
 }
-function htmlTanggalSasih(s, isi = teksTanggalSasih(s)) {
+function htmlTanggalSasih(s, isi = teksTanggalSasihWarna(s)) {
     return `<span class="${kelasTanggalSasih(s)}">${isi}</span>`;
+}
+
+// Teks taṅgal; pada ṅunaratri yang melintasi paro (paṅĕloṅ 15/pĕnaṅgal 1, atau
+// pĕnaṅgal 15/paṅĕloṅ 1) taṅgal kedua diberi warna paronya sendiri
+function teksTanggalSasihWarna(s) {
+    const tp = sakaBali2tanggalParo(s);
+    if (tp.length < 2 || tp[0].paro === tp[1].paro) return teksTanggalSasih(s);
+    const kelas = tp[1].paro === 2 ? "tanggal-pangelong" : "tanggal-penanggal";
+    return `${tp[0].tanggal}/<span class="${kelas}">${tp[1].tanggal}</span>`;
 }
 
 // Tanggal Tĕṅanan untuk sel: "13 dĕṣṭă", pĕnaṅgal merah, paṅĕloṅ hitam
@@ -163,7 +172,7 @@ function dataHari(jd, utama = "saka") {
     return {
         // taṅgal ṅunaratri ditulis sebagai pecahan OpenType (frac) agar muat: ¹⁴⁄₁₅
         num: utamaGreg ? g.day
-            : htmlTanggalSasih(s, s.tanggalNgunaratri ? `<span class="pecahan">${s.tanggalSasih}/${s.tanggalNgunaratri}</span>` : teksTanggalSasih(s)),
+            : htmlTanggalSasih(s, s.tanggalNgunaratri ? `<span class="pecahan">${teksTanggalSasihWarna(s)}</span>` : teksTanggalSasih(s)),
         rahinan: utamaGreg && rahinan.length > 0,
         ekawara: daftar_ekawaraBali[w1] ? wara(daftar_ekawaraBali, urip_ekawaraBali, w1) : "",
         dwiwara: wara(daftar_dwiwaraBali, urip_dwiwaraBali, jd2w2Bali(jd)),
