@@ -69,6 +69,13 @@ function kiniTengger(jd) {
         wuku ${daftar_wukuTengger[jd2wuku(jd)]}${hari.length ? `; <b>${hari.join(", ")}</b>` : ""}`;
 }
 
+// Batak: hari dan nama hari Parhalaan, bulan, tahun (tahun Masehi awalnya)
+function kiniBatak(jd) {
+    const b = jd2batak(jd);
+    return `${b.hari} ${daftar_hariBatak[b.hari]}, bulan ${daftar_bulanBatak[b.bulan]}, taon ${b.tahun};
+        pomersa ${daftar_pomersaBatak[jd2pomersaBatak(jd)]}`;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const jd = jdHariIni();
     const g = jd2greg(jd);
@@ -76,7 +83,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // satu kartu yang gagal tidak menghentikan kartu lain
     for (const [id, fn] of [["kini-jawa", kiniJawa], ["kini-bugis", kiniBugis], ["kini-bali", kiniBali], ["kini-sasak", kiniSasak],
-                           ["kini-sunda", kiniSunda], ["kini-tengger", kiniTengger]]) {
+                           ["kini-sunda", kiniSunda], ["kini-tengger", kiniTengger],
+                           ["kini-batak", kiniBatak]]) {
         try { isiElemen(id, fn(jd)); } catch { /* biarkan kosong */ }
     }
 });

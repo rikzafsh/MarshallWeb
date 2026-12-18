@@ -1,0 +1,29 @@
+/* =============================================================================
+   Gaya khusus batak.html (dimuat setelah kalender.css)
+   ============================================================================= */
+
+.judul-batak {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Bona ni bulan (hari pertama bulan) */
+.angka-rahinan {
+    color: #c0392b;
+}
+
+/* Hari 1-15 (bulan terang) merah, 16-30 (bulan gelap) hitam */
+.hari-terang {
+    color: #e73057;
+}
+.hari-gelap {
+    color: #000;
+}
+
+/* Ijtimak (bulan baru) dan purnama */
+.fase-ijtimak {
+    color: #000;
+}
+.fase-purnama {
+    color: #e73057;
+}
