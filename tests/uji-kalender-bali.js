@@ -157,9 +157,16 @@ function proyek(jd) {
 
 {
     const rt = t => { const x = c.tahunSakaBali2rahTenggek(t); return `${x.rah}/${x.tenggek}/${x.windu}`; };
-    cek("rah/tĕṅgĕk/windu: 1948 → 4/3/4; 1944 → 12/2/4; 1945 → 1/3/4; 1 → 1/1/1; 121 → 1/1/4",
-        rt(1948) === "4/3/4" && rt(1944) === "12/2/4" && rt(1945) === "1/3/4" && rt(1) === "1/1/1" && rt(121) === "1/1/4",
-        [1948, 1944, 1945, 1, 121].map(rt).join(" "));
+    // kalender cetak: rah, tĕṅgĕk, windu (3 sĕṅară, 4 sañcayă)
+    const cetak = { 1915: "7/12/4", 1918: "10/12/4", 1940: "8/2/3", 1944: "12/3/4", 1945: "1/3/4", 1948: "4/3/4" };
+    cek("rah/tĕṅgĕk/windu sesuai kalender cetak 1915, 1918, 1940, 1944, 1945, 1948",
+        Object.entries(cetak).every(([t, v]) => rt(+t) === v), Object.keys(cetak).map(t => `${t}:${rt(+t)}`).join(" "));
+    let salah = 0;
+    for (let t = 1800; t < 2100; t++) {
+        const a = c.tahunSakaBali2rahTenggek(t), b = c.tahunSakaBali2rahTenggek(t + 1);
+        if (b.tenggek !== ((t + 1) % 12 === 0 ? (a.tenggek % 12) + 1 : a.tenggek)) salah++;
+    }
+    cek("tĕṅgĕk naik satu tiap tahun kelipatan 12, putaran 12", !salah);
 }
 
 {

@@ -231,16 +231,19 @@ function jd2pratithiSamutpada(jd) {
 
 // Rah, tĕṅgĕk, dan windu tahun Saka:
 //   rah     = ((tahun - 1) mod 12) + 1                 putaran 12 tahun
-//   tĕṅgĕk  = ((tahun - 1) div 12) mod 10 + 1          naik satu tiap rah habis, putaran 10
-//           = MOD(INT((tahun + 11) / 12) - 1; 10) + 1
+//   tĕṅgĕk  = ((tahun div 12) + 8) mod 12 + 1          naik satu tiap 12 tahun (pada tahun
+//           kelipatan 12, bukan pada rah 1), putaran 12 → 144 tahun; = angka "puluhan"
+//           duodesimal dari (tahun - 36), 0 dibaca 12. Dicocokkan dengan kalender cetak:
+//           1915 → 12, 1918 → 12, 1940 → 2, 1944 → 3, 1945 → 3, 1948 → 3
+//           (1939 tertulis 1, dianggap salah cetak; batas 1943/1944 belum pasti)
 //   windu   = MOD(INT((tahun + 9) / 8) - 1; 4) + 1     1 adi … 4 sañcayă
 //   dasa    = angka terakhir tahun (0 = 10)             nama: daftar_tahunDasaBali
 // Nama tahun putaran 12 (daftar_tahunRolasBali) mengikuti rah pĕṅuñan.
-// Rah × tĕṅgĕk = 120 tahun. mis. 1948 → rah 4, tĕṅgĕk 3, windu 4 (sañcayă).
+// mis. 1948 → rah 4, tĕṅgĕk 3, windu 4 (sañcayă).
 function tahunSakaBali2rahTenggek(tahun) {
   return {
     rah: modulo(tahun - 1, 12) + 1,
-    tenggek: modulo(Math.floor((tahun - 1) / 12), 10) + 1,
+    tenggek: modulo(Math.floor(tahun / 12) + 8, 12) + 1,
     windu: modulo(Math.floor((tahun + 9) / 8) - 1, 4) + 1,
     dasa: modulo(tahun - 1, 10) + 1,
   };
