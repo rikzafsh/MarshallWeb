@@ -88,7 +88,8 @@ function htmlKolomCaka(jdAwal, jdAkhir) {
     return `
         <span class="judul-sunda bold">${judul}</span><br>
         <b>tanggal:</b> ${teksTanggalCaka(a.tanggalCakaSunda)} &ndash; ${teksTanggalCaka(b.tanggalCakaSunda)};
-        <b>tahun:</b> ${rentangNilai(panjang(a.tahunCakaSunda), panjang(b.tahunCakaSunda))}<br>
+        <b>tahun:</b> ${rentangNilai(panjang(a.tahunCakaSunda), panjang(b.tahunCakaSunda))};
+        <b>tĕmbĕy:</b> ${rentangNilai(tahunCakaSunda2tembey(a.tahunCakaSunda), tahunCakaSunda2tembey(b.tahunCakaSunda))}<br>
         <b>windu:</b> ${rentangNilai(teksWindu(a.tahunCakaSunda), teksWindu(b.tahunCakaSunda))}<br>
         <b>induṅ poé:</b> ${rentangNilai(teksIndungPoe(a.tahunCakaSunda), teksIndungPoe(b.tahunCakaSunda))}
     `;
@@ -104,7 +105,8 @@ function htmlKolomSaka(jdAwal, jdAkhir) {
     return `
         <span class="judul-sunda bold">${judul}</span><br>
         <b>tanggal:</b> ${a.tanggalSakaSunda} &ndash; ${b.tanggalSakaSunda};
-        <b>tahun:</b> ${rentangNilai(panjang(a.tahunSakaSunda), panjang(b.tahunSakaSunda))}
+        <b>tahun:</b> ${rentangNilai(panjang(a.tahunSakaSunda), panjang(b.tahunSakaSunda))};
+        <b>tĕmbĕy:</b> ${rentangNilai(tahunSakaSunda2tembey(a.tahunSakaSunda), tahunSakaSunda2tembey(b.tahunSakaSunda))}
     `;
 }
 
@@ -213,6 +215,7 @@ function blokTahunCaka(tahun) {
                 <b>awal:</b> ${formatGreg(jd2greg(awal))},<br>
                 <b>akhir:</b> ${formatGreg(jd2greg(akhir))},<br>
                 <b>panjang:</b> ${akhir - awal + 1} hari,<br>
+                <b>kala candra Sunda tĕmbĕy:</b> ${tahunCakaSunda2tembey(tahun)},<br>
                 <b>naktu taun:</b> ${teksNaktu(naktuTaunCakaSunda(tahun))},<br>
                 <b>windu:</b> ${teksWindu(tahun)},<br>
                 <b>induṅ poé:</b> ${teksIndungPoe(tahun)}
@@ -228,7 +231,8 @@ function blokTahunSaka(tahun) {
                 <b>awal:</b> ${formatGreg(jd2greg(awal))},<br>
                 <b>akhir:</b> ${formatGreg(jd2greg(akhir))},<br>
                 <b>panjang:</b> ${akhir - awal + 1} hari
-                (${isKabisatSakaSunda(tahun) ? "kabisat" : "biasa"})
+                (${isKabisatSakaSunda(tahun) ? "kabisat" : "biasa"}),<br>
+                <b>kala surya Sunda tĕmbĕy:</b> ${tahunSakaSunda2tembey(tahun)}
             </div>
         </div>`;
 }

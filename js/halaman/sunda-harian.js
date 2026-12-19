@@ -90,8 +90,8 @@ const ADAPTOR_SUNDA = {
     tabel(jd, utama) {
         const c = jd2cakaSunda(jd), s = jd2sakaSunda(jd);
         return { judul: "taṅgal", baris: [
-            ["caka", `${htmlTanggalCaka(c.tanggalCakaSunda)} ${bulanCakaPanjang(jd)}`],
-            ["saka", `${s.tanggalSakaSunda} ${bulanSakaPanjang(jd)}`],
+            ["caka", `${htmlTanggalCaka(c.tanggalCakaSunda)} ${bulanCakaPanjang(jd)} (tĕmbĕy ${tahunCakaSunda2tembey(c.tahunCakaSunda)})`],
+            ["saka", `${s.tanggalSakaSunda} ${bulanSakaPanjang(jd)} (tĕmbĕy ${tahunSakaSunda2tembey(s.tahunSakaSunda)})`],
             ["hijriah", dataHari(jd).hijriah],
             ...(utama === "gregorian" ? [] : [["grégorian", tanggalGregPanjang(jd)]]),
         ] };
@@ -109,10 +109,12 @@ const ADAPTOR_SUNDA = {
         const c = jd2cakaSunda(info.jdAwal).tahunCakaSunda, s = jd2sakaSunda(info.jdAwal).tahunSakaSunda;
         return [
             ["tahun Caka", rentangCetak(namaTahunCaka(c), namaTahunCaka(jd2cakaSunda(info.jdAkhir).tahunCakaSunda))],
+            ["kala candra tĕmbĕy", rentangCetak(tahunCakaSunda2tembey(c), tahunCakaSunda2tembey(jd2cakaSunda(info.jdAkhir).tahunCakaSunda))],
             ["naktu taun", teksNaktu(naktuTaunCakaSunda(c))],
             ["windu", teksWindu(c)],
             ["induṅ poé", teksIndungPoe(c)],
             ["tahun Saka", `${rentangCetak(s, jd2sakaSunda(info.jdAkhir).tahunSakaSunda)} (${isKabisatSakaSunda(s) ? "kabisat" : "biasa"})`],
+            ["kala surya tĕmbĕy", rentangCetak(tahunSakaSunda2tembey(s), tahunSakaSunda2tembey(jd2sakaSunda(info.jdAkhir).tahunSakaSunda))],
         ];
     },
     keterangan: [

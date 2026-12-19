@@ -189,5 +189,9 @@ cek("1948 Caka = kalabaṅ", TC[c.tahunCakaSunda2taun(1948)] === "kalabaṅ");
         K[c.kolenjerInditBaduy(5, 4, cari(1, 5))]);
 }
 
+// Kala Sunda tĕmbĕy
+cek("1963 Caka = 17682 kala candra Sunda tĕmbĕy", c.tahunCakaSunda2tembey(1963) === 17682);
+cek("1948 Saka = 17264 kala surya Sunda tĕmbĕy", c.tahunSakaSunda2tembey(1948) === 17264);
+
 console.log(gagal ? `\n${gagal} uji gagal.` : "\nSemua uji lulus.");
 process.exitCode = gagal ? 1 : 0;

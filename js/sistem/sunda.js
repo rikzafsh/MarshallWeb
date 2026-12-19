@@ -36,6 +36,10 @@
 // 1921-2040 tumpĕk kaliwon, dst. (tiap 120 tahun
 // mundur satu hari sepekan dan satu pancawara).
 //
+// Kala Sunda tĕmbĕy: angka tahun panjang, yaitu tahun Caka/Saka ditambah selisih
+// tetap (1963 Caka = 17682 kala candra Sunda tĕmbĕy, 1948 Saka = 17264 kala surya
+// Sunda tĕmbĕy); bergantinya bersama tahun Caka/Saka.
+//
 // Pawukon Sunda: wuku dan wara 1-10 (lihat bagian pawukon di bawah).
 //
 // Butuh: inti/format.js (modulo), inti/tanggal.js (jd2midnight, jd2hariPekan),
@@ -216,6 +220,19 @@ function jd2hariAwalBulanCakaSunda(jd) {
 
 function jd2hariAwalTahunCakaSunda(jd) {
   return cakaSunda2jd(1, 1, jd2tahunCakaSunda(jd));
+}
+
+// ---- Kala Sunda tĕmbĕy ----
+
+const SELISIH_TEMBEY_CAKA_SUNDA = 17682 - 1963;   // 15719: kala candra Sunda tĕmbĕy
+const SELISIH_TEMBEY_SAKA_SUNDA = 17264 - 1948;   // 15316: kala surya Sunda tĕmbĕy
+
+function tahunCakaSunda2tembey(tahun) {
+    return tahun + SELISIH_TEMBEY_CAKA_SUNDA;
+}
+
+function tahunSakaSunda2tembey(tahun) {
+    return tahun + SELISIH_TEMBEY_SAKA_SUNDA;
 }
 
 // ---- Naktu ----

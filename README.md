@@ -49,6 +49,7 @@ js/
     hijriah-bugis.js      kalender Hijriah Bugis (sipariyama, taqwīm)
     sasak.js              kalender Rowot Sasak: tanggal Hijriah windon, ngandaṅ rowot, mangsĕ
     sunda.js              kalender Sunda: Saka Sunda (surya), Caka Sunda (candra), induṅ poé,
+                          kala Sunda tĕmbĕy,
                           pawukon dan wewaran Sunda
     tengger.js            kalender Tengger: mecak tiga lingkaran (nĕmu gĕlaṅ), sasih, tahun
                           landuṅ tiap 5 tahun, koreksi 2024, balungan, taliwaṅké, hari raya
