@@ -42,7 +42,8 @@ js/
                           pangalihan masa depan (aritmetis, tiap 709 selang ṅunaratri ≈ 122 tahun)
     tenganan.js           kalender Tenganan Pegringsingan: tahun I/II/III, kapat sep
     jawa.js               jawa2jd/jd2jawa, windu, kurup, jaman, siklus tahun, naga
-    masa.js               måså wuku, pranåtå måṅså, saṅgråhå, pali, purwå måså
+    masa.js               måså wuku, pranåtå måṅså, saṅgråhå, pali, purwå måså; kebalikan
+                          måså wuku dan pranåtå måṅså (kalender utama halaman Jawa)
     hijriah.js            Hijriah dari tabel KHGT
     bilang-bugis.js       siklus hari Bugis (bilaṅ 3, 4, 5, 9, 20, 60)
     bugis.js              kalender Bugis (bilaṅ tauṅ): bugis2jd/jd2bugis

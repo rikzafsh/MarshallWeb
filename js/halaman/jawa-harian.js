@@ -65,15 +65,25 @@ const ADAPTOR_JAWA = {
     hariMini: ["ak", "sn", "sl", "rb", "km", "jm", "st"],
     hariMiniPanjang: daftar_saptawara.slice(1),
 
-    angka: jd => `${jd2tanggalJawa(jd)}`,
-    judulBulan: b => bulanJawaPanjang(b.jdAwal),
+    angka: (jd, utama) => `${tanggalUtamaJawa(jd, utama)}`,
+    judulBulan: (b, info) => {
+        if (info.utama === "pranataMangsa") {
+            const m = jd2pranataMangsa(b.jdAwal);
+            return `${bernomor(daftar_masaWuku, m.bulanMangsa)} ${m.tahunMangsa}`;
+        }
+        if (info.utama === "masaWuku") {
+            const m = jd2masaWuku(b.jdAwal);
+            return `${bernomor(daftar_masaWuku, m.masaWuku)} ${jd2tahunMutlakMasaWuku(b.jdAwal)} ${daftar_paliWarsa[m.tahunMasaWuku]}`;
+        }
+        return bulanJawaPanjang(b.jdAwal);
+    },
     bulanSistem: jd => {
         const { bulanJawa, tahunJawa } = jd2jawa(jd);
         return `${daftar_bulanJawa[bulanJawa]} ${tahunJawa}`;
     },
     namaHari: jd => `${daftar_saptawara[jd2w7(jd)]} ${daftar_pancawara[jd2w5(jd)]}`,
     sub: (jd, utama) => {
-        const awal = utama === "gregorian" ? `${jd2tanggalJawa(jd)} ${bulanJawaPanjang(jd)} &middot; ` : "";
+        const awal = utama !== "jawa" ? `${jd2tanggalJawa(jd)} ${bulanJawaPanjang(jd)} &middot; ` : "";
         return `${awal}wuku ${wukuPanjangJawa(jd)} &middot; nĕptu ${neptuHariJawa(jd)}`;
     },
     hariRaya: jd => {

@@ -1,8 +1,23 @@
 // =============================================================================
 // sistem/masa.js - måså wuku, pranåtå måṅså, saṅgråhå måså, pali måså,
-// dan purwå måså.
+// dan purwå måså. Kebalikan (tanggal -> JD) untuk måså wuku dan pranåtåmåṅså
+// supaya keduanya bisa menjadi kalender utama halaman Jawa.
 // Butuh: inti/tanggal.js (jd2greg, greg2JD)
 // =============================================================================
+
+// Måså wuku: 12 måså × 35 hari = 420 hari setahun. Tahun dalam siklus 60
+// (pali warsa) = tahunMasaWuku; tahun mutlak (untuk memilih tahun sebagai
+// kalender utama) dihitung dari awal rumus: tahun 1 mulai JD 3178,5.
+const MASA_WUKU_EPOCH_JD = 3178.5;
+
+function jd2tahunMutlakMasaWuku(jd) {
+  return Math.floor((jd - MASA_WUKU_EPOCH_JD) / 420) + 1;
+}
+
+// JD tanggal måså wuku (tanggal 1-35, måså 1-12, tahun mutlak)
+function masaWuku2jd(tanggal, masa, tahun) {
+  return MASA_WUKU_EPOCH_JD + (tahun - 1) * 420 + (masa - 1) * 35 + (tanggal - 1);
+}
 
 function jd2masaWuku(jd){
   const nomorMasaWuku = ((jd-238.5)%420)+1;
@@ -14,6 +29,22 @@ function jd2masaWuku(jd){
   return{
     tanggalMasaWuku, masaWuku, tahunMasaWuku, nomorMasaWuku, wukuMasa
   }
+}
+
+// Umur tiap måṅså (indeks 0 = kaså); kawolu menyerap kabisat Februari
+function umurMangsaPranata(kabisat) {
+    return [41, 23, 24, 25, 27, 43, 43, kabisat ? 27 : 26, 25, 24, 23, 41];
+}
+
+// JD tanggal pranåtå måṅså (tanggal, måṅså 1-12, tahun; tahun 1 = 22 Juni 1855)
+function pranataMangsa2jd(tanggal, mangsa, tahun) {
+    const tahunAwal = tahun + 1854;
+    const t = tahunAwal + 1;     // Februari yang dilalui tahun måṅså ini
+    const kabisat = (t % 4 === 0 && t % 100 !== 0) || t % 400 === 0;
+    const umur = umurMangsaPranata(kabisat);
+    let jd = greg2JD(tahunAwal, 6, 22);
+    for (let i = 0; i < mangsa - 1; i++) jd += umur[i];
+    return jd + tanggal - 1;
 }
 
 function jd2pranataMangsa(jd) {
@@ -39,20 +70,7 @@ function jd2pranataMangsa(jd) {
     const isKabisat = (tahunCekKabisat % 4 === 0 && tahunCekKabisat % 100 !== 0) || (tahunCekKabisat % 400 === 0);
 
     // 5. Susun Umur Hari Tiap Mangsa (Kawolu di indeks ke-7)
-    const umurMangsa = [
-        41, // 1. Kasa
-        23, // 2. Karo
-        24, // 3. Katelu
-        25, // 4. Kapat
-        27, // 5. Kalima
-        43, // 6. Kanem
-        43, // 7. Kapitu
-        isKabisat ? 27 : 26, // 8. Kawolu (Menyerap kabisat Februari)
-        25, // 9. Kasanga
-        24, // 10. Kadasa
-        23, // 11. Desta
-        41  // 12. Sada
-    ];
+    const umurMangsa = umurMangsaPranata(isKabisat);
 
     // 6. Hitung Jarak Hari
     // Dapatkan JD persis pada 22 Juni `tahunAwal`

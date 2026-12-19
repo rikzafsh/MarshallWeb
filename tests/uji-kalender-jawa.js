@@ -122,5 +122,20 @@ function cek(nama, kondisi, info = "") {
         && julian2JD(1582, 10, 5) === greg2JD(1582, 10, 15));
 }
 
+// Pranåtåmåṅså dan måså wuku sebagai kalender utama: kebalikan tanggal -> JD
+{
+    const { jd2masaWuku, masaWuku2jd, jd2tahunMutlakMasaWuku, jd2pranataMangsa, pranataMangsa2jd } = ctx;
+    let salah = 0;
+    for (let jd = greg2JD(1700, 1, 1); jd < greg2JD(2300, 1, 1); jd++) {
+        const m = jd2masaWuku(jd), y = jd2tahunMutlakMasaWuku(jd), p = jd2pranataMangsa(jd);
+        if (masaWuku2jd(m.tanggalMasaWuku, m.masaWuku, y) !== jd) salah++;
+        if ((y - 1) % 60 + 1 !== m.tahunMasaWuku) salah++;
+        if (pranataMangsa2jd(p.tanggalMangsa, p.bulanMangsa, p.tahunMangsa) !== jd) salah++;
+    }
+    cek("måså wuku dan pranåtåmåṅså bolak-balik 1700-2300", salah === 0, `(${salah})`);
+    cek("1 kaså 1 pranåtåmåṅså = 22 Juni 1855", pranataMangsa2jd(1, 1, 1) === greg2JD(1855, 6, 22));
+    cek("tahun måså wuku 5853 mulai 1 kaså", jd2masaWuku(masaWuku2jd(1, 1, 5853)).nomorMasaWuku === 1);
+}
+
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
 process.exit(gagal === 0 ? 0 : 1);

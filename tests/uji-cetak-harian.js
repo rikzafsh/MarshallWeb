@@ -60,7 +60,7 @@ const teks = hasil => typeof hasil === "string" ? hasil : hasil.html;
 
 const DAFTAR = [
     ["bali.html", "ADAPTOR_BALI", [["saka", 1948], ["saka", 1946], ["gregorian", 2026]]],
-    ["jawa.html", "ADAPTOR_JAWA", [["jawa", 1960], ["gregorian", 2026]]],
+    ["jawa.html", "ADAPTOR_JAWA", [["jawa", 1960], ["gregorian", 2026], ["pranataMangsa", 172], ["masaWuku", 5853]]],
     ["sunda.html", "ADAPTOR_SUNDA", [["caka", 1963], ["saka", 1948], ["gregorian", 2026]]],
     ["sasak.html", "ADAPTOR_SASAK", [["sasak", 1448]]],
     ["bugis.html", "ADAPTOR_BUGIS", [["bugis", 1948]]],
