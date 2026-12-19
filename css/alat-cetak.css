@@ -1,0 +1,78 @@
+/* =============================================================================
+   css/alat-cetak.css - halaman Alat Cetak (cetak.html)
+   ============================================================================= */
+
+.alat-cetak {
+    max-width: 1100px;
+}
+
+.judul-halaman {
+    font-size: 1.8rem;
+    margin-bottom: 0.25rem;
+}
+
+.judul-bagian {
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-bottom: 2px solid #cdcff6;
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.75rem;
+}
+
+.teks-kaki {
+    font-size: 0.85rem;
+    border-top: 1px solid #e5e5f0;
+}
+
+.kotak-cetak {
+    padding: 1.5rem;
+    border: 1px solid #d8d9ee;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.kotak-cetak legend {
+    font-size: 1rem;
+}
+
+.pilihan-jenis {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 1rem 1rem 1rem 2.6rem;
+    border: 1px solid #d8d9ee;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.pilihan-jenis:has(input:checked) {
+    border-color: #3942df;
+    box-shadow: 0 4px 14px rgba(57, 66, 223, 0.15);
+}
+.pilihan-jenis input[type=radio] {
+    position: absolute;
+    left: 1rem;
+    top: 1.15rem;
+}
+.pilihan-judul {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+.pilihan-ket {
+    font-size: 0.92rem;
+    color: #555;
+}
+.pilihan-tata {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.4rem;
+    font-size: 0.92rem;
+}
+
+.catatan-cetak ul {
+    color: #444;
+}

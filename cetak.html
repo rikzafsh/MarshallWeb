@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alat Cetak Kalender</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dasar.css">
+    <link rel="stylesheet" href="css/alat-cetak.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-light bg-lavender shadow-sm">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand" href="index.html" title="Beranda">
+            <img src="assets/marshall-web-lengkap.png" alt="Marshall Web" class="navbar-logo">
+        </a>
+    </div>
+</nav>
+
+<main class="container alat-cetak py-4">
+    <h1 class="judul-halaman bold">Alat Cetak</h1>
+    <p class="text-muted">Membuat dokumen cetak setahun penuh dari salah satu kalender. Dokumen disiapkan di tab
+        baru, lalu dialog cetak peramban terbuka: pilih <b>Simpan sebagai PDF</b> untuk mendapatkan berkas PDF.</p>
+
+    <form id="form-cetak" class="kotak-cetak">
+        <div class="row g-3">
+            <div class="col-12 col-md-4">
+                <label for="cetak-kalender" class="form-label">Kalender</label>
+                <select id="cetak-kalender" class="form-select"></select>
+            </div>
+            <div class="col-12 col-md-4">
+                <label for="cetak-utama" class="form-label">Kalender utama</label>
+                <select id="cetak-utama" class="form-select"></select>
+            </div>
+            <div class="col-12 col-md-4">
+                <label for="cetak-tahun" class="form-label">Tahun (menurut kalender utama)</label>
+                <input id="cetak-tahun" type="number" class="form-control" placeholder="kosong: tahun berjalan">
+            </div>
+        </div>
+
+        <fieldset class="mt-4">
+            <legend class="form-label">Jenis cetakan</legend>
+            <div class="row g-3">
+                <div class="col-12 col-lg-4">
+                    <label class="pilihan-jenis">
+                        <input type="radio" name="cetak-jenis" value="setahun" checked>
+                        <span class="pilihan-judul">Cetak setahun</span>
+                        <span class="pilihan-ket">Kertas A3 tegak, satu bulan satu halaman, sama seperti tampilan
+                            web (diperkecil agar muat).</span>
+                        <span class="pilihan-tata">
+                            <label for="cetak-tata" class="text-nowrap">Tata letak:</label>
+                            <select id="cetak-tata" class="form-select form-select-sm w-auto">
+                                <option value="mendatar">mendatar</option><option value="menurun">menurun</option>
+                            </select>
+                        </span>
+                    </label>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <label class="pilihan-jenis">
+                        <input type="radio" name="cetak-jenis" value="sobek">
+                        <span class="pilihan-judul">Kalender sobek</span>
+                        <span class="pilihan-ket">Kertas A6 tegak, satu lembar per hari (satu sisi), dengan pita
+                            jilid di atas.</span>
+                    </label>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <label class="pilihan-jenis">
+                        <input type="radio" name="cetak-jenis" value="almanak">
+                        <span class="pilihan-judul">Almanak</span>
+                        <span class="pilihan-ket">Buku A5: sampul, keterangan, daftar isi, ringkasan tahun, lalu
+                            pembuka tiap bulan dan satu halaman per hari.</span>
+                    </label>
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+            <button type="submit" class="btn btn-primary px-4 fw-bold bg-royalBlue">Buat dan cetak</button>
+            <span id="cetak-ringkas" class="text-muted"></span>
+        </div>
+    </form>
+
+    <section class="mt-4 catatan-cetak">
+        <h2 class="judul-bagian">Saran di dialog cetak</h2>
+        <ul>
+            <li>Pilih tujuan <b>Simpan sebagai PDF</b>. Ukuran kertas dan margin sudah diatur; jangan diganti.</li>
+            <li>Matikan <b>Header dan footer</b> peramban, dan nyalakan <b>Grafik latar</b> agar warna ikut.</li>
+            <li>Kalender sobek dan almanak berisi 350&ndash;400 halaman; penyiapannya perlu beberapa detik.</li>
+            <li>Hasil terbaik di Chrome atau Edge.</li>
+        </ul>
+    </section>
+</main>
+
+<footer class="text-center text-muted py-3 teks-kaki">
+    <b>by Rikza F. Sh. | FAR Project</b> &copy; 2026 &middot;
+    Donasi untuk pengembangan: <i>karyakarsa.com/rikzafsh</i> atau hubungi <i>rikzafsh@gmail.com</i>
+</footer>
+
+<script src="js/halaman/cetak.js"></script>
+</body>
+
+</html>

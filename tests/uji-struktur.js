@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const { AKAR, daftarSkrip, muatHalaman } = require("./muat");
 
-const HALAMAN = ["index.html", "jawa.html", "bugis.html", "bali.html", "sasak.html", "sunda.html", "tengger.html", "batak.html", "jawa-kuno.html", "wara.html"];
+const HALAMAN = ["index.html", "jawa.html", "bugis.html", "bali.html", "sasak.html", "sunda.html", "tengger.html", "batak.html", "jawa-kuno.html", "wara.html", "cetak.html"];
 
 let gagal = 0;
 const cek = (nama, ok, info = "") => {
@@ -32,6 +32,7 @@ for (const halaman of HALAMAN) {
         continue;
     }
     const { ctx, ambil } = muat;
+    if (typeof ctx.greg2JD !== "function") continue;     // halaman alat tanpa skrip kalender
 
     // 2. Tidak ada variabel global yang bocor saat fungsi kalender dipanggil
     const sebelum = new Set(Object.keys(ctx));

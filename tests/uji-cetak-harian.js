@@ -68,9 +68,26 @@ const DAFTAR = [
     ["batak.html", "ADAPTOR_BATAK", [["batak", 2026]]],
     ["jawa-kuno.html", "ADAPTOR_JAWA_KUNO", [["jawaKuno", 1948]]],
 ];
+// Daftar kalender di Alat Cetak (halaman/cetak.js)
+const ctxAlat = vm.createContext({ document: { addEventListener() {} }, URLSearchParams });
+vm.runInContext(fs.readFileSync(path.join(AKAR, "js/halaman/cetak.js"), "utf8"), ctxAlat);
+const DAFTAR_ALAT = vm.runInContext("DAFTAR_KALENDER_CETAK", ctxAlat);
+const alamatCetak = vm.runInContext("alamatCetak", ctxAlat);
+console.log("\nalat cetak");
+cek("alat cetak memuat semua halaman kalender",
+    DAFTAR.every(([html]) => DAFTAR_ALAT.some(k => k.halaman === html)) && DAFTAR_ALAT.length === DAFTAR.length);
+cek("alamat cetak", alamatCetak({ halaman: "bali.html", jenis: "setahun", utama: "saka", tahun: "1948", tata: "menurun" })
+    === "bali.html?cetak=setahun&utama=saka&tahun=1948&tata=menurun"
+    && alamatCetak({ halaman: "jawa.html", jenis: "sobek", utama: "jawa", tahun: "", tata: "menurun" })
+    === "jawa.html?cetak=sobek&utama=jawa");
+
 for (const [html, namaAdaptor, kasus] of DAFTAR) {
     const muat = html === "bali.html" ? { ctx, ambil } : muatPenuh(html);
     const adaptor = muat.ambil(namaAdaptor);
+    const K = muat.ambil("KALENDER_UTAMA");
+    const alat = DAFTAR_ALAT.find(k => k.halaman === html);
+    cek(`${html}: kalender utama di alat cetak sama dengan KALENDER_UTAMA`,
+        JSON.stringify(alat.utama) === JSON.stringify(Object.entries(K).map(([kode, k]) => [kode, k.nama])));
     for (const [utama, tahun] of kasus) {
         console.log(`\n${html} ${utama} ${tahun}`);
         const info = infoTahun(muat.ambil, utama, tahun);

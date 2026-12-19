@@ -26,7 +26,11 @@
 const TATA_LETAK_KUNCI = "marshall.tataLetak";
 const TATA_LETAK = { mendatar: "mendatar", menurun: "menurun" };
 
+// Tata letak sementara (hanya untuk satu kali cetak dari alat cetak, tidak disimpan)
+let tataLetakSementara = null;
+
 function tataLetakKalender() {
+    if (tataLetakSementara) return tataLetakSementara;
     try { return localStorage.getItem(TATA_LETAK_KUNCI) === "menurun" ? "menurun" : "mendatar"; }
     catch { return "mendatar"; }
 }

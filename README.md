@@ -15,6 +15,7 @@ tengger.html              halaman Kalender Tengger
 batak.html                halaman Kalender Batak (Parhalaan)
 jawa-kuno.html            halaman Kalender Jawa Kuno (jyotiṣa)
 wara.html                 perbandingan wara, wuku, dan bilaṅ antarkalender
+cetak.html                alat cetak: cetak setahun (A3), kalender sobek (A6), almanak (A5)
 index.html                halaman pilihan kalender (beranda)
 css/
   dasar.css               font, navbar & form, tipografi — semua halaman
@@ -30,6 +31,7 @@ css/
   kalender-batak.css      khusus batak.html
   kalender-jawa-kuno.css  khusus jawa-kuno.html
   wara.css                khusus wara.html
+  alat-cetak.css          khusus cetak.html
 js/
   inti/                   tidak bergantung pada apa pun
     format.js             pad2, superscript, subscript, bernomor, formatGreg, namaArah, …
@@ -103,6 +105,7 @@ js/
     batak.js              penyusun batak.html (hanya bagian khusus Batak)
     jawa-kuno.js          penyusun jawa-kuno.html (hanya bagian khusus Jawa Kuno)
     wara.js               penyusun wara.html (perbandingan wara satu hari dan satu siklus)
+    cetak.js              penyusun cetak.html: membuka halaman kalender dengan ?cetak=…
     beranda.js            tanggal hari ini di kartu-kartu index.html
   vendor/
     khgt-browser.js       tabel KHGT (26-6-2025 s.d. 10-7-2317)

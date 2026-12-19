@@ -210,6 +210,32 @@
 }
 
 /* ---------- 5. Cetak ---------- */
+/* Layar kemajuan saat cetak dari alat cetak (ui/halaman.js layarCetak) */
+#layar-cetak {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.96);
+}
+.layar-cetak-kotak {
+    text-align: center;
+    max-width: 32rem;
+    padding: 2rem;
+    font-size: 1.1rem;
+}
+#layar-cetak.layar-cetak-bilah {
+    inset: auto 0 0 0;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding: 0.6rem 1rem;
+    background: #eef0ff;
+    border-top: 1px solid #c9cdf5;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+}
+
 /* Cetak setahun (ui/halaman.js cetakSetahun): wadah salinan semua bulan */
 #cetak-tahunan {
     position: absolute;
