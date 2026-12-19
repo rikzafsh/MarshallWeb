@@ -323,4 +323,7 @@ const KALENDER_UTAMA = {
     },
 };
 
-pasangFormKalender({ kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.sasak.kalenderUtama" });
+pasangFormKalender({
+    kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.sasak.kalenderUtama",
+    cetakHarian: () => ADAPTOR_SASAK,   // kalender sobek dan almanak (halaman/sasak-harian.js)
+});

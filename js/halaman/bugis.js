@@ -344,4 +344,7 @@ const KALENDER_UTAMA = {
     },
 };
 
-pasangFormKalender({ kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.bugis.kalenderUtama" });
+pasangFormKalender({
+    kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.bugis.kalenderUtama",
+    cetakHarian: () => ADAPTOR_BUGIS,   // kalender sobek dan almanak (halaman/bugis-harian.js)
+});

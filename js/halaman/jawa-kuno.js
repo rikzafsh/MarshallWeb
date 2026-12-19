@@ -551,4 +551,7 @@ const KALENDER_UTAMA = {
     },
 };
 
-pasangFormKalender({ kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.jawaKuno.kalenderUtama" });
+pasangFormKalender({
+    kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.jawaKuno.kalenderUtama",
+    cetakHarian: () => ADAPTOR_JAWA_KUNO,   // kalender sobek dan almanak (halaman/jawa-kuno-harian.js)
+});

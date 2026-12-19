@@ -1,5 +1,5 @@
 // Uji libur nasional pasti (data/libur-nasional.js) dan susunan lembar kalender
-// sobek / almanak Bali (halaman/bali-harian.js). Jalankan dari akar proyek:
+// sobek / almanak (ui/cetak-harian.js) untuk adaptor semua halaman (halaman/*-harian.js). Jalankan dari akar proyek:
 //     node tests/uji-cetak-harian.js
 "use strict";
 const vm = require("vm");
@@ -13,13 +13,18 @@ function cek(nama, kondisi, info = "") {
     else { gagal++; console.log(`  GAGAL ${nama} ${info}`); }
 }
 
-const { ctx, ambil } = muatHalaman("bali.html");
-// DOM tiruan secukupnya agar halaman/bali.js dapat dimuat (form tidak dipasang)
-ctx.document = { addEventListener() {}, fonts: null };
-ctx.addEventListener = () => {};
-for (const f of ["js/halaman/bali.js", "js/halaman/bali-harian.js"]) {
-    vm.runInContext(fs.readFileSync(path.join(AKAR, f), "utf8"), ctx, { filename: f });
+// Memuat halaman beserta skrip js/halaman/-nya, dengan DOM tiruan secukupnya
+// (form dan panel tidak dipasang)
+function muatPenuh(html) {
+    const { ctx, ambil } = muatHalaman(html);
+    ctx.document = { addEventListener() {}, getElementById() { return null; }, fonts: null };
+    ctx.addEventListener = () => {};
+    ctx.localStorage = { getItem() { return null; }, setItem() {} };
+    const halaman = [...fs.readFileSync(path.join(AKAR, html), "utf8").matchAll(/<script\s+src="(js\/halaman\/[^"]+)"/g)].map(m => m[1]);
+    for (const f of halaman) vm.runInContext(fs.readFileSync(path.join(AKAR, f), "utf8"), ctx, { filename: f });
+    return { ctx, ambil };
 }
+const { ctx, ambil } = muatPenuh("bali.html");
 const jd = (y, m, d) => ctx.greg2JD(y, m, d);
 const libur = (y, m, d) => ctx.jd2liburNasional(jd(y, m, d));
 
@@ -44,7 +49,7 @@ console.log("libur nasional");
 }
 
 // 2. Susunan lembar
-const infoTahun = (utama, tahun) => {
+const infoTahun = (ambil, utama, tahun) => {
     const K = ambil("KALENDER_UTAMA")[utama];
     const nama = typeof K.namaBulan === "function" ? K.namaBulan(tahun) : K.namaBulan;
     const awal = i => i < nama.length ? K.awalBulan(i + 1, tahun) : K.awalBulan(1, tahun + 1);
@@ -53,29 +58,44 @@ const infoTahun = (utama, tahun) => {
 };
 const teks = hasil => typeof hasil === "string" ? hasil : hasil.html;
 
-for (const [utama, tahun] of [["saka", 1948], ["saka", 1946], ["gregorian", 2026]]) {
-    console.log(`\n${utama} ${tahun}`);
-    const info = infoTahun(utama, tahun);
-    const hari = info.jdAkhir - info.jdAwal + 1;
+const DAFTAR = [
+    ["bali.html", "ADAPTOR_BALI", [["saka", 1948], ["saka", 1946], ["gregorian", 2026]]],
+    ["jawa.html", "ADAPTOR_JAWA", [["jawa", 1960], ["gregorian", 2026]]],
+    ["sunda.html", "ADAPTOR_SUNDA", [["caka", 1963], ["saka", 1948], ["gregorian", 2026]]],
+    ["sasak.html", "ADAPTOR_SASAK", [["sasak", 1448]]],
+    ["bugis.html", "ADAPTOR_BUGIS", [["bugis", 1948]]],
+    ["tengger.html", "ADAPTOR_TENGGER", [["tengger", 1948], ["gregorian", 2026]]],
+    ["batak.html", "ADAPTOR_BATAK", [["batak", 2026]]],
+    ["jawa-kuno.html", "ADAPTOR_JAWA_KUNO", [["jawaKuno", 1948]]],
+];
+for (const [html, namaAdaptor, kasus] of DAFTAR) {
+    const muat = html === "bali.html" ? { ctx, ambil } : muatPenuh(html);
+    const adaptor = muat.ambil(namaAdaptor);
+    for (const [utama, tahun] of kasus) {
+        console.log(`\n${html} ${utama} ${tahun}`);
+        const info = infoTahun(muat.ambil, utama, tahun);
+        const hari = info.jdAkhir - info.jdAwal + 1;
 
-    const sobek = ctx.lembarSobekBali(info);
-    cek(`sobek: ${sobek.length} lembar = jumlah hari`, sobek.length === hari);
-    const s1 = teks(sobek[0]({ nomor: 1 }));
-    cek("sobek: lembar pertama memuat hari ke-1", s1.includes(`hari ke-1<br>dari ${hari}`));
+        const sobek = muat.ctx.lembarSobek(adaptor, info);
+        cek(`sobek: ${sobek.length} lembar = jumlah hari`, sobek.length === hari);
+        let galat = null;
+        const isiSobek = sobek.map((f, i) => { try { return teks(f({ nomor: i + 1 })); } catch (e) { galat ??= e; return ""; } });
+        cek("sobek: semua lembar tersusun tanpa galat", !galat, galat ? galat.message : "");
+        cek("sobek: lembar pertama memuat hari ke-1", isiSobek[0].includes(`hari ke-1<br>dari ${hari}`));
 
-    const almanak = ctx.lembarAlmanakBali(info);
-    cek(`almanak: ${almanak.length} halaman, kelipatan 4`, almanak.length % 4 === 0);
-    cek("almanak: 4 + bulan + hari ≤ jumlah halaman < +4",
-        almanak.length >= 4 + info.bulan.length + hari && almanak.length < 8 + info.bulan.length + hari);
-    // nomor di daftar isi menunjuk halaman pembuka bulan
-    const daftarIsi = teks(almanak[2]({ nomor: 3 }));
-    const nomor = [...daftarIsi.matchAll(/<td class="nomor">(\d+)<\/td>/g)].map(m => Number(m[1])).slice(2);
-    cek("daftar isi: satu nomor per bulan", nomor.length === info.bulan.length);
-    cek("daftar isi: nomor menunjuk pembuka bulan",
-        nomor.every(n => almanak[n - 1]({ nomor: n }).kelas === "pembuka-bulan"));
-    // halaman sesudah pembuka bulan pertama adalah hari pertama tahun
-    const h1 = teks(almanak[nomor[0]]({ nomor: nomor[0] + 1 }));
-    cek("halaman hari pertama memuat hari ke-1", h1.includes(`hari ke-1 dari ${hari}`));
+        const almanak = muat.ctx.lembarAlmanak(adaptor, info);
+        cek(`almanak: ${almanak.length} halaman, kelipatan 4`, almanak.length % 4 === 0);
+        cek("almanak: 4 + bulan + hari ≤ jumlah halaman < +4",
+            almanak.length >= 4 + info.bulan.length + hari && almanak.length < 8 + info.bulan.length + hari);
+        galat = null;
+        const isi = almanak.map((f, i) => { try { return f({ nomor: i + 1 }); } catch (e) { galat ??= e; return { html: "" }; } });
+        cek("almanak: semua halaman tersusun tanpa galat", !galat, galat ? galat.message : "");
+        // nomor di daftar isi menunjuk halaman pembuka bulan
+        const nomor = [...teks(isi[2]).matchAll(/<td class="nomor">(\d+)<\/td>/g)].map(m => Number(m[1])).slice(2);
+        cek("daftar isi: satu nomor per bulan", nomor.length === info.bulan.length);
+        cek("daftar isi: nomor menunjuk pembuka bulan", nomor.every(n => isi[n - 1].kelas === "pembuka-bulan"));
+        cek("halaman hari pertama memuat hari ke-1", teks(isi[nomor[0]]).includes(`hari ke-1 dari ${hari}`));
+    }
 }
 
 console.log(gagal ? `\n${gagal} uji gagal.` : "\nSemua uji lulus.");

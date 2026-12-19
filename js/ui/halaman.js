@@ -46,12 +46,13 @@ function isiElemen(id, html) {
 // bulan tahun yang dipilih menurut kalender utama aktif, lalu membuka dialog
 // cetak peramban (pilih "Simpan sebagai PDF"); lihat cetakSetahun di bawah.
 //
-//   cetakHarian (opsional) = { sobek(info), almanak(info) }: tombol "Sobek"
-//     (kalender sobek A6, satu lembar per hari) dan "Almanak A5" (buku, satu
-//     halaman per hari). Setiap fungsi mengembalikan daftar fungsi lembar untuk
-//     cetakBuku (ui/cetak-buku.js). info = { utama, nama, tahun, jdAwal, jdAkhir,
-//     bulan: [{ nomor, nama, jdAwal, jdAkhir }] }: tahun kalender utama yang
-//     dipilih, dari hari pertama bulan ke-1 sampai sehari sebelum tahun berikutnya.
+//   cetakHarian (opsional): fungsi yang mengembalikan adaptor sistem untuk
+//     ui/cetak-harian.js. Memunculkan tombol "Sobek" (kalender sobek A6, satu
+//     lembar per hari) dan "Almanak A5" (buku, satu halaman per hari), dicetak
+//     oleh cetakBuku (ui/cetak-buku.js). info untuk penyusun lembar = { utama,
+//     nama, tahun, jdAwal, jdAkhir, bulan: [{ nomor, nama, jdAwal, jdAkhir }] }:
+//     tahun kalender utama yang dipilih, dari hari pertama bulan ke-1 sampai
+//     sehari sebelum tahun berikutnya.
 // Saat kalender utama diganti, halaman pindah ke bulan kalender baru yang
 // memuat hari ini (bila sedang tampil) atau pertengahan bulan yang tampil.
 function pasangFormKalender({ kalender, render, kunciSimpan = null,
@@ -220,7 +221,7 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
             }
         });
 
-        if (cetakHarian && typeof cetakBuku === "function") {
+        if (cetakHarian && typeof cetakBuku === "function" && typeof lembarSobek === "function") {
             const infoTahun = tahun => {
                 const bulan = namaBulan(tahun).map((nama, i) => ({ nomor: i + 1, nama, ...jangkauan(i + 1, tahun) }));
                 return { utama: aktif, nama: def().nama, tahun, bulan,
@@ -228,14 +229,14 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
             };
             const KERTAS = { sobek: { lebar: 105, tinggi: 148 }, almanak: { lebar: 148, tinggi: 210 } };
             const JUDUL = { sobek: "Kalender sobek", almanak: "Almanak" };
+            const PENYUSUN = { sobek: lembarSobek, almanak: lembarAlmanak };
             for (const [jenis, teks, keterangan] of [
                 ["sobek", "Sobek", "Kalender sobek A6, satu lembar per hari selama setahun"],
                 ["almanak", "Almanak A5", "Almanak tahunan A5, satu halaman per hari"]]) {
-                if (!cetakHarian[jenis]) continue;
                 pasangTombolCetak(teks, keterangan, (bulan, tahun, kemajuan) => {
                     const info = infoTahun(tahun);
                     return cetakBuku({ judul: `${JUDUL[jenis]} ${def().nama} ${tahun}`, kertas: KERTAS[jenis],
-                                       kelas: `buku-${jenis}`, lembar: cetakHarian[jenis](info), kemajuan });
+                                       kelas: `buku-${jenis}`, lembar: PENYUSUN[jenis](cetakHarian(), info), kemajuan });
                 });
             }
         }

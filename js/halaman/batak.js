@@ -296,4 +296,7 @@ const KALENDER_UTAMA = {
     },
 };
 
-pasangFormKalender({ kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.batak.kalenderUtama" });
+pasangFormKalender({
+    kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.batak.kalenderUtama",
+    cetakHarian: () => ADAPTOR_BATAK,   // kalender sobek dan almanak (halaman/batak-harian.js)
+});

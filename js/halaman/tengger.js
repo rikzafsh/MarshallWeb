@@ -365,4 +365,7 @@ const KALENDER_UTAMA = {
     },
 };
 
-pasangFormKalender({ kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.tengger.kalenderUtama" });
+pasangFormKalender({
+    kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.tengger.kalenderUtama",
+    cetakHarian: () => ADAPTOR_TENGGER,   // kalender sobek dan almanak (halaman/tengger-harian.js)
+});

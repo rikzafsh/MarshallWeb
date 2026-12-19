@@ -472,5 +472,5 @@ const KALENDER_UTAMA = {
 pasangFormKalender({
     kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.bali.kalenderUtama",
     // kalender sobek dan almanak (halaman/bali-harian.js)
-    cetakHarian: { sobek: info => lembarSobekBali(info), almanak: info => lembarAlmanakBali(info) },
+    cetakHarian: () => ADAPTOR_BALI,
 });

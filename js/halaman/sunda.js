@@ -435,4 +435,7 @@ const KALENDER_UTAMA = {
     },
 };
 
-pasangFormKalender({ kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.sunda.kalenderUtama" });
+pasangFormKalender({
+    kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.sunda.kalenderUtama",
+    cetakHarian: () => ADAPTOR_SUNDA,   // kalender sobek dan almanak (halaman/sunda-harian.js)
+});

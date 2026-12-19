@@ -87,11 +87,14 @@ js/
     grid-bulan.js         renderGridBulan, htmlKoran
     pas-teks.js           pasTeks, pasTinggi, pasangPasGrid: sel berukuran tetap, teks dipersempit/dikecilkan
     cetak-buku.js         cetakBuku: lembar cetak berukuran tetap (sobek, almanak), dibuat bertahap
+    cetak-harian.js       tata letak kalender sobek A6 dan almanak A5 (lembarSobek, lembarAlmanak);
+                          isinya dari adaptor tiap sistem (halaman/*-harian.js)
   halaman/
     jawa.js               penyusun jawa.html (hanya bagian khusus Jawa)
     bugis.js              penyusun bugis.html (hanya bagian khusus Bugis)
     bali.js               penyusun bali.html (hanya bagian khusus Bali)
-    bali-harian.js        kalender sobek A6 dan almanak A5 Bali (satu lembar/halaman per hari)
+    *-harian.js           adaptor sobek/almanak tiap halaman (bali, jawa, sunda, sasak, bugis,
+                          tengger, batak, jawa-kuno): isi satu hari untuk ui/cetak-harian.js
     sasak.js              penyusun sasak.html (hanya bagian khusus Sasak)
     sunda.js              penyusun sunda.html (hanya bagian khusus Sunda)
     tengger.js            penyusun tengger.html (hanya bagian khusus Tengger)
@@ -235,7 +238,7 @@ node tests/uji-dewasa-bali.js     # syarat ala-ayuning dewasa Bali, pemilihan de
 node tests/uji-tenganan.js        # kalender Tenganan: panjang tahun, Agustus 2014, perang pandan
 node tests/uji-tengger.js         # kalender Tengger: tabel mecak, Tabel 3.10, Kasada 2012-2026, Karo
 node tests/uji-batak.js           # kalender Batak: Tahun Baru 2008-2022, fase Bulan ringan vs persis
-node tests/uji-cetak-harian.js    # libur nasional pasti, susunan lembar sobek/almanak Bali
+node tests/uji-cetak-harian.js    # libur nasional pasti, susunan lembar sobek/almanak semua halaman
 ```
 
 `tests/muat.js` membaca urutan `<script>` langsung dari HTML, jadi uji selalu
