@@ -64,7 +64,7 @@ js/
     jyotisa.js            kalender Jawa Kuno: pañcāṅga saat terbit, bulan amānta, tahun Šaka
                           par̀wwa/par̀wwéṣa (Khaṇḍakhādyaka dan astronomis)
   data/                   daftar nama dan teks (tanpa logika)
-    nama-jawa.js          nama unsur kalender Jawa, wariga gĕmĕt, alamat
+    nama-jawa.js          nama unsur kalender Jawa, wariga gĕmĕt, alamat, paṅgonan sĕṅkan turunan
     nama-bugis.js         nama unsur kalender Bugis
     nama-bali.js          nama unsur kalender Bali (yang berbeda dari versi Jawa)
     nama-sasak.js         nama unsur kalender Sasak

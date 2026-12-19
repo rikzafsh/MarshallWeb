@@ -1978,6 +1978,9 @@ function kalaDite(jd, mode = "") {
     };
 }
 
+// Sĕṅkan turunan: pasaran + pariṅkĕlan; sumĕṅkå selalu 15 hari sesudah tumurun
+// (pariṅkĕlan +3). nomor: urutan untuk FAKTOR (primbon/hari-baik-aturan.js).
+// Nama diberi paṅgonan menurut NP (data/nama-jawa.js panggon_sengkanTurunan).
 function sengkanTurunan(jd, mode = "") {
     const w5 = jd2w5(jd);
     const w6 = jd2w6(jd);
@@ -1986,52 +1989,62 @@ function sengkanTurunan(jd, mode = "") {
         {
             w5: 2,
             w6: 6,
-            name: "asu ajag sumĕṅkå"
+            name: "asu ajag sumĕṅkå",
+            nomor: 4
         },
         {
             w5: 2,
             w6: 3,
-            name: "asu ajag tumurun"
+            name: "asu ajag tumurun",
+            nomor: 3
         },
         {
             w5: 3,
             w6: 4,
-            name: "sapi gumaraṅ sumĕṅkå"
+            name: "sapi gumaraṅ sumĕṅkå",
+            nomor: 6
         },
         {
             w5: 3,
             w6: 1,
-            name: "sapi gumaraṅ tumurun"
+            name: "sapi gumaraṅ tumurun",
+            nomor: 5
         },
         {
             w5: 4,
             w6: 1,
-            name: "cèlèṅ dumaluṅ sumĕṅkå"
+            name: "cèlèṅ dumaluṅ sumĕṅkå",
+            nomor: 8
         },
         {
             w5: 4,
             w6: 4,
-            name: "cèlèṅ dumaluṅ tumurun"
+            name: "cèlèṅ dumaluṅ tumurun",
+            nomor: 7
         },
         {
             w5: 5,
-            w6: 4,
-            name: "kuṭilå pas sumĕṅkå"
+            w6: 5,      // dulu 4 (paniṅron); 15 hari sesudah tumurun seperti sĕṅkan lain
+            name: "kuṭilå pas sumĕṅkå",
+            nomor: 10
         },
         {
             w5: 5,
             w6: 2,
-            name: "kuṭilå pas tumurun"
+            name: "kuṭilå pas tumurun",
+            nomor: 9
         },
         {
             w5: 1,
             w6: 3,
-            name: "srigati sumĕṅkå"
+            name: "srigati sumĕṅkå",
+            nomor: 2
         },
         {
             w5: 1,
             w6: 6,
-            name: "srigati tumurun"
+            name: "srigati tumurun",
+            nomor: 1
         },
         
     ];
@@ -2054,7 +2067,8 @@ function sengkanTurunan(jd, mode = "") {
         w5,
         w6,
         trig: trigOtomatis,
-        name: match.name,
+        name: `${match.name} ${panggon_sengkanTurunan[jd2np(jd)] ?? ""}`.trim(),
+        nomor: match.nomor,
         desc: "",
         source: "KPQA pp. 48--49"
     }];

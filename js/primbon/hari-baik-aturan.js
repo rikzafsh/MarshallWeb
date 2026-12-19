@@ -94,15 +94,7 @@ const FAKTOR = {
   // Sĕṅkan turunan (PPDP 26), urutan seperti di Wariga_Gemet.xlsx:
   // 1-2 srigati, 3-4 asu ajag, 5-6 sapi gumaraṅ, 7-8 cèlèṅ dumaluṅ (tĕmbaluṅ), 9-10 kuṭilå pas;
   // nomor ganjil = tumurun, genap = sumĕṅkå
-  sengkanTurunan: (() => {
-    const urutan = ["srigati", "asu ajag", "sapi gumaraṅ", "cèlèṅ dumaluṅ", "kuṭilå pas"];
-    return jd => {
-      const nama = sengkanTurunan(jd).data[0]?.name;
-      if (!nama) return 0;
-      const i = urutan.findIndex(awal => nama.startsWith(awal));
-      return i < 0 ? 0 : i * 2 + (nama.endsWith("tumurun") ? 1 : 2);
-    };
-  })(),
+  sengkanTurunan: jd => sengkanTurunan(jd).data[0]?.nomor ?? 0,
 };
 
 const ATURAN_KEGUNAAN = {

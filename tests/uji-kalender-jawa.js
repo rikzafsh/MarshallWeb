@@ -137,5 +137,26 @@ function cek(nama, kondisi, info = "") {
     cek("tahun måså wuku 5853 mulai 1 kaså", jd2masaWuku(masaWuku2jd(1, 1, 5853)).nomorMasaWuku === 1);
 }
 
+// Sĕṅkan turunan: 70 hari dalam 210 hari pawukon, semuanya dengan paṅgonan;
+// sumĕṅkå 15 hari sesudah tumurun; contoh dari sengkan-turunan.xlsx
+{
+    const { sengkanTurunan, jd2np } = ctx;
+    const jdNp = {};
+    for (let j = greg2JD(2026, 1, 1); j < greg2JD(2026, 1, 1) + 210; j++) jdNp[jd2np(j)] = j;
+    const st = np => sengkanTurunan(jdNp[np]).data[0];
+    let jumlah = 0, tanpaTempat = 0, salahPola = 0;
+    for (let np = 1; np <= 210; np++) {
+        const d = st(np);
+        if (!d) continue;
+        jumlah++;
+        if (!/ iṅ /.test(d.name)) tanpaTempat++;
+        if (d.nomor % 2 === 1 && st((np + 14) % 210 + 1)?.nomor !== d.nomor + 1) salahPola++;
+    }
+    cek("sĕṅkan turunan: 70 hari, semua berpaṅgonan", jumlah === 70 && tanpaTempat === 0, `(${jumlah}, ${tanpaTempat})`);
+    cek("sĕṅkan turunan: sumĕṅkå 15 hari sesudah tumurun", salahPola === 0, `(${salahPola})`);
+    cek("NP 120 srigati tumurun iṅ désa kalimarga ñjujug taman", st(120).name === "srigati tumurun iṅ désa kalimarga ñjujug taman");
+    cek("NP 149 kuṭilå pas sumĕṅkå iṅ sĕṇḍaṅ", st(149).name === "kuṭilå pas sumĕṅkå iṅ sĕṇḍaṅ" && st(149).nomor === 10);
+}
+
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);
 process.exit(gagal === 0 ? 0 : 1);
