@@ -19,7 +19,8 @@ index.html                halaman pilihan kalender (beranda)
 css/
   dasar.css               font, navbar & form, tipografi — semua halaman
   beranda.css             khusus index.html
-  kalender.css            tabel periode, grid bulan, sel, blok koran
+  kalender.css            tabel periode, grid bulan, sel, blok koran, cetak setahun
+  cetak-buku.css          lembar kalender sobek (A6) dan almanak (A5)
   kalender-jawa.css       khusus jawa.html
   kalender-bugis.css      khusus bugis.html
   kalender-bali.css       khusus bali.html
@@ -69,6 +70,7 @@ js/
     nama-tengger.js       nama unsur kalender Tengger
     nama-batak.js         nama unsur kalender Batak (bulan, 30 hari, pomersa, jam, desa na uwalu)
     nama-jyotisa.js       nama Jawa Kuno/jyotisa (bulan, tithi, nakṣatra, yoga, karaṇa, wara, wuku)
+    libur-nasional.js     libur nasional yang tanggalnya pasti (Masehi tetap dan ikut Paskah)
   primbon/
     primbon.js            fungsi primbon + DAFTAR_PRIMBON
     hari-baik-aturan.js   FAKTOR dan ATURAN_KEGUNAAN
@@ -84,10 +86,12 @@ js/
     halaman.js            isiElemen, pasangFormKalender
     grid-bulan.js         renderGridBulan, htmlKoran
     pas-teks.js           pasTeks, pasTinggi, pasangPasGrid: sel berukuran tetap, teks dipersempit/dikecilkan
+    cetak-buku.js         cetakBuku: lembar cetak berukuran tetap (sobek, almanak), dibuat bertahap
   halaman/
     jawa.js               penyusun jawa.html (hanya bagian khusus Jawa)
     bugis.js              penyusun bugis.html (hanya bagian khusus Bugis)
     bali.js               penyusun bali.html (hanya bagian khusus Bali)
+    bali-harian.js        kalender sobek A6 dan almanak A5 Bali (satu lembar/halaman per hari)
     sasak.js              penyusun sasak.html (hanya bagian khusus Sasak)
     sunda.js              penyusun sunda.html (hanya bagian khusus Sunda)
     tengger.js            penyusun tengger.html (hanya bagian khusus Tengger)
@@ -231,6 +235,7 @@ node tests/uji-dewasa-bali.js     # syarat ala-ayuning dewasa Bali, pemilihan de
 node tests/uji-tenganan.js        # kalender Tenganan: panjang tahun, Agustus 2014, perang pandan
 node tests/uji-tengger.js         # kalender Tengger: tabel mecak, Tabel 3.10, Kasada 2012-2026, Karo
 node tests/uji-batak.js           # kalender Batak: Tahun Baru 2008-2022, fase Bulan ringan vs persis
+node tests/uji-cetak-harian.js    # libur nasional pasti, susunan lembar sobek/almanak Bali
 ```
 
 `tests/muat.js` membaca urutan `<script>` langsung dari HTML, jadi uji selalu

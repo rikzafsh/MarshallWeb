@@ -1,0 +1,326 @@
+/* =============================================================================
+   css/cetak-buku.css - lembar cetak berukuran tetap (ui/cetak-buku.js)
+     1. wadah dan lembar          3. almanak A5 (.buku-almanak)
+     2. kalender sobek A6 (.buku-sobek)   4. bagian bersama, cetak
+   Semua ukuran huruf dalam pt (cetak); bagian .lentur memakai em agar bisa
+   dikecilkan oleh pasLembar.
+   ============================================================================= */
+
+/* ---------- 1. Wadah dan lembar ---------- */
+#cetak-buku {
+    position: absolute;
+    left: -100000px;          /* di layar: dirender (untuk pemasan) tetapi tak terlihat */
+    top: 0;
+    --merah: #e73057;
+}
+
+.lembar {
+    width: var(--lebar-kertas);
+    height: var(--tinggi-kertas);
+    overflow: hidden;
+    box-sizing: border-box;
+    background: #fff;
+    color: #000;
+}
+
+.lembar-isi {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.pas-wadah {
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#cetak-buku .angka-merah,
+#cetak-buku .libur {
+    color: var(--merah);
+}
+
+/* ---------- 2. Kalender sobek A6 ---------- */
+.buku-sobek .lembar {
+    padding: 0 6mm 5mm;
+    font-size: 8pt;
+    line-height: 1.25;
+}
+
+/* pita jilid: tempat lem/papan, tidak berisi informasi penting */
+.sobek-pita {
+    flex: 0 0 15mm;
+    border-bottom: 0.4pt dashed #999;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 1.5mm;
+    font-size: 6.5pt;
+    letter-spacing: 0.08em;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.sobek-kepala {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2mm;
+    margin-top: 2.5mm;
+    font-size: 10pt;
+}
+.sobek-kepala .kanan { text-align: right; }
+
+.sobek-angka {
+    text-align: center;
+    font-size: 76pt;
+    font-weight: bold;
+    line-height: 1;
+    margin-top: 1mm;
+}
+.sobek-angka .pecahan { font-size: 0.8em; }
+
+.sobek-hari {
+    text-align: center;
+    font-size: 15pt;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.sobek-sub {
+    text-align: center;
+    font-size: 9pt;
+    margin-bottom: 1.5mm;
+}
+
+.sobek-hari-raya,
+.almanak-hari-raya {
+    border-top: 0.6pt solid var(--merah);
+    border-bottom: 0.6pt solid var(--merah);
+    color: var(--merah);
+    text-align: center;
+    font-weight: bold;
+    padding: 0.8mm 0;
+    margin-bottom: 1.5mm;
+}
+.sobek-hari-raya { font-size: 8.5pt; }
+
+.sobek-tanggal-lain {
+    text-align: center;
+    font-size: 7.5pt;
+    margin-bottom: 1.5mm;
+}
+
+.sobek-wara {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 7pt;
+    line-height: 1.2;
+    border-top: 0.4pt solid #000;
+    border-bottom: 0.4pt solid #000;
+}
+.sobek-wara th {
+    width: 19%;
+    font-weight: normal;
+    font-style: italic;
+    color: #555;
+    padding: 0.2mm 1mm 0.2mm 0;
+}
+.sobek-wara td { padding: 0.2mm 1.5mm 0.2mm 0; }
+
+.sobek-dewasa {
+    font-size: 7pt;
+    line-height: 1.2;
+    margin-top: 1.5mm;
+    text-align: justify;
+}
+
+.sobek-kaki {
+    margin-top: auto;
+    padding-top: 1.5mm;
+    display: grid;
+    grid-template-columns: 1fr 22mm;
+    gap: 2mm;
+    align-items: end;
+}
+.sobek-hari-ke {
+    text-align: right;
+    font-size: 7.5pt;
+}
+.sobek-hari-ke .merk {
+    margin-top: 1mm;
+    font-size: 4.5pt;
+    color: #888;
+}
+
+/* ---------- 3. Almanak A5 ---------- */
+.buku-almanak .lembar {
+    font-size: 9pt;
+    line-height: 1.3;
+    padding-top: 9mm;
+    padding-bottom: 8mm;
+}
+/* margin cermin: sisi dalam (jilid) lebih lebar */
+.buku-almanak .lembar.ganjil { padding-left: 16mm; padding-right: 11mm; }
+.buku-almanak .lembar.genap  { padding-left: 11mm; padding-right: 16mm; }
+
+.almanak-kepala {
+    font-size: 7.5pt;
+    font-style: italic;
+    color: #555;
+    border-bottom: 0.4pt solid #999;
+    padding-bottom: 0.8mm;
+    margin-bottom: 3mm;
+}
+.ganjil .almanak-kepala, .ganjil .almanak-kaki { text-align: right; }
+
+.almanak-badan {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.almanak-kaki {
+    font-size: 8pt;
+    padding-top: 1.5mm;
+}
+
+.tanpa-nomor .almanak-kaki { visibility: hidden; }
+
+.almanak-judul {
+    font-size: 15pt;
+    font-weight: bold;
+    margin-bottom: 1.5mm;
+}
+.almanak-subjudul {
+    font-weight: bold;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 0.4pt solid #000;
+    margin: 2.5mm 0 1mm;
+}
+.almanak-sub { margin-bottom: 0.8mm; }
+.almanak-teks p { margin: 0 0 1.8mm; text-align: justify; }
+.almanak-teks.lentur { text-align: justify; }
+#cetak-buku .kecil { font-size: 0.85em; color: #444; }
+
+.almanak-hari-kepala {
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+    margin-bottom: 2mm;
+}
+.almanak-angka {
+    font-size: 52pt;
+    font-weight: bold;
+    line-height: 1;
+    min-width: 22mm;
+    text-align: center;
+}
+.almanak-hari-judul .besar {
+    font-size: 15pt;
+    font-weight: bold;
+    line-height: 1.15;
+}
+.almanak-hari-raya {
+    font-size: 9pt;
+    text-align: left;
+    padding-left: 1mm;
+}
+
+.almanak-dua-kolom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+}
+
+/* halaman catatan / sisa halaman hari: garis tulis mengisi ruang yang tersisa */
+.garis-catatan {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-top: 2mm;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 6.6mm, #bbb 6.6mm, #bbb 6.9mm);
+}
+
+/* sampul */
+.sampul {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 3mm;
+}
+.sampul-logo { width: 32mm; }
+.sampul-judul { font-size: 24pt; font-weight: bold; line-height: 1.15; }
+.sampul-sub { font-size: 10pt; }
+.sampul-merk { margin-top: 20mm; font-size: 8pt; color: #555; }
+
+.daftar-isi {
+    width: 100%;
+    border-collapse: collapse;
+}
+.daftar-isi td, .daftar-isi th {
+    padding: 0.6mm 1mm 0.6mm 0;
+    border-bottom: 0.3pt dotted #999;
+    vertical-align: top;
+}
+.daftar-isi th { text-align: left; font-style: italic; font-weight: normal; color: #555; }
+.daftar-isi .nomor { text-align: right; width: 12mm; }
+
+/* ---------- 4. Bagian bersama ---------- */
+.daftar-nilai {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    line-height: 1.25;
+}
+.daftar-nilai th {
+    width: 36%;
+    font-weight: normal;
+    font-style: italic;
+    color: #555;
+    vertical-align: top;
+    padding: 0.25mm 1.5mm 0.25mm 0;
+}
+.daftar-nilai td { padding: 0.25mm 0; }
+
+.kalender-mini {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 6.5pt;
+    line-height: 1.15;
+    text-align: center;
+}
+.kalender-mini th { font-weight: normal; font-style: italic; color: #555; }
+.kalender-mini td { border: 0.3pt solid #bbb; padding: 0.2mm 0; }
+.kalender-mini td.ada-hari-raya { text-decoration: underline; }
+.kalender-mini td.sorot { background: #000; color: #fff; font-weight: bold; }
+.kalender-mini td.sorot span { color: #fff; }
+
+.kalender-mini.mini-besar { font-size: 8pt; margin-top: 2mm; }
+.kalender-mini.mini-besar th.mini-wuku { width: 13mm; font-size: 6.5pt; text-align: left; }
+.kalender-mini.mini-besar td { height: 13mm; vertical-align: top; padding: 0.6mm; }
+.kalender-mini.mini-besar td.ada-hari-raya { text-decoration: none; background: #fde8ec; }
+.mini-angka { font-size: 13pt; font-weight: bold; line-height: 1.05; }
+.mini-lain { font-size: 6.5pt; color: #444; }
+
+@media print {
+    body.mode-cetak-buku > :not(#cetak-buku) {
+        display: none !important;
+    }
+    body.mode-cetak-buku #cetak-buku {
+        position: static;
+    }
+    .lembar {
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .lembar:last-child {
+        break-after: auto;
+    }
+}

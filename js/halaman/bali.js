@@ -339,24 +339,35 @@ function blokRahinan(jdAwal, jdAkhir, utama) {
     return blok;
 }
 
-// Ala-ayuning dewasa tiap hari: tiŧi dengan urip, nama hari menurut taṅgal, saptawara
-// dan ṅuñă dină, ratu, rasi harian (primbon/wariga-krimping.js), lalu dewasa:
-// ayu, khas Wariga Krimping, campur, ala; warnanya menurut sifat (css/kalender-bali.css)
+// Ala-ayuning dewasa satu hari (dipakai blok koran dan cetak harian, halaman/bali-harian.js):
+//   tithi    tiŧi dengan urip ("…/…" pada ṅunaratri)
+//   hari     nama hari menurut taṅgal
+//   ngunya   saptawara dan ṅuñă dină; ratu, rasi harian (primbon/wariga-krimping.js)
+//   dewasa   dewasa ayu, khas Wariga Krimping, campur, ala; warnanya menurut sifat
+//            (css/kalender-bali.css)
+function dewasaHariBali(jd) {
+    const wk = jd2warigaKrimping(jd), dewasa = jd2dewasaBali(jd);
+    const tithi = sakaBali2tanggalParo(jd2sakaBali(jd)).map(tanggalParo2tithi);
+    const html = d => `<span class="dewasa-${d.sifat}">${d.nama}</span>`;
+    return {
+        tithi: tithi.map(t => t.nama + subscript(t.urip)).join("/"),
+        hari: tithi.map(t => daftar_hariTanggalBali[t.hari]).join("/"),
+        ngunya: `${daftar_saptawaraBali[jd2w7(jd)]} ṅuñă ${daftar_saptawaraBali[wk.ngunya]}`,
+        ratu: wk.ratu || "",
+        rasi: daftar_rasiHarianBali[wk.rasi],
+        dewasa: [...dewasa.filter(d => d.sifat === "ayu").map(html), ...wk.dewasa,
+            ...dewasa.filter(d => d.sifat === "campur").map(html), ...dewasa.filter(d => d.sifat === "ala").map(html)],
+    };
+}
+
+// Ala-ayuning dewasa tiap hari dalam blok koran
 function blokDewasaHarian(jdAwal, jdAkhir, utama) {
     const blok = [`<b>ala-ayuning dewasa</b>`];
     for (let jd = jdAwal; jd <= jdAkhir; jd++) {
-        const g = jd2greg(jd), wk = jd2warigaKrimping(jd), dewasa = jd2dewasaBali(jd);
-        const tithi = sakaBali2tanggalParo(jd2sakaBali(jd)).map(tanggalParo2tithi);
-        const isi = [
-            tithi.map(t => t.nama + subscript(t.urip)).join("/"),
-            `hari ${tithi.map(t => daftar_hariTanggalBali[t.hari]).join("/")}`,
-            `${daftar_saptawaraBali[jd2w7(jd)]} ṅuñă ${daftar_saptawaraBali[wk.ngunya]}`,
-        ];
-        if (wk.ratu) isi.push(`ratu ${wk.ratu}`);
-        isi.push(`rasi ${daftar_rasiHarianBali[wk.rasi]}`);
-        const html = d => `<span class="dewasa-${d.sifat}">${d.nama}</span>`;
-        isi.push(...dewasa.filter(d => d.sifat === "ayu").map(html), ...wk.dewasa,
-            ...dewasa.filter(d => d.sifat === "campur").map(html), ...dewasa.filter(d => d.sifat === "ala").map(html));
+        const g = jd2greg(jd), d = dewasaHariBali(jd);
+        const isi = [d.tithi, `hari ${d.hari}`, d.ngunya];
+        if (d.ratu) isi.push(`ratu ${d.ratu}`);
+        isi.push(`rasi ${d.rasi}`, ...d.dewasa);
         blok.push(`<b>${htmlTanggalUtama(jd, utama)}</b> (${g.day}/${g.month}): ${isi.join(", ")}`);
     }
     return blok;
@@ -458,4 +469,8 @@ const KALENDER_UTAMA = {
     },
 };
 
-pasangFormKalender({ kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.bali.kalenderUtama" });
+pasangFormKalender({
+    kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.bali.kalenderUtama",
+    // kalender sobek dan almanak (halaman/bali-harian.js)
+    cetakHarian: { sobek: info => lembarSobekBali(info), almanak: info => lembarAlmanakBali(info) },
+});

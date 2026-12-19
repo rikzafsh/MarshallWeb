@@ -45,12 +45,20 @@ function isiElemen(id, html) {
 // Tombol "Cetak setahun" (juga hanya di halaman ber-grid) menggambar semua
 // bulan tahun yang dipilih menurut kalender utama aktif, lalu membuka dialog
 // cetak peramban (pilih "Simpan sebagai PDF"); lihat cetakSetahun di bawah.
+//
+//   cetakHarian (opsional) = { sobek(info), almanak(info) }: tombol "Sobek"
+//     (kalender sobek A6, satu lembar per hari) dan "Almanak A5" (buku, satu
+//     halaman per hari). Setiap fungsi mengembalikan daftar fungsi lembar untuk
+//     cetakBuku (ui/cetak-buku.js). info = { utama, nama, tahun, jdAwal, jdAkhir,
+//     bulan: [{ nomor, nama, jdAwal, jdAkhir }] }: tahun kalender utama yang
+//     dipilih, dari hari pertama bulan ke-1 sampai sehari sebelum tahun berikutnya.
 // Saat kalender utama diganti, halaman pindah ke bulan kalender baru yang
 // memuat hari ini (bila sedang tampil) atau pertengahan bulan yang tampil.
 function pasangFormKalender({ kalender, render, kunciSimpan = null,
                               form = "form-filter", pilihKalender = "select-kalender",
                               pilihBulan = "select-bulan", isiTahun = "input-tahun",
-                              labelBulan = "label-bulan", labelTahun = "label-tahun" }) {
+                              labelBulan = "label-bulan", labelTahun = "label-tahun",
+                              cetakHarian = null }) {
     document.addEventListener("DOMContentLoaded", () => {
         const elForm = document.getElementById(form);
         const elKalender = document.getElementById(pilihKalender);
@@ -175,30 +183,62 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
         elTata.value = tataLetakKalender();
         elTata.addEventListener("change", () => { simpanTataLetakKalender(elTata.value); tampilkan(); });
 
-        const tombolCetak = document.createElement("button");
-        tombolCetak.type = "button";
-        tombolCetak.className = "btn btn-sm btn-outline-secondary px-3";
-        tombolCetak.textContent = "Cetak setahun";
-        tombolCetak.title = "Semua bulan tahun ini dalam satu dokumen (pilih \u201cSimpan sebagai PDF\u201d)";
-        elForm.appendChild(tombolCetak);
-        tombolCetak.addEventListener("click", () => {
-            const [bulan, tahun] = baca();
-            if (!valid(bulan, tahun)) return;
-            tombolCetak.disabled = true;
-            tombolCetak.textContent = "Menyiapkan\u2026";
-            setTimeout(() => {      // beri kesempatan tombol berubah dulu
-                try {
-                    const daftarBulan = Array.from({ length: jumlahBulan(tahun) }, (_, i) => i + 1);
-                    cetakSetahun(daftarBulan.map(b => () => gambar(b, tahun)),
-                        `${def().nama} ${tahun}`);
-                } finally {
-                    gambar(bulan, tahun);       // kembalikan bulan yang sedang tampil
-                    tombolCetak.disabled = false;
-                    tombolCetak.textContent = "Cetak setahun";
-                }
-                window.print();
-            }, 30);
+        // tombol cetak: tombol dimatikan selama menyiapkan, lalu dialog cetak dibuka
+        const pasangTombolCetak = (teks, keterangan, siapkan) => {
+            const tombol = document.createElement("button");
+            tombol.type = "button";
+            tombol.className = "btn btn-sm btn-outline-secondary px-3";
+            tombol.textContent = teks;
+            tombol.title = `${keterangan} (pilih \u201cSimpan sebagai PDF\u201d)`;
+            elForm.appendChild(tombol);
+            tombol.addEventListener("click", () => {
+                const [bulan, tahun] = baca();
+                if (!valid(bulan, tahun) || tombol.disabled) return;
+                tombol.disabled = true;
+                tombol.textContent = "Menyiapkan\u2026";
+                const kemajuan = (n, jumlah) => { tombol.textContent = `Menyiapkan ${n}/${jumlah}\u2026`; };
+                const pulih = () => { tombol.disabled = false; tombol.textContent = teks; };
+                setTimeout(async () => {      // beri kesempatan tombol berubah dulu
+                    try {
+                        await siapkan(bulan, tahun, kemajuan);
+                        pulih();
+                        window.print();
+                    } catch (e) {
+                        pulih();
+                        console.error(e);
+                    }
+                }, 30);
+            });
+        };
+
+        pasangTombolCetak("Cetak setahun", "Semua bulan tahun ini dalam satu dokumen", (bulan, tahun) => {
+            try {
+                const daftarBulan = Array.from({ length: jumlahBulan(tahun) }, (_, i) => i + 1);
+                cetakSetahun(daftarBulan.map(b => () => gambar(b, tahun)), `${def().nama} ${tahun}`);
+            } finally {
+                gambar(bulan, tahun);       // kembalikan bulan yang sedang tampil
+            }
         });
+
+        if (cetakHarian && typeof cetakBuku === "function") {
+            const infoTahun = tahun => {
+                const bulan = namaBulan(tahun).map((nama, i) => ({ nomor: i + 1, nama, ...jangkauan(i + 1, tahun) }));
+                return { utama: aktif, nama: def().nama, tahun, bulan,
+                         jdAwal: bulan[0].jdAwal, jdAkhir: bulan[bulan.length - 1].jdAkhir };
+            };
+            const KERTAS = { sobek: { lebar: 105, tinggi: 148 }, almanak: { lebar: 148, tinggi: 210 } };
+            const JUDUL = { sobek: "Kalender sobek", almanak: "Almanak" };
+            for (const [jenis, teks, keterangan] of [
+                ["sobek", "Sobek", "Kalender sobek A6, satu lembar per hari selama setahun"],
+                ["almanak", "Almanak A5", "Almanak tahunan A5, satu halaman per hari"]]) {
+                if (!cetakHarian[jenis]) continue;
+                pasangTombolCetak(teks, keterangan, (bulan, tahun, kemajuan) => {
+                    const info = infoTahun(tahun);
+                    return cetakBuku({ judul: `${JUDUL[jenis]} ${def().nama} ${tahun}`, kertas: KERTAS[jenis],
+                                       kelas: `buku-${jenis}`, lembar: cetakHarian[jenis](info), kemajuan });
+                });
+            }
+        }
         }
 
         elForm.addEventListener("submit", e => { e.preventDefault(); tampilkan(); });
