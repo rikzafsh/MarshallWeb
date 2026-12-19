@@ -27,6 +27,8 @@ function isiElemen(id, html) {
 //       awalBulan(bulan, tahun) -> JD hari pertama bulan itu
 //       jd2bulan(jd)    -> { bulan, tahun } tempat JD itu berada
 //       tahunMin        (opsional) tahun terkecil, bawaan 1
+//       windu(tahun)    (opsional) -> { awal, akhir }: tahun pertama dan terakhir
+//                       windu yang memuat tahun itu (cetak bulanan per windu)
 //       pindahTahun(bulan, tahunLama, tahunBaru)   (opsional) nomor bulan padanannya di
 //                       tahun lain untuk tombol tahun; bawaan: nomor yang sama
 //     }, …
@@ -44,8 +46,11 @@ function isiElemen(id, html) {
 // form sebelum tombol data-kini; pilihannya berlaku untuk semua halaman.
 //
 // Cetak (dipicu alat cetak, cetak.html, lewat alamat halaman):
-//   ?cetak=setahun|sobek|almanak&utama=<kode>&tahun=<n>&tata=mendatar|menurun
-//   setahun  semua bulan tahun itu, satu bulan satu halaman A3 (cetakSetahun di bawah)
+//   ?cetak=bulanan|sobek|almanak&utama=<kode>&tahun=<n>&tata=mendatar|menurun
+//   bulanan  satu bulan satu halaman A3 (cetakBulanan di bawah); cakupan=
+//            tahun (bawaan) | bulan (&bulan=) | rentangBulan (&bulan=&tahunAkhir=
+//            &bulanAkhir=) | rentangTahun (&tahunAkhir=) | windu (def().windu);
+//            cetak=setahun sama dengan bulanan cakupan tahun
 //   sobek    kalender sobek A6, satu lembar per hari (ui/cetak-harian.js lembarSobek)
 //   almanak  almanak A5, satu halaman per hari (lembarAlmanak)
 // utama dan tata tidak disimpan sebagai pilihan pengguna; tahun kosong = tahun
@@ -189,6 +194,62 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
             elTata.addEventListener("change", () => { simpanTataLetakKalender(elTata.value); tampilkan(); });
         }
 
+        // Daftar [bulan, tahun] untuk cetak bulanan menurut cakupan:
+        //   tahun         semua bulan tahun itu
+        //   bulan         satu bulan (bulan)
+        //   rentangBulan  bulan tahun .. bulanAkhir tahunAkhir
+        //   rentangTahun  semua bulan tahun .. tahunAkhir
+        //   windu         semua bulan windu yang memuat tahun itu (def().windu)
+        const cakupanBulanan = (cakupan, tahun, angka) => {
+            const { nama, label } = def();
+            const namaBulanKe = (b, t) => namaBulan(t)[b - 1];
+            const cekBulan = (b, t) => {
+                if (!Number.isInteger(b) || b < 1 || b > jumlahBulan(t)) {
+                    throw new Error(`Tahun ${label} ${t} hanya punya bulan ke-1 sampai ke-${jumlahBulan(t)}.`);
+                }
+            };
+            const semuaBulan = (t1, t2) => {
+                const hasil = [];
+                for (let t = t1; t <= t2; t++) for (let b = 1; b <= jumlahBulan(t); b++) hasil.push([b, t]);
+                return hasil;
+            };
+            let daftar, keterangan;
+            if (cakupan === "tahun") {
+                daftar = semuaBulan(tahun, tahun);
+                keterangan = `${tahun}`;
+            } else if (cakupan === "bulan") {
+                const b = angka("bulan");
+                cekBulan(b, tahun);
+                daftar = [[b, tahun]];
+                keterangan = `${namaBulanKe(b, tahun)} ${tahun}`;
+            } else if (cakupan === "rentangBulan" || cakupan === "rentangTahun") {
+                const t2 = angka("tahunAkhir");
+                if (!Number.isInteger(t2) || t2 < tahun) throw new Error("Tahun akhir harus diisi dan tidak lebih kecil dari tahun awal.");
+                if (cakupan === "rentangTahun") {
+                    daftar = semuaBulan(tahun, t2);
+                    keterangan = `${tahun}\u2013${t2}`;
+                } else {
+                    const b1 = angka("bulan"), b2 = angka("bulanAkhir");
+                    cekBulan(b1, tahun);
+                    cekBulan(b2, t2);
+                    if (t2 === tahun && b2 < b1) throw new Error("Bulan akhir tidak boleh sebelum bulan awal.");
+                    daftar = semuaBulan(tahun, t2).filter(([b, t]) => (t > tahun || b >= b1) && (t < t2 || b <= b2));
+                    keterangan = `${namaBulanKe(b1, tahun)} ${tahun} \u2013 ${namaBulanKe(b2, t2)} ${t2}`;
+                }
+            } else if (cakupan === "windu") {
+                if (!def().windu) throw new Error(`Kalender ${nama} tidak mempunyai windu.`);
+                const { awal, akhir } = def().windu(tahun);
+                daftar = semuaBulan(Math.max(awal, tahunMin()), akhir);
+                keterangan = `windu ${awal}\u2013${akhir}`;
+            } else {
+                throw new Error(`Cakupan "${cakupan}" tidak dikenal.`);
+            }
+            if (daftar.length > CETAK_BULANAN_MAKS) {
+                throw new Error(`Terlalu banyak bulan (${daftar.length}); paling banyak ${CETAK_BULANAN_MAKS} bulan sekali cetak.`);
+            }
+            return { daftar, keterangan };
+        };
+
         // --- cetak atas permintaan alat cetak (parameter alamat) ---
         const minta = new URLSearchParams(location.search);
         const jenisCetak = minta.get("cetak");
@@ -206,21 +267,25 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
                     if ((tata === "mendatar" || tata === "menurun") && typeof tataLetakKalender === "function") {
                         tataLetakSementara = tata;
                     }
-                    const tahunMinta = parseInt(minta.get("tahun"));
-                    const tahun = Number.isInteger(tahunMinta) ? tahunMinta : def().jd2bulan(jdHariIni()).tahun;
+                    const angka = nama => parseInt(minta.get(nama));
+                    const tahun = Number.isInteger(angka("tahun")) ? angka("tahun") : def().jd2bulan(jdHariIni()).tahun;
                     if (tahun < tahunMin()) throw new Error(`Tahun terkecil untuk ${def().nama} adalah ${tahunMin()}.`);
                     tulis(1, tahun);
                     tampilkan();
-                    const judul = { setahun: "Kalender", sobek: "Kalender sobek", almanak: "Almanak" }[jenisCetak];
+                    const judul = { bulanan: "Kalender", setahun: "Kalender", sobek: "Kalender sobek", almanak: "Almanak" }[jenisCetak];
                     if (!judul) throw new Error(`Jenis cetak "${jenisCetak}" tidak dikenal.`);
-                    layar.tulis(`Menyiapkan ${judul.toLowerCase()} ${def().nama} ${tahun}\u2026`);
 
-                    if (jenisCetak === "setahun") {
+                    if (jenisCetak === "bulanan" || jenisCetak === "setahun") {
+                        const { daftar, keterangan } = cakupanBulanan(minta.get("cakupan") || "tahun", tahun, angka);
+                        const teks = `kalender ${def().nama} ${keterangan}`;
+                        layar.tulis(`Menyiapkan ${teks}\u2026`);
                         await new Promise(r => setTimeout(r, 30));
-                        const daftarBulan = Array.from({ length: jumlahBulan(tahun) }, (_, i) => i + 1);
-                        cetakSetahun(daftarBulan.map(b => () => gambar(b, tahun)), `${def().nama} ${tahun}`);
-                        gambar(1, tahun);
+                        await cetakBulanan(daftar.map(([b, t]) => () => gambar(b, t)), `${def().nama} ${keterangan}`,
+                                           (n, jumlah) => layar.tulis(`Menyiapkan ${teks}: ${n}/${jumlah} bulan\u2026`));
+                        tulis(...daftar[0]);
+                        gambar(...daftar[0]);
                     } else {
+                        layar.tulis(`Menyiapkan ${judul.toLowerCase()} ${def().nama} ${tahun}\u2026`);
                         if (!cetakHarian || typeof cetakBuku !== "function" || typeof lembarSobek !== "function") {
                             throw new Error("Halaman ini belum mendukung kalender sobek dan almanak.");
                         }
@@ -259,55 +324,34 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
     });
 }
 
-// Cetak setahun: setiap fungsi di `gambarBulan` menggambar satu bulan ke elemen
-// halaman yang biasa. Sesudah tiap bulan digambar (dan teksnya dipaskan),
-// semua <div class="container"> halaman (kecuali yang d-print-none) disalin ke
-// <div id="cetak-tahunan">, satu bulan satu "halaman-cetak". Salinan sengaja
-// memakai id yang sama agar gaya CSS ber-id tetap berlaku; karena wadah ini
-// diletakkan di akhir <body>, getElementById tetap menemukan elemen asli.
-// Saat dicetak, body.mode-cetak-tahunan hanya menampilkan wadah ini.
+// Cetak bulanan (satu bulan sampai beberapa tahun): setiap fungsi di
+// `gambarBulan` menggambar satu bulan ke elemen halaman yang biasa. Sesudah tiap
+// bulan digambar (dan teksnya dipaskan), semua <div class="container"> halaman
+// (kecuali yang d-print-none) disalin ke <div id="cetak-tahunan">, satu bulan satu
+// "halaman-cetak". Salinan sengaja memakai id yang sama agar gaya CSS ber-id tetap
+// berlaku; karena wadah ini diletakkan di akhir <body>, getElementById tetap
+// menemukan elemen asli. Saat dicetak, body.mode-cetak-tahunan hanya menampilkan
+// wadah ini.
 // Setiap bulan disusun di dalam .halaman-isi, lalu diperkecil seragam
 // (transform: scale; .halaman-cetak di luarnya diberi ukuran hasil skala) agar
 // muat satu halaman A3 tegak (margin 10 mm). Lebar susunannya paling sedikit
 // selebar tampilan web desktop (LEBAR_CETAK_PX); bila bulan itu terlalu tinggi
 // untuk kertas, susunan dilebarkan (blok koran mendapat kolom lebih banyak)
 // sampai perbandingan tinggi : lebarnya sama dengan kertas, supaya kertas
-// terisi penuh ke dua arah:
-// tata letak dan proporsinya sama dengan di web. Karena lebarnya tetap dalam
-// px, hasil cetak tidak bergantung pada lebar jendela atau kertas, dan teks
-// salinan cukup dipaskan sekali. Wadah dibuang setelah cetak selesai (afterprint).
+// terisi penuh ke dua arah. Karena lebarnya tetap dalam px, hasil cetak tidak
+// bergantung pada lebar jendela atau kertas. Bulan dibuat satu per satu
+// (kemajuan(selesai, jumlah)) agar peramban tidak beku; wadah dibuang setelah
+// cetak selesai (afterprint).
 const LEBAR_CETAK_PX = 1320;          // lebar .container Bootstrap terlebar (≥ 1400 px)
+const CETAK_BULANAN_MAKS = 120;       // batas jumlah bulan sekali cetak (10 tahun)
 
-function cetakSetahun(gambarBulan, judul = "") {
+async function cetakBulanan(gambarBulan, judul = "", kemajuan = null) {
     document.getElementById("cetak-tahunan")?.remove();
     const wadah = document.createElement("div");
     wadah.id = "cetak-tahunan";
+    document.body.appendChild(wadah);
     const sumber = () => [...document.body.children]
         .filter(el => el.matches("div.container") && !el.matches(".d-print-none") && el !== wadah);
-
-    for (const gambar of gambarBulan) {
-        gambar();
-        const halaman = document.createElement("div");
-        halaman.className = "halaman-cetak";
-        const isi = document.createElement("div");
-        isi.className = "halaman-isi";
-        isi.style.width = `${LEBAR_CETAK_PX}px`;
-        halaman.appendChild(isi);
-        for (const el of sumber()) {
-            const salinan = el.cloneNode(true);
-            // nilai <select>/<input> tidak ikut tersalin oleh cloneNode
-            const asli = el.querySelectorAll("select, input");
-            salinan.querySelectorAll("select, input").forEach((s, i) => { s.value = asli[i].value; });
-            isi.appendChild(salinan);
-        }
-        wadah.appendChild(halaman);
-    }
-    const gayaKertas = document.createElement("style");
-    gayaKertas.textContent = "@page { size: A3 portrait; margin: 10mm; }";
-    document.head.appendChild(gayaKertas);
-    document.body.appendChild(wadah);
-    document.body.classList.add("mode-cetak-tahunan");
-    if (typeof pasGrid === "function") wadah.querySelectorAll(".outer-table").forEach(pasGrid);
 
     // ukuran isi kertas dalam px (A3 tegak 297 × 420 mm dikurangi margin 2 × 10 mm)
     const ukur = document.createElement("div");
@@ -318,27 +362,57 @@ function cetakSetahun(gambarBulan, judul = "") {
     const rasioKertas = tinggiKertas / lebarKertas;
     const paskan = isi => { if (typeof pasGrid === "function") isi.querySelectorAll(".outer-table").forEach(pasGrid); };
     const tinggiPada = (isi, lebar) => { isi.style.width = `${lebar}px`; return isi.offsetHeight; };
-    for (const isi of wadah.querySelectorAll(".halaman-isi")) {
-        // lebar terkecil (≥ LEBAR_CETAK_PX) yang tinggi/lebarnya tidak melebihi rasio kertas;
-        // tinggi turun bila lebar bertambah, jadi cukup pencarian biner
-        let lebar = LEBAR_CETAK_PX;
-        if (tinggiPada(isi, lebar) / lebar > rasioKertas) {
-            let bawah = lebar, atas = lebar * 4;
-            while (atas - bawah > 8) {
-                const tengah = Math.round((bawah + atas) / 2);
-                if (tinggiPada(isi, tengah) / tengah > rasioKertas) bawah = tengah; else atas = tengah;
+
+    try {
+        for (let n = 0; n < gambarBulan.length; n++) {
+            gambarBulan[n]();
+            const halaman = document.createElement("div");
+            halaman.className = "halaman-cetak";
+            const isi = document.createElement("div");
+            isi.className = "halaman-isi";
+            isi.style.width = `${LEBAR_CETAK_PX}px`;
+            halaman.appendChild(isi);
+            for (const el of sumber()) {
+                const salinan = el.cloneNode(true);
+                // nilai <select>/<input> tidak ikut tersalin oleh cloneNode
+                const asli = el.querySelectorAll("select, input");
+                salinan.querySelectorAll("select, input").forEach((s, i) => { s.value = asli[i].value; });
+                isi.appendChild(salinan);
             }
-            lebar = atas;
-            tinggiPada(isi, lebar);
-            paskan(isi);                    // pasang ulang teks sel untuk lebar baru
+            wadah.appendChild(halaman);
+            paskan(isi);
+
+            // lebar terkecil (≥ LEBAR_CETAK_PX) yang tinggi/lebarnya tidak melebihi rasio kertas;
+            // tinggi turun bila lebar bertambah, jadi cukup pencarian biner
+            let lebar = LEBAR_CETAK_PX;
+            if (tinggiPada(isi, lebar) / lebar > rasioKertas) {
+                let bawah = lebar, atas = lebar * 4;
+                while (atas - bawah > 8) {
+                    const tengah = Math.round((bawah + atas) / 2);
+                    if (tinggiPada(isi, tengah) / tengah > rasioKertas) bawah = tengah; else atas = tengah;
+                }
+                lebar = atas;
+                tinggiPada(isi, lebar);
+                paskan(isi);                    // pasang ulang teks sel untuk lebar baru
+            }
+            const tinggi = isi.offsetHeight;
+            const skala = Math.floor(Math.min(lebarKertas / lebar, tinggiKertas / tinggi) * 0.995 * 1000) / 1000;
+            isi.style.transform = `scale(${skala})`;
+            halaman.style.width = `${lebar * skala}px`;
+            halaman.style.height = `${tinggi * skala}px`;
+
+            kemajuan?.(n + 1, gambarBulan.length);
+            await new Promise(r => setTimeout(r, 0));
         }
-        const tinggi = isi.offsetHeight;
-        const skala = Math.floor(Math.min(lebarKertas / lebar, tinggiKertas / tinggi) * 0.995 * 1000) / 1000;
-        isi.style.transform = `scale(${skala})`;
-        isi.parentElement.style.width = `${lebar * skala}px`;
-        isi.parentElement.style.height = `${tinggi * skala}px`;
+    } catch (e) {
+        wadah.remove();
+        throw e;
     }
 
+    const gayaKertas = document.createElement("style");
+    gayaKertas.textContent = "@page { size: A3 portrait; margin: 10mm; }";
+    document.head.appendChild(gayaKertas);
+    document.body.classList.add("mode-cetak-tahunan");
     const judulLama = document.title;
     if (judul) document.title = judul;          // nama berkas PDF bawaan
     const bersihkan = () => {

@@ -76,10 +76,15 @@ const alamatCetak = vm.runInContext("alamatCetak", ctxAlat);
 console.log("\nalat cetak");
 cek("alat cetak memuat semua halaman kalender",
     DAFTAR.every(([html]) => DAFTAR_ALAT.some(k => k.halaman === html)) && DAFTAR_ALAT.length === DAFTAR.length);
-cek("alamat cetak", alamatCetak({ halaman: "bali.html", jenis: "setahun", utama: "saka", tahun: "1948", tata: "menurun" })
-    === "bali.html?cetak=setahun&utama=saka&tahun=1948&tata=menurun"
+cek("alamat cetak", alamatCetak({ halaman: "bali.html", jenis: "bulanan", utama: "saka", tahun: "1948", tata: "menurun" })
+    === "bali.html?cetak=bulanan&utama=saka&tahun=1948&tata=menurun"
     && alamatCetak({ halaman: "jawa.html", jenis: "sobek", utama: "jawa", tahun: "", tata: "menurun" })
-    === "jawa.html?cetak=sobek&utama=jawa");
+    === "jawa.html?cetak=sobek&utama=jawa"
+    && alamatCetak({ halaman: "jawa.html", jenis: "bulanan", utama: "jawa", tahun: "1960", tata: "mendatar",
+                     cakupan: "rentangBulan", bulan: "3", tahunAkhir: "1961", bulanAkhir: "2" })
+    === "jawa.html?cetak=bulanan&utama=jawa&tahun=1960&cakupan=rentangBulan&bulan=3&tahunAkhir=1961&bulanAkhir=2&tata=mendatar"
+    && alamatCetak({ halaman: "bali.html", jenis: "bulanan", utama: "saka", tahun: "1948", cakupan: "windu", bulan: "5" })
+    === "bali.html?cetak=bulanan&utama=saka&tahun=1948&cakupan=windu");
 
 for (const [html, namaAdaptor, kasus] of DAFTAR) {
     const muat = html === "bali.html" ? { ctx, ambil } : muatPenuh(html);
@@ -88,6 +93,20 @@ for (const [html, namaAdaptor, kasus] of DAFTAR) {
     const alat = DAFTAR_ALAT.find(k => k.halaman === html);
     cek(`${html}: kalender utama di alat cetak sama dengan KALENDER_UTAMA`,
         JSON.stringify(alat.utama) === JSON.stringify(Object.entries(K).map(([kode, k]) => [kode, k.nama])));
+    // windu: panjang di alat cetak = panjang windu KALENDER_UTAMA; windu berurutan tanpa celah
+    let winduCocok = true;
+    for (const [kode, k] of Object.entries(K)) {
+        if (!k.windu) { winduCocok &&= !(kode in alat.windu); continue; }
+        const tahunUji = k.jd2bulan(muat.ctx.greg2JD(2026, 6, 1)).tahun;
+        let w = k.windu(tahunUji);
+        for (let i = 0; i < 30; i++) {
+            const berikut = k.windu(w.akhir + 1);
+            winduCocok &&= w.awal <= tahunUji + 8 * i && w.akhir - w.awal + 1 === alat.windu[kode]
+                && berikut.awal === w.akhir + 1 && k.windu(w.awal).awal === w.awal && k.windu(w.akhir).akhir === w.akhir;
+            w = berikut;
+        }
+    }
+    cek(`${html}: windu sama dengan alat cetak dan berurutan`, winduCocok);
     for (const [utama, tahun] of kasus) {
         console.log(`\n${html} ${utama} ${tahun}`);
         const info = infoTahun(muat.ambil, utama, tahun);

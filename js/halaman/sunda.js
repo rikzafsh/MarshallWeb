@@ -413,6 +413,16 @@ const KALENDER_UTAMA = {
             return { bulan: bulanCakaSunda, tahun: tahunCakaSunda };
         },
         tahunMin: TAHUN_SUNDA_MIN,
+        // windu: tahun-tahun dengan winduKe dan induṅ poé yang sama (8 tahun;
+        // cetak per windu, ui/halaman.js)
+        windu: tahun => {
+            const kunci = t => { const w = tahunCakaSunda2windu(t); return `${w.tunggulPoe}.${w.winduKe}`; };
+            const k = kunci(tahun);
+            let awal = tahun, akhir = tahun;
+            while (kunci(awal - 1) === k) awal--;
+            while (kunci(akhir + 1) === k) akhir++;
+            return { awal, akhir };
+        },
     },
     saka: {
         nama: "Saka Sunda",

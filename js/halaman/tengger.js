@@ -344,6 +344,11 @@ const KALENDER_UTAMA = {
             const t = jd2tengger(jd);
             return { bulan: t.urutan, tahun: t.tahun };
         },
+        // windu: 5 tahun, diakhiri tahun landuṅ (cetak per windu, ui/halaman.js)
+        windu: tahun => {
+            const awal = tahun - tahunTengger2winduKe(tahun) + 1;
+            return { awal, akhir: awal + 4 };
+        },
         // tombol tahun mempertahankan sasih yang sama (urutannya bergeser pada tahun landuṅ)
         pindahTahun: (urutan, tahunLama, tahunBaru) => {
             const lama = sasihTahunTengger(tahunLama)[urutan - 1];

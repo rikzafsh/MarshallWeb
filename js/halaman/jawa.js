@@ -576,6 +576,11 @@ const KALENDER_UTAMA = {
             return { bulan: bulanJawa, tahun: tahunJawa };
         },
         tahunMin: TAHUN_JAWA_MIN,
+        // windu: 8 tahun, alip sampai jimakir (cetak per windu, ui/halaman.js)
+        windu: tahun => {
+            const awal = tahun - tahunJawa2noTahunJawa(tahun) + 1;
+            return { awal, akhir: awal + 7 };
+        },
     },
     gregorian: {
         nama: "Gregorian",

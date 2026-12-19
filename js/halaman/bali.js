@@ -445,6 +445,12 @@ const KALENDER_UTAMA = {
         namaBulan: tahun => sasihTahunSakaBali(tahun).map(s => namaSasihBali(s.sasih, s.sisipan)),
         awalBulan: (urutan, tahun) => urutanSasihBali2jd(urutan, tahun),
         jd2bulan: jd => ({ bulan: jd2urutanSasihBali(jd), tahun: jd2tahunSakaBali(jd) }),
+        // windu: 8 tahun menurut rumus windu tahun Saka (sistem/saka-bali.js
+        // tahunSakaBali2rahTenggek); cetak per windu, ui/halaman.js
+        windu: tahun => {
+            const awal = 8 * Math.floor((tahun + 9) / 8) - 9;
+            return { awal, akhir: awal + 7 };
+        },
         // tombol tahun mempertahankan sasih yang sama (urutannya bergeser bila ada sasih sisipan)
         pindahTahun: (urutan, tahunLama, tahunBaru) => {
             const lama = sasihTahunSakaBali(tahunLama)[urutan - 1];

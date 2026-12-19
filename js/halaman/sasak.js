@@ -308,6 +308,11 @@ const KALENDER_UTAMA = {
             return { bulan: bulanSasak, tahun: tahunSasak };
         },
         tahunMin: TAHUN_SASAK_MIN,
+        // windon: 8 tahun, alif sampai jumahir (cetak per windu, ui/halaman.js)
+        windu: tahun => {
+            const awal = tahun - tahunSasak2windon(tahun) + 1;
+            return { awal, akhir: awal + 7 };
+        },
     },
     gregorian: {
         nama: "Gregorian",

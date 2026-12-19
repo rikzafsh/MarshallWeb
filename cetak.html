@@ -47,10 +47,11 @@
             <div class="row g-3">
                 <div class="col-12 col-lg-4">
                     <label class="pilihan-jenis">
-                        <input type="radio" name="cetak-jenis" value="setahun" checked>
-                        <span class="pilihan-judul">Cetak setahun</span>
+                        <input type="radio" name="cetak-jenis" value="bulanan" checked>
+                        <span class="pilihan-judul">Cetak bulanan</span>
                         <span class="pilihan-ket">Kertas A3 tegak, satu bulan satu halaman, sama seperti tampilan
-                            web (diperkecil agar muat).</span>
+                            web (diperkecil agar muat). Satu bulan, rentang bulan, setahun, rentang tahun, atau
+                            satu windu.</span>
                         <span class="pilihan-tata">
                             <label for="cetak-tata" class="text-nowrap">Tata letak:</label>
                             <select id="cetak-tata" class="form-select form-select-sm w-auto">
@@ -64,7 +65,7 @@
                         <input type="radio" name="cetak-jenis" value="sobek">
                         <span class="pilihan-judul">Kalender sobek</span>
                         <span class="pilihan-ket">Kertas A6 tegak, satu lembar per hari (satu sisi), dengan pita
-                            jilid di atas.</span>
+                            jilid di atas. Selalu setahun penuh.</span>
                     </label>
                 </div>
                 <div class="col-12 col-lg-4">
@@ -72,11 +73,38 @@
                         <input type="radio" name="cetak-jenis" value="almanak">
                         <span class="pilihan-judul">Almanak</span>
                         <span class="pilihan-ket">Buku A5: sampul, keterangan, daftar isi, ringkasan tahun, lalu
-                            pembuka tiap bulan dan satu halaman per hari.</span>
+                            pembuka tiap bulan dan satu halaman per hari. Selalu setahun penuh.</span>
                     </label>
                 </div>
             </div>
         </fieldset>
+
+        <!-- cakupan cetak bulanan -->
+        <div id="cetak-cakupan-wadah" class="row g-3 mt-1 align-items-end">
+            <div class="col-12 col-md-3">
+                <label for="cetak-cakupan" class="form-label">Cakupan</label>
+                <select id="cetak-cakupan" class="form-select">
+                    <option value="tahun">setahun</option>
+                    <option value="bulan">satu bulan</option>
+                    <option value="rentangBulan">rentang bulan</option>
+                    <option value="rentangTahun">rentang tahun</option>
+                    <option value="windu">satu windu</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-2" data-cakupan="bulan rentangBulan">
+                <label for="cetak-bulan" class="form-label">Bulan ke-</label>
+                <input id="cetak-bulan" type="number" min="1" max="13" value="1" class="form-control">
+            </div>
+            <div class="col-6 col-md-2" data-cakupan="rentangBulan rentangTahun">
+                <label for="cetak-tahun-akhir" class="form-label">Sampai tahun</label>
+                <input id="cetak-tahun-akhir" type="number" class="form-control">
+            </div>
+            <div class="col-6 col-md-2" data-cakupan="rentangBulan">
+                <label for="cetak-bulan-akhir" class="form-label">Sampai bulan ke-</label>
+                <input id="cetak-bulan-akhir" type="number" min="1" max="13" value="12" class="form-control">
+            </div>
+            <div class="col-12 col-md text-muted small" id="cetak-cakupan-ket"></div>
+        </div>
 
         <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
             <button type="submit" class="btn btn-primary px-4 fw-bold bg-royalBlue">Buat dan cetak</button>
@@ -90,6 +118,8 @@
             <li>Pilih tujuan <b>Simpan sebagai PDF</b>. Ukuran kertas dan margin sudah diatur; jangan diganti.</li>
             <li>Matikan <b>Header dan footer</b> peramban, dan nyalakan <b>Grafik latar</b> agar warna ikut.</li>
             <li>Kalender sobek dan almanak berisi 350&ndash;400 halaman; penyiapannya perlu beberapa detik.</li>
+            <li>Cetak bulanan paling banyak 120 bulan (10 tahun) sekali cetak. Bulan dihitung menurut kalender
+                utama; tahun bersisipan dapat mempunyai 13 bulan.</li>
             <li>Hasil terbaik di Chrome atau Edge.</li>
         </ul>
     </section>

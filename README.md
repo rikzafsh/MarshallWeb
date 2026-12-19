@@ -15,7 +15,7 @@ tengger.html              halaman Kalender Tengger
 batak.html                halaman Kalender Batak (Parhalaan)
 jawa-kuno.html            halaman Kalender Jawa Kuno (jyotiṣa)
 wara.html                 perbandingan wara, wuku, dan bilaṅ antarkalender
-cetak.html                alat cetak: cetak setahun (A3), kalender sobek (A6), almanak (A5)
+cetak.html                alat cetak: cetak bulanan (A3; bulan, rentang, tahun, windu), sobek (A6), almanak (A5)
 index.html                halaman pilihan kalender (beranda)
 css/
   dasar.css               font, navbar & form, tipografi — semua halaman
