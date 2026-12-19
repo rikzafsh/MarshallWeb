@@ -225,10 +225,13 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
 // memakai id yang sama agar gaya CSS ber-id tetap berlaku; karena wadah ini
 // diletakkan di akhir <body>, getElementById tetap menemukan elemen asli.
 // Saat dicetak, body.mode-cetak-tahunan hanya menampilkan wadah ini.
-// Setiap bulan disusun selebar tampilan web desktop (LEBAR_CETAK_PX) di dalam
-// .halaman-isi, lalu diperkecil seragam (transform: scale; .halaman-cetak di
-// luarnya diberi ukuran hasil skala) agar muat satu halaman A3 tegak (margin
-// 10 mm):
+// Setiap bulan disusun di dalam .halaman-isi, lalu diperkecil seragam
+// (transform: scale; .halaman-cetak di luarnya diberi ukuran hasil skala) agar
+// muat satu halaman A3 tegak (margin 10 mm). Lebar susunannya paling sedikit
+// selebar tampilan web desktop (LEBAR_CETAK_PX); bila bulan itu terlalu tinggi
+// untuk kertas, susunan dilebarkan (blok koran mendapat kolom lebih banyak)
+// sampai perbandingan tinggi : lebarnya sama dengan kertas, supaya kertas
+// terisi penuh ke dua arah:
 // tata letak dan proporsinya sama dengan di web. Karena lebarnya tetap dalam
 // px, hasil cetak tidak bergantung pada lebar jendela atau kertas, dan teks
 // salinan cukup dipaskan sekali. Wadah dibuang setelah cetak selesai (afterprint).
@@ -271,11 +274,27 @@ function cetakSetahun(gambarBulan, judul = "") {
     document.body.appendChild(ukur);
     const lebarKertas = ukur.offsetWidth, tinggiKertas = ukur.offsetHeight;
     ukur.remove();
+    const rasioKertas = tinggiKertas / lebarKertas;
+    const paskan = isi => { if (typeof pasGrid === "function") isi.querySelectorAll(".outer-table").forEach(pasGrid); };
+    const tinggiPada = (isi, lebar) => { isi.style.width = `${lebar}px`; return isi.offsetHeight; };
     for (const isi of wadah.querySelectorAll(".halaman-isi")) {
+        // lebar terkecil (≥ LEBAR_CETAK_PX) yang tinggi/lebarnya tidak melebihi rasio kertas;
+        // tinggi turun bila lebar bertambah, jadi cukup pencarian biner
+        let lebar = LEBAR_CETAK_PX;
+        if (tinggiPada(isi, lebar) / lebar > rasioKertas) {
+            let bawah = lebar, atas = lebar * 4;
+            while (atas - bawah > 8) {
+                const tengah = Math.round((bawah + atas) / 2);
+                if (tinggiPada(isi, tengah) / tengah > rasioKertas) bawah = tengah; else atas = tengah;
+            }
+            lebar = atas;
+            tinggiPada(isi, lebar);
+            paskan(isi);                    // pasang ulang teks sel untuk lebar baru
+        }
         const tinggi = isi.offsetHeight;
-        const skala = Math.floor(Math.min(lebarKertas / LEBAR_CETAK_PX, tinggiKertas / tinggi) * 0.99 * 1000) / 1000;
+        const skala = Math.floor(Math.min(lebarKertas / lebar, tinggiKertas / tinggi) * 0.995 * 1000) / 1000;
         isi.style.transform = `scale(${skala})`;
-        isi.parentElement.style.width = `${LEBAR_CETAK_PX * skala}px`;
+        isi.parentElement.style.width = `${lebar * skala}px`;
         isi.parentElement.style.height = `${tinggi * skala}px`;
     }
 

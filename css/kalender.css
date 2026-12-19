@@ -227,6 +227,12 @@
     margin: 0 auto;           /* bulan yang dibatasi tingginya diletakkan di tengah */
 }
 
+/* blok koran: kolom bertambah bila susunan cetak dilebarkan (4 kolom pada 1320 px) */
+#cetak-tahunan .koran {
+    column-count: auto;
+    column-width: 300px;
+}
+
 .halaman-isi {
     display: flow-root;       /* margin isi ikut terhitung dalam tinggi halaman */
     transform-origin: top left;
