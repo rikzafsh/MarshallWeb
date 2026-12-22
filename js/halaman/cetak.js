@@ -26,6 +26,8 @@ const DAFTAR_KALENDER_CETAK = [
     { halaman: "tengger.html", nama: "Tĕṅgĕr", windu: { tengger: 5 }, utama: [["tengger", "Tĕṅgĕr"], ["gregorian", "Gregorian"]] },
     { halaman: "batak.html", nama: "Batak (Parhalaan)", windu: {}, utama: [["batak", "Batak (Parhalaan)"], ["gregorian", "Gregorian"]] },
     { halaman: "jawa-kuno.html", nama: "Jawa Kuno", windu: {}, utama: [["jawaKuno", "Jawa Kuno"], ["gregorian", "Gregorian"]] },
+    { halaman: "masehi.html", nama: "Masehi", windu: {},
+      utama: [["gregorian", "Gregorian"], ["julian", "Julian"], ["julianTerevisi", "Julian Terevisi"], ["romawi", "Romawi"]] },
 ];
 
 const JENIS_CETAK = {

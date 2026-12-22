@@ -76,6 +76,15 @@ function kiniBatak(jd) {
         pomersa ${daftar_pomersaBatak[jd2pomersaBatak(jd)]}`;
 }
 
+// Masehi: tanggal Julian dan Romawi, huruf hari dan huruf dominikal Gregorian
+function kiniMasehi(jd) {
+    const j = jd2masehi("julian", jd), g = jd2masehi("gregorian", jd);
+    const r = teksTanggalRomawi(tanggalRomawi(j.tahun, j.bulan, j.tanggal));
+    return `Julian ${j.tanggal} ${daftar_bulanGreg[j.bulan]} ${j.tahun}; ${r} ${angkaRomawi(tahunAUC(j.tahun))} a.u.c.;
+        huruf ${hurufHariMasehi("gregorian", g.tahun, g.bulan, g.tanggal).toLowerCase()},
+        huruf dominikal ${hurufDominikal("gregorian", g.tahun)}`;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const jd = jdHariIni();
     const g = jd2greg(jd);
@@ -84,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // satu kartu yang gagal tidak menghentikan kartu lain
     for (const [id, fn] of [["kini-jawa", kiniJawa], ["kini-bugis", kiniBugis], ["kini-bali", kiniBali], ["kini-sasak", kiniSasak],
                            ["kini-sunda", kiniSunda], ["kini-tengger", kiniTengger],
-                           ["kini-batak", kiniBatak]]) {
+                           ["kini-batak", kiniBatak], ["kini-masehi", kiniMasehi]]) {
         try { isiElemen(id, fn(jd)); } catch { /* biarkan kosong */ }
     }
 });

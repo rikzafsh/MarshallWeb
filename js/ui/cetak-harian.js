@@ -18,6 +18,10 @@
 //
 // Adaptor (yang bertanda ? boleh tidak ada):
 //   nama              nama sistem untuk judul ("Bali", "Jawa")
+//   utamaSendiri?     true: kalender utama "gregorian" juga ditangani adaptor
+//                     (angka, judulBulan, pendamping), bukan tanggal Masehi sejarah
+//   pendamping(jd, utama)?  bulan pendamping (bawaan: Gregorian, atau bulanSistem
+//                     bila utama Gregorian)
 //   logo?             berkas logo sampul
 //   angka(jd, utama)  angka besar bila kalender utama bukan Gregorian
 //   judulBulan(b, info)?  judul bulan utama (bawaan: "nama tahun")
@@ -67,24 +71,28 @@ function merahGreg(jd) {
     return jd2hariPekan(jd) === 0 || jd2liburNasional(jd).length > 0;
 }
 
+// Kalender utama Gregorian yang ditangani mesin (tanggal Masehi sejarah)
+const utamaGregUmum = (a, utama) => utama === "gregorian" && !a.utamaSendiri;
+
 function angkaUtama(a, jd, utama) {
-    if (utama === "gregorian") return `<span class="${merahGreg(jd) ? "angka-merah" : ""}">${jd2greg(jd).day}</span>`;
+    if (utamaGregUmum(a, utama)) return `<span class="${merahGreg(jd) ? "angka-merah" : ""}">${jd2greg(jd).day}</span>`;
     return a.angka(jd, utama);
 }
 
 function judulBulanUtama(a, info, b) {
-    if (info.utama === "gregorian") return `${daftar_bulanGreg[jd2greg(b.jdAwal).month]} ${jd2greg(b.jdAwal).year}`;
+    if (utamaGregUmum(a, info.utama)) return `${daftar_bulanGreg[jd2greg(b.jdAwal).month]} ${jd2greg(b.jdAwal).year}`;
     return a.judulBulan ? a.judulBulan(b, info) : `${b.nama} ${info.tahun}`;
 }
 
 function bulanPendamping(a, info, jd) {
+    if (a.pendamping) return a.pendamping(jd, info.utama);
     if (info.utama === "gregorian") return a.bulanSistem(jd);
     const g = jd2greg(jd);
     return `${daftar_bulanGreg[g.month]} ${g.year}`;
 }
 
 function judulKalender(a, info, jenis) {
-    const nama = info.utama === "gregorian" ? a.nama : info.nama;
+    const nama = utamaGregUmum(a, info.utama) ? a.nama : info.nama;
     return `${jenis} ${nama} ${info.tahun}`;
 }
 
@@ -249,7 +257,7 @@ function almanakDaftarIsi(a, info, halamanBulan) {
 }
 
 function almanakRingkasan(a, info) {
-    const utamaGreg = info.utama === "gregorian";
+    const utamaGreg = utamaGregUmum(a, info.utama);
     const baris = info.bulan.map(b => `<tr><td>${judulBulanUtama(a, info, b)}</td>
         <td>${utamaGreg ? rentangCetak(a.bulanSistem(b.jdAwal), a.bulanSistem(b.jdAkhir)) : tanggalGregPanjang(b.jdAwal)}</td>
         <td class="nomor">${b.jdAkhir - b.jdAwal + 1}</td></tr>`).join("");
@@ -289,7 +297,8 @@ function almanakPembukaBulan(a, info, b) {
 function almanakHari(a, info, jd) {
     const kolom = a.kolom(jd);
     const tabel = a.tabel(jd, info.utama);
-    const utamaGreg = info.utama === "gregorian";
+    // tanggal Gregorian ditambahkan kecuali utamanya Gregorian atau adaptor menanganinya sendiri
+    const utamaGreg = info.utama === "gregorian" || a.utamaSendiri;
     return `
         <div class="almanak-hari-kepala">
             <div class="almanak-angka">${angkaUtama(a, jd, info.utama)}</div>

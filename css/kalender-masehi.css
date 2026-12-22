@@ -1,0 +1,28 @@
+/* =============================================================================
+   Gaya khusus masehi.html (dimuat setelah kalender.css)
+   ============================================================================= */
+
+/* Minggu, libur nasional, hari raya komputus kalender utama */
+.angka-merah {
+    color: #e73057;
+}
+
+/* Kalendae, Nonae, Idus bila kalender utamanya Romawi */
+.angka-titik {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Huruf hari yang menjadi huruf dominikal (hari Minggu) */
+.huruf-dominikal {
+    color: #e73057;
+}
+
+.hari-raya {
+    color: #e73057;
+    font-weight: 600;
+}
+.hari-raya .libur {
+    color: #e73057;
+}

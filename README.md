@@ -13,6 +13,7 @@ sasak.html                halaman Kalender Sasak
 sunda.html                halaman Kalender Sunda
 tengger.html              halaman Kalender Tengger
 batak.html                halaman Kalender Batak (Parhalaan)
+masehi.html               halaman Kalender Masehi (Gregorian, Julian, Julian Terevisi, Romawi)
 jawa-kuno.html            halaman Kalender Jawa Kuno (jyotiṣa)
 wara.html                 perbandingan wara, wuku, dan bilaṅ antarkalender
 cetak.html                alat cetak: cetak bulanan (A3; bulan, rentang, tahun, windu), sobek (A6), almanak (A5)
@@ -29,6 +30,7 @@ css/
   kalender-sunda.css      khusus sunda.html
   kalender-tengger.css    khusus tengger.html
   kalender-batak.css      khusus batak.html
+  kalender-masehi.css     khusus masehi.html
   kalender-jawa-kuno.css  khusus jawa-kuno.html
   wara.css                khusus wara.html
   alat-cetak.css          khusus cetak.html
@@ -58,6 +60,8 @@ js/
                           landuṅ tiap 5 tahun, koreksi 2024, balungan, taliwaṅké, hari raya
     batak.js              kalender Batak (Parhalaan): bona ni bulan dan bona ni taon dari ijtimak,
                           lamadu, pomersa
+    masehi.js             kalender Masehi: Gregorian, Julian, Julian Terevisi (proleptik), tanggal
+                          Romawi (Kalendae/Nonae/Idus, a.u.c.), huruf dominikal, komputus Paskah
     astronomi-ringan.js   fase Bulan (Meeus 49), bujur Matahari (Meeus 25), ΔT Espenak-Meeus,
                           tanpa vendor/persis
     astronomi.js          pintu ke vendor/persis: bujur Matahari/Bulan, bulan baru, ΔT,
@@ -73,6 +77,7 @@ js/
     nama-sunda.js         nama unsur kalender Sunda
     nama-tengger.js       nama unsur kalender Tengger
     nama-batak.js         nama unsur kalender Batak (bulan, 30 hari, pomersa, jam, desa na uwalu)
+    nama-masehi.js        nama bulan Latin dan singkatannya, nama hari Indonesia/Latin/gerejawi
     nama-jyotisa.js       nama Jawa Kuno/jyotisa (bulan, tithi, nakṣatra, yoga, karaṇa, wara, wuku)
     libur-nasional.js     libur nasional yang tanggalnya pasti (Masehi tetap dan ikut Paskah)
   primbon/
@@ -98,11 +103,12 @@ js/
     bugis.js              penyusun bugis.html (hanya bagian khusus Bugis)
     bali.js               penyusun bali.html (hanya bagian khusus Bali)
     *-harian.js           adaptor sobek/almanak tiap halaman (bali, jawa, sunda, sasak, bugis,
-                          tengger, batak, jawa-kuno): isi satu hari untuk ui/cetak-harian.js
+                          tengger, batak, jawa-kuno, masehi): isi satu hari untuk ui/cetak-harian.js
     sasak.js              penyusun sasak.html (hanya bagian khusus Sasak)
     sunda.js              penyusun sunda.html (hanya bagian khusus Sunda)
     tengger.js            penyusun tengger.html (hanya bagian khusus Tengger)
     batak.js              penyusun batak.html (hanya bagian khusus Batak)
+    masehi.js             penyusun masehi.html (hanya bagian khusus Masehi)
     jawa-kuno.js          penyusun jawa-kuno.html (hanya bagian khusus Jawa Kuno)
     wara.js               penyusun wara.html (perbandingan wara satu hari dan satu siklus)
     cetak.js              penyusun cetak.html: membuka halaman kalender dengan ?cetak=…
@@ -243,6 +249,7 @@ node tests/uji-dewasa-bali.js     # syarat ala-ayuning dewasa Bali, pemilihan de
 node tests/uji-tenganan.js        # kalender Tenganan: panjang tahun, Agustus 2014, perang pandan
 node tests/uji-tengger.js         # kalender Tengger: tabel mecak, Tabel 3.10, Kasada 2012-2026, Karo
 node tests/uji-batak.js           # kalender Batak: Tahun Baru 2008-2022, fase Bulan ringan vs persis
+node tests/uji-masehi.js          # Gregorian/Julian/Julian Terevisi, tanggal Romawi, huruf dominikal, Paskah
 node tests/uji-cetak-harian.js    # libur nasional pasti, susunan lembar sobek/almanak semua halaman
 ```
 
