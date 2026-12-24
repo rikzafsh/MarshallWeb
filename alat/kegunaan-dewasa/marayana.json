@@ -524,9 +524,9 @@
   {
    "nama": "Ratu Mangemban",
    "bagian": "pawukon",
-   "program": "ratu ṅĕmban putră",
-   "tentatif": true,
-   "baik": "pelihara hewan"
+   "program": null,
+   "baik": "pelihara hewan",
+   "catatan": "bukan ratu ṅĕmban putră: Wayan Gina mencantumkan keduanya terpisah"
   },
   {
    "nama": "Ratu Mangura",
