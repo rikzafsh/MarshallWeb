@@ -29,7 +29,7 @@ function _dewasaUnsur(jd) {
   return {
     w2: jd2w2Bali(jd), w3: jd2w3(jd), w4: jd2w4(jd), w5: jd2w5(jd), w6: jd2w6(jd), w7: jd2w7(jd),
     w8: jd2w8Bali(jd), w9: jd2w9(jd), w10: jd2w10Bali(jd), wuku: jd2wuku(jd),
-    ingkel: jd2ingkel(jd), watekMadya: jd2watekMadya(jd), jd,
+    ingkel: jd2ingkel(jd), jejepan: jd2jejepan(jd), watekMadya: jd2watekMadya(jd), jd,
     sasih: s.sasih, pangelong,
     // pada hari ṅunaratri satu hari memuat dua taṅgal
     tanggal: [s.tanggalSasih, s.tanggalNgunaratri].filter(Boolean),
@@ -46,6 +46,7 @@ function _dewasaCocok(syarat, u) {
       case "purnama":   if (!u.purnama) return false; break;
       case "tilem":     if (!u.tilem) return false; break;
       case "tanggalSasih": if (!u.tanggal.includes(u.sasih)) return false; break;
+      case "ngunaratri15": if (u.tanggal.length < 2 || !u.tanggal.includes(15)) return false; break;
       case "rahinan":   if (!jd2rahinanBali(u.jd).length) return false; break;
       default:          if (u[kunci] !== nilai) return false;
     }

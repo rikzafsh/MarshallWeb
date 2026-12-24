@@ -8,7 +8,8 @@
 //                      DAFTAR_KEGIATAN_BALI (induk = kegiatan umum yang sudah ada)
 //   SYARAT_SUARTHA     unsur yang disebut sumber tetapi bukan entri DEWASA_BALI:
 //                      hari (saptawara, saptawara + pañcawara), triwara, saṅawara,
-//                      sasih, paro bulan, iṅkĕl, watĕk madyă, rahinan; jenis
+//                      sasih, paro bulan, iṅkĕl (wuku, jĕjĕpan, iṅkĕl dină), watĕk
+//                      madyă, kală tigă duṅulan, ṅunaratri 14/15, rahinan; jenis
 //                      "wewaran" berbobot 1, jenis "dewasa" berbobot 2
 //   KELOMPOK_SUARTHA   sebutan kelompok ("semua dewasa geni", …)
 //   ATURAN_SUARTHA     [{ untuk: [id kegiatan], anjuran, hindari, waspada }]
@@ -23,7 +24,7 @@
 // aṣṭawara brahmă; Prawani = pañcă prawani; Karna sula = karnă sulă; Wuku Mina =
 // iṅkĕl mină; Ingkel wuku = iṅkĕl buku; jejepan = gni rawană jĕjĕpan; Tutut masih
 // = tunut masih; Kl. Gumarang dan Kl. Empas tanpa muṅgah/turun = keduanya;
-// patra (hindari belajar) = patră limutan; "Kl. Upa" dan "Kl. Rebutan" yang
+// patra (hindari belajar) = jĕjĕpan patră; "Kl. Upa" dan "Kl. Rebutan" yang
 // tercetak sekaligus sebagai anjuran dan hindari hanya dipakai sebagai anjuran.
 //
 // Butuh: primbon/dewasa-bali.js (DEWASA_BALI, DAFTAR_KEGIATAN_BALI)
@@ -132,13 +133,20 @@ const SYARAT_SUARTHA = {
   "sasih kadasă": { jenis: "wewaran", syarat: [{ sasih: 10 }] },
   "sasih dĕṣṭă": { jenis: "wewaran", syarat: [{ sasih: 11 }] },
   "sasih sadă": { jenis: "wewaran", syarat: [{ sasih: 12 }] },
-  // iṅkĕl dan watĕk madyă
-  "iṅkĕl woṅ": { jenis: "dewasa", syarat: [{ ingkel: 1 }] },
-  "iṅkĕl sato": { jenis: "dewasa", syarat: [{ ingkel: 2 }] },
-  "iṅkĕl mină": { jenis: "dewasa", syarat: [{ ingkel: 3 }] },
-  "iṅkĕl manuk": { jenis: "dewasa", syarat: [{ ingkel: 4 }] },
-  "iṅkĕl taru": { jenis: "dewasa", syarat: [{ ingkel: 5 }] },
-  "iṅkĕl buku": { jenis: "dewasa", syarat: [{ ingkel: 6 }] },
+  // iṅkĕl: berlaku bila iṅkĕl wuku, iṅkĕl dină (urutan iṅkĕl menurut nomor
+  // jĕjĕpan), atau jĕjĕpan yang sepadan (paksi = manuk; buku tanpa padanan jĕjĕpan)
+  "iṅkĕl woṅ": { jenis: "dewasa", syarat: [{ ingkel: 1 }, { jejepan: 1 }, { jejepan: 5 }] },
+  "iṅkĕl sato": { jenis: "dewasa", syarat: [{ ingkel: 2 }, { jejepan: 2 }, { jejepan: 3 }] },
+  "iṅkĕl mină": { jenis: "dewasa", syarat: [{ ingkel: 3 }, { jejepan: 3 }, { jejepan: 1 }] },
+  "iṅkĕl manuk": { jenis: "dewasa", syarat: [{ ingkel: 4 }, { jejepan: 4 }, { jejepan: 6 }] },
+  "iṅkĕl taru": { jenis: "dewasa", syarat: [{ ingkel: 5 }, { jejepan: 5 }, { jejepan: 2 }] },
+  "iṅkĕl buku": { jenis: "dewasa", syarat: [{ ingkel: 6 }, { jejepan: 6 }] },
+  "jĕjĕpan patră": { jenis: "dewasa", syarat: [{ jejepan: 4 }] },
+  // kală tigă: aṣṭawara kală tiga hari berturut-turut (rĕdité-aṅgară duṅulan)
+  "kală tigă duṅulan": { jenis: "dewasa", syarat: [{ wuku: 11, w8: 7 }] },
+  // sasih anglawéan / matĕras bută: ṅunaratri 14/15 (pĕnaṅgal 14 + purnamă, atau
+  // tilĕm hilang menjadi pĕnaṅgal 1)
+  "sasih anglawéan / matĕras bută": { jenis: "dewasa", syarat: [{ ngunaratri15: 1 }] },
   "watĕk woṅ": { jenis: "dewasa", syarat: [{ watekMadya: 1 }] },
   "watĕk gajah": { jenis: "dewasa", syarat: [{ watekMadya: 2 }] },
   "watĕk watu": { jenis: "dewasa", syarat: [{ watekMadya: 3 }] },
@@ -161,7 +169,7 @@ const KELOMPOK_SUARTHA = {
 };
 
 const BELUM_DIKETAHUI_SUARTHA = ["basah cĕnik", "basah gĕdé", "kală kutilă muṅgah", "kală kutilă turun", "kală mapas",
-  "kală tigă duṅulan", "suduk ragă", "suduk rabi", "sasih anglawéan / matĕras bută"];
+  "suduk ragă", "suduk rabi"];
 
 // ---- Aturan per kegiatan ----
 const ATURAN_SUARTHA = [
@@ -234,7 +242,7 @@ const ATURAN_SUARTHA = [
       "kajĕṅ kliwon uwudan", "tilĕm"] },
   { untuk: ["belajar"], anjuran: ["somă", "budă", "wraspati", "pĕnaṅgal 1", "tutur mandi", "tunut masih", "dirgahayu", "subacară",
       "déwă ṅĕlayaṅ", "kală olih", "kală isinan"],
-    hindari: ["tanpaguru", "kală mrĕtyu", "patră limutan"] },
+    hindari: ["tanpaguru", "kală mrĕtyu", "jĕjĕpan patră"] },
   { untuk: ["menyapih"], anjuran: ["bĕtĕṅ was", "kală pĕgat"] },
   { untuk: ["memindahkan_sakit"], hindari: ["kală sudukan"] },
   { untuk: ["bersenggama"], hindari: ["kală mrĕtyu", "kală ṅrudă", "kală pati", "kală pĕgat", "kajĕṅ kliwon", "purnamă", "tilĕm",

@@ -175,6 +175,21 @@ function cek(nama, kondisi, info = "") {
         if (c.nilaiDewasaBali(jd, "pawiwahan").larangan.includes("uncal walung (aṅgară duṅulan - budă pahaṅ)") !== h) salahUW++;
     }
     cek("uncal walung menggugurkan pawiwahan dari aṅgară duṅulan sampai budă pahaṅ", !salahUW, `(${salahUW})`);
+    // iṅkĕl mină: wuku, jĕjĕpan mină, atau iṅkĕl dină mină; kală tigă duṅulan; ṅunaratri 14/15
+    let salahIM = 0, nKT = 0, salahKT = 0, nNR = 0, salahNR = 0;
+    for (let jd = c.greg2JD(2020, 1, 1); jd < c.greg2JD(2030, 1, 1); jd++) {
+        const jj = c.jd2jejepan(jd), h = c.jd2ingkel(jd) === 3 || jj === 1 || jj === 3;
+        if (c.nilaiDewasaBali(jd, "pelihara_ikan").larangan.includes("iṅkĕl mină") !== h) salahIM++;
+        const kt = c.jd2wuku(jd) === 11 && c.jd2w7(jd) <= 3;
+        if (kt) nKT++;
+        if (c.nilaiDewasaBali(jd, "alat_tangkap_ikan").baik.includes("kală tigă duṅulan") !== kt) salahKT++;
+        const s = c.jd2sakaBali(jd), nr = s.tanggalNgunaratri > 0 && (s.tanggalSasih === 14 || s.tanggalSasih === 15);
+        if (nr) nNR++;
+        if (c.nilaiDewasaBali(jd, "pondasi").larangan.includes("sasih anglawéan / matĕras bută") !== nr) salahNR++;
+    }
+    cek("iṅkĕl mină dari wuku, jĕjĕpan, dan iṅkĕl dină", !salahIM, `(${salahIM})`);
+    cek(`kală tigă duṅulan = rĕdité-aṅgară duṅulan (${nKT} hari)`, !salahKT && nKT > 0, `(${salahKT})`);
+    cek(`sasih anglawéan = ṅunaratri 14/15 dan 15/1 (${nNR} hari 2020-2029)`, !salahNR && nNR > 0, `(${salahNR})`);
     const hari = c.cariDewasaAyu("pawiwahan", c.greg2JD(2027, 1, 1), c.greg2JD(2027, 12, 31));
     cek(`cariDewasaAyu pawiwahan 2027: ${hari.length} hari, semuanya pĕnaṅgal`, hari.length > 0
         && hari.every(h => !c.nilaiDewasaBali(h.jd, "pawiwahan").larangan.length && !c._dewasaUnsur(h.jd).pangelong));
