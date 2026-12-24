@@ -2,7 +2,17 @@
    Gaya khusus jawa.html (dimuat setelah kalender.css)
    ============================================================================= */
 
-.judul-jawa {
-    font-size: 24px;
-    line-height: 1;
+/* Sel kalender utama di tabel periode: selebar dua kolom, huruf besar */
+.sel-periode-utama {
+    width: 40%;
+}
+.sel-periode-utama .judul-utama {
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.15;
+}
+
+/* Nomor pekan di atas nama wuku (kolom kiri grid) */
+.pekan-utama {
+    font-size: 0.85em;
 }

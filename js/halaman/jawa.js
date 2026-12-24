@@ -12,7 +12,7 @@
 // Masehi sejarah: Julian sebelum 15-10-1582.
 //
 // Alur: renderKalender({ utama, jdAwal, jdAkhir })
-//   1. tabel periode (5 kolom di atas)   -> htmlKolom*()
+//   1. tabel periode (4 sel di atas)     -> isiTabelPeriode()
 //   2. grid kalender                     -> renderGridBulan() + htmlSelHari()
 //   3. blok teks bergaya koran           -> renderBlokTeks()
 // Tampilan diatur di css/, tidak ada gaya sebaris di sini.
@@ -40,7 +40,7 @@ function kumpulkanPrimbon(jd) {
 
 
 // ----------------------------------------------------------------------------
-// 1. TABEL PERIODE (5 kolom di atas grid)
+// 1. TABEL PERIODE (4 sel di atas grid; sel kalender utama selebar dua kolom)
 // ----------------------------------------------------------------------------
 
 // Kolom 1a: rentang Hijriah
@@ -93,17 +93,12 @@ function htmlKolomJawa(jdAwal, jdAkhir) {
           ${t} ${t >= 1555 ? "₍" + subscript(t - 1554) + "₎" : ``}`;
     };
     const rentang = (x, y) => x === y ? x : `${x} &ndash; ${y}`;
-    return `
-        <span class="judul-jawa bold">
-          ${rentang(bulan(a.bulanJawa), bulan(b.bulanJawa))}<br>
-          ${rentang(tahun(a.tahunJawa), tahun(b.tahunJawa))}
-          <br>
-        </span>
-      `;
+    return `${rentang(bulan(a.bulanJawa), bulan(b.bulanJawa))}<br>
+          ${rentang(tahun(a.tahunJawa), tahun(b.tahunJawa))}`;
 }
 
-// Kolom 3: windu, lambang, sirah, jaman, kurup
-function htmlKolomWindu(jd) {
+// Windu, lambang, sirah, jaman, kurup (blok di sel kosong grid): larik [label, isi]
+function butirWindu(jd) {
     // satu windu bernomor: [fungsi hitung, daftar nama, (opsional) fungsi penambah]
     const windu = (fn, daftar, tambahan = () => "") => {
         const v = fn(jd);
@@ -133,26 +128,56 @@ function htmlKolomWindu(jd) {
           ${daftar_windu4[jd2windu4Jawa(awalKurup)]}
           ${daftar_wuku[kurup.wuku]})`],
     ];
-    return "\n" + butir.map(([label, isi]) => `<b>${label}</b> ${isi}`).join(",\n\n");
+    return butir;
 }
 
-// Kolom 4: måså wuku dan pranåtå måṅså
-function htmlKolomMasaWuku(jdAwal, jdAkhir) {
+// Keterangan rentang tiap kalender untuk tabel periode: { judul, isi, ringkas }.
+// ringkas (opsional): bulan dan tahun saja, dipakai di sel kalender utama bila
+// awal dan akhir tampilan ada di bulan yang sama.
+function kepingPeriode(jdAwal, jdAkhir) {
+    const g1 = jd2greg(jdAwal), g2 = jd2greg(jdAkhir);
+    const m1 = jd2pranataMangsa(jdAwal), m2 = jd2pranataMangsa(jdAkhir);
+    const w1 = jd2masaWuku(jdAwal), w2 = jd2masaWuku(jdAkhir);
     const masaWuku = m =>
         `${m.tanggalMasaWuku} ${bernomor(daftar_masaWuku, m.masaWuku)} (${daftar_wuku[m.wukuMasa]}) ${bernomor(daftar_paliWarsa, m.tahunMasaWuku)}`;
     const mangsa = m =>
         `${m.tanggalMangsa} ${bernomor(daftar_masaWuku, m.bulanMangsa)} (${daftar_mangsaUtama[m.mangsaUtama]}-${daftar_mangsaPendek[m.mangsaPendek]}) ${m.tahunMangsa}`;
+    return {
+        hijriah:       { judul: "Kalender Hijriah", isi: htmlKolomHijriah(jdAwal, jdAkhir) },
+        gregorian:     { judul: "Kalender Gregorian", isi: `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`,
+                         ringkas: g1.month === g2.month && g1.year === g2.year &&
+                             `${superscript(g1.month)}${daftar_bulanGreg[g1.month]}<br>${g1.year}${superscript(jd2dominicalLetter(jdAwal).hurufTahun)}` },
+        jawa:          { judul: "Kalender Jawa Mataraman", isi: htmlKolomJawa(jdAwal, jdAkhir) },
+        masaWuku:      { judul: "Måså Wuku", isi: `${masaWuku(w1)} &ndash; ${masaWuku(w2)}`,
+                         ringkas: w1.masaWuku === w2.masaWuku && w1.tahunMasaWuku === w2.tahunMasaWuku &&
+                             `${bernomor(daftar_masaWuku, w1.masaWuku)}<br>${bernomor(daftar_paliWarsa, w1.tahunMasaWuku)}` },
+        pranataMangsa: { judul: "Pranåtå Måṅså", isi: `${mangsa(m1)} &ndash; ${mangsa(m2)}`,
+                         ringkas: m1.bulanMangsa === m2.bulanMangsa && m1.tahunMangsa === m2.tahunMangsa &&
+                             `${bernomor(daftar_masaWuku, m1.bulanMangsa)} (${daftar_mangsaUtama[m1.mangsaUtama]}-${daftar_mangsaPendek[m1.mangsaPendek]})<br>${m1.tahunMangsa}` },
+    };
+}
 
-    return `
-        <b>måså wuku:</b> ${masaWuku(jd2masaWuku(jdAwal))}
-        &ndash;
-        ${masaWuku(jd2masaWuku(jdAkhir))}
-        <br>
+// Tabel periode: sel kiri (Hijriah, Gregorian), sel utama yang lebar (Jawa),
+// sel måså (måså wuku, pranåtå måṅså), lalu saṅgråhå/pali/purwå måså. Bila
+// kalender utamanya bukan Jawa, keterangannya bertukar tempat dengan Jawa.
+function isiTabelPeriode(utama, jdAwal, jdAkhir) {
+    const keping = kepingPeriode(jdAwal, jdAkhir);
+    const tukar = k => k === utama ? "jawa" : k === "jawa" ? utama : k;
+    const kecil = k => `<span class="fw-bold text-uppercase d-block">${keping[k].judul}</span>
+        <span class="d-block mb-1">${keping[k].isi}</span>`;
+    isiElemen("periode-kiri", ["hijriah", "gregorian"].map(tukar).map(kecil).join(""));
+    isiElemen("periode-masa", ["masaWuku", "pranataMangsa"].map(tukar).map(kecil).join(""));
+    isiElemen("periode-utama", `<span class="fw-bold text-uppercase d-block mb-1">${keping[utama].judul}</span>
+        <span class="judul-utama">${keping[utama].ringkas || keping[utama].isi}</span>`);
+    isiElemen("kolom5-range", htmlKolomMasa(jdAwal, jdAkhir));
+}
 
-        <b>pranåtå måṅså:</b> ${mangsa(jd2pranataMangsa(jdAwal))}
-        &ndash;
-        ${mangsa(jd2pranataMangsa(jdAkhir))}
-    `;
+// Nomor pekan menurut tahun kalender utama: pekan 1 = pekan (Ahad-Sabtu) yang
+// memuat hari pertama tahun; jd = Ahad awal baris, tahunnya dari Sabtu akhir baris
+function pekanTahunUtama(jd, utama) {
+    const k = KALENDER_UTAMA[utama];
+    const awal = k.awalBulan(1, k.jd2bulan(jd + 6).tahun);
+    return Math.round((jd - (awal - jd2hariPekan(awal))) / 7) + 1;
 }
 
 // Kolom 5: saṅgråhå, pali, dan purwå måså
@@ -295,8 +320,9 @@ function htmlLegenda(utama = "jawa") {
     return htmlTabelHari(nama, false);
 }
 
-// Kolom wuku di kiri tiap baris: nama wuku + ringkel, ditulis vertikal
-function htmlKolomWuku(jd) {
+// Kolom wuku di kiri tiap baris: pekan ke-n (tahun kalender utama), lalu nama
+// wuku + ringkel, ditulis vertikal
+function htmlKolomWuku(jd, utama = "jawa") {
     let wuku = "-", ringkel = "-";
     try {
         wuku = `${superscript(jd2wuku(jd))}${daftar_wuku[jd2wuku(jd)]}` || "-";
@@ -305,6 +331,7 @@ function htmlKolomWuku(jd) {
 
     return `
             <div class="vertikal">
+                <span class="d-block text-muted pekan-utama">pekan ${pekanTahunUtama(jd, utama)}</span>
                 <span class="fw-bold text-dark">${wuku}</span>
                 <span class="text-muted fst-italic ms-1">${ringkel}</span>
             </div>
@@ -376,6 +403,13 @@ function blokKeterangan(ctx) {
             <b>tĕṅgak:</b> ${tahunStr.slice(-2, -1)},<br>
             <b>tusan/wĕtĕṅ:</b> ${tahunStr.slice(-3, -2)},<br>
             <b>pèwon/sikil:</b> ${tahunStr.slice(-4, -3)}
+        </div>`,
+
+        // windu
+        `<div class="blok-info">
+            <b>WINDU</b><br>
+            ${butirWindu(jdAwal).map(([label, isi]) => `<b>${label}</b> ${isi}`)
+                .join(",<br>").replace(/,<br>(<b>(3|5|7|10):)/g, ", $1")}
         </div>`,
 
         // perabot jaman
@@ -525,12 +559,7 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     const ctx = { utama, tahunJawa, jdAwal, jdAkhir, jumlahHari: jdAkhir - jdAwal + 1 };
 
     // 1. Tabel periode
-    isiElemen("jawa-range", htmlKolomJawa(jdAwal, jdAkhir));
-    isiElemen("kolom3-range", htmlKolomWindu(jdAwal));
-    isiElemen("kolom4-range", htmlKolomMasaWuku(jdAwal, jdAkhir));
-    isiElemen("kolom5-range", htmlKolomMasa(jdAwal, jdAkhir));
-    isiElemen("hijriah-range", htmlKolomHijriah(jdAwal, jdAkhir));
-    isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
+    isiTabelPeriode(utama, jdAwal, jdAkhir);
 
     // 2. Grid
     renderGridBulan({
@@ -539,7 +568,7 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
         jdAwal: ctx.jdAwal,
         jumlahHari: ctx.jumlahHari,
         judulHari: judulHariJawa(),
-        kolomKiri: htmlKolomWuku,
+        kolomKiri: jd => htmlKolomWuku(jd, utama),
         htmlSel: jd => htmlSelHari(jd, utama),
         blokInfo: blokKeterangan(ctx),
         // måṅså kanĕm/kapitu 43 hari bisa butuh 7 baris
