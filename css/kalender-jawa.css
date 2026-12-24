@@ -10,12 +10,12 @@
     width: 26.67%;
 }
 .sel-periode-utama .judul-utama {
-    font-size: 40px;
+    font-size: 34px;
     font-weight: bold;
     line-height: 1.1;
 }
 .sel-periode-utama .catatan-utama {
-    font-size: 14px;
+    font-size: inherit;     /* sama dengan teks biasa di sel periode lain */
     margin-top: 0.4em;
 }
 

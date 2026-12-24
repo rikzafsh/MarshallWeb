@@ -97,38 +97,42 @@ function htmlKolomJawa(jdAwal, jdAkhir) {
           ${rentang(tahun(a.tahunJawa), tahun(b.tahunJawa))}`;
 }
 
-// Windu, lambang, sirah, jaman, kurup (blok di sel kosong grid): larik [label, isi]
-function butirWindu(jd) {
-    // satu windu bernomor: [fungsi hitung, daftar nama, (opsional) fungsi penambah]
+// Dua blok di sel kosong grid: windu 2-10, lalu lambaṅ, sirah, jaman, kurup
+function blokWindu(jd) {
     const windu = (fn, daftar, tambahan = () => "") => {
         const v = fn(jd);
         return `${bernomor(daftar, v)}${tambahan(v)}`;
     };
+    const baris = (butir, pemisah = "<br>") =>
+        `<div class="blok-info">${butir.map(([l, isi]) => `<b>${l}:</b> ${isi}`).join(pemisah)}</div>`;
 
     const sirahWindu = String(jd2tahunAwalWinduJawa(jd)).slice(-1);
     const urutanJaman = jd2urutanWinduDalamKurupJawa(jd);
     const kurup = jd2kurupJawa(jd);
     const awalKurup = jd2hariAwalKurupJawa(jd);
+    const tahunKurup = jd2jawa(awalKurup).tahunJawa;
 
-    const butir = [
-        ["windu 2:", windu(jd2windu2Jawa, daftar_windu2)],
-        ["3:",       windu(jd2windu3Jawa, daftar_windu3)],
-        ["4:",       windu(jd2windu4Jawa, daftar_windu4, v => subscript(neptu_windu4Jawa[v]))],
-        ["5:",       windu(jd2windu5Jawa, daftar_windu5)],
-        ["6:",       windu(jd2windu6Jawa, daftar_windu6)],
-        ["7:",       windu(jd2windu7Jawa, daftar_windu7)],
-        ["8:",       windu(jd2windu8Jawa, daftar_windu8)],
-        ["10:",      windu(jd2windu10Jawa, daftar_windu10)],
-        ["lambaṅ:",  daftar_wuku[jd2wuku(jd2hariAwalWinduJawa(jd))]],
-        ["sirah:",   bernomor(daftar_winduSirah, sirahWindu)],
-        ["jaman:",   !daftar_jaman[urutanJaman] ? urutanJaman : bernomor(daftar_jaman, urutanJaman)],
-        ["kurup:",   `alip ${daftar_saptawara_kurup_lengkap[kurup.w7]} ${daftar_pancawara[kurup.w5]}
-          (a${daftar_saptawara_kurup[kurup.w7]}${daftar_pancawara_kurup[kurup.w5]}
-          ${daftar_sadwara[jd2w6(awalKurup)]}
-          ${daftar_windu4[jd2windu4Jawa(awalKurup)]}
-          ${daftar_wuku[kurup.wuku]})`],
+    return [
+        baris([
+            ["windu loro",    windu(jd2windu2Jawa, daftar_windu2)],
+            ["windu tĕtĕlu",  windu(jd2windu3Jawa, daftar_windu3)],
+            ["windu papat",   windu(jd2windu4Jawa, daftar_windu4, v => subscript(neptu_windu4Jawa[v]))],
+            ["windu lĕlima",  windu(jd2windu5Jawa, daftar_windu5)],
+            ["windu nĕnĕm",   windu(jd2windu6Jawa, daftar_windu6)],
+            ["windu pĕpitu",  windu(jd2windu7Jawa, daftar_windu7)],
+            ["windu wĕwolu",  windu(jd2windu8Jawa, daftar_windu8)],
+            ["windu sapuluh", windu(jd2windu10Jawa, daftar_windu10)],
+        ]),
+        baris([
+            ["lambaṅ windu",     daftar_wuku[jd2wuku(jd2hariAwalWinduJawa(jd))]],
+            ["sirah windu",      bernomor(daftar_winduSirah, sirahWindu)],
+            ["jaman (windu 15)", !daftar_jaman[urutanJaman] ? urutanJaman : bernomor(daftar_jaman, urutanJaman)],
+            ["kurup", `${daftar_saptawara_kurup_lengkap[kurup.w7]}/a${daftar_saptawara_kurup[kurup.w7]}${daftar_pancawara_kurup[kurup.w5]}<br>
+                (alip ${daftar_saptawara[kurup.w7]} ${daftar_pancawara[kurup.w5]} ${daftar_sadwara[jd2w6(awalKurup)]}
+                ${daftar_windu4[jd2windu4Jawa(awalKurup)]} ${daftar_wuku[kurup.wuku]})<br>
+                ${tahunKurup}&ndash;${tahunKurup + 119} AJ`],
+        ], ",<br>"),
     ];
-    return butir;
 }
 
 // Keterangan rentang tiap kalender untuk tabel periode: { judul, isi, ringkas }.
@@ -416,12 +420,8 @@ function blokKeterangan(ctx) {
             <b>pèwon/sikil:</b> ${tahunStr.slice(-4, -3)}
         </div>`,
 
-        // windu
-        `<div class="blok-info">
-            <b>WINDU</b><br>
-            ${butirWindu(jdAwal).map(([label, isi]) => `<b>${label}</b> ${isi}`)
-                .join(",<br>").replace(/,<br>(<b>(3|5|7|10):)/g, ", $1")}
-        </div>`,
+        // windu (dua blok)
+        ...blokWindu(jdAwal),
 
         // perabot jaman
         `<div class="blok-info">
