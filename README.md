@@ -133,8 +133,10 @@ js/
 alat/                     skrip penyusun data
   bangun-dewasa-bali.js   node alat/bangun-dewasa-bali.js <halaman.mhtml>: dari tabel
                           "Wewaran Penyusun Ala-Ayuning Dewasa" kalenderbali.org
-  dewasa-bali-tambahan.json  dewasa dari buku WARIGA dan Wariga Siddhi yang tidak ada
+  dewasa-bali-tambahan.json  dewasa dari buku WARIGA, Wariga Siddhi, dan kalender Suartha yang tidak ada
                           di web (ikut dibangun; bila berbeda, web didahulukan)
+  kegunaan-dewasa/        himpunan kegunaan (baik/buruk) dewasa per sumber kalender, untuk
+                          dibandingkan: rawi.json (I Kt. Bangbang Gde Rawi)
 tests/                    uji Node tanpa dependensi
   rujukan/                kode pembanding uji (balinese-date-js-lib, rowot-sasak.js,
                           wewaran-sunda.csv)
