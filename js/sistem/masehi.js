@@ -17,8 +17,18 @@
 // Nonae (tgl 5, atau 7 pada Maret, Mei, Juli, Oktober), Idus (tgl 13 atau 15),
 // hari lain dihitung mundur secara inklusif ke titik berikutnya (ante diem …,
 // pridie). Pada tahun kabisat hari sisipan adalah 24 Februari, "ante diem bis
-// sextum Kalendas Martias"; 25 Februari tetap a.d. VI Kal. Mart. Tahun: ab urbe
+// sextum Kalendas Martias"; 25 Februari tetap a.d. VI Kal. Martias. Tahun: ab urbe
 // condita (AUC) = tahun Julian + 753.
+//
+// Symmetry454 (Irv Bromberg): 12 bulan berpola 4-5-4 pekan (28, 35, 28 hari),
+// setiap bulan dan tahun mulai hari Senin; tahun kabisat (52 dari tiap 293 tahun,
+// (52 × tahun + 146) mod 293 < 52) mendapat satu pekan tambahan di Desember.
+//
+// Tanggal pekan ISO 8601: tahun ISO, pekan 1-53, hari 1 (Senin) - 7 (Minggu).
+//
+// Era berbasis Gregorian: Holosen (tahun + 10000), Jepang (nengō sejak 1873),
+// tahun takhta Britania (sejak George III), Minguo (Republik Tiongkok, sejak 1912),
+// dan Buddha Thai (tahun + 543, sejak tahun baru 1 Januari 1941).
 //
 // Huruf dominikal: huruf A-G diberikan berurutan pada tanggal tahun biasa
 // (1 Januari = A); huruf hari Minggu adalah huruf dominikal tahun itu. Tahun
@@ -55,26 +65,42 @@ const KALENDER_MASEHI = {
 const _MS_AWAL_BULAN = [0, 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
 const _MS_PANJANG_BULAN = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
+// Symmetry454: panjang bulan dan pekan kabisat
+const _S454_PANJANG_BULAN = [0, 28, 35, 28, 28, 35, 28, 28, 35, 28, 28, 35, 28];
+const kabisatSymmetry454 = tahun => _msMod(52 * tahun + 146, 293) < 52;
+
 function kabisatMasehi(kal, tahun) {
+    if (kal === "symmetry454") return kabisatSymmetry454(tahun);
     return KALENDER_MASEHI[kal].kabisat(tahun);
 }
 
 function panjangBulanMasehi(kal, tahun, bulan) {
+    if (kal === "symmetry454") return _S454_PANJANG_BULAN[bulan] + (bulan === 12 && kabisatSymmetry454(tahun) ? 7 : 0);
     return _MS_PANJANG_BULAN[bulan] + (bulan === 2 && kabisatMasehi(kal, tahun) ? 1 : 0);
 }
 
 function panjangTahunMasehi(kal, tahun) {
+    if (kal === "symmetry454") return kabisatSymmetry454(tahun) ? 371 : 364;
     return kabisatMasehi(kal, tahun) ? 366 : 365;
 }
 
 // JD tengah malam 1 Januari tahun itu
 function jdAwalTahunMasehi(kal, tahun) {
+    if (kal === "symmetry454") {
+        // hari tetap 1 = Senin 1 Januari 1 M Gregorian = JD 1721425,5 (Bromberg)
+        return 1721425.5 + 364 * (tahun - 1) + 7 * _msFloor((52 * (tahun - 1) + 146) / 293);
+    }
     const k = KALENDER_MASEHI[kal];
     return k.jd2000 + 365 * (tahun - 2000) + k.kabisatSebelum(tahun) - k.kabisatSebelum(2000);
 }
 
 // Hari ke-n dalam tahun (1 Januari = 1)
 function hariKeMasehi(kal, tahun, bulan, tanggal) {
+    if (kal === "symmetry454") {
+        let n = tanggal;
+        for (let b = 1; b < bulan; b++) n += _S454_PANJANG_BULAN[b];
+        return n;
+    }
     return _MS_AWAL_BULAN[bulan] + tanggal + (bulan > 2 && kabisatMasehi(kal, tahun) ? 1 : 0);
 }
 
@@ -86,10 +112,15 @@ function masehi2jd(kal, tahun, bulan, tanggal) {
 // JD -> { tahun, bulan, tanggal, hariKe }
 function jd2masehi(kal, jd) {
     const j = _msFloor(jd + 0.5) - 0.5;
-    let tahun = 2000 + _msFloor((j - KALENDER_MASEHI[kal].jd2000) / 365.25);
+    let tahun = 2000 + _msFloor((j - 2451544.5) / 365.25);
     while (jdAwalTahunMasehi(kal, tahun + 1) <= j) tahun++;
     while (jdAwalTahunMasehi(kal, tahun) > j) tahun--;
     const hariKe = j - jdAwalTahunMasehi(kal, tahun) + 1;
+    if (kal === "symmetry454") {
+        let bulan = 1, sisa = hariKe;
+        while (bulan < 12 && sisa > _S454_PANJANG_BULAN[bulan]) { sisa -= _S454_PANJANG_BULAN[bulan]; bulan++; }
+        return { tahun, bulan, tanggal: sisa, hariKe };
+    }
     let bulan = 12;
     while (bulan > 1 && hariKeMasehi(kal, tahun, bulan, 1) > hariKe) bulan--;
     return { tahun, bulan, tanggal: hariKe - hariKeMasehi(kal, tahun, bulan, 1) + 1, hariKe };
@@ -176,18 +207,21 @@ function tanggalRomawi(tahun, bulan, tanggal) {
     return { jenis: n === 2 ? "pridie" : "ante", angka: n, bulanAcuan, titik: "kalendae", tahunAcuan, bis };
 }
 
-// Nama bulan Romawi sebelum penggantian nama: Quinctilis (sampai 45 SM) dan
-// Sextilis (sampai 9 SM), tahun Julian astronomis
-function bulanRomawi(bulan, tahun, daftar = daftar_bulanLatin) {
-    if (bulan === 7 && tahun < -43) return daftar === daftar_bulanLatin ? "Quinctilis" : "Quinct.";
-    if (bulan === 8 && tahun < -7) return daftar === daftar_bulanLatin ? "Sextilis" : "Sext.";
+// Nama bulan Romawi dalam bentuk nominatif, ablatif, atau akusatif; bulan VII
+// bernama Quinctilis sampai 45 SM dan VIII Sextilis sampai 9 SM (tahun Julian astronomis)
+function bulanRomawi(bulan, tahun, bentuk = "nominatif") {
+    const daftar = { nominatif: daftar_bulanLatin, ablatif: daftar_bulanLatinAblatif, akusatif: daftar_bulanLatinAkusatif }[bentuk];
+    if (bulan === 7 && tahun < -43) return daftar[13];
+    if (bulan === 8 && tahun < -7) return daftar[14];
     return daftar[bulan];
 }
 
-// Teks tanggal Romawi: lengkap ("ante diem VIII Kalendas Ianuarias" dipendekkan
-// menjadi "a.d. VIII Kal. Ian.") atau singkat untuk angka besar sel ("VIII", "Kal.")
+// Teks tanggal Romawi dengan nama bulan lengkap: "Kal. Ianuariis" (Kalendis
+// Ianuariis), "a.d. VIII Kal. Ianuarias" (ante diem octavum Kalendas Ianuarias),
+// "prid. Non. Martias"; atau singkat untuk angka besar sel ("VIII", "Kal.")
 function teksTanggalRomawi(r, singkat = false) {
-    const b = bulanRomawi(r.bulanAcuan, r.tahunAcuan, singkatan_bulanLatin);
+    const titikHari = r.jenis === "kalendae" || r.jenis === "nonae" || r.jenis === "idus";
+    const b = bulanRomawi(r.bulanAcuan, r.tahunAcuan, titikHari ? "ablatif" : "akusatif");
     const titik = { kalendae: "Kal.", nonae: "Non.", idus: "Id." }[r.titik ?? r.jenis];
     if (singkat) {
         if (r.jenis === "kalendae" || r.jenis === "nonae" || r.jenis === "idus") return titik;
@@ -269,9 +303,57 @@ function jd2hariRayaMasehi(jd) {
 }
 
 // Pekan ISO 8601 (kalender Gregorian): pekan dimulai Senin; pekan 1 memuat Kamis pertama
+// -> { tahun, pekan, hari (1 = Senin … 7 = Minggu) }
 function pekanISO(jd) {
     const senin0 = _msMod(jd2hariPekan(jd) - 1, 7);        // 0 = Senin
     const kamis = jd - senin0 + 3;
     const tahun = jd2masehi("gregorian", kamis).tahun;
-    return { tahun, pekan: _msFloor((kamis - jdAwalTahunMasehi("gregorian", tahun)) / 7) + 1 };
+    return { tahun, pekan: _msFloor((kamis - jdAwalTahunMasehi("gregorian", tahun)) / 7) + 1, hari: senin0 + 1 };
+}
+
+// "2026-W52-2"
+function teksISO(jd) {
+    const p = pekanISO(jd);
+    return `${p.tahun}-W${String(p.pekan).padStart(2, "0")}-${p.hari}`;
+}
+
+// Jumlah pekan tahun ISO (52 atau 53)
+function jumlahPekanISO(tahun) {
+    return pekanISO(masehi2jd("gregorian", tahun, 12, 28)).pekan;
+}
+
+
+// ---- Era berbasis Gregorian ----
+
+function tahunHolosen(tahun) {
+    return tahun + 10000;
+}
+
+// Era Jepang -> { nama, kanji, tahun } atau null (sebelum 1873)
+function eraJepang(jd) {
+    const g = jd2masehi("gregorian", jd);
+    let era = null;
+    for (const e of daftar_eraJepang) if (masehi2jd("gregorian", ...e.mulai) <= jd) era = e;
+    return era ? { nama: era.nama, kanji: era.kanji, tahun: g.tahun - era.tahunPertama + 1 } : null;
+}
+
+// Tahun takhta Britania -> { nama, tahun } atau null (sebelum George III)
+function tahunTakhtaBritania(jd) {
+    let p = null;
+    for (const t of daftar_takhtaBritania) if (masehi2jd("gregorian", ...t.mulai) <= jd) p = t;
+    if (!p) return null;
+    const g = jd2masehi("gregorian", jd);
+    const [tA, bA, hA] = p.mulai;
+    const sudahUlangTahun = g.bulan > bA || (g.bulan === bA && g.tanggal >= hA);
+    return { nama: p.nama, tahun: g.tahun - tA + (sudahUlangTahun ? 1 : 0) };
+}
+
+// Minguo (Republik Tiongkok, 1912 = Minguo 1) dan Buddha Thai (tahun + 543,
+// tahun baru 1 Januari sejak 1941); null di luar masa berlakunya
+function tahunMinguo(tahun) {
+    return tahun >= 1912 ? tahun - 1911 : null;
+}
+
+function tahunBuddhaThai(tahun) {
+    return tahun >= 1941 ? tahun + 543 : null;
 }

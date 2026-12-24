@@ -8,12 +8,13 @@
 //   ui/pas-teks.js    ukuran sel tetap             sistem/masehi.js  perhitungan
 //
 // Kalender utama: Gregorian, Julian, Julian Terevisi (semuanya proleptik,
-// tahun astronomis: 0 = 1 SM), atau Romawi (bulan Julian, tahun ab urbe
-// condita). Sel hari berisi tanggal utama, nama hari, huruf hari dan hari ke-n,
-// tanggal kalender lain, tanggal Romawi, serta hari raya dan libur nasional.
+// tahun astronomis: 0 = 1 SM), Symmetry454, atau Romawi (bulan Julian, tahun ab
+// urbe condita). Sel hari berisi tanggal utama, huruf hari dan hari ke-n,
+// tanggal kalender lain, tanggal pekan ISO dan Symmetry454, tanggal Romawi, serta
+// hari raya dan libur nasional (nama hari sudah ada di judul kolom).
 //
 // Alur: renderKalender({ utama, jdAwal, jdAkhir })
-//   1. tabel periode (5 kolom di atas)   -> htmlKolom*()
+//   1. tabel periode (6 kolom di atas)   -> htmlKolom*()
 //   2. grid kalender                     -> renderGridBulan() + htmlSelHari()
 //   3. blok teks bergaya koran           -> renderBlokTeks()
 // =============================================================================
@@ -26,10 +27,30 @@ const KAL_MASEHI = ["gregorian", "julian", "julianTerevisi"];
 // Kalender (aritmetika) di balik kalender utama: Romawi memakai Julian
 const kalDasar = utama => utama === "romawi" ? "julian" : utama;
 
+// Kalender untuk huruf hari: Symmetry454 tidak mempunyai huruf dominikal
+// (setiap tahunnya mulai Senin), jadi memakai Gregorian
+const kalHuruf = utama => utama === "symmetry454" ? "gregorian" : kalDasar(utama);
+
+// Tahun dengan huruf dominikal sebagai superskrip: "2026<sup>D</sup>"
+function tahunHuruf(kal, tahun) {
+    return `${teksTahunMasehi(tahun)}<sup class="huruf-sup">${hurufDominikal(kal, tahun)}</sup>`;
+}
+
+// Rentang tanggal ringkas sebuah kalender: "1–31 Desember 2026ᴰ",
+// "14 November – 13 Desember 2026ᴰ", "14 Desember 2026ᴰ – 13 Januari 2027ᶜ"
+function rentangKal(kal, jdAwal, jdAkhir, huruf = kal !== "symmetry454") {
+    const a = jd2masehi(kal, jdAwal), z = jd2masehi(kal, jdAkhir);
+    const th = t => huruf ? tahunHuruf(kal, t) : teksTahunMasehi(t);
+    const bln = b => daftar_bulanGreg[b];
+    if (a.tahun !== z.tahun) return `${a.tanggal} ${bln(a.bulan)} ${th(a.tahun)} &ndash; ${z.tanggal} ${bln(z.bulan)} ${th(z.tahun)}`;
+    if (a.bulan !== z.bulan) return `${a.tanggal} ${bln(a.bulan)} &ndash; ${z.tanggal} ${bln(z.bulan)} ${th(a.tahun)}`;
+    return `${a.tanggal}&ndash;${z.tanggal} ${bln(a.bulan)} ${th(a.tahun)}`;
+}
+
 // "22 Desember 2026" menurut kalender kal
 function teksTanggalMasehi(kal, jd, pendek = false) {
     const d = jd2masehi(kal, jd);
-    return pendek ? `${d.tanggal}/${d.bulan}` : `${d.tanggal} ${superscript(d.bulan)}${daftar_bulanGreg[d.bulan]} ${teksTahunMasehi(d.tahun)}`;
+    return pendek ? `${d.tanggal}/${d.bulan}` : `${d.tanggal} ${daftar_bulanGreg[d.bulan]} ${teksTahunMasehi(d.tahun)}`;
 }
 
 function teksRomawi(jd, singkat = false) {
@@ -70,27 +91,22 @@ function merahHari(jd, utama) {
 // 1. TABEL PERIODE
 // ----------------------------------------------------------------------------
 
-function ujungMasehi(kal, jd) {
-    return teksTanggalMasehi(kal, jd);
-}
-
-// Kolom kalender aritmetika: rentang tanggal, jenis tahun, huruf dominikal
+// Kolom Gregorian, Julian, Julian Terevisi: rentang ringkas; Julian dengan
+// selisihnya dari Gregorian, Julian Terevisi bila berbeda dari Gregorian
 function htmlKolomKal(kal, jdAwal, jdAkhir) {
-    const tA = jd2masehi(kal, jdAwal).tahun, tZ = jd2masehi(kal, jdAkhir).tahun;
-    const jenis = t => `${teksTahunMasehi(t)}: ${kabisatMasehi(kal, t) ? "kabisat" : "biasa"}, huruf ${hurufDominikal(kal, t)}`;
     let tambahan = "";
     if (kal === "julian") {
-        const selisih = jdAwal - masehi2jd("gregorian", jd2masehi("julian", jdAwal).tahun,
-            jd2masehi("julian", jdAwal).bulan, jd2masehi("julian", jdAwal).tanggal);
-        tambahan = `<br><b>selisih dari Gregorian:</b> ${selisih} hari`;
+        const j = jd2masehi("julian", jdAwal);
+        tambahan = `<br><span class="small">selisih ${jdAwal - masehi2jd("gregorian", j.tahun, j.bulan, j.tanggal)} hari</span>`;
     }
     if (kal === "julianTerevisi") {
-        const sama = jd2masehi("gregorian", jdAwal).tanggal === jd2masehi(kal, jdAwal).tanggal
-            && jd2masehi("gregorian", jdAkhir).tanggal === jd2masehi(kal, jdAkhir).tanggal;
-        tambahan = `<br>${sama ? "sama dengan Gregorian" : "<b>berbeda dari Gregorian</b>"}`;
+        const beda = [jdAwal, jdAkhir].some(jd => {
+            const g = jd2masehi("gregorian", jd), t = jd2masehi(kal, jd);
+            return g.tanggal !== t.tanggal || g.bulan !== t.bulan;
+        });
+        tambahan = `<br><span class="small">${beda ? "<b>berbeda dari Gregorian</b>" : "sama dengan Gregorian"}</span>`;
     }
-    return `${ujungMasehi(kal, jdAwal)} &ndash; ${ujungMasehi(kal, jdAkhir)}<br>
-        ${rentangNilai(jenis(tA), jenis(tZ))}${tambahan}`;
+    return rentangKal(kal, jdAwal, jdAkhir) + tambahan;
 }
 
 // Kolom Romawi: tanggal Romawi di ujung bulan dan tahun AUC
@@ -100,16 +116,43 @@ function htmlKolomRomawi(jdAwal, jdAkhir) {
         ${rentangNilai(teksAUC(t(jdAwal)), teksAUC(t(jdAkhir)))}`;
 }
 
-// Kolom komputus: Paskah Barat dan Ortodoks tahun Gregorian yang tampil
-function htmlKolomKomputus(jdAwal, jdAkhir) {
-    const tA = jd2masehi("gregorian", jdAwal).tahun, tZ = jd2masehi("gregorian", jdAkhir).tahun;
-    const baris = [];
-    for (let t = tA; t <= tZ; t++) {
-        baris.push(`<b>Paskah ${teksTahunMasehi(t)}:</b> ${teksTanggalMasehi("gregorian", jdPaskahGregorian(t), true)} (Barat),
-            ${teksTanggalMasehi("gregorian", jdPaskahJulian(t), true)} (Ortodoks)`);
-    }
-    baris.push(`<b>bilangan emas:</b> ${rentangNilai(bilanganEmas(tA), bilanganEmas(tZ))}`);
-    return baris.join("<br>");
+// Kolom pekan ISO dan Symmetry454
+function htmlKolomISO(jdAwal, jdAkhir) {
+    const a = pekanISO(jdAwal), z = pekanISO(jdAkhir);
+    const iso = a.tahun === z.tahun ? `${a.tahun}-W${a.pekan}&ndash;W${z.pekan}` : `${a.tahun}-W${a.pekan} &ndash; ${z.tahun}-W${z.pekan}`;
+    const t = jd2masehi("symmetry454", jdAwal).tahun;
+    return `<b>ISO</b> ${iso}<br><b>S454</b> ${rentangKal("symmetry454", jdAwal, jdAkhir)}${kabisatMasehi("symmetry454", t) ? " (kabisat)" : ""}`;
+}
+
+// Era berbasis Gregorian pada awal dan akhir bulan
+function teksEra(jd) {
+    const t = jd2masehi("gregorian", jd).tahun;
+    const jp = eraJepang(jd), br = tahunTakhtaBritania(jd);
+    const mg = tahunMinguo(t), th = tahunBuddhaThai(t);
+    return {
+        holosen: `${tahunHolosen(t)} HE`,
+        jepang: jp ? `${jp.nama} ${jp.tahun}` : null,
+        britania: br ? `${br.tahun} ${br.nama}` : null,
+        minguo: mg ? `Minguo ${mg}` : null,
+        thai: th ? `BE ${th}` : null,
+    };
+}
+
+// Rentang era ringkas: "Reiwa 8–9", "12026–12027 HE", "71 Elizabeth II – 1 Charles III"
+function rentangEra(a, z) {
+    if (!a || !z) return rentangNilai(a ?? "&ndash;", z ?? "&ndash;");
+    if (a === z) return a;
+    const pa = a.match(/^(\D*?)(\d+)(\D*)$/), pz = z.match(/^(\D*?)(\d+)(\D*)$/);
+    if (pa && pz && pa[1] === pz[1] && pa[3] === pz[3]) return `${pa[1]}${pa[2]}&ndash;${pz[2]}${pa[3]}`;
+    return rentangNilai(a, z);
+}
+
+function htmlKolomEra(jdAwal, jdAkhir) {
+    const a = teksEra(jdAwal), z = teksEra(jdAkhir);
+    const bagian = ["holosen", "jepang", "britania", "minguo", "thai"]
+        .filter(k => a[k] || z[k])
+        .map(k => rentangEra(a[k], z[k]));
+    return bagian.join(" &middot; ");
 }
 
 
@@ -123,38 +166,44 @@ function htmlTanggalUtama(jd, utama) {
     return `${jd2masehi(utama, jd).tanggal}`;
 }
 
+// Kalender lain (selain utama) untuk baris "lain": Gregorian, Julian, Julian Terevisi
+function kalLain(utama) {
+    return KAL_MASEHI.filter(k => k !== utama);
+}
+
 // Semua nilai yang tampil di satu sel hari
 function dataHari(jd, utama = "gregorian") {
-    const kal = kalDasar(utama);
-    const d = jd2masehi(kal, jd);
-    const w = hariKe7(jd);
-    const huruf = hurufHariMasehi(kal, d.tahun, d.bulan, d.tanggal);
-    const lain = KAL_MASEHI.filter(k => k !== utama)
-        .map(k => `${daftar_kalenderMasehi[k].singkat} ${teksTanggalMasehi(k, jd, true)}`);
-    const r = tanggalRomawi(jd2masehi("julian", jd).tahun, jd2masehi("julian", jd).bulan, jd2masehi("julian", jd).tanggal);
+    const kal = kalDasar(utama), kh = kalHuruf(utama);
+    const d = jd2masehi(kal, jd), dh = jd2masehi(kh, jd);
+    const huruf = hurufHariMasehi(kh, dh.tahun, dh.bulan, dh.tanggal);
+    const lain = kalLain(utama).map(k => `${daftar_kalenderMasehi[k].singkat} ${teksTanggalMasehi(k, jd, true)}`);
+    const iso = [`ISO ${teksISO(jd)}`];
+    if (utama !== "symmetry454") iso.push(`S454 ${teksTanggalMasehi("symmetry454", jd, true)}`);
+    const j = jd2masehi("julian", jd);
+    const r = tanggalRomawi(j.tahun, j.bulan, j.tanggal);
     const titik = ["kalendae", "nonae", "idus"].includes(r.jenis);
     return {
         num: utama === "romawi" ? teksTanggalRomawi(r, true) : d.tanggal,
         merah: merahHari(jd, utama),
         titik: utama === "romawi" && titik,
-        hari: `<b>${daftar_hariMasehi[w]}</b> <i>${daftar_hariLatin[w]}</i>`,
-        huruf: `huruf <b class="${w === 1 ? "huruf-dominikal" : ""}">${huruf.toLowerCase()}</b> &middot; hari ke-${d.hariKe}`,
+        huruf: `huruf <b class="${jd2hariPekan(jd) === 0 ? "huruf-dominikal" : ""}">${huruf.toLowerCase()}</b> &middot; hari ke-${d.hariKe}`,
         lain: lain.join(" &middot; "),
+        iso: iso.join(" &middot; "),
         romawi: utama === "romawi" ? `<b>${teksTanggalRomawi(r)}</b>` : teksTanggalRomawi(r),
         raya: hariRayaHari(jd).join(", "),
     };
 }
 
-// Isi satu sel: angka besar, hari, huruf, tanggal lain, tanggal Romawi, hari raya
+// Isi satu sel: angka besar, huruf, tanggal lain, ISO dan Symmetry454, tanggal Romawi, hari raya
 function htmlTabelHari(f) {
     const p = isi => `<span class="pas">${isi ?? ""}</span>`;
     const kelas = ["angka-besar", f.merah === true ? "angka-merah" : "", f.titik === true ? "angka-titik" : ""].join(" ").trim();
     return `
     <table class="inner-table text-center align-middle table-borderless m-0 w-100 h-100">
         <tr><td class="${kelas}">${f.num}</td></tr>
-        <tr><td>${p(f.hari)}</td></tr>
         <tr><td>${p(f.huruf)}</td></tr>
         <tr><td>${p(f.lain)}</td></tr>
+        <tr><td>${p(f.iso)}</td></tr>
         <tr><td>${p(f.romawi)}</td></tr>
         <tr><td class="hari-raya">${p(f.raya)}</td></tr>
     </table>
@@ -164,9 +213,10 @@ function htmlTabelHari(f) {
 // Legenda: contoh sel yang memberi nama tiap petak
 function htmlLegenda(utama = "gregorian") {
     return htmlTabelHari({
-        num: utama === "romawi" ? "a.d." : "t", hari: "<b>hari</b> <i>dies</i>",
+        num: utama === "romawi" ? "a.d." : "t",
         huruf: "huruf hari &middot; hari ke-n",
-        lain: KAL_MASEHI.filter(k => k !== utama).map(k => daftar_kalenderMasehi[k].nama.toLowerCase()).join(" &middot; "),
+        lain: kalLain(utama).map(k => daftar_kalenderMasehi[k].nama.toLowerCase()).join(" &middot; "),
+        iso: utama === "symmetry454" ? "pekan ISO" : "pekan ISO &middot; symmetry454",
         romawi: "tanggal Romawi", raya: "hari raya &middot; libur",
     });
 }
@@ -183,11 +233,11 @@ function htmlKolomPekan(jd) {
 
 // Blok keterangan yang mengisi sel-sel di luar bulan, berurutan dari sel kosong pertama
 function blokKeterangan({ tahun, utama }) {
-    const kal = kalDasar(utama);
     const tahunJulian = utama === "romawi" ? tahun - 753 : tahun;
-    const tg = kal === "gregorian" || kal === "julianTerevisi" ? tahun : tahunJulian;
+    const tg = tahunJulian;
     const baris = KAL_MASEHI.map(k =>
-        `<b>${daftar_kalenderMasehi[k].nama}:</b> ${kabisatMasehi(k, tg) ? "kabisat" : "biasa"}, huruf ${hurufDominikal(k, tg)}`);
+        `<b>${daftar_kalenderMasehi[k].nama}:</b> ${tahunHuruf(k, tg)}${kabisatMasehi(k, tg) ? " kabisat" : ""}`);
+    const era = teksEra(masehi2jd("gregorian", tg, 7, 1));
     const judul = utama === "romawi" ? `ANNO ${angkaRomawi(tahun)} A.U.C.` : `TAHUN ${teksTahunMasehi(tahun)}`;
     return [
         `<div class="text-center w-100">
@@ -202,7 +252,8 @@ function blokKeterangan({ tahun, utama }) {
             <div>
                 <b>${judul}</b><br>
                 ${baris.join(",<br>")},<br>
-                <b>ab urbe condita:</b> ${tahunAUC(tahunJulian)}
+                <b>ab urbe condita:</b> ${tahunAUC(tahunJulian)},<br>
+                <b>era:</b> ${[era.holosen, era.jepang, era.minguo, era.thai].filter(Boolean).join(", ")}
             </div>
         </div>`,
         `<div class="blok-info blok-info-tengah">
@@ -259,8 +310,16 @@ function blokTahun(tahun) {
         baris.push(`${daftar_kalenderMasehi[k].nama}: ${kabisatMasehi(k, tahun) ? "kabisat (366 hari)" : "biasa (365 hari)"},
             huruf dominikal ${hurufDominikal(k, tahun)}`);
     }
-    baris.push(`ab urbe condita: ${teksAUC(tahun)}`,
+    baris.push(`Symmetry454: ${kabisatMasehi("symmetry454", tahun) ? "kabisat (371 hari, Desember 35 hari)" : "biasa (364 hari)"},
+            mulai ${teksTanggalMasehi("gregorian", jdAwalTahunMasehi("symmetry454", tahun))}`,
+        `pekan ISO: ${jumlahPekanISO(tahun)} pekan, mulai ${teksTanggalMasehi("gregorian", masehi2jd("gregorian", tahun, 1, 4) - ((jd2hariPekan(masehi2jd("gregorian", tahun, 1, 4)) + 6) % 7))}`,
+        `ab urbe condita: ${teksAUC(tahun)}`,
         `bilangan emas ${bilanganEmas(tahun)}, siklus matahari ${siklusMatahari(tahun)}, indiksi ${indiksi(tahun)}`);
+    // era: nilai pada awal tahun dan, bila berganti, pada akhir tahun
+    const a = teksEra(jdAwalTahunMasehi("gregorian", tahun)), z = teksEra(jdAwalTahunMasehi("gregorian", tahun + 1) - 1);
+    const era = [["Holosen", "holosen"], ["Jepang", "jepang"], ["takhta Britania", "britania"], ["Minguo", "minguo"], ["Buddha Thai", "thai"]]
+        .filter(([, k]) => a[k] || z[k]).map(([n, k]) => `${n}: ${rentangEra(a[k], z[k])}`);
+    baris.push(`<b>era</b> ${era.join("; ")}`);
     return baris;
 }
 
@@ -319,7 +378,7 @@ function blokCatatan() {
             Julian pada 45 SM&ndash;8 M diterapkan keliru (tiap 3 tahun) lalu dihentikan sementara, sehingga
             tanggal Julian sejarah masa itu bisa berbeda satu-dua hari dari hitungan proleptik.
             Bulan VII bernama Quinctilis sampai 45 SM dan VIII Sextilis sampai 9 SM. Pada tahun kabisat
-            hari sisipan adalah 24 Februari (a.d. bis VI Kal. Mart.); huruf hari f dipakai dua kali
+            hari sisipan adalah 24 Februari (a.d. bis VI Kal. Martias); huruf hari f dipakai dua kali
             (24 dan 25 Februari), sehingga huruf dominikal kedua berlaku mulai 25 Februari.
             Paskah Barat dengan komputus Gregorian, Paskah Ortodoks dengan komputus Julian; untuk tahun
             sebelum abad ke-4 (Konsili Nicea, 325) hari raya ini hanya hitungan proleptik.`,
@@ -356,7 +415,8 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     isiElemen("julian-range", htmlKolomKal("julian", jdAwal, jdAkhir));
     isiElemen("jt-range", htmlKolomKal("julianTerevisi", jdAwal, jdAkhir));
     isiElemen("romawi-range", htmlKolomRomawi(jdAwal, jdAkhir));
-    isiElemen("komputus-range", htmlKolomKomputus(jdAwal, jdAkhir));
+    isiElemen("iso-range", htmlKolomISO(jdAwal, jdAkhir));
+    isiElemen("era-range", htmlKolomEra(jdAwal, jdAkhir));
 
     // 2. Grid
     renderGridBulan({
@@ -398,6 +458,8 @@ const KALENDER_UTAMA = {
     gregorian: kalenderUtamaMasehi("gregorian", "Gregorian"),
     julian: kalenderUtamaMasehi("julian", "Julian"),
     julianTerevisi: kalenderUtamaMasehi("julianTerevisi", "Julian Terevisi"),
+    // Symmetry454 (Bromberg): 4-5-4 pekan, tahun dan bulan mulai Senin
+    symmetry454: { ...kalenderUtamaMasehi("symmetry454", "Symmetry454"), tahunMin: 1 },
     // bulan Julian, tahun ab urbe condita (1 a.u.c. = 753 SM)
     romawi: {
         nama: "Romawi",

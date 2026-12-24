@@ -8,8 +8,8 @@
 // utamaSendiri: kalender utama Gregorian di sini proleptik (sistem/masehi.js),
 // bukan tanggal Masehi sejarah yang dipakai mesin untuk halaman lain.
 //
-// Butuh fungsi dari halaman/masehi.js (kalDasar, teksTanggalMasehi, teksRomawi,
-// hariRayaHari, merahHari, teksAUC).
+// Butuh fungsi dari halaman/masehi.js (kalDasar, kalHuruf, kalLain,
+// teksTanggalMasehi, teksRomawi, hariRayaHari, merahHari, teksAUC, teksEra).
 // =============================================================================
 
 // Bulan dan tahun menurut kalender utama ("Desember 2026", "Ianuarius MMDCCLXXX a.u.c.")
@@ -32,23 +32,24 @@ const ADAPTOR_MASEHI = {
     },
     judulBulan: (b, info) => bulanUtamaMasehi(b.jdAwal, info.utama),
     bulanSistem: jd => `${daftar_bulanGreg[jd2masehi("julian", jd).bulan]} ${teksTahunMasehi(jd2masehi("julian", jd).tahun)} J`,
-    // pendamping: Julian bila utama Gregorian/Julian Terevisi, Gregorian bila utama Julian/Romawi
-    pendamping: (jd, utama) => ["julian", "romawi"].includes(utama)
+    // pendamping: Julian bila utama Gregorian/Julian Terevisi, Gregorian bila utama Julian/Romawi/Symmetry454
+    pendamping: (jd, utama) => ["julian", "romawi", "symmetry454"].includes(utama)
         ? `${daftar_bulanGreg[jd2masehi("gregorian", jd).bulan]} ${teksTahunMasehi(jd2masehi("gregorian", jd).tahun)}`
         : ADAPTOR_MASEHI.bulanSistem(jd),
     namaHari: jd => `${daftar_hariMasehi[jd2hariPekan(jd) + 1]} <i>${daftar_hariLatin[jd2hariPekan(jd) + 1]}</i>`,
     sub: (jd, utama) => {
-        const d = jd2masehi(kalDasar(utama), jd);
-        const huruf = hurufHariMasehi(kalDasar(utama), d.tahun, d.bulan, d.tanggal).toLowerCase();
+        const d = jd2masehi(kalHuruf(utama), jd);
+        const huruf = hurufHariMasehi(kalHuruf(utama), d.tahun, d.bulan, d.tanggal).toLowerCase();
         return `${teksRomawi(jd)} &middot; huruf ${huruf}`;
     },
     // libur nasional ditambahkan mesin; di sini hanya hari raya komputus
     hariRaya: jd => hariRayaHari(jd).filter(h => !h.startsWith('<span class="libur">')),
 
     keteranganSobek: (jd, utama) => [
-        KAL_MASEHI.filter(k => k !== utama).map(k => `${daftar_kalenderMasehi[k].nama} ${teksTanggalMasehi(k, jd)}`).join(" &middot; "),
+        kalLain(utama).map(k => `${daftar_kalenderMasehi[k].nama} ${teksTanggalMasehi(k, jd)}`).join(" &middot; "),
         `${daftar_hariGerejawi[jd2hariPekan(jd) + 1]} &middot; hari ke-${jd2masehi(kalDasar(utama), jd).hariKe}
-            &middot; pekan ISO ${pekanISO(jd).pekan}`,
+            &middot; ISO ${teksISO(jd)}${utama === "symmetry454" ? "" : ` &middot; Symmetry454 ${teksTanggalMasehi("symmetry454", jd)}`}`,
+        Object.values(teksEra(jd)).filter(Boolean).join(" &middot; "),
     ],
     unsurSobek: () => [],
     rincianSobek: jd => {
@@ -62,7 +63,7 @@ const ADAPTOR_MASEHI = {
         return [
             { judul: "hari", baris: [
                 ["Indonesia", daftar_hariMasehi[w]], ["Latin", daftar_hariLatin[w]], ["gerejawi", daftar_hariGerejawi[w]],
-                ["pekan ISO", `${pekanISO(jd).pekan} (${pekanISO(jd).tahun})`]] },
+                ["pekan ISO", teksISO(jd)]] },
             { judul: "huruf", baris: KAL_MASEHI.map(k => {
                 const d = jd2masehi(k, jd);
                 return [daftar_kalenderMasehi[k].nama, `${hurufHariMasehi(k, d.tahun, d.bulan, d.tanggal).toLowerCase()}
@@ -73,20 +74,21 @@ const ADAPTOR_MASEHI = {
     tabel(jd) {
         const tJ = jd2masehi("julian", jd).tahun;
         return { judul: "tanggal", baris: [
-            ...KAL_MASEHI.map(k => [daftar_kalenderMasehi[k].nama.toLowerCase(), teksTanggalMasehi(k, jd)]),
+            ...[...KAL_MASEHI, "symmetry454"].map(k => [daftar_kalenderMasehi[k].nama.toLowerCase(), teksTanggalMasehi(k, jd)]),
             ["romawi", `${teksRomawi(jd)} ${teksAUC(tJ)}`],
+            ["era", Object.values(teksEra(jd)).filter(Boolean).join(", ")],
             ["julian day", `${jd + 0.5}`],
         ] };
     },
     rincian: () => [],
 
     miniLain: (jd, utama) => [
-        ["julian", "romawi"].includes(utama) ? `G ${teksTanggalMasehi("gregorian", jd, true)}` : `J ${teksTanggalMasehi("julian", jd, true)}`,
+        ["julian", "romawi", "symmetry454"].includes(utama) ? `G ${teksTanggalMasehi("gregorian", jd, true)}` : `J ${teksTanggalMasehi("julian", jd, true)}`,
     ],
     kolomMini: jd => `pekan ${pekanISO(jd + 1).pekan}`,
     subBulan: (b, info) => {
-        const t = jd2masehi(kalDasar(info.utama), b.jdAwal).tahun;
-        return [`huruf dominikal ${hurufDominikal(kalDasar(info.utama), t)}`];
+        const kh = kalHuruf(info.utama);
+        return [`huruf dominikal ${hurufDominikal(kh, jd2masehi(kh, b.jdAwal).tahun)}`];
     },
 
     ringkasan(info) {
@@ -95,7 +97,10 @@ const ADAPTOR_MASEHI = {
         return [
             ...KAL_MASEHI.map(k => [daftar_kalenderMasehi[k].nama,
                 `${kabisatMasehi(k, t) ? "kabisat" : "biasa"}, huruf dominikal ${hurufDominikal(k, t)}`]),
+            ["Symmetry454", `${kabisatMasehi("symmetry454", tG) ? "kabisat (371 hari)" : "biasa (364 hari)"}`],
+            ["pekan ISO", `${jumlahPekanISO(tG)} pekan`],
             ["ab urbe condita", tahunAUC(jd2masehi("julian", info.jdAwal).tahun)],
+            ["era", Object.values(teksEra(info.jdAwal)).filter(Boolean).join(", ")],
             ["bilangan emas", bilanganEmas(tG)],
             ["Paskah", `${teksTanggalMasehi("gregorian", jdPaskahGregorian(tG))} (Barat),
                 ${teksTanggalMasehi("gregorian", jdPaskahJulian(tG))} (Ortodoks)`],
@@ -106,6 +111,11 @@ const ADAPTOR_MASEHI = {
         (0 = 1 SM). Tanggal Romawi memakai bulan Julian dengan tahun ab urbe condita (a.u.c.).`,
         `<b>Huruf hari.</b> Huruf a&ndash;g diberikan berurutan mulai 1 Januari; huruf hari Minggu adalah huruf
         dominikal tahun itu. Tahun kabisat mempunyai dua huruf dominikal; yang kedua berlaku mulai 25 Februari.`,
+        `<b>Symmetry454 dan ISO.</b> Symmetry454 (Irv Bromberg) membagi tahun menjadi bulan 4-5-4 pekan yang
+        selalu mulai Senin; tahun kabisatnya mendapat satu pekan di Desember. Tanggal pekan ISO 8601 ditulis
+        tahun-W(pekan)-hari, hari 1 = Senin.`,
+        `<b>Era.</b> Holosen (HE) = tahun + 10000; era Jepang sejak 1873; tahun takhta Britania dihitung dari
+        ulang tahun naik takhta; Minguo sejak 1912; Buddha Thai (BE) = tahun + 543 sejak 1941.`,
         `<b>Hari raya.</b> Paskah Barat dengan komputus Gregorian, Paskah Ortodoks dengan komputus Julian.`,
     ],
 };
