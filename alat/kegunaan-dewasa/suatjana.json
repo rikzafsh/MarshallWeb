@@ -1,0 +1,1005 @@
+{
+ "sumber": {
+  "kode": "suatjana",
+  "judul": "Kalender Bali (bagian ala-ayuning dewasa)",
+  "penyusun": "Made Suatjana",
+  "keterangan": [
+   "Ditranskripsi dari foto kiriman pengguna, 24 Desember 2026; ejaan nama mengikuti cetakan.",
+   "baik/buruk diringkas dari kalimat cetakan; program = nama entri DEWASA_BALI yang sepadan (null bila belum ada), tentatif = padanan belum pasti.",
+   "Foto memuat kolom ketiga sampai Kala Sapuhau; entri sesudahnya (Kala Sor dst.) belum terlihat.",
+   "Bagian palelintangan dan sifat orang menurut kelahiran tidak disalin."
+  ]
+ },
+ "dewasa": [
+  {
+   "nama": "Agni Agung Patra Limutan",
+   "program": "agni aguṅ patră limutan",
+   "baik": "membuat / meramu obat, menghilangkan yang angker",
+   "buruk": "membangun rumah, mengatapi rumah, pindah rumah, memasuki rumah baru"
+  },
+  {
+   "nama": "Amerta Akasa",
+   "program": "amĕrtă akasă",
+   "baik": "memuja leluhur"
+  },
+  {
+   "nama": "Amerta Bumi",
+   "program": "amĕrtă bumi",
+   "baik": "pernikahan"
+  },
+  {
+   "nama": "Amerta Buwana",
+   "program": "amĕrtă buwană",
+   "baik": "upacara dewa yadnya"
+  },
+  {
+   "nama": "Amerta Dadi",
+   "program": "amĕrtă dadi",
+   "baik": "upacara dewa yadnya"
+  },
+  {
+   "nama": "Amerta Danta",
+   "program": "amĕrtă dantă",
+   "baik": "tapa-brata, yoga, semadi; penyucian diri; segala pekerjaan"
+  },
+  {
+   "nama": "Amerta Dewa",
+   "program": "amĕrtă déwă",
+   "baik": "panca yadnya, khususnya dewa yadnya; membangun tempat ibadah; membuat lumbung / dapur"
+  },
+  {
+   "nama": "Amerta Dewa Jaya",
+   "program": "amĕrtă déwă jayă",
+   "baik": "hal-hal yang mengandung keunggulan"
+  },
+  {
+   "nama": "Amerta Dewata",
+   "program": "amĕrtă déwată",
+   "baik": "semua upacara"
+  },
+  {
+   "nama": "Amerta Gati",
+   "program": "amĕrtă gati",
+   "baik": "memulai usaha; bercocok tanam"
+  },
+  {
+   "nama": "Amerta Kundalini",
+   "program": "amĕrtă kuṇḍalini",
+   "baik": "segala kegiatan; segala yadnya; bercocok tanam"
+  },
+  {
+   "nama": "Amerta Masa",
+   "program": "amĕrtă masă",
+   "baik": "upacara dewa yadnya; membangun; bercocok tanam; rapat desa"
+  },
+  {
+   "nama": "Amerta Murti",
+   "program": "amĕrtă murti",
+   "baik": "upacara manusa yadnya; upacara potong gigi"
+  },
+  {
+   "nama": "Amerta Pageh",
+   "program": "amĕrtă pagĕh",
+   "baik": "upacara dewa yadnya"
+  },
+  {
+   "nama": "Amerta Sari",
+   "program": "amĕrtă sari",
+   "baik": "upacara dewa yadnya di sanggar / pemerajan; menanam bunga-bungaan"
+  },
+  {
+   "nama": "Amerta Wija",
+   "program": "amĕrtă wijă",
+   "baik": "upacara dewa yadnya; menanam umbi-umbian"
+  },
+  {
+   "nama": "Amerta Yoga",
+   "program": "amĕrtayogă",
+   "baik": "manusa yadnya; kegiatan mencari nafkah; mulai usaha; membangun rumah"
+  },
+  {
+   "nama": "Asuajag Munggah",
+   "program": "asuajĕg muṅgah",
+   "baik": "membuat alat-alat yang menakutkan seperti lelakut",
+   "buruk": "menanam padi, kacang-kacangan"
+  },
+  {
+   "nama": "Asuajag Turun",
+   "program": "asuajĕg turun",
+   "baik": "membuat penakut, menanam padi, kacang-kacangan, sirih, berburu"
+  },
+  {
+   "nama": "Ayubadra",
+   "program": "ayu badră",
+   "baik": "memulai usaha; bercocok tanam; membangun"
+  },
+  {
+   "nama": "Ayunulus",
+   "program": "ayu nulus",
+   "baik": "segala usaha"
+  },
+  {
+   "nama": "Babi Munggah",
+   "program": "babi muṅgah",
+   "buruk": "bercocok tanam"
+  },
+  {
+   "nama": "Babi Turun",
+   "program": "babi turun",
+   "baik": "memasang sesirep"
+  },
+  {
+   "nama": "Banyumilir",
+   "program": "bañu milir",
+   "baik": "membuat sumur, kolam, saluran air, menyadap nira"
+  },
+  {
+   "nama": "Banyuurung",
+   "program": "bañu urug",
+   "baik": "membuat bendungan, kolam",
+   "buruk": "membuat sumur"
+  },
+  {
+   "nama": "Bojog Munggah",
+   "program": "bojog muṅgah",
+   "buruk": "menanam padi dan jagung"
+  },
+  {
+   "nama": "Bojog Turun",
+   "program": "bojog turun",
+   "baik": "menyetem gambelan"
+  },
+  {
+   "nama": "Buda Gajah",
+   "program": "budă gajah",
+   "baik": "tapa-brata, yoga semadi; penyucian lahir batin; upacara dewa yadnya"
+  },
+  {
+   "nama": "Buda Ireng",
+   "program": "budă irĕṅ",
+   "baik": "segala pekerjaan"
+  },
+  {
+   "nama": "Buda Suka",
+   "program": "budă sukă",
+   "baik": "segala pekerjaan"
+  },
+  {
+   "nama": "Carik Walangati",
+   "program": "carik walaṅati",
+   "buruk": "semua pekerjaan"
+  },
+  {
+   "nama": "Catur Laba",
+   "program": "catur labă",
+   "baik": "bepergian ke utara, upacara manusa yadnya, pitra yadnya"
+  },
+  {
+   "nama": "Cintamanik",
+   "program": "cintamanik",
+   "baik": "upacara potong rambut"
+  },
+  {
+   "nama": "Corokkodong",
+   "program": "corok kodoṅ",
+   "baik": "membuat jaring"
+  },
+  {
+   "nama": "Dagdigkrana",
+   "program": "dadig krană",
+   "baik": "menanam tebu, mentimun",
+   "buruk": "segala upacara; mengadakan pertemuan; bersenggama"
+  },
+  {
+   "nama": "Dasa Amerta",
+   "program": "dasă amĕrtă",
+   "baik": "upacara pembersihan diri; upacara potong gigi; upacara pernikahan tanpa memperhitungkan sasih"
+  },
+  {
+   "nama": "Dasa Guna",
+   "program": "dasă gună",
+   "baik": "membuat bangunan suci, pelantikan pejabat"
+  },
+  {
+   "nama": "Dauh Ayu",
+   "program": "dauh ayu",
+   "baik": "membuat awig-awig; membangun"
+  },
+  {
+   "nama": "Derman Bagia",
+   "program": "dĕrman bagiă",
+   "baik": "pernikahan; membangun; mulai belajar; belajar menari"
+  },
+  {
+   "nama": "Dewa Nglayang",
+   "program": "déwă ṅĕlayaṅ",
+   "baik": "dewa yadnya, pitra yadnya; membuat bangunan suci"
+  },
+  {
+   "nama": "Dewa Stata",
+   "program": "déwă stată",
+   "baik": "panca yadnya, khususnya dewa yadnya"
+  },
+  {
+   "nama": "Dewa Werdi",
+   "program": "déwă wĕrdi",
+   "baik": "upacara dewa yadnya; upacara potong gigi"
+  },
+  {
+   "nama": "Dewasa Mentas",
+   "program": "déwasă mĕntas",
+   "baik": "upacara pembersihan; memberi nasihat, petunjuk yang berguna; membangun"
+  },
+  {
+   "nama": "Dewasa Nglayang",
+   "program": "déwasă ṅĕlayaṅ",
+   "baik": "membangun; membuat jukung dsb."
+  },
+  {
+   "nama": "Dewasa Tanian",
+   "program": "déwasă tanian",
+   "baik": "mulai menanam; mulai usaha pertanian"
+  },
+  {
+   "nama": "Dina Carik",
+   "program": "dină carik",
+   "buruk": "dipakai dewasa"
+  },
+  {
+   "nama": "Dina Jaya",
+   "program": "dină jayă",
+   "baik": "belajar menari atau pengetahuan lain; mengandung unsur keunggulan"
+  },
+  {
+   "nama": "Dina Mandi",
+   "program": "dină mandi",
+   "baik": "upacara penyucian diri; memberikan petuah-petuah; membuat jimat"
+  },
+  {
+   "nama": "Dirgahayu",
+   "program": "dirgahayu",
+   "baik": "mulai belajar"
+  },
+  {
+   "nama": "Dirgayusa",
+   "program": "dirgayusă",
+   "baik": "upacara dewa yadnya; upacara potong gigi"
+  },
+  {
+   "nama": "Gagak Anungsung Pati",
+   "program": "gagak anuṅsaṅ pati",
+   "buruk": "upacara membakar mayat / atiwa-tiwa"
+  },
+  {
+   "nama": "Geheng Manyinget",
+   "program": "gĕhĕṅ mañiṅĕt",
+   "buruk": "segala pekerjaan penting, melakukan yadnya (banyak gangguan)"
+  },
+  {
+   "nama": "Geni Agung",
+   "program": "gĕni aguṅ",
+   "buruk": "dipakai dewasa (sangat buruk)"
+  },
+  {
+   "nama": "Geni Murub",
+   "program": "gĕni murub",
+   "baik": "pekerjaan memakai api (membakar bata, genteng)",
+   "buruk": "membangun; mengatapi rumah"
+  },
+  {
+   "nama": "Geni Rawana",
+   "program": "gĕni rawană",
+   "baik": "pekerjaan mempergunakan api",
+   "buruk": "mengatapi rumah; mlaspas; bercocok tanam"
+  },
+  {
+   "nama": "Geni Rawana Rangkep",
+   "program": "gni rawană raṅkĕp",
+   "baik": "pekerjaan memakai api (membakar bata, genteng)",
+   "buruk": "membangun; mengatapi rumah"
+  },
+  {
+   "nama": "Gotong Pati",
+   "program": "gotoṅ pati",
+   "buruk": "semua dewasa"
+  },
+  {
+   "nama": "Guntur Umah",
+   "program": "guntur umah/grahă",
+   "baik": "membangun rumah"
+  },
+  {
+   "nama": "Guruning Ulan",
+   "program": "guruniṅ wulan",
+   "buruk": "segala kegiatan atau yadnya"
+  },
+  {
+   "nama": "Jiwa Manganti",
+   "program": "jiwă mĕṅanti",
+   "baik": "bercocok tanam, memulai usaha"
+  },
+  {
+   "nama": "Kajeng Kipkipan",
+   "program": "kajĕṅ kipkipan",
+   "baik": "membuat dungki"
+  },
+  {
+   "nama": "Kajeng Kliwon Enjitan",
+   "program": "kajĕṅ kliwon ĕñitan",
+   "baik": "membuat jimat"
+  },
+  {
+   "nama": "Kajeng Kliwon Uwudan",
+   "program": "kajĕṅ uwudan",
+   "tentatif": true,
+   "baik": "membuat pengiwa"
+  },
+  {
+   "nama": "Kajeng Lulunan",
+   "program": "kajĕṅ lulunan",
+   "buruk": "membuat sok dll."
+  },
+  {
+   "nama": "Kajeng Rendetan",
+   "program": "kajĕṅ rĕndĕtan",
+   "baik": "menanam tumbuhan berbuah"
+  },
+  {
+   "nama": "Kajeng Susunan",
+   "program": "kajĕṅ susunan",
+   "baik": "membuat sok"
+  },
+  {
+   "nama": "Kalebu Rau",
+   "program": "kalĕburau",
+   "buruk": "pekerjaan penting atau melakukan yadnya"
+  },
+  {
+   "nama": "Kamajaya",
+   "program": "kamajayă",
+   "baik": "dewasa pernikahan; membangun; membuat alat perang; mulai belajar"
+  },
+  {
+   "nama": "Karnasula",
+   "program": "karnasulă",
+   "baik": "membuat kentongan, bajra, kendang, kroncongan",
+   "buruk": "membangun rumah tempat tidur, mengadakan rapat"
+  },
+  {
+   "nama": "Macekan Agung",
+   "program": "macĕkan aguṅ",
+   "baik": "membuat yang serba runcing",
+   "buruk": "memulai pekerjaan-pekerjaan penting"
+  },
+  {
+   "nama": "Macekan Lanang",
+   "program": "macĕkan lanaṅ",
+   "baik": "membuat yang serba runcing",
+   "buruk": "memulai pekerjaan-pekerjaan penting"
+  },
+  {
+   "nama": "Macekan Wadon",
+   "program": "macĕkan wadon",
+   "baik": "membuat yang serba runcing",
+   "buruk": "memulai pekerjaan-pekerjaan penting"
+  },
+  {
+   "nama": "Naga Naut",
+   "program": "nagă naut",
+   "buruk": "dewasa ayu"
+  },
+  {
+   "nama": "Panca Amerta",
+   "program": "pañcă amĕrtă",
+   "baik": "upacara pernikahan; upacara pembersihan diri"
+  },
+  {
+   "nama": "Panca Prawani",
+   "program": "pañcă prawani",
+   "buruk": "dewasa ayu"
+  },
+  {
+   "nama": "Panca Werdi",
+   "program": "pañcă wĕrdi",
+   "baik": "upacara potong gigi; upacara potong rambut"
+  },
+  {
+   "nama": "Pati Panten",
+   "program": "pati patĕn",
+   "buruk": "segala yadnya"
+  },
+  {
+   "nama": "Pati Pata",
+   "program": "pati pată",
+   "buruk": "dewasa ayu"
+  },
+  {
+   "nama": "Patra Limutan",
+   "program": "patră limutan",
+   "baik": "memasang guna-guna"
+  },
+  {
+   "nama": "Pepedan",
+   "program": "pĕpĕdan",
+   "baik": "membuka lahan tanah baru",
+   "buruk": "membuat alat dari besi"
+  },
+  {
+   "nama": "Prabu Pendah",
+   "program": "prabu pĕndah",
+   "buruk": "mengadakan pelantikan"
+  },
+  {
+   "nama": "Prangewa",
+   "program": "praṅéwă",
+   "buruk": "mengadakan pertemuan (mengandung unsur keributan)"
+  },
+  {
+   "nama": "Prawanin Sasih",
+   "program": "purwanin sasih",
+   "tentatif": true,
+   "buruk": "melakukan yadnya dan segala pekerjaan"
+  },
+  {
+   "nama": "Prok Tauk",
+   "program": "prok tawok",
+   "buruk": "dewasa ayu dan hal penting"
+  },
+  {
+   "nama": "Purna Suka",
+   "program": "purnasukă",
+   "baik": "membangun karya ayu; upacara perkawinan tanpa memperhitungkan sasih"
+  },
+  {
+   "nama": "Purnama Danta",
+   "program": "purnamă dantă",
+   "baik": "dewasa ayu"
+  },
+  {
+   "nama": "Purwani",
+   "program": "purwani",
+   "buruk": "dewasa ayu"
+  },
+  {
+   "nama": "Rangda Tiga",
+   "program": "raṅdă tigă",
+   "buruk": "perkawinan"
+  },
+  {
+   "nama": "Rarung Pagelangan",
+   "program": "raruṅ pagĕlaṅan",
+   "buruk": "pitra yadnya dan manusa yadnya"
+  },
+  {
+   "nama": "Ratu Magambahan",
+   "program": "ratu mĕgambahan",
+   "buruk": "memulai membuat peraturan, rencana, mengangkat petugas"
+  },
+  {
+   "nama": "Ratu Ngemban Putra",
+   "program": "ratu ṅĕmban putră",
+   "baik": "membangun, meras sentana, melantik petugas"
+  },
+  {
+   "nama": "Rekatadala Ayudana",
+   "program": "rĕkatadală ayudană",
+   "baik": "menanam sarwa buku; madana punia"
+  },
+  {
+   "nama": "Sampar Wangke",
+   "program": "sampar waṅké",
+   "buruk": "bersanggama (bayi akan sial)"
+  },
+  {
+   "nama": "Sampi Gumarang Munggah",
+   "program": "sampi gumaraṅ muṅgah",
+   "buruk": "menanam padi dan jagung"
+  },
+  {
+   "nama": "Sampi Gumarang Turun",
+   "program": "sampi gumaraṅ turun",
+   "baik": "menanam padi, jagung; membangun rumah"
+  },
+  {
+   "nama": "Sarik Agung",
+   "program": "sarik aguṅ",
+   "buruk": "segala macam pekerjaan"
+  },
+  {
+   "nama": "Sarik Ketah",
+   "program": "sarik kĕtah",
+   "baik": "membuat tembok / pagar"
+  },
+  {
+   "nama": "Sasih Anglawean",
+   "program": null,
+   "buruk": "dewasa ayu, membangun, memasuki rumah baru, perkawinan",
+   "catatan": "di program: syarat \"sasih anglawéan / matĕras bută\" (primbon/dewasa-bali-suartha.js)"
+  },
+  {
+   "nama": "Sedana Merta",
+   "program": null,
+   "baik": "dewasa ayu"
+  },
+  {
+   "nama": "Sedana Tiba",
+   "program": "sĕdană tibă",
+   "baik": "pitra yadnya; dewa yadnya di mrajan"
+  },
+  {
+   "nama": "Sedana Yoga",
+   "program": "sĕdană yogă",
+   "baik": "membuat alat / tempat berdagang, mulai berjualan"
+  },
+  {
+   "nama": "Semut Sedulur",
+   "program": "sĕmut sĕdulur",
+   "baik": "gotong royong, kampanye, membentuk perkumpulan",
+   "buruk": "mengubur dan membakar mayat"
+  },
+  {
+   "nama": "Siwa Sampurna",
+   "program": "siwă sampurnă",
+   "baik": "upacara, mulai belajar, membangun segala macam bangunan"
+  },
+  {
+   "nama": "Sri Murti",
+   "program": "sri murti",
+   "baik": "upacara di lumbung"
+  },
+  {
+   "nama": "Sri Tumpuk",
+   "program": "sri tumpuk",
+   "baik": "menangkap burung"
+  },
+  {
+   "nama": "Sribagia",
+   "program": "sri bagiă",
+   "baik": "mulai membina persahabatan"
+  },
+  {
+   "nama": "Srigati Jenek",
+   "program": "srigati jĕnĕk",
+   "baik": "membibit, menanam padi; menyimpan dan upacara padi di lumbung"
+  },
+  {
+   "nama": "Srigati Munggah",
+   "program": "srigati muṅgah",
+   "baik": "membibit / menanam padi; membuat alat berjualan; membuat pahat; menyimpan / upacara padi di lumbung",
+   "buruk": "meminjamkan sesuatu; menjual beli beras"
+  },
+  {
+   "nama": "Srigati Turun",
+   "program": "srigati turun",
+   "baik": "membibit, menanam padi; menyimpan, mengupacarai padi di lumbung; menanam kelapa; mulai membuat barang dagangan"
+  },
+  {
+   "nama": "Subacara",
+   "program": "subacară",
+   "baik": "upacara, membuat rencana, membuat peraturan, mengangkat petugas, mulai belajar"
+  },
+  {
+   "nama": "Taliwangke",
+   "program": "taliwaṅké",
+   "baik": "memperbaiki pagar, membuat tali pengikat padi, memasang tali lelakut di sawah, mengerjakan benang tenun",
+   "buruk": "membuat tali ternak"
+  },
+  {
+   "nama": "Tanpa Guru",
+   "program": "tanpaguru",
+   "buruk": "mulai belajar"
+  },
+  {
+   "nama": "Titibuuk",
+   "program": "titibuwuk",
+   "baik": "menghilangkan penyakit karena guna-guna dsb.",
+   "buruk": "mulai pekerjaan penting; bepergian; membuat tangga"
+  },
+  {
+   "nama": "Tutur Mandi",
+   "program": "tutur mandi",
+   "baik": "melakukan yang bersifat gaib (kadyatmikan); memberi petuah"
+  },
+  {
+   "nama": "Tutut Masih",
+   "program": "tunut masih",
+   "baik": "melas rare; melatih ternak; membuat organisasi; membuka perguruan; nlusukin"
+  },
+  {
+   "nama": "Uncal Balung",
+   "program": "uncal baluṅ",
+   "buruk": "segala karya ayu"
+  },
+  {
+   "nama": "Upadana Merta",
+   "program": "upadană amĕrtă",
+   "baik": "mulai bertanam; membuat alat berdagang dan mulai berdagang"
+  },
+  {
+   "nama": "Was Panganten",
+   "program": "waspaṅantĕn",
+   "baik": "membuat benda tajam, tembok dan pagar",
+   "buruk": "pernikahan, mengubur, membakar mayat"
+  },
+  {
+   "nama": "Werdi Guna",
+   "program": "wrĕdi gună",
+   "baik": "segala upacara, manusa yadnya dll.",
+   "tentatif": true
+  },
+  {
+   "nama": "Werdi Suka",
+   "program": "wĕrdi sukă",
+   "baik": "dewa yadnya"
+  },
+  {
+   "nama": "Wulan Tanpasirah",
+   "program": null,
+   "buruk": "dewasa ayu"
+  },
+  {
+   "nama": "Kala Alap",
+   "program": "kală alap",
+   "baik": "menanam kelapa"
+  },
+  {
+   "nama": "Kala Angin",
+   "program": "kală aṅin",
+   "baik": "mengajar ternak"
+  },
+  {
+   "nama": "Kala Atat",
+   "program": "kală atat",
+   "baik": "membuat tali, tali pancing, anyaman, tampus, jerat"
+  },
+  {
+   "nama": "Kala Awus",
+   "program": "kală awus",
+   "baik": "membuat lampit",
+   "buruk": "membuat rumah, bendungan"
+  },
+  {
+   "nama": "Kala Bancaran",
+   "program": "kală bancaran",
+   "baik": "membuat senjata, taji, pengiris"
+  },
+  {
+   "nama": "Kala Bangkung",
+   "program": "kală baṅkuṅ, kală naṅguṅ",
+   "buruk": "memelihara hewan"
+  },
+  {
+   "nama": "Kala Beser",
+   "program": "kală bĕsĕr",
+   "baik": "menyadap nira, mengasah taji, mengasah tombak",
+   "buruk": "membuat bendungan, empangan, berbicara yang sifatnya rahasia"
+  },
+  {
+   "nama": "Kala Brahma",
+   "program": "kală brahmă",
+   "buruk": "bepergian ke timur"
+  },
+  {
+   "nama": "Kala Bregala",
+   "program": "kală brĕgală",
+   "buruk": "dipakai dewasa ayu"
+  },
+  {
+   "nama": "Kala Buingrau",
+   "program": "kală buiṅrau",
+   "baik": "menebang kayu, membuat bubu, memuja pitra",
+   "buruk": "membangun, mengatapi rumah"
+  },
+  {
+   "nama": "Kala Capika",
+   "program": "kală capikă",
+   "baik": "membuat pancing; perangkap"
+  },
+  {
+   "nama": "Kala Caplokan",
+   "program": "kală caplokan",
+   "baik": "membuat alat menangkap ikan"
+  },
+  {
+   "nama": "Kala Cepitan",
+   "program": "kală cĕpitan",
+   "baik": "membuat jebag"
+  },
+  {
+   "nama": "Kala Dangastra",
+   "program": "kală daṅastră",
+   "baik": "membuat tembok, alat penangkap ikan",
+   "buruk": "mekarya ayu"
+  },
+  {
+   "nama": "Kala Dangu",
+   "program": "kală daṅu",
+   "buruk": "memulai pekerjaan, pindah tempat, bepergian"
+  },
+  {
+   "nama": "Kala Demit",
+   "program": "kală dĕmit",
+   "baik": "membuat pagar, tanda larangan, angasan",
+   "buruk": "mengajukan permohonan"
+  },
+  {
+   "nama": "Kala Empas Munggah",
+   "program": "kală ĕmpas muṅgah",
+   "baik": "mulai membangun rumah",
+   "buruk": "memetik buah-buahan"
+  },
+  {
+   "nama": "Kala Empas Turun",
+   "program": "kală ĕmpas turun",
+   "baik": "menanam umbi-umbian",
+   "buruk": "membangun dan memetik buah-buahan"
+  },
+  {
+   "nama": "Kala Enjer",
+   "program": null,
+   "buruk": "bepergian, membeli ternak atau berburu ke arah tempat Kala Enjer"
+  },
+  {
+   "nama": "Kala Gacokan",
+   "program": "kală gacokan",
+   "baik": "alat-alat yang runcing: tombak, taji"
+  },
+  {
+   "nama": "Kala Garuda",
+   "program": "kală garuḍă",
+   "buruk": "dewasa ayu"
+  },
+  {
+   "nama": "Kala Geger",
+   "program": "kală gĕgĕr",
+   "baik": "membuat alat penangkap ikan, kentongan, alat tenun, kroncongan sapi, genta, kendang, gamelan"
+  },
+  {
+   "nama": "Kala Gotongan",
+   "program": "kală gotoṅan",
+   "baik": "memulai usaha",
+   "buruk": "mengubur dan membakar mayat"
+  },
+  {
+   "nama": "Kala Graha",
+   "program": "kală grahă",
+   "baik": "membangun perumahan"
+  },
+  {
+   "nama": "Kala Gumarang Munggah",
+   "program": "kală gumaraṅ muṅgah",
+   "baik": "bhuta yadnya",
+   "buruk": "menanam sirih, tembakau"
+  },
+  {
+   "nama": "Kala Gumarang Turun",
+   "program": "kală gumaraṅ turun",
+   "baik": "menanam sirih dan tembakau",
+   "buruk": "membibit"
+  },
+  {
+   "nama": "Kala Guru",
+   "program": "kală guru",
+   "baik": "membuat awig-awig, peraturan"
+  },
+  {
+   "nama": "Kala Isinan",
+   "program": "kală isinan",
+   "baik": "mulai belajar, membuat tempat menyimpan"
+  },
+  {
+   "nama": "Kala Jangkut",
+   "program": "kală jaṅkut",
+   "baik": "membuat pencar, jaring, senjata"
+  },
+  {
+   "nama": "Kala Jengking",
+   "program": "kală jĕṅkiṅ",
+   "baik": "mulai belajar menari dan menabuh; membuat alat menangkap ikan",
+   "buruk": "manusa yadnya, nikah, upacara potong rambut"
+  },
+  {
+   "nama": "Kala Kali",
+   "program": null,
+   "buruk": "meminang, meminjam sesuatu ke arah tempat Kala Kali"
+  },
+  {
+   "nama": "Kala Katemu",
+   "program": "kală katĕmu",
+   "baik": "memancing, berburu, mepikat, memasang jerat, kungkungan, membuat pertemuan"
+  },
+  {
+   "nama": "Kala Keciran",
+   "program": "kală kĕciran",
+   "baik": "membuat pisau untuk mengiris nira, mulai memotong danggul nira, membuat saluran air"
+  },
+  {
+   "nama": "Kala Kilang-kilung",
+   "program": "kală kilaṅ-kiluṅ",
+   "baik": "membuat barong, membuat segala anyaman"
+  },
+  {
+   "nama": "Kala Kingkingan",
+   "program": "kală kiṅkiṅan",
+   "buruk": "meminang"
+  },
+  {
+   "nama": "Kala Klingkung",
+   "program": "kală kliṅkuṅ",
+   "tentatif": true,
+   "baik": "mencuri untuk kebaikan"
+  },
+  {
+   "nama": "Kala Kutila",
+   "program": "kală kutilă",
+   "baik": "memulai pekerjaan yang memakai api"
+  },
+  {
+   "nama": "Kala Kutila Manik",
+   "program": "kală kutilă manik",
+   "baik": "membuat ranjau, pagar, rintangan lubang penghalang, alat perangkap; upacara bhuta yadnya"
+  },
+  {
+   "nama": "Kala Luang",
+   "program": "kală luaṅ",
+   "baik": "membuat terowongan, menanam kedele atau umbi-umbian",
+   "buruk": "membuat empangan"
+  },
+  {
+   "nama": "Kala Lutung Magandong",
+   "program": "kală lutuṅ mĕgandoṅ",
+   "baik": "menanam pijer, menanam buah-buahan"
+  },
+  {
+   "nama": "Kala Lutung Magelut",
+   "program": "kală lutuṅ magĕlut",
+   "baik": "meramu obat-obatan, mencampur sadek, membuat sauh, tapa brata",
+   "buruk": "berburu"
+  },
+  {
+   "nama": "Kala Macan",
+   "program": "kală macan",
+   "baik": "membuat segala yang menakutkan, membuat tombak, keris, lelakut",
+   "buruk": "berbicara yang perlu"
+  },
+  {
+   "nama": "Kala Mangap",
+   "program": "kală maṅap",
+   "buruk": "berbelanja"
+  },
+  {
+   "nama": "Kala Manguneb",
+   "program": "kală maṅunĕb",
+   "baik": "membuat perangkap"
+  },
+  {
+   "nama": "Kala Matampak",
+   "program": "kală matampak",
+   "baik": "menanam segala sesuatu"
+  },
+  {
+   "nama": "Kala Mereng",
+   "program": "kală mĕrĕṅ",
+   "buruk": "metetanduran / bercocok tanam"
+  },
+  {
+   "nama": "Kala Mertyu",
+   "program": "kală mrĕtyu",
+   "baik": "membuat senjata, berperang, memberikan nasehat",
+   "buruk": "bersenggama, segala yadnya"
+  },
+  {
+   "nama": "Kala Miled",
+   "program": "kală milĕd",
+   "baik": "meramu obat-obatan, sadek"
+  },
+  {
+   "nama": "Kala Mina",
+   "program": "kală mină",
+   "baik": "membuat alat penangkap ikan, tombak; menangkap ikan"
+  },
+  {
+   "nama": "Kala Muas",
+   "program": "kală muas",
+   "buruk": "bercocok tanam"
+  },
+  {
+   "nama": "Kala Muncar",
+   "program": "kală muncar",
+   "baik": "membuat taji, mengasah senjata"
+  },
+  {
+   "nama": "Kala Ngadeg",
+   "program": "kală ṅadĕg",
+   "baik": "membuat pintu gerbang, tembok, pagar, sangkar ayam, kisa pengaduan; mulai ngurung; membuat empangan"
+  },
+  {
+   "nama": "Kala Ngamut",
+   "program": "kală ṅamut",
+   "baik": "membuat pancing, alat penangkap ikan"
+  },
+  {
+   "nama": "Kala Ngruda",
+   "program": "kală ṅrudă",
+   "baik": "membuat taji, keria, ranjau, bambu runcing",
+   "buruk": "membuat yadnya yang besar (akan mendapat godaan / sakit keras)"
+  },
+  {
+   "nama": "Kala Ngunya",
+   "program": "kală ṅuñă",
+   "baik": "berkunjung; membuat & memasang kungkungan dan bubu"
+  },
+  {
+   "nama": "Kala Olih",
+   "program": "kală olih",
+   "baik": "memulai suatu usaha",
+   "buruk": "membuat terowongan, sumur atau mulai membajak"
+  },
+  {
+   "nama": "Kala Pacekan",
+   "program": "kală pacĕkan",
+   "baik": "membuat tombak, taji, keris",
+   "buruk": "mengadakan perundingan / rapat"
+  },
+  {
+   "nama": "Kala Pager",
+   "program": "kală pagĕr",
+   "baik": "membuat tembok, pagar",
+   "buruk": "bepergian"
+  },
+  {
+   "nama": "Kala Panyeneng",
+   "program": "kală pañĕnĕṅ",
+   "baik": "membuat awig, peraturan; membuat alat penyimpan harta benda"
+  },
+  {
+   "nama": "Kala Pati",
+   "program": "kală pati",
+   "baik": "membuat dan memasang jerat, membuat alat yang merusak",
+   "buruk": "semua upacara dan pekerjaan lainnya"
+  },
+  {
+   "nama": "Kala Patijengkang",
+   "program": "kală pati jĕṅkaṅ",
+   "baik": "mengadakan sabungan"
+  },
+  {
+   "nama": "Kala Pegat",
+   "program": "kală pĕgat",
+   "baik": "menyadap nira, melas bayi",
+   "buruk": "melakukan karya ayu"
+  },
+  {
+   "nama": "Kala Prawani",
+   "program": "kală prawani",
+   "buruk": "semua kegiatan"
+  },
+  {
+   "nama": "Kala Raja",
+   "program": "kală rajă",
+   "baik": "segala pekerjaan; mengangkat petugas"
+  },
+  {
+   "nama": "Kala Rau",
+   "program": "kală rau",
+   "baik": "meramu obat, sadek; membuat senjata; membuat upas / penjaga",
+   "buruk": "semua upacara dan pekerjaan lainnya"
+  },
+  {
+   "nama": "Kala Rebutan",
+   "program": "kală rĕbutan",
+   "baik": "membuat tempat berjualan, tempat dagangan, alat menangkap ikan, kungkungan"
+  },
+  {
+   "nama": "Kala Rumpuh",
+   "program": "kală rumpuh",
+   "buruk": "pindah rumah, memelihara ternak"
+  },
+  {
+   "nama": "Kala Sapuhau",
+   "program": "kală sapuhau",
+   "baik": "membuat alat-alat pertanian",
+   "buruk": "membangun"
+  }
+ ]
+}

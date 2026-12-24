@@ -136,7 +136,8 @@ alat/                     skrip penyusun data
   dewasa-bali-tambahan.json  dewasa dari buku WARIGA, Wariga Siddhi, dan kalender Suartha yang tidak ada
                           di web (ikut dibangun; bila berbeda, web didahulukan)
   kegunaan-dewasa/        himpunan kegunaan (baik/buruk) dewasa per sumber kalender, untuk
-                          dibandingkan: rawi.json (I Kt. Bangbang Gde Rawi)
+                          dibandingkan: rawi.json (I Kt. Bangbang Gde Rawi), suatjana.json
+                          (Made Suatjana)
 tests/                    uji Node tanpa dependensi
   rujukan/                kode pembanding uji (balinese-date-js-lib, rowot-sasak.js,
                           wewaran-sunda.csv)
