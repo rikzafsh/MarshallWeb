@@ -97,7 +97,9 @@ function htmlKolomJawa(jdAwal, jdAkhir) {
           ${rentang(tahun(a.tahunJawa), tahun(b.tahunJawa))}`;
 }
 
-// Dua blok di sel kosong grid: windu 2-10, lalu lambaṅ, sirah, jaman, kurup
+// Dua blok di sel kosong grid: windu 2-10, lalu lambaṅ, sirah, jaman, kurup.
+// Nama lengkap kurup: alip, dinå, pasaran, pariṅkĕlan, windu, wuku, måså wuku,
+// dan tahun måså wuku pada awal kurup, mis. "alip slåså pòn wurukuṅ adi laṅkir sådå kilåkå"
 function blokWindu(jd) {
     const windu = (fn, daftar, tambahan = () => "") => {
         const v = fn(jd);
@@ -111,6 +113,7 @@ function blokWindu(jd) {
     const kurup = jd2kurupJawa(jd);
     const awalKurup = jd2hariAwalKurupJawa(jd);
     const tahunKurup = jd2jawa(awalKurup).tahunJawa;
+    const masaKurup = jd2masaWuku(awalKurup);   // måså wuku dan tahunnya (pali warsa) pada awal kurup
 
     return [
         baris([
@@ -129,7 +132,8 @@ function blokWindu(jd) {
             ["jaman (windu 15)", !daftar_jaman[urutanJaman] ? urutanJaman : bernomor(daftar_jaman, urutanJaman)],
             ["kurup", `${daftar_saptawara_kurup_lengkap[kurup.w7]}/a${daftar_saptawara_kurup[kurup.w7]}${daftar_pancawara_kurup[kurup.w5]}<br>
                 (alip ${daftar_saptawara[kurup.w7]} ${daftar_pancawara[kurup.w5]} ${daftar_sadwara[jd2w6(awalKurup)]}
-                ${daftar_windu4[jd2windu4Jawa(awalKurup)]} ${daftar_wuku[kurup.wuku]})<br>
+                ${daftar_windu4[jd2windu4Jawa(awalKurup)]} ${daftar_wuku[kurup.wuku]}
+                ${daftar_masaWuku[masaKurup.masaWuku]} ${daftar_paliWarsa[masaKurup.tahunMasaWuku]})<br>
                 ${tahunKurup}&ndash;${tahunKurup + 119} AJ`],
         ], ",<br>"),
     ];
