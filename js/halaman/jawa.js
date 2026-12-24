@@ -147,7 +147,8 @@ function kepingPeriode(jdAwal, jdAkhir) {
         gregorian:     { judul: "Kalender Gregorian", isi: `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`,
                          ringkas: g1.month === g2.month && g1.year === g2.year &&
                              `${superscript(g1.month)}${daftar_bulanGreg[g1.month]}<br>${g1.year}${superscript(jd2dominicalLetter(jdAwal).hurufTahun)}` },
-        jawa:          { judul: "Kalender Jawa Mataraman", isi: htmlKolomJawa(jdAwal, jdAkhir) },
+        jawa:          { judul: "Kalender Jawa Mataraman", isi: htmlKolomJawa(jdAwal, jdAkhir),
+                         catatan: ringkasWinduJawa(jdAwal) },
         masaWuku:      { judul: "Måså Wuku", isi: `${masaWuku(w1)} &ndash; ${masaWuku(w2)}`,
                          ringkas: w1.masaWuku === w2.masaWuku && w1.tahunMasaWuku === w2.tahunMasaWuku &&
                              `${bernomor(daftar_masaWuku, w1.masaWuku)}<br>${bernomor(daftar_paliWarsa, w1.tahunMasaWuku)}` },
@@ -155,6 +156,15 @@ function kepingPeriode(jdAwal, jdAkhir) {
                          ringkas: m1.bulanMangsa === m2.bulanMangsa && m1.tahunMangsa === m2.tahunMangsa &&
                              `${bernomor(daftar_masaWuku, m1.bulanMangsa)} (${daftar_mangsaUtama[m1.mangsaUtama]}-${daftar_mangsaPendek[m1.mangsaPendek]})<br>${m1.tahunMangsa}` },
     };
+}
+
+// Keterangan kecil di bawah tahun Jawa (sel utama): windu 4, lambaṅ windu, kurup
+// ringkas, mis. "⁴sañcåyå₁₆ kulawu asapòn"
+function ringkasWinduJawa(jd) {
+    const w4 = jd2windu4Jawa(jd), kurup = jd2kurupJawa(jd);
+    return `${bernomor(daftar_windu4, w4)}${subscript(neptu_windu4Jawa[w4])}
+        ${daftar_wuku[jd2wuku(jd2hariAwalWinduJawa(jd))]}
+        a${daftar_saptawara_kurup[kurup.w7]}${daftar_pancawara_kurup[kurup.w5]}`;
 }
 
 // Tabel periode: sel kiri (Hijriah, Gregorian), sel utama yang lebar (Jawa),
@@ -168,7 +178,8 @@ function isiTabelPeriode(utama, jdAwal, jdAkhir) {
     isiElemen("periode-kiri", ["hijriah", "gregorian"].map(tukar).map(kecil).join(""));
     isiElemen("periode-masa", ["masaWuku", "pranataMangsa"].map(tukar).map(kecil).join(""));
     isiElemen("periode-utama", `<span class="fw-bold text-uppercase d-block mb-1">${keping[utama].judul}</span>
-        <span class="judul-utama">${keping[utama].ringkas || keping[utama].isi}</span>`);
+        <span class="judul-utama">${keping[utama].ringkas || keping[utama].isi}</span>
+        ${keping[utama].catatan ? `<span class="d-block catatan-utama">${keping[utama].catatan}</span>` : ""}`);
     isiElemen("kolom5-range", htmlKolomMasa(jdAwal, jdAkhir));
 }
 
@@ -394,7 +405,7 @@ function blokKeterangan(ctx) {
 
         // perabot tahun
         `<div class="blok-info">
-            <b>PӖRABOT TAHUN</b><br>
+            <b>PĔRABOT TAHUN</b><br>
             <b>lambang:</b> ${daftar_lambangTahun[jd2w7(awalTahun)]},<br>
             <b>guru:</b> ${daftar_guruTahun[jd2w5(awalTahun)]} ${daftar_pancawara[jd2w5(awalTahun)]},<br>
             <b>pariṅkĕlan tahun:</b> ${daftar_sadwara[jd2w6(awalTahun)]},<br>
@@ -414,7 +425,7 @@ function blokKeterangan(ctx) {
 
         // perabot jaman
         `<div class="blok-info">
-            <b>PӖRABOT JAMAN</b><br>
+            <b>PĔRABOT JAMAN</b><br>
             <b>windu 10:</b> tahun ${windu10.tahun} ${bernomor(daftar_jaman_windu10, windu10.windu)},<br>
             <b>sakur 4:</b> tahun ${sakur4.tahun} ${bernomor(daftar_jaman_sakur4, sakur4.sakur)},<br>
             <b>yoga 4:</b> tahun ${yoga4.tahun} ${bernomor(daftar_jaman_sakur4, yoga4.yoga)},<br>
