@@ -176,13 +176,14 @@ function cek(nama, kondisi, info = "") {
     }
     // dewasa wuku Suartha
     const W = { "basah gĕdé": [1, 9, 20, 21, 26, 27, 30], "basah cĕnik": [2, 4, 5, 6, 7, 8, 13, 14, 15, 19, 25],
-                "éhĕp": [1, 4, 9, 20, 26, 27, 30], "wuku kală pati": [5, 11, 23, 28, 29] };
+                "éhĕp": [1, 4, 9, 20, 26, 27, 30], "wuku kală pati": [5, 11, 23, 28, 29],
+                "wuku lanus": [3, 10, 11, 12, 16, 17, 18, 22, 23, 24, 28, 29] };
     let salahW = 0;
     for (let jd = c.greg2JD(2026, 1, 1); jd < c.greg2JD(2026, 1, 1) + 210; jd++) {
         const dw = c.jd2dewasaBali(jd).map(d => d.nama);
         for (const [n, w] of Object.entries(W)) if (dw.includes(n) !== w.includes(c.jd2wuku(jd))) salahW++;
     }
-    cek("basah gĕdé, basah cĕnik, éhĕp, wuku kală pati menurut wuku", !salahW, `(${salahW})`);
+    cek("basah gĕdé, basah cĕnik, éhĕp, wuku kală pati, wuku lanus (dengan pahaṅ) menurut wuku", !salahW, `(${salahW})`);
     const LW = ambil("daftar_lintangWukuBali");
     cek("lintang wuku 30 nama", LW.length === 31 && LW[1] === "eraṅ-eraṅ" && LW[30] === "bade");
     cek("uncal walung menggugurkan pawiwahan dari aṅgară duṅulan sampai budă pahaṅ", !salahUW, `(${salahUW})`);

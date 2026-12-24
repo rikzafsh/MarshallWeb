@@ -79,7 +79,7 @@
       "buruk": ["belajar", "*yadnya"], "umum": -1 },
     { "nama": "Waspanganten", "sumber": "WARIGA; Wariga Siddhi", "syarat": ["Tolu", "Dunggulan", "Krulut", "Menail", "Dukut"],
       "baik": ["senjata_alat", "pertemuan"], "buruk": ["pawiwahan", "pitra_yadnya"] },
-    { "nama": "Wuku Lanus", "sumber": "Wariga Siddhi", "syarat": ["Ukir", "Sungsang", "Dunggulan", "Kuningan", "Krulut", "Merakih", "Uye", "Menail", "Prangbakat", "Kulawu", "Dukut"],
+    { "nama": "Wuku Lanus", "sumber": "Wariga Siddhi; Suartha", "syarat": ["Ukir", "Sungsang", "Dunggulan", "Kuningan", "Pahang", "Krulut", "Merakih", "Uye", "Menail", "Prangbakat", "Kulawu", "Dukut"],
       "baik": ["menanam_padi"] },
     { "nama": "Untal Galung", "sumber": "Wariga Siddhi", "syarat": ["Dunggulan", "Kuningan", "Langkir", "Medangsia", "Pujut", "Pahang"],
       "buruk": ["pawiwahan"] },
