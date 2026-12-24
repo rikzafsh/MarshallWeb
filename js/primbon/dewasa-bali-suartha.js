@@ -152,10 +152,7 @@ const SYARAT_SUARTHA = {
   "watĕk watu": { jenis: "dewasa", syarat: [{ watekMadya: 3 }] },
   "watĕk bută": { jenis: "dewasa", syarat: [{ watekMadya: 4 }] },
   "watĕk suku": { jenis: "dewasa", syarat: [{ watekMadya: 5 }] },
-  // uncal walung/galung: aṅgară duṅulan (wuku 11) sampai budă pahaṅ (wuku 16, pĕgat uwakan)
-  "uncal walung (aṅgară duṅulan - budă pahaṅ)": { jenis: "dewasa", syarat: [
-    ...[3, 4, 5, 6, 7].map(w7 => ({ wuku: 11, w7 })), { wuku: 12 }, { wuku: 13 }, { wuku: 14 }, { wuku: 15 },
-    ...[1, 2, 3, 4].map(w7 => ({ wuku: 16, w7 }))] },
+  // uncal walung Suartha = dewasa uncal baluṅ (DEWASA_BALI), juga untal galuṅ di Wariga Siddhi
   "rahinan, pujawali": { jenis: "dewasa", syarat: [{ rahinan: 1 }] },
 };
 
@@ -262,14 +259,14 @@ const ATURAN_SUARTHA = [
     hindari: ["paṅĕloṅ", "iṅkĕl woṅ", "watĕk woṅ", "kală woṅ", "kală tampak", "kală jĕṅkiṅ", "kală maṅap", "kală mrĕtyu", "kală daṅastră",
       "kală ṅrudă", "kală pati", "kală rau", "kală pĕgat", "kală sudukan", "kală suwuṅ", "kală tĕmah", "kală tigapasah", "mrĕtă sulă",
       "karnă sulă", "dadig krană", "raṅdă tigă", "raruṅ pagĕlaṅan", "taliwaṅké", "suduk ragă", "suduk rabi", "nagă naut",
-      "uncal walung (aṅgară duṅulan - budă pahaṅ)"] },
+      "uncal baluṅ"] },
   { untuk: ["melukat"], anjuran: ["kală wisésă", "amĕrtă murti", "amĕrtă dantă", "pañcă amĕrtă", "dasă amĕrtă", "purwani", "purnamă",
       "kajĕṅ kliwon ĕñitan"] },
   { untuk: ["tapa_semadi"], anjuran: ["pĕnaṅgal 11", "amĕrtă dantă", "kală lutuṅ magĕlut"] },
   { untuk: ["pitra_yadnya", "ngaben"], anjuran: ["swargă mĕṅĕ", "amĕrtă akasă", "amĕrtă buwană", "déwă ṅĕlayaṅ", "sĕdană tibă", "tulus", "dadi"],
     hindari: ["kală mrĕtyu", "kală maṅap", "kală sudukan", "kală suwuṅ", "kală tĕmah", "kală gotoṅan", "sĕmut sĕdulur", "gagak anuṅsaṅ pati",
       "raruṅ pagĕlaṅan", "purwani", "purnamă", "pañcă prawani", "tilĕm", "pasah", "rahinan, pujawali", "waspaṅantĕn", "nagă naut"] },
-  { untuk: ["ngaben"], hindari: ["sasih kasaṅă", "sasih kadasă", "sasih sadă", "uncal walung (aṅgară duṅulan - budă pahaṅ)"] },
+  { untuk: ["ngaben"], hindari: ["sasih kasaṅă", "sasih kadasă", "sasih sadă", "uncal baluṅ"] },
 ];
 
 // Sisipkan kegiatan baru ke kategorinya

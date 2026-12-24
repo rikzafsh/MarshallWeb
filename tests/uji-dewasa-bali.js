@@ -40,7 +40,7 @@ function cek(nama, kondisi, info = "") {
         }
     }
     const web = D.filter(d => !d.sumber).length, buku = D.filter(d => d.sumber).length;
-    cek(`${web} dewasa dari web + ${buku} dari buku, semua syarat sah`, web === 220 && buku === 36 && !salah.length, salah.slice(0, 5).join("; "));
+    cek(`${web} dewasa dari web + ${buku} dari buku, semua syarat sah`, web === 220 && buku === 35 && !salah.length, salah.slice(0, 5).join("; "));
     cek("nama dewasa tidak kembar", new Set(D.map(d => d.nama)).size === D.length);
     const id = new Set(K.flatMap(g => g.items.map(k => k.id)));
     const asing = D.flatMap(d => [...d.baik, ...d.buruk]).filter(x => !id.has(x));
@@ -181,12 +181,15 @@ function cek(nama, kondisi, info = "") {
     cek("kajĕṅ kliwon dihindari untuk bersenggama", !salahKK, `(${salahKK})`);
     cek(`sebutan Suartha mendahului kegunaan umum: kală tampak (${nTampak} hari), bañu urug (${nUrug} hari)`,
         !salahTampak && !salahUrug && nTampak > 0 && nUrug > 0, `(${salahTampak}, ${salahUrug})`);
-    // uncal walung: aṅgară duṅulan sampai budă pahaṅ
+    // uncal baluṅ (= uncal walung Suartha, untal galuṅ Wariga Siddhi): rĕdité duṅulan sampai budă pahaṅ
     let salahUW = 0;
     for (let jd = c.greg2JD(2026, 1, 1); jd < c.greg2JD(2027, 1, 1); jd++) {
         const w = c.jd2wuku(jd), w7 = c.jd2w7(jd);
-        const h = (w === 11 && w7 >= 3) || (w >= 12 && w <= 15) || (w === 16 && w7 <= 4);
-        if (c.nilaiDewasaBali(jd, "pawiwahan").larangan.includes("uncal walung (aṅgară duṅulan - budă pahaṅ)") !== h) salahUW++;
+        const h = (w >= 11 && w <= 15) || (w === 16 && w7 <= 4);
+        const dw = c.jd2dewasaBali(jd).map(d => d.nama);
+        if (dw.includes("uncal baluṅ") !== h || dw.includes("untal galuṅ")) salahUW++;
+        if (c.nilaiDewasaBali(jd, "pawiwahan").larangan.includes("uncal baluṅ") !== h) salahUW++;
+        if (c.nilaiDewasaBali(jd, "ngaben").larangan.includes("uncal baluṅ") !== h) salahUW++;
     }
     // dewasa wuku Suartha
     const W = { "basah gĕdé": [1, 9, 20, 21, 26, 27, 30], "basah cĕnik": [2, 4, 5, 6, 7, 8, 13, 14, 15, 19, 25],
@@ -200,7 +203,8 @@ function cek(nama, kondisi, info = "") {
     cek("basah gĕdé, basah cĕnik, éhĕp, wuku kală pati, wuku lanus (dengan pahaṅ) menurut wuku", !salahW, `(${salahW})`);
     const LW = ambil("daftar_lintangWukuBali");
     cek("lintang wuku 30 nama", LW.length === 31 && LW[1] === "eraṅ-eraṅ" && LW[30] === "bade");
-    cek("uncal walung menggugurkan pawiwahan dari aṅgară duṅulan sampai budă pahaṅ", !salahUW, `(${salahUW})`);
+    cek("uncal baluṅ (satu dewasa dengan untal galuṅ dan uncal walung) menggugurkan pawiwahan dan ngaben dari rĕdité duṅulan sampai budă pahaṅ",
+        !salahUW, `(${salahUW})`);
     // iṅkĕl mină: wuku, jĕjĕpan mină, atau iṅkĕl dină mină; kală tigă duṅulan; ṅunaratri 14/15
     let salahIM = 0, nKT = 0, salahKT = 0, nNR = 0, salahNR = 0;
     for (let jd = c.greg2JD(2020, 1, 1); jd < c.greg2JD(2030, 1, 1); jd++) {

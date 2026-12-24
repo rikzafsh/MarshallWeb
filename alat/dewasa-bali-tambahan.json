@@ -6,7 +6,8 @@
     "syarat memakai kata penyusun yang sama dengan halaman web (lihat KATA); bila berbeda dengan web, web didahulukan.",
     "Suartha: kalender Bali karya Drs. I Gusti Nyoman Suartha (ala-ayuning dewasa wuku); sifat ditulis langsung bila tidak tersirat dari kegunaan.",
     "Prok Tawok: buku menulis 'Sasih IX,X - Tumpek Wayang', dibaca IV,X (pola pasangan sasih n dan n+6).",
-    "Marayana: kalender I Gede Marayana. Semut Sedulur Sedina dan Kala Gotongan Sedina = hari lain dengan neptu sama (13 dan 14) di luar tiga hari berturut-turut; kegunaannya mengikuti dewasa induknya."
+    "Marayana: kalender I Gede Marayana. Semut Sedulur Sedina dan Kala Gotongan Sedina = hari lain dengan neptu sama (13 dan 14) di luar tiga hari berturut-turut; kegunaannya mengikuti dewasa induknya.",
+    "Untal Galung (Wariga Siddhi: wuku Dunggulan sampai Pahang) sama dengan Uncal Balung web (Redite Dunggulan sampai Buda Kliwon Pahang), jadi tidak ditambahkan; larangan pawiwahannya ada di primbon/dewasa-bali-kalender.js."
   ],
   "dewasa": [
     { "nama": "Sona Angsa", "sumber": "WARIGA; Wariga Siddhi", "syarat": ["Kajeng Urukung", "Kajeng Maulu"], "baik": ["menanam_padi", "lumbung_dapur"] },
@@ -82,8 +83,6 @@
       "baik": ["senjata_alat", "pertemuan"], "buruk": ["pawiwahan", "pitra_yadnya"] },
     { "nama": "Wuku Lanus", "sumber": "Wariga Siddhi; Suartha", "syarat": ["Ukir", "Sungsang", "Dunggulan", "Kuningan", "Pahang", "Krulut", "Merakih", "Uye", "Menail", "Prangbakat", "Kulawu", "Dukut"],
       "baik": ["menanam_padi"] },
-    { "nama": "Untal Galung", "sumber": "Wariga Siddhi", "syarat": ["Dunggulan", "Kuningan", "Langkir", "Medangsia", "Pujut", "Pahang"],
-      "buruk": ["pawiwahan"] },
     { "nama": "Basah Gede", "sumber": "Suartha", "syarat": ["Sinta", "Julungwangi", "Medangkungan", "Matal", "Ugu", "Wayang", "Watugunung"], "baik": ["menanam_padi", "menanam_palawija"] },
     { "nama": "Basah Cenik", "sumber": "Suartha", "syarat": ["Landep", "Kulantir", "Tolu", "Gumbreg", "Wariga", "Warigadean", "Langkir", "Medangsia", "Pujut", "Tambir", "Bala"] },
     { "nama": "Ehep", "sumber": "Suartha", "syarat": ["Sinta", "Kulantir", "Julungwangi", "Medangkungan", "Ugu", "Wayang", "Watugunung"], "sifat": "campur" },

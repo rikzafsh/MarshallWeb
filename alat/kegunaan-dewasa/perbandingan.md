@@ -1705,7 +1705,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### uncal baluṅ
 
-- **program** (ala, umum -1): baik: –; buruk: pawiwahan (perkawinan)
+- **program** (ala, umum -1): baik: –; buruk: pawiwahan (perkawinan); Suartha: hindari pawiwahan (perkawinan), hindari palebon, ngaben
 - **suatjana** Uncal Balung: buruk: segala karya ayu
 - **marayana** Uncal Balung: buruk: dipakai dewasa, terutama upacara wiwaha / perkawinan
 
@@ -1909,11 +1909,6 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 - **program** (ayu, Wariga Siddhi; Suartha): baik: menanam padi, menanam (umum); buruk: –; Suartha: anjuran mengolah tanah, mengerjakan sawah dan kebun
 - **marayana** Lanus: baik: bercocok tanam
 - **gina** Lanus: baik: bercocok tanam
-
-### untal galuṅ
-
-- **program** (ala, Wariga Siddhi): baik: –; buruk: pawiwahan (perkawinan)
-- (tidak ada di sumber mana pun)
 
 ### basah gĕdé
 
