@@ -139,7 +139,11 @@ alat/                     skrip penyusun data
                           dibandingkan: rawi.json (I Kt. Bangbang Gde Rawi), suatjana.json
                           (Made Suatjana), marayana.json (I Gede Marayana: dewasa wewaran,
                           pawukon, taṅgal-paṅĕloṅ, tabel sasih, iṅkĕl, dawuh),
-                          gina.json (Wayan Gina, termasuk kegunaan iṅkĕl dan watĕk)
+                          gina.json (Wayan Gina, termasuk kegunaan iṅkĕl dan watĕk), wisma.json
+                          (I Kt. Bangbang Gde Wisma: dewasa, kegunaan wewaran, tabel taṅgal Catur
+                          Labha dan pawiwahan); perbandingan.md dibuat oleh banding-kegunaan-dewasa.js
+  banding-kegunaan-dewasa.js  bandingkan himpunan kegunaan dengan data program (dewasa-bali.js dan
+                          aturan Suartha); node alat/banding-kegunaan-dewasa.js
 tests/                    uji Node tanpa dependensi
   rujukan/                kode pembanding uji (balinese-date-js-lib, rowot-sasak.js,
                           wewaran-sunda.csv)
