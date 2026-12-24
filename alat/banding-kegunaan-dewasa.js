@@ -27,7 +27,8 @@ ctx.window = ctx;
 vm.createContext(ctx);
 for (const f of ["js/inti/format.js", "js/inti/tanggal.js", "js/sistem/pawukon.js", "js/sistem/pawukon-bali.js",
                  "js/sistem/saka-bali.js", "js/data/nama-bali.js", "js/primbon/rahinan-bali.js",
-                 "js/primbon/dewasa-bali.js", "js/primbon/dewasa-bali-suartha.js"]) {
+                 "js/primbon/dewasa-bali.js", "js/primbon/dewasa-bali-suartha.js",
+                 "js/primbon/dewasa-bali-kalender.js"]) {
     vm.runInContext(fs.readFileSync(path.join(AKAR, f), "utf8"), ctx, { filename: f });
 }
 const ambil = n => vm.runInContext(n, ctx);
@@ -49,21 +50,21 @@ const KATA_KUNCI = [
     [/pitra yadnya|atiwa|mayat|jenazah|ngaben|narpana/, ["pitra_yadnya"]],
     [/bh?ut?h?a yadnya|macaru|\bcaru/, ["bhuta_yadnya"]],
     [/dwijati|pawintenan/, ["resi_yadnya"]],
-    [/dewa yadnya|memuja|piodalan|sanggar|pamerajan|pemerajan|merajan|hyang widhi/, ["dewa_yadnya"]],
+    [/dewa yadnya|memuja(?! pitra)|piodalan|sanggar|pamerajan|pemerajan|merajan|hyang widhi/, ["dewa_yadnya"]],
     [/panca yadnya|semua yadnya|segala (jenis )?upacara|upacara yadnya|segala acara/, ["dewa_yadnya", "manusa_yadnya"]],
     [/dewasa ayu|padewasaan|dipakai dewasa|segala (pekerjaan|kegiatan|karya)|semua (pekerjaan|karya|kegiatan)|karya ayu|pekerjaan penting|sarwa ayu/, ["umum"]],
-    [/padi|jagung|persemaian|membibit|mawinih|maewinih|membuat bibit/, ["menanam_padi"]],
+    [/(?<!(menyimpan|mantenin|mengikat|pengikat) )padi|jagung|persemaian|membibit|mawinih|maewinih|membuat bibit/, ["menanam_padi"]],
     [/umbi|ketela|bungkah/, ["menanam_umbi"]],
     [/(menanam|menandur)[^,;]*(daun|sayur|sirih|tembakau)|penghasil daun/, ["menanam_daun"]],
     [/(menanam|menandur)[^,;]*bunga/, ["menanam_bunga"]],
     [/(menanam|menandur)[^,;]*(pohon|kelapa|buah|berbatu|turus)|tanam kelapa/, ["menanam_pohon"]],
     [/melilit|merambat|kacang|mentimun|pala gantung|magandong/, ["menanam_merambat"]],
-    [/beruas|berbuku|bambu|tebu|sarwa buku/, ["menanam_palawija"]],
-    [/menanam|menandur|bercocok tanam|tinandur|tanaman|bertani|pertanian|tandur/, ["menanam"]],
+    [/beruas|berbuku|(menanam|menandur)[^,;]*bambu|tebu|sarwa buku/, ["menanam_palawija"]],
+    [/menanam|menandur|bercocok tanam|tinandur|tanaman|bertani|(?<!(alat|hama) )pertanian|tandur/, ["menanam"]],
     [/memetik|panen/, ["panen"]],
     [/lumbung|menyimpan padi|mantenin/, ["simpan_padi"]],
-    [/nira|menyadap|ngiris/, ["sadap_nira"]],
-    [/membajak|menggaru|mengolah tanah|membuka (tanah|hutan)|mengerjakan sawah/, ["mengolah_tanah"]],
+    [/nira|menyadap|\bngiris/, ["sadap_nira"]],
+    [/(?<!kerbau )membajak|menggaru|mengolah tanah|membuka (tanah|hutan)|mengerjakan sawah/, ["mengolah_tanah"]],
     [/hama/, ["membasmi_hama"]],
     [/(memelihara|mengambil|pelihara)[^,;]*(hewan|ternak|binatang|itik|ayam|sapi|babi|berkaki)|kandang|beternak/, ["ternak"]],
     [/memelihara ikan|memindahkan[^,;]*ikan|tambak ikan/, ["pelihara_ikan"]],
@@ -75,13 +76,13 @@ const KATA_KUNCI = [
     [/senjata|keris|tombak|taji|ranjau|runcing|pengiris|panah|pisau|alat pertanian|\bgaru\b|tulud|lampit|benda tajam|mengasah|pahat|perangkap|jerat|lembing/, ["senjata_alat"]],
     [/anyam|topeng|tapel|barong|\bsok\b|keben|kawun|dungki/, ["menganyam"]],
     [/gamb?elan|kentongan|genta|bajra|kendang|bunyi|kulkul|tabuh|kroncongan|keroncongan|cagcag/, ["alat_bunyi"]],
-    [/menari|menabuh/, ["berlatih_tari"]],
+    [/menari\b|menabuh/, ["berlatih_tari"]],
     [/\bapi\b|genteng|\bbata\b/, ["pekerjaan_api"]],
     [/mengatapi|atap/, ["rangka_atap"]],
     [/pura|pelinggih|kh?ayangan|bangunan suci|parhyangan|pamedal|kori/, ["tempat_suci"]],
     [/dapur/, ["lumbung_dapur"]],
     [/tembok|pagar|penyengker|pintu gerbang|pintu keluar|batas pekarangan|patok/, ["pintu_gerbang"]],
-    [/membangun|mendirikan rumah|membuat rumah|pembangunan|pawangun|pewangun|mewangun|ngewangun|mapewangun|bangunan|perumahan|membangun rumah/, ["membangun_rumah"]],
+    [/membangun|mendirikan rumah|membuat rumah(?! burung)|pembangunan|pawangun|pewangun|mewangun|ngewangun|mapewangun|bangunan|perumahan|membangun rumah/, ["membangun_rumah"]],
     [/memasuki rumah|pindah rumah|menempati rumah|memindahkan rumah|pindah tempat/, ["pindah_rumah"]],
     [/sumur|terowongan/, ["sumur"]],
     [/bendungan|empangan|mengempang|belumbang|kolam/, ["bendungan"]],
@@ -89,7 +90,7 @@ const KATA_KUNCI = [
     [/dagang|berjualan|jualan|usaha|perusahaan|rezeki|nafkah/, ["usaha_dagang"]],
     [/bepergian|perjalanan|berkunjung|kunjung/, ["bepergian"]],
     [/belajar|pelajaran|pengetahuan|ilmu|sekolah|perguruan|berlatih/, ["belajar"]],
-    [/obat|penyakit|sadek/, ["meracik_obat"]],
+    [/\bobat|penyakit|sadek/, ["meracik_obat"]],
     [/orang sakit/, ["memindahkan_sakit"]],
     [/tapa|brata|semadi|yoga|upawasa|berpuasa/, ["tapa_semadi"]],
     [/penyucian|pembersihan|bersuci|melukat|panglukatan|pamerasitaan|lukat/, ["melukat"]],
@@ -175,6 +176,40 @@ for (const d of DEWASA) {
             jenis = plus > min ? "belum tercatat baik" : "belum tercatat buruk";
         if (jenis) temuan.push({ d, id, p, plus: [...v["+"]], min: [...v["−"]], jenis });
     }
+}
+
+// --usul: usulan koreksi menurut suara terbanyak (aturan Suartha = satu suara)
+if (process.argv.includes("--usul")) {
+    const usul = [];
+    for (const d of DEWASA) {
+        const xs = perProgram.get(d.nama);
+        if (!xs) continue;
+        const suara = {};
+        for (const { sumber: asal, e } of xs) {
+            if (e.tentatif) continue;
+            const sumber = suara1(asal, e);
+            for (const [arah, teks] of [["+", e.baik], ["−", e.buruk]]) for (const id of kenali(teks)) {
+                suara[id] = suara[id] || { "+": new Set(), "−": new Set() };
+                suara[id][arah].add(sumber);
+            }
+        }
+        for (const [id, v] of Object.entries(suara)) {
+            const s = SUARTHA[id] && SUARTHA[id][d.nama];
+            if (s === "anjuran") v["+"].add("suartha"); else if (s === "hindari") v["−"].add("suartha");
+            const plus = v["+"].size, min = v["−"].size;
+            if (plus === min) continue;
+            const arah = plus > min ? "+" : "−";
+            const p = nilaiProgram(d, id);
+            const sudah = arah === "+" ? (p === "+" || p === "S+" || (id === "umum" && d.umum > 0))
+                                       : (p === "−" || p === "S−" || (id === "umum" && d.umum < 0));
+            const anakLawan = (ANAK[id] || []).filter(a => arah === "−" ? /\+/.test(nilaiProgram(d, a).replace("+u", "")) : false);
+            if (sudah && !anakLawan.length) continue;
+            usul.push({ nama: d.nama, id, arah, p, anakLawan, plus: [...v["+"]], min: [...v["−"]],
+                teks: xs.map(({ sumber, e }) => `${sumber}: ${e.baik ? "+" + e.baik : ""} ${e.buruk ? "−" + e.buruk : ""}`) });
+        }
+    }
+    console.log(JSON.stringify(usul, null, 1));
+    process.exit(0);
 }
 
 const baris = [];

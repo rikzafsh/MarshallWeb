@@ -13,7 +13,7 @@ ctx.window = ctx;
 vm.createContext(ctx);
 for (const f of ["js/inti/format.js", "js/inti/tanggal.js", "js/sistem/pawukon.js", "js/sistem/pawukon-bali.js",
                  "js/sistem/saka-bali.js", "js/data/nama-bali.js",
-                 "js/primbon/rahinan-bali.js", "js/primbon/dewasa-bali.js", "js/primbon/dewasa-bali-suartha.js",
+                 "js/primbon/rahinan-bali.js", "js/primbon/dewasa-bali.js", "js/primbon/dewasa-bali-suartha.js", "js/primbon/dewasa-bali-kalender.js",
                  "js/primbon/dewasa-bali-mesin.js", "js/primbon/wariga-krimping.js"]) {
     vm.runInContext(fs.readFileSync(path.join(AKAR, f), "utf8"), ctx, { filename: f });
 }
@@ -301,6 +301,32 @@ function cek(nama, kondisi, info = "") {
     const padi = c.cariDewasaAyu("menanam_padi", a, b), umum = c.cariDewasaAyu("menanam", a, b);
     cek("kegiatan berinduk ikut dinilai dengan dewasa induknya (menanam → menanam padi)",
         padi.some(h => h.umum.length) && umum.length > 0);
+}
+
+// 4. Koreksi menurut kalender (primbon/dewasa-bali-kalender.js)
+{
+    const KD = ambil("KOREKSI_DEWASA_BALI"), KS = ambil("KOREKSI_SUARTHA"), A = ambil("ATURAN_SUARTHA");
+    const nama = new Set(D.map(d => d.nama)), id = new Set(K.flatMap(g => g.items.map(k => k.id)));
+    const salah = [];
+    for (const k of KD) {
+        if (!nama.has(k.nama)) salah.push(k.nama);
+        for (const f of ["tambahBaik", "tambahBuruk", "hapusBaik", "hapusBuruk"]) for (const i of k[f] || []) if (!id.has(i)) salah.push(`${k.nama}: ${i}`);
+    }
+    cek(`koreksi merujuk dewasa dan kegiatan yang ada (${KD.length} dewasa)`, !salah.length, salah.join("; "));
+    const d = n => D.find(x => x.nama === n);
+    const disebut = (untuk, jenis, n) => A.some(a => a.untuk.includes(untuk) && (a[jenis] || []).includes(n));
+    cek("koreksi Suartha terhapus dari aturannya",
+        KS.every(k => !disebut(k.untuk, k.hapus, k.nama)) && disebut("menanam_padi", "anjuran", "wraspati") && disebut("menanam_palawija", "anjuran", "wraspati"));
+    cek("kală baṅkuṅ buruk untuk ternak (bukan anjuran Suartha)",
+        d("kală baṅkuṅ, kală naṅguṅ").buruk.includes("ternak") && !disebut("ternak", "anjuran", "kală baṅkuṅ, kală naṅguṅ"));
+    cek("kală jĕṅkiṅ tidak lagi dihindari untuk berlatih tari", !disebut("berlatih_tari", "hindari", "kală jĕṅkiṅ"));
+    cek("basah gĕdé dan éhĕp buruk untuk menanam", d("basah gĕdé").buruk.includes("menanam") && !d("basah gĕdé").baik.includes("menanam_padi")
+        && d("éhĕp").buruk.includes("menanam"));
+    const gt = d("kală gumaraṅ turun");
+    cek("kală gumaraṅ turun: larangan menanam dipersempit ke padi/pembibitan", !gt.buruk.includes("menanam") && gt.buruk.includes("menanam_padi"));
+    cek("larangan umum dengan pengecualian baik (kală grahă: umum -1, baik membangun)",
+        d("kală grahă").umum === -1 && d("kală grahă").baik.includes("membangun_rumah") && d("kală grahă").sifat === "campur");
+    cek("taliwaṅké tidak lagi baik untuk membangun rumah", d("taliwaṅké").buruk.includes("membangun_rumah") && !d("taliwaṅké").baik.includes("membangun_rumah"));
 }
 
 console.log(gagal === 0 ? "\nSemua uji lulus." : `\n${gagal} uji gagal.`);

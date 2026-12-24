@@ -1032,7 +1032,9 @@
    "bagian": "bernomor",
    "nomor": 67,
    "program": "kală susulan",
-   "baik": "bercocok tanam, membajak dan membuat terowongan"
+   "baik": "bercocok tanam, membajak dan membuat terowongan",
+   "tentatif": true,
+   "catatan": "isinya sama dengan Kala Sor (nomor 64) tetapi dibalik menjadi baik; sumber lain: membuat jaring/tepis. Diduga salah cetak, tidak dipakai."
   },
   {
    "nama": "Kala Temah",

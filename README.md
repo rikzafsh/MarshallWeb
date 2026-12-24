@@ -100,6 +100,8 @@ js/
                           alat/bangun-dewasa-bali.js)
     dewasa-bali-suartha.js  aturan dewasa ayu per kegiatan dari kalender I Gusti Nyoman Suartha:
                           kegiatan rinci, anjuran, hindari, waspada
+    dewasa-bali-kalender.js  koreksi kegunaan dewasa menurut kalender dan buku (alat/kegunaan-dewasa):
+                          didahulukan daripada web, suara terbanyak bila sumber tak sepakat
     dewasa-bali-mesin.js  jd2dewasaBali, pemilihan dewasa ayu (cariDewasaAyu)
     wariga-krimping.js    ngunya dina, ratu, rasi harian, dewasa khas lontar Wariga
                           Krimping tiap hari pawukon
@@ -134,7 +136,8 @@ alat/                     skrip penyusun data
   bangun-dewasa-bali.js   node alat/bangun-dewasa-bali.js <halaman.mhtml>: dari tabel
                           "Wewaran Penyusun Ala-Ayuning Dewasa" kalenderbali.org
   dewasa-bali-tambahan.json  dewasa dari buku WARIGA, Wariga Siddhi, dan kalender Suartha yang tidak ada
-                          di web (ikut dibangun; bila berbeda, web didahulukan)
+                          di web (ikut dibangun; bila berbeda, web didahulukan, lalu dikoreksi
+                          oleh primbon/dewasa-bali-kalender.js)
   kegunaan-dewasa/        himpunan kegunaan (baik/buruk) dewasa per sumber kalender, untuk
                           dibandingkan: rawi.json (I Kt. Bangbang Gde Rawi), suatjana.json
                           (Made Suatjana), marayana.json (I Gede Marayana: dewasa wewaran,

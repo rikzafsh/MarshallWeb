@@ -6,144 +6,26 @@ Sumber: **rawi** (I Kt. Bangbang Gde Rawi), **suatjana** (Made Suatjana), **mara
 
 Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?`/`−?` hanya dari sifat ayu/ala, `S+` anjuran, `S−` hindari, `S~` waspada, kosong = tidak disebut. Kegiatan pada teks sumber dikenali dengan kata kunci, dan entri tentatif tidak dihitung; periksa teks aslinya di bagian 2. Daftar abjad Wisma hampir sama dengan Rawi, jadi suaranya digabung dengan Rawi (ditulis rawi); daftar bernomor Wisma dihitung sendiri.
 
-## 1. Program baik, sumber buruk (10)
+## 1. Program baik, sumber buruk (0)
 
 | dewasa | kegiatan | program | sumber baik | sumber buruk |
 |---|---|---|---|---|
-| kală baṅkuṅ, kală naṅguṅ | memelihara ternak, membuat kandang | S+ |  | rawi, suatjana, marayana, gina, wisma |
-| kală grahă | dewasa ayu (umum) | +? |  | rawi, gina |
-| kală luaṅ | dewasa ayu (umum) | +? |  | gina |
-| karnasulă | memelihara ternak, membuat kandang | + |  | gina |
-| macĕkan aguṅ | dewasa ayu (umum) | +? |  | suatjana |
-| macĕkan lanaṅ | dewasa ayu (umum) | +? |  | rawi, suatjana |
-| macĕkan wadon | dewasa ayu (umum) | +? |  | rawi, suatjana |
-| pamacĕkan | dewasa ayu (umum) | +? |  | gina |
-| taliwaṅké | membangun rumah, mengatapi | + |  | gina |
-| basah gĕdé | menanam (umum) | S+ (menanam padi) |  | marayana, gina |
 
-## 1. Program buruk, sumber baik (12)
+## 1. Program buruk, sumber baik (1)
 
 | dewasa | kegiatan | program | sumber baik | sumber buruk |
 |---|---|---|---|---|
-| gĕni rawană | membuat lumbung, dapur | − | marayana |  |
-| kală brahmă | membuat lumbung, dapur | −u | marayana |  |
-| kală brahmă | pekerjaan dengan api (membakar bata, gerabah) | −u | marayana, wisma |  |
-| kală gumaraṅ turun | menanam (umum) | − | suatjana, marayana, gina |  |
-| kală jĕṅkiṅ | berlatih tari, tabuh, bela diri | S− | rawi, suatjana, marayana, gina, wisma |  |
 | kală mină | membuat bendungan, dam, tambak, kolam | S− | marayana |  |
-| kală ṅrudă | menanam palawija, umbi, tebu | −u | suatjana |  |
-| kală pati | menanam (umum) | −u | rawi |  |
-| kală pati | membasmi hama, ilalang | −u | rawi, marayana, gina |  |
-| kală pati | membuat senjata, perkakas, alat | −u | suatjana |  |
-| kală pati | membuat bendungan, dam, tambak, kolam | −u | wisma |  |
-| srigati muṅgah | memulai usaha, berdagang | − | suatjana, marayana, gina |  |
 
-## 1. Belum tercatat buruk (14)
+## 1. Belum tercatat buruk (0)
 
 | dewasa | kegiatan | program | sumber baik | sumber buruk |
 |---|---|---|---|---|
-| carik walaṅati | dewasa ayu (umum) | −? |  | suatjana, marayana |
-| dadig krană | Dewa Yadnya, piodalan | · | marayana | rawi, suatjana, gina |
-| dadig krană | Manusa Yadnya (otonan, potong rambut, dll.) | · | marayana | rawi, suatjana, gina |
-| kală baṅkuṅ, kală naṅguṅ | bepergian | · |  | marayana, gina |
-| kală maṅap | dewasa ayu (umum) | −? |  | rawi, gina |
-| kală pĕgat | bepergian | −u |  | rawi, gina |
-| kală rau | dewasa ayu (umum) | · |  | rawi, gina |
-| kală sor | menggali sumur, membuat terowongan | · |  | rawi, gina, wisma |
-| kală sor | mengolah tanah, mengerjakan sawah dan kebun | · |  | rawi, gina, wisma |
-| kală sudukan | dewasa ayu (umum) | −? |  | rawi, gina |
-| kală suwuṅ | bepergian | −u |  | rawi, gina |
-| prabu pĕndah | pelantikan pejabat, pengurus | · |  | rawi, suatjana, gina |
-| sampar waṅké | bersenggama (suami istri) | −u |  | rawi, gina |
-| éhĕp | menanam (umum) | · |  | marayana, gina |
 
-## 1. Belum tercatat baik (83)
+## 1. Belum tercatat baik (0)
 
 | dewasa | kegiatan | program | sumber baik | sumber buruk |
 |---|---|---|---|---|
-| agni aguṅ patră limutan | meracik obat, membuat jimat | +u | suatjana, marayana |  |
-| amĕrtă bumi | Manusa Yadnya (otonan, potong rambut, dll.) | · | rawi, gina, wisma |  |
-| amĕrtă bumi | potong gigi (mapandes) | · | rawi, wisma |  |
-| amĕrtă déwă | menyimpan padi di lumbung | · | suatjana, marayana, gina, wisma |  |
-| amĕrtă gati | Dewa Yadnya, piodalan | · | rawi, wisma |  |
-| amĕrtă gati | Manusa Yadnya (otonan, potong rambut, dll.) | · | rawi, wisma |  |
-| amĕrtă gati | membangun rumah, mengatapi | · | rawi, wisma |  |
-| amĕrtă masă | rapat, peraturan, persahabatan | · | suatjana, gina, wisma |  |
-| amĕrtă sari | menanam tanaman hias, bunga | +u | rawi, suatjana, gina |  |
-| amĕrtayogă | Manusa Yadnya (otonan, potong rambut, dll.) | · | suatjana, wisma |  |
-| asuajĕg muṅgah | berburu binatang | · | rawi, marayana, gina |  |
-| asuajĕg muṅgah | membuat alat tangkap ikan | +u | rawi, gina |  |
-| asuajĕg turun | membuat alat bunyi-bunyian | +u | rawi, gina |  |
-| asuajĕg turun | menanam tumbuhan penghasil daun | +u | rawi, marayana, gina |  |
-| asuajĕg turun | berburu binatang | +u | rawi, suatjana, gina |  |
-| ayu nulus | Manusa Yadnya (otonan, potong rambut, dll.) | +u | rawi, marayana |  |
-| bañu milir | membuat bendungan, dam, tambak, kolam | +u | suatjana, gina |  |
-| bañu milir | menyadap nira, tuak | +u | suatjana, gina |  |
-| bojog turun | membuat alat bunyi-bunyian | +u | rawi, suatjana, marayana, gina |  |
-| corok kodoṅ | membuat alat tangkap ikan | +u | suatjana, marayana, gina |  |
-| dasă gună | dewasa ayu (umum) | +? | rawi, wisma |  |
-| dasă gună | pelantikan pejabat, pengurus | +u | rawi, suatjana, marayana, gina, wisma |  |
-| dasă gună | membangun tempat suci, pelinggih | +u | suatjana, gina |  |
-| dauh ayu | Manusa Yadnya (otonan, potong rambut, dll.) | · | rawi, marayana |  |
-| dĕrman bagiă | berlatih tari, tabuh, bela diri | +u | suatjana, gina |  |
-| déwasă mĕntas | melukat, penyucian diri | +u | rawi, suatjana, marayana, gina |  |
-| déwasă ṅĕlayaṅ | membuat sampan, perahu, kapal, jaring | · | rawi, suatjana, gina |  |
-| dină jayă | berlatih tari, tabuh, bela diri | +u | rawi, suatjana, gina |  |
-| dină mandi | sesikepan, sesirep, guna-guna | · | rawi, suatjana, marayana, gina |  |
-| dină mandi | melukat, penyucian diri | +u | rawi, suatjana, marayana, gina |  |
-| guntur umah/grahă | pindah atau memasuki rumah baru | · | marayana, gina |  |
-| kajĕṅ kipkipan | menganyam | · | suatjana, marayana, gina |  |
-| kajĕṅ susunan | menganyam | +u | rawi, suatjana, marayana, gina |  |
-| kală atat | membuat alat tangkap ikan | · | rawi, suatjana, marayana, gina, wisma |  |
-| kală atat | berlatih tari, tabuh, bela diri | · | rawi, wisma |  |
-| kală atat | membuat senjata, perkakas, alat | · | suatjana, wisma |  |
-| kală bancaran | menyadap nira, tuak | · | suatjana, gina, wisma |  |
-| kală buiṅrau | membuat alat tangkap ikan | +u | rawi, suatjana |  |
-| kală daṅastră | membuat pintu gerbang, tembok | +u | suatjana, gina, wisma |  |
-| kală gĕgĕr | membuat alat tangkap ikan | +u | rawi, suatjana, gina |  |
-| kală gumaraṅ turun | membangun rumah, mengatapi | · | marayana, gina |  |
-| kală guru | mengesahkan peraturan, awig-awig | +u | rawi, suatjana, gina, wisma |  |
-| kală isinan | memulai usaha, berdagang | · | rawi, wisma |  |
-| kală katĕmu | membuat alat tangkap ikan | · | rawi, suatjana |  |
-| kală katĕmu | membuat senjata, perkakas, alat | · | suatjana, marayana, gina |  |
-| kală luaṅ | menggali sumur, membuat terowongan | · | rawi, suatjana, gina, wisma |  |
-| kală maṅunĕb | membuat senjata, perkakas, alat | · | suatjana, marayana, gina |  |
-| kală ṅuñă | bepergian | · | rawi, suatjana, marayana, gina, wisma |  |
-| kală ṅuñă | membuat alat tangkap ikan | +u | rawi, suatjana, marayana, gina, wisma |  |
-| kală pĕgat | menyadap nira, tuak | +u | rawi, suatjana, gina |  |
-| kală timpaṅ | meracik obat, membuat jimat | · | marayana, gina |  |
-| kală tukaran | membuat alat tangkap ikan | +u | gina, wisma |  |
-| kală tukaran | berburu binatang | +u | gina, wisma |  |
-| kală tukaran | menelusuk hidung ternak, melatih hewan | · | gina, wisma |  |
-| kală tumapĕl | menganyam | +u | rawi, marayana, gina, wisma |  |
-| kală tumapĕl | membuat alat tangkap ikan | · | rawi, gina, wisma |  |
-| karnasulă | membuat alat bunyi-bunyian | · | rawi, suatjana, gina |  |
-| pĕpĕdan | mengolah tanah, mengerjakan sawah dan kebun | · | rawi, gina |  |
-| ratu ṅĕmban putră | Manusa Yadnya (otonan, potong rambut, dll.) | · | rawi, suatjana |  |
-| ratu ṅĕmban putră | pelantikan pejabat, pengurus | +u | rawi, suatjana, gina |  |
-| rĕkatadală ayudană | menanam palawija, umbi, tebu | +u | rawi, suatjana, gina |  |
-| sarik kĕtah | membuat pintu gerbang, tembok | +u | suatjana, marayana, gina, rawi |  |
-| sĕmut sĕdulur | rapat, peraturan, persahabatan | · | rawi, suatjana, marayana, gina |  |
-| siwă sampurnă | Dewa Yadnya, piodalan | +u | rawi, marayana, gina |  |
-| siwă sampurnă | Manusa Yadnya (otonan, potong rambut, dll.) | +u | rawi, marayana, gina |  |
-| srigati muṅgah | menyimpan padi di lumbung | · | rawi, suatjana, marayana, gina |  |
-| subacară | Manusa Yadnya (otonan, potong rambut, dll.) | +u | rawi, marayana, gina |  |
-| subacară | mengesahkan peraturan, awig-awig | +u | rawi, suatjana, marayana, gina |  |
-| subacară | pelantikan pejabat, pengurus | +u | rawi, suatjana, marayana, gina |  |
-| taliwaṅké | membuat pintu gerbang, tembok | +u | rawi, suatjana, marayana, gina |  |
-| taliwaṅké | menanam padi | · | suatjana, gina |  |
-| titibuwuk | meracik obat, membuat jimat | +u | suatjana, marayana, gina |  |
-| tunut masih | Manusa Yadnya (otonan, potong rambut, dll.) | · | suatjana, marayana |  |
-| tunut masih | rapat, peraturan, persahabatan | · | suatjana, marayana, gina |  |
-| sonă aṅsă | menanam (umum) | · | marayana, gina |  |
-| kală siṅal | menanam (umum) | · | marayana, gina |  |
-| amĕrtă sĕdană | potong gigi (mapandes) | · | rawi, wisma |  |
-| amĕrtă sĕdană | Manusa Yadnya (otonan, potong rambut, dll.) | · | rawi, wisma |  |
-| pagĕrwĕsi | membuat pintu gerbang, tembok | +u | rawi, gina |  |
-| kală andă | membuat alat tangkap ikan | · | rawi, gina |  |
-| kală andă | membuat sampan, perahu, kapal, jaring | · | rawi, wisma |  |
-| waspaṅantĕn | membuat pintu gerbang, tembok | · | suatjana, gina |  |
-| wuku lanus | menanam (umum) | · | marayana, gina |  |
 
 ## 2. Rincian per dewasa
 
@@ -154,7 +36,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### agni aguṅ patră limutan
 
-- **program** (campur): baik: pengobatan, membuat obat; buruk: membangun rumah, mengatapi, pindah atau memasuki rumah baru; Suartha: anjuran berobat ke dukun
+- **program** (campur): baik: pengobatan, membuat obat, meracik obat, membuat jimat, sesikepan, sesirep, guna-guna; buruk: membangun rumah, mengatapi, pindah atau memasuki rumah baru; Suartha: anjuran berobat ke dukun
 - **suatjana** Agni Agung Patra Limutan: baik: membuat / meramu obat, menghilangkan yang angker; buruk: membangun rumah, mengatapi rumah, pindah rumah, memasuki rumah baru
 - **marayana** Agniagung Patralimutan: baik: mulai meramu obat-obatan dan membuat jimat; buruk: pekerjaan mengatapi bangunan
 - **gina** Agniagung Patralimutan: buruk: membangun rumah, mengatapi, pindah rumah atau memasuki rumah baru
@@ -168,7 +50,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### amĕrtă bumi
 
-- **program** (ayu): baik: pawiwahan (perkawinan); buruk: –
+- **program** (ayu): baik: pawiwahan (perkawinan), Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes); buruk: –
 - **rawi** Amertha Bumi: baik: Manusa Yadnya, potong gigi, rambut dll., nikah tan ngawilanging sasih
 - **suatjana** Amerta Bumi: baik: pernikahan
 - **gina** Amertabumi: baik: upacara potong rambut, meras, dewasa nikah tanpa menghitung sasih
@@ -191,7 +73,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### amĕrtă dantă
 
-- **program** (ayu, umum 1): baik: tapa, brata, semadi, penyucian diri; buruk: –; Suartha: anjuran melukat, penyucian diri, anjuran tapa, brata, semadi, penyucian diri
+- **program** (ayu, umum 1): baik: tapa, brata, semadi, penyucian diri, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.), Resi Yadnya, dwijati, pawintenan; buruk: –; Suartha: anjuran melukat, penyucian diri, anjuran tapa, brata, semadi, penyucian diri
 - **rawi** Amertha Danta: baik: Panca Yadnya, mahayu sarira, tapa-yoga brata, semadi, bersuci laksana; baik segala pekerjaan
 - **suatjana** Amerta Danta: baik: tapa-brata, yoga, semadi; penyucian diri; segala pekerjaan
 - **marayana** Amertadanta: baik: upacara metatah, maotonan, melukat, pawintenan diri
@@ -200,7 +82,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### amĕrtă déwă
 
-- **program** (ayu): baik: Dewa Yadnya, piodalan, membangun rumah, mengatapi, membangun tempat suci, pelinggih, membuat lumbung, dapur, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru; buruk: –; Suartha: anjuran membangun tempat suci, pelinggih, anjuran membuat lumbung, dapur, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan
+- **program** (ayu): baik: Dewa Yadnya, piodalan, membangun rumah, mengatapi, membangun tempat suci, pelinggih, membuat lumbung, dapur, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru, menyimpan padi di lumbung; buruk: –; Suartha: anjuran membangun tempat suci, pelinggih, anjuran membuat lumbung, dapur, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan
 - **rawi** Amertha Dewa: baik: Panca Yadnya, mengobati, mewangun bangunan suci, mengayomi dll.
 - **suatjana** Amerta Dewa: baik: panca yadnya, khususnya dewa yadnya; membangun tempat ibadah; membuat lumbung / dapur
 - **marayana** Amertadewa: baik: membuat bangunan suci, sanggah-merajan, lumbung
@@ -210,7 +92,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### amĕrtă déwă jayă
 
-- **program** (ayu, umum 1): baik: –; buruk: –
+- **program** (ayu, umum 1): baik: Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.); buruk: –
 - **rawi** Amertha Dewa Jaya: baik: semua karya (ada unsur kejayaan), antara lain Panca Yadnya
 - **suatjana** Amerta Dewa Jaya: baik: hal-hal yang mengandung keunggulan
 - **gina** Amerta Dewa Jaya: baik: segala pekerjaan (mengandung unsur keunggulan)
@@ -225,7 +107,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### amĕrtă gati
 
-- **program** (ayu): baik: menanam (umum), memulai usaha, berdagang; buruk: –; Suartha: anjuran memulai usaha, berdagang
+- **program** (ayu): baik: menanam (umum), memulai usaha, berdagang, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.), membangun rumah, mengatapi; buruk: –; Suartha: anjuran memulai usaha, berdagang
 - **rawi** Amertha Gati: baik: Panca Yadnya, membangun sesuatu perusahaan, mulai menandur
 - **suatjana** Amerta Gati: baik: memulai usaha; bercocok tanam
 - **marayana** Amertagati: baik: mulai berusaha
@@ -242,7 +124,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### amĕrtă masă
 
-- **program** (ayu): baik: Dewa Yadnya, piodalan, menanam (umum), membangun rumah, mengatapi; buruk: –; Suartha: anjuran menanam padi, anjuran menanam palawija, umbi, tebu, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan
+- **program** (ayu): baik: Dewa Yadnya, piodalan, menanam (umum), membangun rumah, mengatapi, Manusa Yadnya (otonan, potong rambut, dll.), rapat, peraturan, persahabatan; buruk: –; Suartha: anjuran menanam palawija, umbi, tebu, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan, anjuran menanam padi
 - **rawi** Amertha Masa: baik: Panca Yadnya, sarwa pembangunan, menandur; catatan: hati-hati, kadang dicampuri Genirawana dll.
 - **suatjana** Amerta Masa: baik: upacara dewa yadnya; membangun; bercocok tanam; rapat desa
 - **marayana** Amertamasa: baik: bercocok tanam, upacara dewa yadnya
@@ -252,7 +134,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### amĕrtă murti
 
-- **program** (ayu): baik: Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes); buruk: –; Suartha: anjuran melukat, penyucian diri
+- **program** (ayu): baik: Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), Resi Yadnya, dwijati, pawintenan; buruk: –; Suartha: anjuran melukat, penyucian diri
 - **rawi** Amertha Murthi: baik: Mahayu Sarira / Manusa Yadnya
 - **suatjana** Amerta Murti: baik: upacara manusa yadnya; upacara potong gigi
 - **marayana** Amertamurti: baik: upacara metatah, maotonan, melukat, pawintenan diri
@@ -261,7 +143,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### amĕrtă pagĕh
 
-- **program** (ayu): baik: Dewa Yadnya, piodalan; buruk: –
+- **program** (ayu): baik: Dewa Yadnya, piodalan, menanam pohon, kelapa, pisang, bunga, menanam (umum), Resi Yadnya, dwijati, pawintenan; buruk: –
 - **rawi** Amertha Pageh: baik: upacara Dewa Yadnya, menandur sarwa turus
 - **suatjana** Amerta Pageh: baik: upacara dewa yadnya
 - **marayana** Amertapageh: baik: upacara pawintenan
@@ -275,7 +157,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### amĕrtă sari
 
-- **program** (ayu): baik: Dewa Yadnya, piodalan, menanam (umum), menanam pohon, kelapa, pisang, bunga, membangun tempat suci, pelinggih; buruk: –
+- **program** (ayu): baik: Dewa Yadnya, piodalan, menanam (umum), menanam pohon, kelapa, pisang, bunga, membangun tempat suci, pelinggih, menanam tanaman hias, bunga, memulai usaha, berdagang, Manusa Yadnya (otonan, potong rambut, dll.); buruk: –
 - **rawi** Amertha Sari: baik: upacara Dewa Yadnya, menanam bunga-bungaan
 - **suatjana** Amerta Sari: baik: upacara dewa yadnya di sanggar / pemerajan; menanam bunga-bungaan
 - **marayana** Amertasari: baik: mulai berusaha, berdagang, upacara dewa yadnya
@@ -284,7 +166,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### amĕrtă wijă
 
-- **program** (ayu): baik: Dewa Yadnya, piodalan, menanam (umum); buruk: –
+- **program** (ayu): baik: Dewa Yadnya, piodalan, menanam (umum), menanam umbi-umbian; buruk: –
 - **rawi** Amertha Wija: baik: Dewa Yadnya, menandur sarwa wija
 - **suatjana** Amerta Wija: baik: upacara dewa yadnya; menanam umbi-umbian
 - **marayana** Amertawija: baik: bercocok tanam
@@ -294,7 +176,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### amĕrtayogă
 
-- **program** (ayu): baik: membangun rumah, mengatapi, memulai usaha, berdagang; buruk: –; Suartha: anjuran memulai usaha, berdagang, anjuran pawiwahan (perkawinan)
+- **program** (ayu, umum 1): baik: membangun rumah, mengatapi, memulai usaha, berdagang, Manusa Yadnya (otonan, potong rambut, dll.); buruk: –; Suartha: anjuran memulai usaha, berdagang, anjuran pawiwahan (perkawinan)
 - **rawi** Amertha Yoga: baik: mulai berdagang, mulai berusaha memperbaiki nasib
 - **suatjana** Amerta Yoga: baik: manusa yadnya; kegiatan mencari nafkah; mulai usaha; membangun rumah
 - **marayana** Amertayoga: baik: mulai berusaha atau berdagang, membangun rumah
@@ -305,7 +187,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### asuajĕg muṅgah
 
-- **program** (campur): baik: membuat senjata, perkakas, alat; buruk: menanam (umum), menanam padi, menanam palawija, umbi, tebu; Suartha: hindari menanam padi, hindari menanam palawija, umbi, tebu, anjuran menangkap ikan
+- **program** (campur, umum -1): baik: membuat senjata, perkakas, alat, pekerjaan dengan api (membakar bata, gerabah), berburu binatang, membuat alat tangkap ikan, membuat alat bunyi-bunyian; buruk: menanam (umum), menanam padi, menanam palawija, umbi, tebu; Suartha: hindari menanam palawija, umbi, tebu, anjuran menangkap ikan, hindari menanam padi
 - **rawi** Asuajag Munggah: baik: membakar genteng, bata, berburu, memasang tepis, jaring; buruk: menandur, karya ayu; catatan: pengaruh panas bara
 - **suatjana** Asuajag Munggah: baik: membuat alat-alat yang menakutkan seperti lelakut; buruk: menanam padi, kacang-kacangan
 - **marayana** Asuajag Munggah: baik: berburu, membuat petakut, membuat kentongan
@@ -314,7 +196,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### asuajĕg turun
 
-- **program** (ayu): baik: menanam (umum), menanam padi, menanam palawija, umbi, tebu, menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, gamelan dan tari; buruk: –; Suartha: anjuran menanam umbi-umbian
+- **program** (ayu): baik: menanam (umum), menanam padi, menanam palawija, umbi, tebu, menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, gamelan dan tari, membuat alat bunyi-bunyian, menanam tumbuhan penghasil daun, berburu binatang, menanam tumbuhan merambat; buruk: –; Suartha: anjuran menanam umbi-umbian
 - **rawi** Asuajag Turun: baik: membuat bunyi-bunyian (genta, kentongan, gambelan dll.), menanam sirih, mepikat
 - **suatjana** Asuajag Turun: baik: membuat penakut, menanam padi, kacang-kacangan, sirih, berburu
 - **marayana** Asuajag Turun: baik: membuat tanda-tanda larangan, menanam sirih dan tembakau
@@ -328,7 +210,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### ayu badră
 
-- **program** (ayu): baik: menanam (umum), membangun rumah, mengatapi, memulai usaha, berdagang; buruk: –
+- **program** (ayu): baik: menanam (umum), membangun rumah, mengatapi, memulai usaha, berdagang, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.); buruk: –
 - **rawi** Ayu Badra: baik: Panca Yadnya, mewangun sarwa karya, sarwa tinandur
 - **suatjana** Ayubadra: baik: memulai usaha; bercocok tanam; membangun
 - **marayana** Ayubadra: baik: mulai membangun
@@ -337,14 +219,14 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### ayu dană
 
-- **program** (ayu, umum 1): baik: menanam (umum), Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru; buruk: –
+- **program** (ayu, umum 1): baik: menanam (umum), Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru, membangun rumah, mengatapi, melukat, penyucian diri; buruk: –
 - **rawi** Ayu Dana: baik: Panca Yadnya, sarwa pewangun/karya, medana puniya, bersuci laksana, mengajukan permohonan, menandur
 - **wisma** Ayu Dana: baik: Panca Yadnya, sarwa pewangun/karya, medana punia, bersuci laksana, mengajukan permohonan, menandur
 - **wisma** Ayudana: baik: berdana/pemberian
 
 ### ayu nulus
 
-- **program** (ayu, umum 1): baik: memulai usaha, berdagang; buruk: –; Suartha: anjuran menanam padi, anjuran menanam palawija, umbi, tebu, anjuran memulai usaha, berdagang, anjuran mengesahkan peraturan, awig-awig, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan
+- **program** (ayu, umum 1): baik: memulai usaha, berdagang, Manusa Yadnya (otonan, potong rambut, dll.), menanam (umum), membangun rumah, mengatapi; buruk: –; Suartha: anjuran menanam palawija, umbi, tebu, anjuran memulai usaha, berdagang, anjuran mengesahkan peraturan, awig-awig, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan, anjuran menanam padi
 - **rawi** Ayu Nulus: baik: Panca Yadnya, menandur, segala pekerjaan mepewangun sarwa ayu
 - **suatjana** Ayunulus: baik: segala usaha
 - **marayana** Ayunulus: baik: segala upacara
@@ -372,7 +254,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### bañu milir
 
-- **program** (ayu): baik: panen, memetik hasil, membuat sumur, kolam, bendungan, saluran air; buruk: –; Suartha: anjuran menggali sumur, membuat terowongan, anjuran membuat saluran air
+- **program** (ayu): baik: panen, memetik hasil, membuat sumur, kolam, bendungan, saluran air, membuat bendungan, dam, tambak, kolam, menyadap nira, tuak; buruk: –; Suartha: anjuran menggali sumur, membuat terowongan, anjuran membuat saluran air
 - **rawi** Banyu Milir: baik: membuat jajan (jalan?) / saluran air, membuat sumur
 - **suatjana** Banyumilir: baik: membuat sumur, kolam, saluran air, menyadap nira
 - **marayana** Banyu Milir: baik: membuat sumur
@@ -382,7 +264,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### bañu urug
 
-- **program** (ala): baik: –; buruk: membuat sumur, kolam, bendungan, saluran air; Suartha: anjuran membuat bendungan, dam, tambak, kolam
+- **program** (ala): baik: –; buruk: membuat sumur, kolam, bendungan, saluran air, menanam padi; Suartha: anjuran membuat bendungan, dam, tambak, kolam
 - **rawi** Banyu Urung: baik: membuat bendungan / mengempang air; buruk: membuat persemaian, membuat sumur
 - **suatjana** Banyuurung: baik: membuat bendungan, kolam; buruk: membuat sumur
 - **marayana** Banyu Urung: baik: membuat bendungan
@@ -401,7 +283,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### bojog turun
 
-- **program** (ayu): baik: gamelan dan tari; buruk: –
+- **program** (ayu): baik: gamelan dan tari, membuat alat bunyi-bunyian; buruk: –
 - **rawi** Bojog Turun: baik: menyelaras / mematutkan bunyi-bunyian (gambelan dll.)
 - **suatjana** Bojog Turun: baik: menyetem gambelan
 - **marayana** Bojog Turun: baik: menyetel gamelan
@@ -410,14 +292,14 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### budă gajah
 
-- **program** (ayu): baik: Dewa Yadnya, piodalan, tapa, brata, semadi, penyucian diri; buruk: –
+- **program** (ayu): baik: Dewa Yadnya, piodalan, tapa, brata, semadi, penyucian diri, membangun rumah, mengatapi, melukat, penyucian diri; buruk: –
 - **rawi** Budha Gajah: baik: upacara Dewa Yadnya, ngewangun, tapa-brata-yoga semadi, berpuasa / berupawasa
 - **suatjana** Buda Gajah: baik: tapa-brata, yoga semadi; penyucian lahir batin; upacara dewa yadnya
 - **wisma** Budha Gajah: baik: upacara Dewa Yadnya, ngewangun, tapa brata yoga semadi, berpuasa/berupawasa
 
 ### budă irĕṅ
 
-- **program** (ayu, umum 1): baik: –; buruk: –
+- **program** (ayu, umum 1): baik: Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.); buruk: –
 - **rawi** Buda Ireng: baik: semua pekerjaan
 - **suatjana** Buda Ireng: baik: segala pekerjaan
 - **marayana** Budaireng: baik: upacara yadnya
@@ -434,7 +316,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### carik walaṅati
 
-- **program** (ala): baik: –; buruk: Pitra Yadnya, ngaben, pawiwahan (perkawinan), membangun rumah, mengatapi
+- **program** (ala, umum -1): baik: –; buruk: Pitra Yadnya, ngaben, pawiwahan (perkawinan), membangun rumah, mengatapi
 - **suatjana** Carik Walangati: buruk: semua pekerjaan
 - **marayana** Carik Walangati: buruk: dipakai dewasa
 - **gina** Carikwalangati: buruk: dewasa pernikahan, atiwa-tiwa, membangun rumah
@@ -453,14 +335,14 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### corok kodoṅ
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat; buruk: –; Suartha: anjuran membuat sampan, perahu, kapal, jaring
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, membuat alat tangkap ikan; buruk: –; Suartha: anjuran membuat sampan, perahu, kapal, jaring
 - **suatjana** Corokkodong: baik: membuat jaring
 - **marayana** Corok Kodong: baik: membuat jaring, pencar
 - **gina** Corokkodong: baik: membuat jaring
 
 ### dadig krană
 
-- **program** (campur): baik: menanam (umum), menanam palawija, umbi, tebu; buruk: rapat, peraturan, persahabatan; Suartha: hindari bersenggama (suami istri), hindari pawiwahan (perkawinan)
+- **program** (campur, umum -1): baik: menanam (umum), menanam palawija, umbi, tebu, menanam tumbuhan merambat; buruk: rapat, peraturan, persahabatan, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.); Suartha: hindari bersenggama (suami istri), hindari pawiwahan (perkawinan)
 - **rawi** Dagdig Krana: buruk: mengadakan rapat / pertemuan, medewasa ayu / upacara yadnya
 - **suatjana** Dagdigkrana: baik: menanam tebu, mentimun; buruk: segala upacara; mengadakan pertemuan; bersenggama
 - **marayana** Dagdigkarana: baik: segala upacara
@@ -480,7 +362,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### dasă gună
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membangun rumah, mengatapi, rapat, peraturan, persahabatan; buruk: –
+- **program** (ayu, umum 1): baik: menangkap ikan, berburu, mepikat, membangun rumah, mengatapi, rapat, peraturan, persahabatan, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.), pelantikan pejabat, pengurus, membangun tempat suci, pelinggih, mengesahkan peraturan, awig-awig; buruk: –
 - **rawi** Dasa Guna: baik: upacara Panca Yadnya, mapewangun, sarwa ayu, mebiseka / melantik petugas
 - **suatjana** Dasa Guna: baik: membuat bangunan suci, pelantikan pejabat
 - **marayana** Dasaguna: baik: membangun, membuat awig-awig, upacara pelantikan
@@ -490,7 +372,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### dauh ayu
 
-- **program** (ayu): baik: rapat, peraturan, persahabatan, membangun rumah, mengatapi; buruk: –; Suartha: anjuran memulai usaha, berdagang, anjuran mengesahkan peraturan, awig-awig, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan
+- **program** (ayu): baik: rapat, peraturan, persahabatan, membangun rumah, mengatapi, Manusa Yadnya (otonan, potong rambut, dll.), berlatih tari, tabuh, bela diri, belajar, menuntut ilmu; buruk: –; Suartha: anjuran memulai usaha, berdagang, anjuran mengesahkan peraturan, awig-awig, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan
 - **rawi** Dauh Ayu: baik: Panca Yadnya, membuat peraturan, membangun, mengayomi, memberi pelajaran / berlatih menari dsb.
 - **suatjana** Dauh Ayu: baik: membuat awig-awig; membangun
 - **marayana** Dauhayu: baik: segala upacara
@@ -499,7 +381,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### dĕrman bagiă
 
-- **program** (ayu): baik: pawiwahan (perkawinan), gamelan dan tari, membangun rumah, mengatapi, belajar, menuntut ilmu; buruk: –
+- **program** (ayu): baik: pawiwahan (perkawinan), gamelan dan tari, membangun rumah, mengatapi, belajar, menuntut ilmu, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.), berlatih tari, tabuh, bela diri; buruk: –
 - **rawi** Derman Bagia: baik: upacara Panca Yadnya, sarwa pembangunan, mengajukan permohonan, menikah, berlatih; catatan: hati-hati, kadang dicampuri Genirawana
 - **suatjana** Derman Bagia: baik: pernikahan; membangun; mulai belajar; belajar menari
 - **marayana** Dermanbagia: baik: upacara wiwaha, berguru, mulai membangun rumah
@@ -508,7 +390,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### déwă ṅĕlayaṅ
 
-- **program** (ayu): baik: Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, membangun rumah, mengatapi; buruk: –; Suartha: anjuran membangun tempat suci, pelinggih, anjuran membuat lumbung, dapur, anjuran membuat sampan, perahu, kapal, jaring, anjuran belajar, menuntut ilmu, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan, anjuran Pitra Yadnya, ngaben, anjuran palebon, ngaben
+- **program** (ayu): baik: Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, membangun rumah, mengatapi, Manusa Yadnya (otonan, potong rambut, dll.); buruk: –; Suartha: anjuran membangun tempat suci, pelinggih, anjuran membuat lumbung, dapur, anjuran membuat sampan, perahu, kapal, jaring, anjuran belajar, menuntut ilmu, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan, anjuran Pitra Yadnya, ngaben, anjuran palebon, ngaben
 - **rawi** Dewa Ngelayang: baik: Panca Yadnya, membangun pura atau sanggar-perhiyangan, membuat perahu, jukung
 - **suatjana** Dewa Nglayang: baik: dewa yadnya, pitra yadnya; membuat bangunan suci
 - **marayana** Dewangelayang: baik: membuat sanggah
@@ -535,7 +417,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### déwasă mĕntas
 
-- **program** (ayu): baik: membangun rumah, mengatapi, tapa, brata, semadi, penyucian diri, Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru; buruk: –; Suartha: anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan, anjuran Bhuta Yadnya, caru
+- **program** (ayu): baik: membangun rumah, mengatapi, tapa, brata, semadi, penyucian diri, Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru, melukat, penyucian diri, belajar, menuntut ilmu, menanam (umum); buruk: –; Suartha: anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan, anjuran Bhuta Yadnya, caru
 - **rawi** Dewasa Mentas: baik: upacara yadnya, bersuci laksana, sarwa pembangunan, pemerasitaan, memberi ilmu pengetahuan, angelukat wong lara, menandur sarwa pala wija / gantung
 - **suatjana** Dewasa Mentas: baik: upacara pembersihan; memberi nasihat, petunjuk yang berguna; membangun
 - **marayana** Dewamentas: baik: upacara melukat, pembersihan diri, upacara pawintenan
@@ -544,7 +426,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### déwasă ṅĕlayaṅ
 
-- **program** (ayu): baik: membangun rumah, mengatapi; buruk: –
+- **program** (ayu): baik: membangun rumah, mengatapi, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.), menanam (umum), membuat sampan, perahu, kapal, jaring; buruk: –
 - **rawi** Dewasa Ngelayang: baik: upacara yadnya, sarwa pembangunan, menandur, membuat jukung, perahu, janggolan
 - **suatjana** Dewasa Nglayang: baik: membangun; membuat jukung dsb.
 - **gina** Dewasangalayang: baik: membangun, membuat jukung dsj.
@@ -560,7 +442,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### dină carik
 
-- **program** (ala, umum -1): baik: –; buruk: –
+- **program** (ala, umum -1): baik: –; buruk: Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.)
 - **rawi** Dina Carik: buruk: pekerjaan medewasa ayu (pengaruh buruk)
 - **suatjana** Dina Carik: buruk: dipakai dewasa
 - **marayana** Dinacarik: buruk: segala upacara
@@ -569,7 +451,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### dină jayă
 
-- **program** (ayu, umum 1): baik: gamelan dan tari, belajar, menuntut ilmu; buruk: –
+- **program** (ayu, umum 1): baik: gamelan dan tari, belajar, menuntut ilmu, Manusa Yadnya (otonan, potong rambut, dll.), berlatih tari, tabuh, bela diri; buruk: –
 - **rawi** Dina Jaya: baik: Manusa Yadnya / mahayu sarira, menambah ilmu pengetahuan / belajar menari dll.
 - **suatjana** Dina Jaya: baik: belajar menari atau pengetahuan lain; mengandung unsur keunggulan
 - **gina** Dinajaya: baik: mulai belajar menari atau pengetahuan lain (pengaruh keunggulan)
@@ -577,7 +459,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### dină mandi
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, tapa, brata, semadi, penyucian diri; buruk: –
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, tapa, brata, semadi, penyucian diri, sesikepan, sesirep, guna-guna, melukat, penyucian diri, meracik obat, membuat jimat; buruk: –
 - **rawi** Dina Mandi: baik: memberi nasehat / petuah, membuat jimat, penglukatan / penyucian diri
 - **suatjana** Dina Mandi: baik: upacara penyucian diri; memberikan petuah-petuah; membuat jimat
 - **marayana** Dinamandi: baik: membuat jimat, obat-obatan, melukat, pembersihan diri
@@ -592,7 +474,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### dirgayusă
 
-- **program** (ayu): baik: Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes); buruk: –; Suartha: anjuran pawiwahan (perkawinan)
+- **program** (ayu): baik: Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), Dewa Yadnya, piodalan; buruk: –; Suartha: anjuran pawiwahan (perkawinan)
 - **suatjana** Dirgayusa: baik: upacara dewa yadnya; upacara potong gigi
 - **gina** Dirgayusa: baik: upacara manusa yadnya, potong gigi dll.
 
@@ -604,7 +486,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### gĕhĕṅ mañiṅĕt
 
-- **program** (ala, umum -1): baik: –; buruk: –
+- **program** (ala, umum -1): baik: –; buruk: Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.), menanam (umum)
 - **rawi** Geheng Menyinget: buruk: medewasa ayu / upacara yadnya dll.
 - **suatjana** Geheng Manyinget: buruk: segala pekerjaan penting, melakukan yadnya (banyak gangguan)
 - **marayana** Gehengmenyinget: buruk: bercocok tanam
@@ -619,14 +501,14 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### gĕni murub
 
-- **program** (campur): baik: pekerjaan dengan api (membakar bata, gerabah); buruk: membangun rumah, mengatapi
+- **program** (campur): baik: pekerjaan dengan api (membakar bata, gerabah); buruk: membangun rumah, mengatapi, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.)
 - **rawi** Geni Murub: baik: pekerjaan menggunakan api (membakar genteng, bata dll.); buruk: mengatapi rumah, upacara yadnya
 - **suatjana** Geni Murub: baik: pekerjaan memakai api (membakar bata, genteng); buruk: membangun; mengatapi rumah
 - **wisma** Geni Murub: baik: pekerjaan yang menggunakan api (membakar genteng, bata dll.); buruk: mengatapi rumah dan upacara yadnya
 
 ### gĕni rawană
 
-- **program** (campur): baik: pekerjaan dengan api (membakar bata, gerabah); buruk: Dewa Yadnya, piodalan, menanam (umum), membangun rumah, mengatapi; Suartha: hindari memasang rangka atap (mamakuh)
+- **program** (campur, umum -1): baik: pekerjaan dengan api (membakar bata, gerabah), membuat lumbung, dapur, membuat senjata, perkakas, alat; buruk: Dewa Yadnya, piodalan, menanam (umum), membangun rumah, mengatapi; Suartha: hindari memasang rangka atap (mamakuh)
 - **rawi** Genirawana atau Geni Dasamuka: baik: membakar batu bata, genteng dll. yang berapi-api; buruk: mengatapi rumah, melaspas rumah, karya ayu
 - **suatjana** Geni Rawana: baik: pekerjaan mempergunakan api; buruk: mengatapi rumah; mlaspas; bercocok tanam
 - **marayana** Genirawana: baik: membuat dapur, open, pekerjaan terkait dengan api; buruk: pekerjaan mengatapi bangunan
@@ -645,7 +527,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### guntur umah/grahă
 
-- **program** (ayu): baik: membangun rumah, mengatapi; buruk: –; Suartha: anjuran membuat fondasi bangunan (ngĕruak)
+- **program** (ayu): baik: membangun rumah, mengatapi, pindah atau memasuki rumah baru; buruk: –; Suartha: anjuran membuat fondasi bangunan (ngĕruak)
 - **suatjana** Guntur Umah: baik: membangun rumah
 - **marayana** Guntur Umah: baik: mencari rumah atau pindah rumah, membangun rumah
 - **gina** Gunturumah: baik: membangun rumah atau memindahkan rumah
@@ -671,7 +553,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kajĕṅ kipkipan
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat; buruk: –
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, menganyam; buruk: –
 - **rawi** (tentatif) Kala Kikipan: baik: membuat dungki / tempat ikan
 - **suatjana** Kajeng Kipkipan: baik: membuat dungki
 - **marayana** Kajeng Kipkipan: baik: membuat anyaman, sok, dungki, guwungan
@@ -685,7 +567,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kajĕṅ lulunan
 
-- **program** (ala): baik: –; buruk: kerajinan: anyaman, topeng, barong
+- **program** (campur): baik: membangun rumah, mengatapi; buruk: kerajinan: anyaman, topeng, barong
 - **rawi** Kajeng Lulunan: baik: mulai membongkar / merombak bangunan untuk pemugaran
 - **suatjana** Kajeng Lulunan: buruk: membuat sok dll.
 - **marayana** Kajeng Lulunan: baik: mulai membongkar
@@ -703,7 +585,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kajĕṅ susunan
 
-- **program** (ayu): baik: kerajinan: anyaman, topeng, barong; buruk: –
+- **program** (ayu): baik: kerajinan: anyaman, topeng, barong, menganyam; buruk: –
 - **rawi** Kajeng Susunan: baik: membuat anyaman, sok, keben dsj.
 - **suatjana** Kajeng Susunan: baik: membuat sok
 - **marayana** Kajeng Susunan: baik: membuat anyaman: sok, dungki, tikar, guwungan
@@ -734,7 +616,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală atat
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, kerajinan: anyaman, topeng, barong; buruk: –; Suartha: anjuran menganyam
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, kerajinan: anyaman, topeng, barong, membuat alat tangkap ikan, membuat senjata, perkakas, alat; buruk: –; Suartha: anjuran menganyam
 - **rawi** Kala Atat: baik: membuat tali pancing dan pekerjaan lain yang berpengaruh menarik (maksud baik)
 - **suatjana** Kala Atat: baik: membuat tali, tali pancing, anyaman, tampus, jerat
 - **marayana** Kala Atat: baik: membuat tali pancing
@@ -743,7 +625,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală awus
 
-- **program** (ala): baik: –; buruk: membangun rumah, mengatapi, membuat sumur, kolam, bendungan, saluran air; Suartha: anjuran membuat senjata, perkakas, alat
+- **program** (ala): baik: –; buruk: membangun rumah, mengatapi, membuat sumur, kolam, bendungan, saluran air, menganyam; Suartha: anjuran membuat senjata, perkakas, alat
 - **rawi** Kala Hawus: baik: meratakan tanah, membuat kaun lampit, tulud, gawu, pemelasahan dll.; buruk: mendirikan rumah, bendungan air
 - **suatjana** Kala Awus: baik: membuat lampit; buruk: membuat rumah, bendungan
 - **marayana** Kala Awus: baik: membuat lampid; buruk: membuat sesuatu bangunan
@@ -752,7 +634,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală bancaran
 
-- **program** (ayu): baik: membuat senjata, perkakas, alat; buruk: –; Suartha: anjuran membuat senjata, perkakas, alat
+- **program** (ayu): baik: membuat senjata, perkakas, alat, membuat alat tangkap ikan; buruk: –; Suartha: anjuran membuat senjata, perkakas, alat
 - **rawi** Kala Bancaran: baik: membuat taji, tombak penangkap ikan; catatan: hindari pengeluaran yang tidak baik
 - **suatjana** Kala Bancaran: baik: membuat senjata, taji, pengiris
 - **marayana** Kala Bancaran: baik: membuat senjata: taji, keris, tombak, panah, pedang; buruk: berbelanja (berakibat boros)
@@ -761,7 +643,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală baṅkuṅ, kală naṅguṅ
 
-- **program** (ala): baik: –; buruk: memelihara ternak, membuat kandang; Suartha: anjuran memelihara ternak, membuat kandang, anjuran membuat senjata, perkakas, alat
+- **program** (ala, umum -1): baik: –; buruk: memelihara ternak, membuat kandang, memindahkan orang sakit, memulai usaha, berdagang, bepergian; Suartha: anjuran membuat senjata, perkakas, alat
 - **rawi** Kala Bangkung: buruk: mulai membeli / memelihara khewan; catatan: hindari pembicaraan yang tidak perlu
 - **suatjana** Kala Bangkung: buruk: memelihara hewan
 - **marayana** Kala Nanggung: buruk: memindahkan orang sakit, memulai usaha, bepergian, mengambil hewan untuk peliharaan
@@ -772,7 +654,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală bĕsĕr
 
-- **program** (campur): baik: panen, memetik hasil, membuat senjata, perkakas, alat; buruk: membuat sumur, kolam, bendungan, saluran air; Suartha: anjuran membasmi hama, ilalang, anjuran menyadap nira, tuak, hindari membuat bendungan, dam, tambak, kolam, anjuran membuat saluran air, anjuran membuat senjata, perkakas, alat
+- **program** (campur): baik: panen, memetik hasil, membuat senjata, perkakas, alat, membuat alat tangkap ikan; buruk: membuat sumur, kolam, bendungan, saluran air; Suartha: anjuran membasmi hama, ilalang, anjuran menyadap nira, tuak, hindari membuat bendungan, dam, tambak, kolam, anjuran membuat saluran air, anjuran membuat senjata, perkakas, alat
 - **rawi** Kala Beser: baik: mengasah taji dan tombak penangkap ikan; buruk: membuat bendungan air, membicarakan soal rahasia
 - **suatjana** Kala Beser: baik: menyadap nira, mengasah taji, mengasah tombak; buruk: membuat bendungan, empangan, berbicara yang sifatnya rahasia
 - **marayana** Kala Beser: buruk: membuat kolam
@@ -781,7 +663,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală brahmă
 
-- **program** (ala, umum -1): baik: –; buruk: –
+- **program** (campur, umum -1): baik: membuat lumbung, dapur, pekerjaan dengan api (membakar bata, gerabah); buruk: bepergian
 - **rawi** Kala Brahma: catatan: pengaruh panas, bara, sama dengan Genirawana, Genimurub, Genirawana rangkep
 - **suatjana** Kala Brahma: buruk: bepergian ke timur
 - **marayana** Kala Brahma: baik: membuat dapur, open, atau mulai membakar genteng
@@ -790,7 +672,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală brĕgală
 
-- **program** (ala, umum -1): baik: –; buruk: –; Suartha: hindari membuat fondasi bangunan (ngĕruak)
+- **program** (ala, umum -1): baik: –; buruk: membangun rumah, mengatapi; Suartha: hindari membuat fondasi bangunan (ngĕruak)
 - **rawi** Kala Bragala: buruk: pewangun medewasa ayu
 - **suatjana** Kala Bregala: buruk: dipakai dewasa ayu
 - **marayana** Kala Bregala: buruk: memulai sesuatu
@@ -799,7 +681,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală buiṅrau
 
-- **program** (campur): baik: menanam pohon, kelapa, pisang, bunga, menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat; buruk: membangun rumah, mengatapi; Suartha: anjuran membasmi hama, ilalang, hindari membuat fondasi bangunan (ngĕruak)
+- **program** (campur): baik: menanam pohon, kelapa, pisang, bunga, menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, membuat alat tangkap ikan, Pitra Yadnya, ngaben, membuat saluran air; buruk: membangun rumah, mengatapi, belajar, menuntut ilmu; Suartha: anjuran membasmi hama, ilalang, hindari membuat fondasi bangunan (ngĕruak)
 - **rawi** Kala Buing Rau: baik: membuat bubu; buruk: membangun / memakuh rumah, memberi pelajaran atau nasehat
 - **suatjana** Kala Buingrau: baik: menebang kayu, membuat bubu, memuja pitra; buruk: membangun, mengatapi rumah
 - **marayana** Kala Buingrau: baik: upacara pitra yadnya, membakar sawa, membuat saluran air
@@ -807,7 +689,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală cakră
 
-- **program** (ayu, umum 1): baik: –; buruk: –; Suartha: anjuran memulai usaha, berdagang
+- **program** (ayu, umum 1): baik: membuat alat tangkap ikan, membuat senjata, perkakas, alat; buruk: –; Suartha: anjuran memulai usaha, berdagang
 - **rawi** Kala Cakra: baik: membuat kerukunan, membuat ancak-ancak, mulai mengambil pekerjaan pisik
 - **marayana** Kala Cakra: baik: memulai suatu pekerjaan atau usaha
 - **gina** Kala Cakra: baik: membuat pancing (kail), perangkap
@@ -815,12 +697,12 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală capikă
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat; buruk: –
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat alat tangkap ikan, membuat senjata, perkakas, alat; buruk: –
 - **suatjana** Kala Capika: baik: membuat pancing; perangkap
 
 ### kală caplokan
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat; buruk: –; Suartha: anjuran membuat alat tangkap ikan, anjuran membuat senjata, perkakas, alat
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, menangkap ikan; buruk: –; Suartha: anjuran membuat alat tangkap ikan, anjuran membuat senjata, perkakas, alat
 - **rawi** Kala Caplokan: baik: membuat pancing dan alat penangkap ikan lainnya
 - **suatjana** Kala Caplokan: baik: membuat alat menangkap ikan
 - **marayana** Kala Caplokan: baik: membuat pancing, jaring, dan alat penangkap ikan lainnya
@@ -834,7 +716,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală daṅastră
 
-- **program** (campur, umum -1): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, membangun rumah, mengatapi; buruk: –; Suartha: anjuran membuat alat tangkap ikan, anjuran membuat senjata, perkakas, alat, hindari memulai usaha, berdagang, hindari pawiwahan (perkawinan)
+- **program** (campur, umum -1): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, membangun rumah, mengatapi, membuat pintu gerbang, tembok; buruk: –; Suartha: anjuran membuat alat tangkap ikan, anjuran membuat senjata, perkakas, alat, hindari memulai usaha, berdagang, hindari pawiwahan (perkawinan)
 - **rawi** Kala Dangastra: baik: membuat tombak penangkap ikan; buruk: medewasa ayu
 - **suatjana** Kala Dangastra: baik: membuat tembok, alat penangkap ikan; buruk: mekarya ayu
 - **marayana** Kala Dangastra: baik: membuat senjata: taji, tombak, alat penangkap ikan
@@ -870,7 +752,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală ĕmpas turun
 
-- **program** (campur): baik: menanam (umum), menanam palawija, umbi, tebu; buruk: menanam pohon, kelapa, pisang, bunga, panen, memetik hasil, membangun rumah, mengatapi; Suartha: anjuran menanam umbi-umbian, anjuran membuat fondasi bangunan (ngĕruak)
+- **program** (campur): baik: menanam (umum), menanam palawija, umbi, tebu; buruk: menanam pohon, kelapa, pisang, bunga, panen, memetik hasil, membangun rumah, mengatapi; Suartha: anjuran menanam umbi-umbian
 - **rawi** (tentatif) Kala Empas: baik: menan[dur sarw]a umbi-umbian, membuat dasar / pondasi rumah; buruk: [me]metik buah-buahan; catatan: cetakan rusak di bagian kurung
 - **suatjana** Kala Empas Turun: baik: menanam umbi-umbian; buruk: membangun dan memetik buah-buahan
 - **marayana** Kala Empas Turun: baik: mulai menanam tanaman umbi-umbian dan keladi
@@ -878,7 +760,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală gacokan
 
-- **program** (ayu): baik: membuat senjata, perkakas, alat; buruk: –; Suartha: anjuran membuat senjata, perkakas, alat
+- **program** (ayu): baik: membuat senjata, perkakas, alat, membuat alat tangkap ikan; buruk: –; Suartha: anjuran membuat senjata, perkakas, alat
 - **rawi** Kala Gacokan: baik: membuat taji, tombak penangkap ikan, penangkap (jebag) binatang
 - **suatjana** Kala Gacokan: baik: alat-alat yang runcing: tombak, taji
 - **marayana** Kala Gacokan: baik: membuat senjata: taji, tombak, keris, panah
@@ -896,7 +778,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală gĕgĕr
 
-- **program** (ayu): baik: menanam pohon, kelapa, pisang, bunga, menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, gamelan dan tari; buruk: –; Suartha: anjuran membuat alat bunyi-bunyian
+- **program** (ayu): baik: menanam pohon, kelapa, pisang, bunga, menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, gamelan dan tari, membuat alat tangkap ikan, menangkap ikan; buruk: –; Suartha: anjuran membuat alat bunyi-bunyian
 - **rawi** Kala Geger: baik: membuat kentongan, genta, kendang, gambelan, alat penangkap ikan (sawu, pencar, seser dll.)
 - **suatjana** Kala Geger: baik: membuat alat penangkap ikan, kentongan, alat tenun, kroncongan sapi, genta, kendang, gamelan
 - **marayana** Kala Geger: baik: membuat kulkul
@@ -905,7 +787,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală gotoṅan
 
-- **program** (campur): baik: memulai usaha, berdagang; buruk: Pitra Yadnya, ngaben; Suartha: anjuran memulai usaha, berdagang, hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
+- **program** (campur): baik: memulai usaha, berdagang, rapat, peraturan, persahabatan; buruk: Pitra Yadnya, ngaben; Suartha: anjuran memulai usaha, berdagang, hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
 - **rawi** Kala Gotongan: baik: pekerjaan memikul; buruk: menguburkan jenazah atau atiwa-tiwa
 - **suatjana** Kala Gotongan: baik: memulai usaha; buruk: mengubur dan membakar mayat
 - **marayana** Kala Gotongan: baik: mulai berusaha, mengadakan rapat atau pertemuan; buruk: menguburkan jenazah
@@ -914,7 +796,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală grahă
 
-- **program** (ayu): baik: membangun rumah, mengatapi; buruk: –
+- **program** (campur, umum -1): baik: membangun rumah, mengatapi; buruk: –
 - **rawi** Kala Graha: buruk: medewasa ayu untuk karya yang penting
 - **suatjana** Kala Graha: baik: membangun perumahan
 - **marayana** Kala Graha: baik: mulai membangun
@@ -931,7 +813,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală gumaraṅ turun
 
-- **program** (campur): baik: membuat sumur, kolam, bendungan, saluran air, pengobatan, membuat obat; buruk: menanam (umum); Suartha: anjuran menanam tumbuhan penghasil daun, anjuran membuat fondasi bangunan (ngĕruak)
+- **program** (campur): baik: membuat sumur, kolam, bendungan, saluran air, pengobatan, membuat obat, menanam (umum), membangun rumah, mengatapi; buruk: menanam padi; Suartha: anjuran menanam tumbuhan penghasil daun, anjuran membuat fondasi bangunan (ngĕruak)
 - **rawi** (tentatif) Kala Gumarang: baik: mulai membuat bangunan untuk umum (balai desa / masyarakat)
 - **suatjana** Kala Gumarang Turun: baik: menanam sirih dan tembakau; buruk: membibit
 - **marayana** Kala Gumarang Turun: baik: menanam sirih dan tembakau; mulai membangun balai banjar; buruk: mulai membibit / mawinih
@@ -939,7 +821,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală guru
 
-- **program** (ayu): baik: rapat, peraturan, persahabatan; buruk: –
+- **program** (ayu): baik: rapat, peraturan, persahabatan, mengesahkan peraturan, awig-awig; buruk: –
 - **rawi** Kala Guru: baik: membuat sarwa tali, peraturan dan awig-awig
 - **suatjana** Kala Guru: baik: membuat awig-awig, peraturan
 - **gina** Kala Guru: baik: mulai membuat awig-awig atau peraturan
@@ -952,7 +834,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală isinan
 
-- **program** (ayu): baik: belajar, menuntut ilmu; buruk: –; Suartha: anjuran belajar, menuntut ilmu
+- **program** (ayu): baik: belajar, menuntut ilmu, memulai usaha, berdagang; buruk: –; Suartha: anjuran belajar, menuntut ilmu
 - **rawi** Kala Isinan: baik: memberi pelajaran pengetahuan, membuat gudang, almari, sok pedagangan
 - **suatjana** Kala Isinan: baik: mulai belajar, membuat tempat menyimpan
 - **marayana** (tentatif) Kala Isian: baik: membuat dompet, tempat menyimpan harta, bubu, anco, kungkungan untuk sarang lebah
@@ -972,7 +854,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală jĕṅkiṅ
 
-- **program** (campur): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, gamelan dan tari, belajar, menuntut ilmu; buruk: Manusa Yadnya (otonan, potong rambut, dll.), pawiwahan (perkawinan); Suartha: anjuran membuat alat tangkap ikan, hindari berlatih tari, tabuh, bela diri, hindari pawiwahan (perkawinan)
+- **program** (campur): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, gamelan dan tari, belajar, menuntut ilmu, berlatih tari, tabuh, bela diri, menangkap ikan, membuat alat bunyi-bunyian, berburu binatang; buruk: Manusa Yadnya (otonan, potong rambut, dll.), pawiwahan (perkawinan); Suartha: anjuran membuat alat tangkap ikan, hindari pawiwahan (perkawinan)
 - **rawi** Kala Jengking: baik: belajar menari, menabuh dll.; buruk: upacara Manusa Yadnya
 - **suatjana** Kala Jengking: baik: mulai belajar menari dan menabuh; membuat alat menangkap ikan; buruk: manusa yadnya, nikah, upacara potong rambut
 - **marayana** Kala Jengking: baik: belajar menari dan menabuh gamelan; buruk: upacara manusa yadnya
@@ -981,7 +863,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală katĕmu
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, kerajinan: anyaman, topeng, barong, rapat, peraturan, persahabatan; buruk: –; Suartha: anjuran berburu binatang, anjuran berburu unggas, anjuran rapat, peraturan, persahabatan
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, kerajinan: anyaman, topeng, barong, rapat, peraturan, persahabatan, membuat alat tangkap ikan, membuat senjata, perkakas, alat, menangkap ikan; buruk: –; Suartha: anjuran berburu binatang, anjuran berburu unggas, anjuran rapat, peraturan, persahabatan
 - **rawi** Kala Ketemu: baik: berburu, mepikat, membuat alat penangkap ikan, mengadakan pertemuan, memasang kungkungan
 - **suatjana** Kala Katemu: baik: memancing, berburu, mepikat, memasang jerat, kungkungan, membuat pertemuan
 - **marayana** Kala Katemu: baik: mengadakan pertemuan / rapat, memasang jerat
@@ -1009,7 +891,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală kiṅkiṅan
 
-- **program** (ala): baik: –; buruk: pawiwahan (perkawinan)
+- **program** (ala): baik: –; buruk: pawiwahan (perkawinan), memulai usaha, berdagang
 - **suatjana** Kala Kingkingan: buruk: meminang
 - **marayana** Kala Kingkingan: buruk: memulai berusaha
 - **gina** Kala Kingkingan: buruk: meminang
@@ -1023,7 +905,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală kutilă
 
-- **program** (ayu): baik: pekerjaan dengan api (membakar bata, gerabah); buruk: –
+- **program** (ayu): baik: pekerjaan dengan api (membakar bata, gerabah), membuat lumbung, dapur; buruk: –
 - **rawi** Kala Kutila: baik: membakar genteng, bata, kapur dll.; catatan: hati-hati menasehati orang, mudah timbul salah faham
 - **suatjana** Kala Kutila: baik: memulai pekerjaan yang memakai api
 - **marayana** Kala Kutila: baik: pekerjaan yang berkaitan dengan api, membuat dapur
@@ -1031,14 +913,14 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală kutilă manik
 
-- **program** (ayu): baik: Bhuta Yadnya, caru, menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, membangun rumah, mengatapi; buruk: –
+- **program** (ayu): baik: Bhuta Yadnya, caru, menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, membangun rumah, mengatapi, menanam padi, menanam (umum), membuat pintu gerbang, tembok; buruk: –
 - **rawi** Kala Kutila Manik: baik: membuat bibit biji-bijian / buah untuk pertanian, upacara Buta Yadnya
 - **suatjana** Kala Kutila Manik: baik: membuat ranjau, pagar, rintangan lubang penghalang, alat perangkap; upacara bhuta yadnya
 - **wisma** Kala Kutila Manik: baik: membuat pengiris
 
 ### kală luaṅ
 
-- **program** (ayu): baik: menanam (umum), menanam palawija, umbi, tebu; buruk: –; Suartha: anjuran menanam umbi-umbian, hindari membuat bendungan, dam, tambak, kolam, anjuran membuat saluran air, hindari memulai usaha, berdagang
+- **program** (campur, umum -1): baik: menanam (umum), menanam palawija, umbi, tebu, menggali sumur, membuat terowongan; buruk: –; Suartha: anjuran menanam umbi-umbian, hindari membuat bendungan, dam, tambak, kolam, anjuran membuat saluran air, hindari memulai usaha, berdagang
 - **rawi** Kala Luang: baik: membuat terowongan, menandur ketela; buruk: membuat empangan / bendungan air
 - **suatjana** Kala Luang: baik: membuat terowongan, menanam kedele atau umbi-umbian; buruk: membuat empangan
 - **marayana** Kala Luwang: baik: membuat aungan
@@ -1060,7 +942,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală macan
 
-- **program** (ayu): baik: membuat senjata, perkakas, alat; buruk: –; Suartha: anjuran membuat senjata, perkakas, alat, hindari rapat, peraturan, persahabatan
+- **program** (ayu): baik: membuat senjata, perkakas, alat, membuat alat tangkap ikan, sesikepan, sesirep, guna-guna, membuat pintu gerbang, tembok; buruk: –; Suartha: anjuran membuat senjata, perkakas, alat, hindari rapat, peraturan, persahabatan
 - **rawi** Kala Macan: baik: membuat tombak penangkap ikan dsj.; catatan: hindari pembicaraan yang tidak perlu
 - **suatjana** Kala Macan: baik: membuat segala yang menakutkan, membuat tombak, keris, lelakut; buruk: berbicara yang perlu
 - **marayana** Kala Macan: baik: membuat petakut, pengambar-ambar karang, membuat jimat; buruk: mengadakan pertemuan / rapat
@@ -1069,7 +951,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală maṅap
 
-- **program** (ala): baik: –; buruk: memulai usaha, berdagang; Suartha: hindari memulai usaha, berdagang, waspada Dewa Yadnya, piodalan, waspada Resi Yadnya, dwijati, pawintenan, hindari pawiwahan (perkawinan), hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
+- **program** (ala, umum -1): baik: –; buruk: memulai usaha, berdagang, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.); Suartha: hindari memulai usaha, berdagang, waspada Dewa Yadnya, piodalan, waspada Resi Yadnya, dwijati, pawintenan, hindari pawiwahan (perkawinan), hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
 - **rawi** Kala Mangap: baik: menggempur musuh yang jahat; buruk: medewasa ayu / upacara yadnya
 - **suatjana** Kala Mangap: buruk: berbelanja
 - **marayana** Kala Mangap: buruk: mulai berusaha
@@ -1078,14 +960,14 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală maṅunĕb
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat; buruk: –; Suartha: anjuran membuat alat tangkap ikan, anjuran sesikepan, sesirep, guna-guna
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat; buruk: –; Suartha: anjuran membuat alat tangkap ikan, anjuran sesikepan, sesirep, guna-guna
 - **suatjana** Kala Manguneb: baik: membuat perangkap
 - **marayana** Kala Manguneb: baik: membuat alat perangkap
 - **gina** Kala Manguneb: baik: membuat / memasang perangkap
 
 ### kală matampak
 
-- **program** (ayu, umum 1): baik: menanam (umum); buruk: –
+- **program** (ayu, umum 1): baik: menanam (umum), menanam pohon, kelapa, pisang, bunga; buruk: –
 - **rawi** Kala Metampak: baik: menandur semua jenis tanaman
 - **suatjana** Kala Matampak: baik: menanam segala sesuatu
 - **gina** Kala Matampak: baik: menanam aneka tanaman
@@ -1093,7 +975,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală mĕrĕṅ
 
-- **program** (ala): baik: –; buruk: menanam (umum); Suartha: hindari mengolah tanah, mengerjakan sawah dan kebun, hindari menanam tumbuhan penghasil daun, hindari menanam tanaman hias, bunga, hindari menanam padi, hindari menanam palawija, umbi, tebu, hindari menanam pohon, kelapa, pisang, bunga, hindari menanam tumbuhan merambat
+- **program** (ala): baik: –; buruk: menanam (umum); Suartha: hindari mengolah tanah, mengerjakan sawah dan kebun, hindari menanam tumbuhan penghasil daun, hindari menanam tanaman hias, bunga, hindari menanam palawija, umbi, tebu, hindari menanam pohon, kelapa, pisang, bunga, hindari menanam tumbuhan merambat, hindari menanam padi
 - **suatjana** Kala Mereng: buruk: metetanduran / bercocok tanam
 - **marayana** Kala Mereng: buruk: menanam sirih
 
@@ -1106,7 +988,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală mină
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat; buruk: –; Suartha: anjuran menangkap ikan, hindari membuat bendungan, dam, tambak, kolam, anjuran membuat alat tangkap ikan
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, memelihara ikan; buruk: –; Suartha: anjuran menangkap ikan, hindari membuat bendungan, dam, tambak, kolam, anjuran membuat alat tangkap ikan
 - **rawi** Kala Mina: baik: membuat sarwa alat penangkap ikan, tambak dll.
 - **suatjana** Kala Mina: baik: membuat alat penangkap ikan, tombak; menangkap ikan
 - **marayana** Kala Mina: baik: membuat kolam ikan atau tambak, membuat bubu, anco
@@ -1115,7 +997,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală mrĕtyu
 
-- **program** (campur): baik: membuat senjata, perkakas, alat; buruk: Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru; Suartha: hindari belajar, menuntut ilmu, hindari bersenggama (suami istri), waspada Dewa Yadnya, piodalan, waspada Resi Yadnya, dwijati, pawintenan, hindari pawiwahan (perkawinan), hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
+- **program** (campur, umum -1): baik: membuat senjata, perkakas, alat; buruk: Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru; Suartha: hindari belajar, menuntut ilmu, hindari bersenggama (suami istri), waspada Dewa Yadnya, piodalan, waspada Resi Yadnya, dwijati, pawintenan, hindari pawiwahan (perkawinan), hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
 - **rawi** Kala Mertiyu: buruk: sarwa yadnya (lihat Kala Ngruda)
 - **suatjana** Kala Mertyu: baik: membuat senjata, berperang, memberikan nasehat; buruk: bersenggama, segala yadnya
 - **marayana** Kala Mretiyu: baik: membuat senjata
@@ -1124,7 +1006,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală muas
 
-- **program** (ala): baik: –; buruk: menanam (umum); Suartha: hindari menanam tumbuhan penghasil daun, hindari menanam tanaman hias, bunga, hindari menanam padi, hindari menanam palawija, umbi, tebu, hindari menanam pohon, kelapa, pisang, bunga, anjuran membuat sampan, perahu, kapal, jaring
+- **program** (ala): baik: –; buruk: menanam (umum); Suartha: hindari menanam tumbuhan penghasil daun, hindari menanam tanaman hias, bunga, hindari menanam palawija, umbi, tebu, hindari menanam pohon, kelapa, pisang, bunga, anjuran membuat sampan, perahu, kapal, jaring, hindari menanam padi
 - **rawi** Kala Muas: buruk: menandur sarwa tanaman
 - **suatjana** Kala Muas: buruk: bercocok tanam
 - **marayana** Kala Muas: buruk: bercocok tanam
@@ -1133,7 +1015,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală muncar
 
-- **program** (ayu): baik: membuat senjata, perkakas, alat; buruk: –; Suartha: anjuran membuat senjata, perkakas, alat
+- **program** (ayu): baik: membuat senjata, perkakas, alat, bepergian; buruk: –; Suartha: anjuran membuat senjata, perkakas, alat
 - **suatjana** Kala Muncar: baik: membuat taji, mengasah senjata
 - **marayana** Kala Muncar: baik: membuat senjata
 - **gina** Kala Muncar: baik: membuat pengiris, senjata, taji atau bepergian
@@ -1169,7 +1051,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală ṅuñă
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, kerajinan: anyaman, topeng, barong; buruk: –; Suartha: anjuran rapat, peraturan, persahabatan
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, kerajinan: anyaman, topeng, barong, bepergian, membuat alat tangkap ikan; buruk: –; Suartha: anjuran rapat, peraturan, persahabatan
 - **rawi** Kala Ngunya: baik: kunjung-mengunjungi, membuat kungkungan
 - **suatjana** Kala Ngunya: baik: berkunjung; membuat & memasang kungkungan dan bubu
 - **marayana** Kala Ngunya: baik: berkunjung, membuat bubu, anco, kungkungan
@@ -1187,7 +1069,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală pacĕkan
 
-- **program** (campur): baik: membuat senjata, perkakas, alat; buruk: rapat, peraturan, persahabatan; Suartha: anjuran membuat senjata, perkakas, alat, hindari rapat, peraturan, persahabatan
+- **program** (campur): baik: membuat senjata, perkakas, alat, membuat alat tangkap ikan; buruk: rapat, peraturan, persahabatan; Suartha: anjuran membuat senjata, perkakas, alat, hindari rapat, peraturan, persahabatan
 - **rawi** Kala Pacekan: baik: membuat taji, tombak penangkap ikan; catatan: hindari pembicaraan yang tidak perlu di dalam / di luar pertemuan
 - **suatjana** Kala Pacekan: baik: membuat tombak, taji, keris; buruk: mengadakan perundingan / rapat
 - **marayana** Kala Pacekan: baik: membuat senjata
@@ -1212,7 +1094,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală pati
 
-- **program** (campur, umum -1): baik: menangkap ikan, berburu, mepikat; buruk: Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru; Suartha: hindari berobat ke dukun, anjuran sesikepan, sesirep, guna-guna, hindari bersenggama (suami istri), waspada Dewa Yadnya, piodalan, waspada Resi Yadnya, dwijati, pawintenan, hindari pawiwahan (perkawinan)
+- **program** (campur, umum -1): baik: menangkap ikan, berburu, mepikat, membasmi hama, ilalang, membuat senjata, perkakas, alat, membuat bendungan, dam, tambak, kolam; buruk: Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru; Suartha: hindari berobat ke dukun, anjuran sesikepan, sesirep, guna-guna, hindari bersenggama (suami istri), waspada Dewa Yadnya, piodalan, waspada Resi Yadnya, dwijati, pawintenan, hindari pawiwahan (perkawinan)
 - **rawi** Kala Pati: baik: membasmi hama pertanian; buruk: medewasa ayu / semua upacara
 - **suatjana** Kala Pati: baik: membuat dan memasang jerat, membuat alat yang merusak; buruk: semua upacara dan pekerjaan lainnya
 - **marayana** Kala Pati: baik: membasmi hama; buruk: dipakai dewasa untuk memulai sesuatu
@@ -1226,7 +1108,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală pĕgat
 
-- **program** (campur, umum -1): baik: panen, memetik hasil; buruk: –; Suartha: hindari memulai usaha, berdagang, hindari pelantikan pejabat, pengurus, hindari rapat, peraturan, persahabatan, anjuran menyapih bayi, hindari bersenggama (suami istri), hindari pawiwahan (perkawinan)
+- **program** (campur, umum -1): baik: panen, memetik hasil, menyadap nira, tuak; buruk: bepergian; Suartha: hindari memulai usaha, berdagang, hindari pelantikan pejabat, pengurus, hindari rapat, peraturan, persahabatan, anjuran menyapih bayi, hindari bersenggama (suami istri), hindari pawiwahan (perkawinan)
 - **rawi** Kala Pegat: baik: ngirisin (mencari tuak); buruk: nyambut karya ayu, bepergian
 - **suatjana** Kala Pegat: baik: menyadap nira, melas bayi; buruk: melakukan karya ayu
 - **gina** Kala Pegat: baik: mulai ngirisin; buruk: karya ayu atau bepergian jauh
@@ -1251,7 +1133,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală rau
 
-- **program** (campur): baik: membuat senjata, perkakas, alat, pengobatan, membuat obat; buruk: membangun rumah, mengatapi; Suartha: hindari memasang rangka atap (mamakuh), anjuran membuat senjata, perkakas, alat, hindari rapat, peraturan, persahabatan, anjuran meracik obat, membuat jimat, waspada Dewa Yadnya, piodalan, waspada Resi Yadnya, dwijati, pawintenan, hindari pawiwahan (perkawinan)
+- **program** (campur, umum -1): baik: membuat senjata, perkakas, alat, pengobatan, membuat obat, membuat alat tangkap ikan; buruk: membangun rumah, mengatapi; Suartha: hindari memasang rangka atap (mamakuh), anjuran membuat senjata, perkakas, alat, hindari rapat, peraturan, persahabatan, anjuran meracik obat, membuat jimat, waspada Dewa Yadnya, piodalan, waspada Resi Yadnya, dwijati, pawintenan, hindari pawiwahan (perkawinan)
 - **rawi** Kala Rau: baik: membuat tombak penangkap ikan; buruk: mengambil karya ayu, ngatapi rumah; catatan: hindari pembicaraan yang tidak perlu
 - **suatjana** Kala Rau: baik: meramu obat, sadek; membuat senjata; membuat upas / penjaga; buruk: semua upacara dan pekerjaan lainnya
 - **marayana** Kala Rau: baik: membuat senjata, meramu obat; buruk: membangun
@@ -1260,7 +1142,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală rĕbutan
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, kerajinan: anyaman, topeng, barong, memulai usaha, berdagang; buruk: –; Suartha: anjuran membuat alat tangkap ikan, anjuran membuat sampan, perahu, kapal, jaring, anjuran memulai usaha, berdagang
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, kerajinan: anyaman, topeng, barong, memulai usaha, berdagang, menangkap ikan; buruk: –; Suartha: anjuran membuat alat tangkap ikan, anjuran membuat sampan, perahu, kapal, jaring, anjuran memulai usaha, berdagang
 - **rawi** Kala Rebutan: baik: membuat alat / tempat berdagang, perlengkapan alat penangkap ikan / jukung, janggolan, memasang kungkungan
 - **suatjana** Kala Rebutan: baik: membuat tempat berjualan, tempat dagangan, alat menangkap ikan, kungkungan
 - **marayana** Kala Rebutan: baik: mulai berusaha, berdagang, membuat bubu, kungkungan
@@ -1269,7 +1151,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală rumpuh
 
-- **program** (ala): baik: –; buruk: memelihara ternak, membuat kandang, membangun rumah, mengatapi, pindah atau memasuki rumah baru; Suartha: hindari memelihara ternak, membuat kandang, hindari memelihara unggas, hindari memasang rangka atap (mamakuh)
+- **program** (ala): baik: –; buruk: memelihara ternak, membuat kandang, membangun rumah, mengatapi, pindah atau memasuki rumah baru, memulai usaha, berdagang; Suartha: hindari memelihara ternak, membuat kandang, hindari memelihara unggas, hindari memasang rangka atap (mamakuh)
 - **rawi** Kala Rumpuh: buruk: mulai membeli / memelihara khewan; catatan: arah yang mengandung bencana rumpuh
 - **suatjana** Kala Rumpuh: buruk: pindah rumah, memelihara ternak
 - **marayana** Kala Rumpuh: buruk: memulai berusaha, mulai memelihara hewan, pindah rumah
@@ -1292,7 +1174,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală siyuṅ
 
-- **program** (ala, umum -1): baik: –; buruk: –
+- **program** (ala, umum -1): baik: –; buruk: rapat, peraturan, persahabatan
 - **rawi** Kala Siyung: catatan: hati-hati, hari menggenggam kebuasan; jangan gegabah, mudah tersinggung
 - **marayana** Kala Siung: buruk: mengadakan rapat
 - **gina** Kala Siyung: catatan: waspada, hari mengandung pengaruh buas
@@ -1300,7 +1182,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală sor
 
-- **program** (ala): baik: –; buruk: menanam (umum), menanam pohon, kelapa, pisang, bunga, membuat senjata, perkakas, alat; Suartha: hindari menanam tumbuhan penghasil daun, hindari menanam padi, hindari menanam palawija, umbi, tebu, hindari menanam pohon, kelapa, pisang, bunga, anjuran membuat pintu gerbang, tembok, hindari memasang rangka atap (mamakuh), hindari membuat bendungan, dam, tambak, kolam, anjuran membuat sampan, perahu, kapal, jaring
+- **program** (ala): baik: –; buruk: menanam (umum), menanam pohon, kelapa, pisang, bunga, membuat senjata, perkakas, alat, menggali sumur, membuat terowongan, mengolah tanah, mengerjakan sawah dan kebun; Suartha: hindari menanam tumbuhan penghasil daun, hindari menanam palawija, umbi, tebu, hindari menanam pohon, kelapa, pisang, bunga, anjuran membuat pintu gerbang, tembok, hindari memasang rangka atap (mamakuh), hindari membuat bendungan, dam, tambak, kolam, anjuran membuat sampan, perahu, kapal, jaring, hindari menanam padi
 - **rawi** Kala Sor: buruk: pekerjaan yang berhubungan dengan di bawah pertiwi: membuat terowongan, membajak dll.
 - **marayana** Kala Sor: buruk: mulai kerja di sawah
 - **gina** Kala Sor: buruk: pekerjaan yang berhubungan dengan tanah: membuat terowongan, membajak sawah atau ladang
@@ -1315,7 +1197,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală sudukan
 
-- **program** (ala): baik: –; buruk: pengobatan, membuat obat; Suartha: anjuran membuat senjata, perkakas, alat, hindari rapat, peraturan, persahabatan, hindari memindahkan orang sakit, waspada Dewa Yadnya, piodalan, waspada Resi Yadnya, dwijati, pawintenan, hindari pawiwahan (perkawinan), hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
+- **program** (campur, umum -1): baik: membuat alat tangkap ikan; buruk: pengobatan, membuat obat, memulai usaha, berdagang, bepergian; Suartha: anjuran membuat senjata, perkakas, alat, hindari rapat, peraturan, persahabatan, hindari memindahkan orang sakit, waspada Dewa Yadnya, piodalan, waspada Resi Yadnya, dwijati, pawintenan, hindari pawiwahan (perkawinan), hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
 - **rawi** Kala Sudukan: baik: membuat taji, tombak, alat penangkap ikan; buruk: medewasa ayu / karya ayu
 - **marayana** Kala Sudukan: buruk: memindahkan orang sakit, memulai usaha, bepergian
 - **gina** Kala Sudukan: buruk: dipakai dewasa ayu (pengaruh kontras / berlawanan)
@@ -1331,11 +1213,11 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 - **program** (ayu): baik: kerajinan: anyaman, topeng, barong; buruk: –; Suartha: anjuran menangkap ikan, anjuran membuat alat tangkap ikan
 - **marayana** Kala Sulsulan: baik: membuat jaring, pencar
 - **gina** Kala Susulan: baik: membuat jaring, tepis dsj.
-- **wisma** Kala Susulan: baik: bercocok tanam, membajak dan membuat terowongan
+- **wisma** (tentatif) Kala Susulan: baik: bercocok tanam, membajak dan membuat terowongan; catatan: isinya sama dengan Kala Sor (nomor 64) tetapi dibalik menjadi baik; sumber lain: membuat jaring/tepis. Diduga salah cetak, tidak dipakai.
 
 ### kală suwuṅ
 
-- **program** (ala, umum -1): baik: –; buruk: –; Suartha: hindari memelihara ikan, hindari menangkap ikan, hindari pelantikan pejabat, pengurus, hindari rapat, peraturan, persahabatan, hindari pawiwahan (perkawinan), hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
+- **program** (ala, umum -1): baik: –; buruk: bepergian; Suartha: hindari memelihara ikan, hindari menangkap ikan, hindari pelantikan pejabat, pengurus, hindari rapat, peraturan, persahabatan, hindari pawiwahan (perkawinan), hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
 - **rawi** Kala Suwung: buruk: medewasa ayu, berkunjung / menghadap
 - **marayana** Kala Suwung: buruk: mencari sesuatu
 - **gina** Kala Suwung: buruk: berkunjung, dewasa ayu
@@ -1343,7 +1225,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală tampak
 
-- **program** (ala, umum -1): baik: –; buruk: pawiwahan (perkawinan); Suartha: anjuran mengolah tanah, mengerjakan sawah dan kebun, anjuran menanam umbi-umbian, anjuran menanam tumbuhan penghasil daun, anjuran menanam tanaman hias, bunga, anjuran menanam padi, anjuran menanam palawija, umbi, tebu, anjuran menanam pohon, kelapa, pisang, bunga, anjuran menanam tumbuhan merambat, hindari pawiwahan (perkawinan)
+- **program** (ala, umum -1): baik: –; buruk: pawiwahan (perkawinan); Suartha: anjuran mengolah tanah, mengerjakan sawah dan kebun, anjuran menanam umbi-umbian, anjuran menanam tumbuhan penghasil daun, anjuran menanam tanaman hias, bunga, anjuran menanam palawija, umbi, tebu, anjuran menanam pohon, kelapa, pisang, bunga, anjuran menanam tumbuhan merambat, hindari pawiwahan (perkawinan), anjuran menanam padi
 - **marayana** Kala Tampak: buruk: upacara wiwaha
 - **gina** Kala Tampak: buruk: dewasa pernikahan
 
@@ -1356,19 +1238,19 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală timpaṅ
 
-- **program** (campur): baik: menanam (umum), membuat senjata, perkakas, alat, sesikepan, sesirep, guna-guna; buruk: menangkap ikan, berburu, mepikat; Suartha: anjuran membuat pintu gerbang, tembok, anjuran membuat senjata, perkakas, alat, anjuran sesikepan, sesirep, guna-guna
+- **program** (campur): baik: menanam (umum), membuat senjata, perkakas, alat, sesikepan, sesirep, guna-guna, meracik obat, membuat jimat; buruk: menangkap ikan, berburu, mepikat; Suartha: anjuran membuat pintu gerbang, tembok, anjuran membuat senjata, perkakas, alat, anjuran sesikepan, sesirep, guna-guna
 - **marayana** Kala Timpang: baik: membuat senjata, meramu obat, membuat guna-guna
 - **gina** Kala Timpang: baik: membuat senjata, membuat / memasang ranjau, memasang guna-guna, meramu sadek, memasang larangan pada tanaman; buruk: berburu
 
 ### kală tukaran
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, kerajinan: anyaman, topeng, barong, belajar, menuntut ilmu; buruk: –; Suartha: anjuran berburu unggas
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, kerajinan: anyaman, topeng, barong, belajar, menuntut ilmu, membuat alat tangkap ikan, berburu binatang, menelusuk hidung ternak, melatih hewan; buruk: –; Suartha: anjuran berburu unggas
 - **gina** Kala Tukaran: baik: memasang jaring / tepis, mepikat (mencari burung), mulai mengajar / melatih burung
 - **wisma** Kala Tarukan: baik: membuat pancing, memasang jaring, tapis, lelengkung subang, mulai mengajar burung, mapikat dan menangkap ayam; buruk: mengambil pekerjaan
 
 ### kală tumapĕl
 
-- **program** (ayu): baik: kerajinan: anyaman, topeng, barong; buruk: –
+- **program** (ayu): baik: kerajinan: anyaman, topeng, barong, menganyam, membuat alat tangkap ikan; buruk: –
 - **rawi** Kala Tumapel: baik: membuat topeng, memasang kungkungan
 - **marayana** Kala Tumapel: baik: membuat tapel
 - **gina** Kala Tumapel: baik: membuat tapel (topeng), membuat / memasang kungkungan
@@ -1404,7 +1286,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală wisésă
 
-- **program** (ayu): baik: menanam pohon, kelapa, pisang, bunga, membangun rumah, mengatapi, rapat, peraturan, persahabatan; buruk: –; Suartha: anjuran pelantikan pejabat, pengurus, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan, anjuran melukat, penyucian diri
+- **program** (ayu): baik: menanam pohon, kelapa, pisang, bunga, membangun rumah, mengatapi, rapat, peraturan, persahabatan, sesikepan, sesirep, guna-guna; buruk: –; Suartha: anjuran pelantikan pejabat, pengurus, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan, anjuran melukat, penyucian diri
 - **rawi** Kala Wisesa: baik: menunjuk / mengangkat petugas, mulai mengambil suatu pekerjaan, medwijati, penyucian diri
 - **marayana** (tentatif) Taru Ngadeg / Kala Wisesa: baik: upacara pelantikan pejabat, mengesahkan awig-awig
 - **gina** Kala Wisesa: baik: upacara pembersihan, upacara madwijati, membuat jimat
@@ -1417,13 +1299,13 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kalĕburau
 
-- **program** (ala, umum -1): baik: –; buruk: Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru
+- **program** (ala, umum -1): baik: –; buruk: Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru, rapat, peraturan, persahabatan
 - **suatjana** Kalebu Rau: buruk: pekerjaan penting atau melakukan yadnya
 - **gina** Leburau: buruk: pertemuan atau pernikahan
 
 ### kamajayă
 
-- **program** (ayu, umum 1): baik: pawiwahan (perkawinan), membuat senjata, perkakas, alat, membangun rumah, mengatapi, belajar, menuntut ilmu; buruk: –
+- **program** (ayu, umum 1): baik: pawiwahan (perkawinan), membuat senjata, perkakas, alat, membangun rumah, mengatapi, belajar, menuntut ilmu, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.), berlatih tari, tabuh, bela diri; buruk: –
 - **rawi** Kama Jaya: baik: Panca Yadnya, sarwa pembangunan, belajar menari, menabuh, membuat alat senjata perang, menikah
 - **suatjana** Kamajaya: baik: dewasa pernikahan; membangun; membuat alat perang; mulai belajar
 - **marayana** Kamajaya: baik: upacara wiwaha
@@ -1437,7 +1319,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### karnasulă
 
-- **program** (campur): baik: menanam pohon, kelapa, pisang, bunga, memelihara ternak, membuat kandang; buruk: membangun rumah, mengatapi, rapat, peraturan, persahabatan
+- **program** (campur): baik: menanam pohon, kelapa, pisang, bunga, membuat alat bunyi-bunyian; buruk: membangun rumah, mengatapi, rapat, peraturan, persahabatan, pawiwahan (perkawinan), memelihara ternak, membuat kandang
 - **rawi** Karna Sula: baik: membuat kentongan, bajra, kendang dll. (memilukan pendengaran); buruk: memberi nasehat kepada orang lain
 - **suatjana** Karnasula: baik: membuat kentongan, bajra, kendang, kroncongan; buruk: membangun rumah tempat tidur, mengadakan rapat
 - **marayana** (tentatif) Arnasula: baik: membuat kulkul; buruk: membangun rumah / balebanjar
@@ -1458,7 +1340,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### macĕkan aguṅ
 
-- **program** (ayu): baik: membuat senjata, perkakas, alat, membangun tempat suci, pelinggih; buruk: –
+- **program** (campur, umum -1): baik: membuat senjata, perkakas, alat, membangun tempat suci, pelinggih; buruk: –
 - **rawi** Pemacekan Agung: baik: membuat panah, taji, tombak, perangkap ikan dsj.
 - **suatjana** Macekan Agung: baik: membuat yang serba runcing; buruk: memulai pekerjaan-pekerjaan penting
 - **gina** Macekanagung: catatan: baik-buruknya sama dengan macekan lanang
@@ -1467,7 +1349,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### macĕkan lanaṅ
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat; buruk: –
+- **program** (campur, umum -1): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, menangkap ikan; buruk: Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.)
 - **rawi** Macekan Lanang: baik: membuat taji, tombak alat menangkap ikan; buruk: upacara yadnya, pekerjaan penting lainnya
 - **suatjana** Macekan Lanang: baik: membuat yang serba runcing; buruk: memulai pekerjaan-pekerjaan penting
 - **wisma** Macekan Lanang: baik: membuat taji, tombak, alat menangkap ikan; buruk: upacara yadnya dan pekerjaan penting lainnya
@@ -1475,7 +1357,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### macĕkan wadon
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat; buruk: –
+- **program** (campur, umum -1): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, menangkap ikan; buruk: Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.)
 - **rawi** Macekan Wadon: baik: membuat taji, tombak alat menangkap ikan; buruk: upacara yadnya, pekerjaan penting lainnya; catatan: sama dengan Macekan Lanang
 - **suatjana** Macekan Wadon: baik: membuat yang serba runcing; buruk: memulai pekerjaan-pekerjaan penting
 - **wisma** Macekan Wadon: catatan: baik-buruknya sama dengan Macekan Lanang
@@ -1495,7 +1377,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### pamacĕkan
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat; buruk: –; Suartha: anjuran mengolah tanah, mengerjakan sawah dan kebun, anjuran membuat senjata, perkakas, alat
+- **program** (campur, umum -1): baik: menangkap ikan, berburu, mepikat, membuat senjata, perkakas, alat, membuat alat tangkap ikan, membuat pintu gerbang, tembok; buruk: –; Suartha: anjuran mengolah tanah, mengerjakan sawah dan kebun, anjuran membuat senjata, perkakas, alat
 - **gina** Pamacekan: baik: mulai bekerja di sawah / ladang, membuat tembok / lembing penangkap ikan; buruk: dipakai dewasa ayu
 
 ### pañcă amĕrtă
@@ -1525,13 +1407,13 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### patră limutan
 
-- **program** (ayu): baik: sesikepan, sesirep, guna-guna; buruk: –; Suartha: anjuran sesikepan, sesirep, guna-guna, anjuran Bhuta Yadnya, caru
+- **program** (ayu): baik: sesikepan, sesirep, guna-guna, Dewa Yadnya, piodalan; buruk: –; Suartha: anjuran sesikepan, sesirep, guna-guna, anjuran Bhuta Yadnya, caru
 - **suatjana** Patra Limutan: baik: memasang guna-guna
 - **gina** Patralimutan: baik: memuja leluhur memohon restu / waranugraha, memasang guna-guna
 
 ### pĕpĕdan
 
-- **program** (campur): baik: menanam (umum); buruk: membuat senjata, perkakas, alat; Suartha: anjuran membasmi hama, ilalang
+- **program** (campur): baik: menanam (umum), mengolah tanah, mengerjakan sawah dan kebun, panen, memetik hasil; buruk: membuat senjata, perkakas, alat; Suartha: anjuran membasmi hama, ilalang
 - **rawi** Pepedan: baik: membajak, memetik kelapa, memotong alang-alang; buruk: memasuh ke pande besi
 - **suatjana** Pepedan: baik: membuka lahan tanah baru; buruk: membuat alat dari besi
 - **marayana** Pepedan: baik: merabas semak, membuat elahan tempat winih-pembibitan
@@ -1540,7 +1422,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### prabu pĕndah
 
-- **program** (ala): baik: –; buruk: menangkap ikan, berburu, mepikat
+- **program** (ala): baik: –; buruk: menangkap ikan, berburu, mepikat, pelantikan pejabat, pengurus
 - **rawi** Prabu Pendah: buruk: mengangkat petugas / para penghulu, melantik
 - **suatjana** Prabu Pendah: buruk: mengadakan pelantikan
 - **gina** Prabupendah: buruk: upacara pelantikan
@@ -1548,7 +1430,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### praṅéwă
 
-- **program** (ala): baik: –; buruk: rapat, peraturan, persahabatan
+- **program** (ala, umum -1): baik: –; buruk: rapat, peraturan, persahabatan
 - **rawi** Perengewa: buruk: padewasan (bisa terjadi ribut)
 - **suatjana** Prangewa: buruk: mengadakan pertemuan (mengandung unsur keributan)
 - **gina** Prangewa: buruk: dipakai dewasa (kemungkinan ribut / kacau)
@@ -1556,13 +1438,13 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### purnamă dantă
 
-- **program** (ayu, umum 1): baik: –; buruk: –
+- **program** (ayu, umum 1): baik: tapa, brata, semadi, penyucian diri; buruk: –
 - **suatjana** Purnama Danta: baik: dewasa ayu
 - **gina** Purnamadanta: baik: dipakai dewasa ayu, tapa brata
 
 ### purnasukă
 
-- **program** (ayu, umum 1): baik: pawiwahan (perkawinan), membangun rumah, mengatapi; buruk: –; Suartha: anjuran memulai usaha, berdagang
+- **program** (ayu, umum 1): baik: pawiwahan (perkawinan), membangun rumah, mengatapi, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.); buruk: –; Suartha: anjuran memulai usaha, berdagang
 - **rawi** Purna Suka: baik: Panca Yadnya (sama dengan Siwa Sempurna)
 - **suatjana** Purna Suka: baik: membangun karya ayu; upacara perkawinan tanpa memperhitungkan sasih
 - **gina** Purnasuka: baik: mulai melakukan karya ayu, pernikahan tanpa menghitung sasih
@@ -1601,13 +1483,13 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### ratu maṅuré
 
-- **program** (ayu): baik: menanam (umum), menanam pohon, kelapa, pisang, bunga; buruk: –
+- **program** (ayu): baik: menanam (umum), menanam pohon, kelapa, pisang, bunga, menanam tumbuhan merambat; buruk: –
 - **marayana** Ratu Mangura: baik: menanam buah-buahan, palawija, tanaman merambat
 - **gina** Ratu Mangure: baik: menanam yang buahnya berbatu
 
 ### ratu mĕgambahan
 
-- **program** (ala): baik: –; buruk: rapat, peraturan, persahabatan
+- **program** (ala, umum -1): baik: –; buruk: rapat, peraturan, persahabatan
 - **rawi** Ratu Megambahan: buruk: medewasa ayu (berhamburan), mengangkat petugas, membuat rencana, membuat peraturan
 - **suatjana** Ratu Magambahan: buruk: memulai membuat peraturan, rencana, mengangkat petugas
 - **gina** Ratu Megambahan: buruk: mengangkat petugas, membuat peraturan, membuat rencana
@@ -1620,7 +1502,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### ratu ṅĕmban putră
 
-- **program** (ayu): baik: membangun rumah, mengatapi, rapat, peraturan, persahabatan; buruk: –
+- **program** (ayu): baik: membangun rumah, mengatapi, rapat, peraturan, persahabatan, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.), pelantikan pejabat, pengurus; buruk: –
 - **rawi** Ratu Ngemban Putra: baik: Panca Yadnya, mengangkat petugas atau yogiya ayu, sarwa pewangun ayu, mengangkat sentana
 - **suatjana** Ratu Ngemban Putra: baik: membangun, meras sentana, melantik petugas
 - **gina** Ratu Ngemban Putra: baik: membangun, mengangkat / melantik petugas, mengangkat sentana
@@ -1628,7 +1510,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### rĕkatadală ayudană
 
-- **program** (ayu): baik: menanam (umum); buruk: –
+- **program** (ayu): baik: menanam (umum), menanam palawija, umbi, tebu; buruk: –
 - **rawi** Rekata Dala - Ayudana: baik: dana punia, bhakti / beramal saleh, menandur sarwa buku
 - **suatjana** Rekatadala Ayudana: baik: menanam sarwa buku; madana punia
 - **gina** Rekatadala Ayudana: baik: medana punia (beramal), menanam tanaman yang berbuku
@@ -1636,12 +1518,12 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### salah wadi
 
-- **program** (ala): baik: –; buruk: Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), pawiwahan (perkawinan)
+- **program** (ala): baik: –; buruk: Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), pawiwahan (perkawinan), membangun tempat suci, pelinggih
 - **gina** Salahwadi: buruk: pernikahan, upacara potong rambut, atiwa-tiwa, narpana pitra, membuat khayangan
 
 ### sampar waṅké
 
-- **program** (ala, umum -1): baik: –; buruk: –
+- **program** (ala, umum -1): baik: –; buruk: bersenggama (suami istri), pawiwahan (perkawinan)
 - **rawi** Sampar Wangke: buruk: medewasa ayu, bersenggama
 - **suatjana** Sampar Wangke: buruk: bersanggama (bayi akan sial)
 - **marayana** Sampar Wangke: buruk: dipakai dewasa
@@ -1677,7 +1559,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### sarik kĕtah
 
-- **program** (ayu): baik: membangun rumah, mengatapi; buruk: –
+- **program** (ayu): baik: membangun rumah, mengatapi, membuat pintu gerbang, tembok, memulai usaha, berdagang, rapat, peraturan, persahabatan; buruk: –
 - **rawi** (tentatif) Carik Ktah: baik: memasang pagar / tembok perbatasan, membuat perjanjian atau ubaya-ubaya
 - **suatjana** Sarik Ketah: baik: membuat tembok / pagar
 - **marayana** Sariketah: baik: mulai berusaha, berdagang, membuat pagar batas
@@ -1692,7 +1574,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### sĕdană yogă
 
-- **program** (ayu): baik: membuat senjata, perkakas, alat, memulai usaha, berdagang; buruk: –; Suartha: anjuran memulai usaha, berdagang
+- **program** (ayu): baik: membuat senjata, perkakas, alat, memulai usaha, berdagang, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.); buruk: –; Suartha: anjuran memulai usaha, berdagang
 - **rawi** Sedana Yoga: baik: Panca Yadnya, mulai berdagang, membuat alat perdagangan; catatan: hati-hati, kadang dimasuki Genirawana
 - **suatjana** Sedana Yoga: baik: membuat alat / tempat berdagang, mulai berjualan
 - **marayana** Sedanayoga: baik: mulai berusaha dagang
@@ -1702,7 +1584,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### sĕmut sĕdulur
 
-- **program** (ala): baik: –; buruk: Pitra Yadnya, ngaben; Suartha: hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
+- **program** (campur): baik: rapat, peraturan, persahabatan; buruk: Pitra Yadnya, ngaben; Suartha: hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
 - **rawi** Semut Sedulur: baik: kerja sama, organisasi / sekehe, perkumpulan, pertemuan; buruk: menguburkan jenazah
 - **suatjana** Semut Sedulur: baik: gotong royong, kampanye, membentuk perkumpulan; buruk: mengubur dan membakar mayat
 - **marayana** Semut Sedulur: baik: membentuk perkumpulan, mengadakan pertemuan; buruk: menguburkan jenazah
@@ -1711,7 +1593,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### siwă sampurnă
 
-- **program** (ayu, umum 1): baik: membangun rumah, mengatapi, belajar, menuntut ilmu; buruk: –
+- **program** (ayu, umum 1): baik: membangun rumah, mengatapi, belajar, menuntut ilmu, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.), membangun tempat suci, pelinggih; buruk: –
 - **rawi** Siwa Sempurna: baik: upacara Panca Yadnya, sarwa pembangunan, belajar menambah ilmu; catatan: waspada, kadang dicampuri hari yang buruk
 - **suatjana** Siwa Sampurna: baik: upacara, mulai belajar, membangun segala macam bangunan
 - **marayana** Siwasampurna: baik: upacara yadnya, membuat bangunan suci, mulai berguru
@@ -1720,7 +1602,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### sri bagiă
 
-- **program** (ayu): baik: rapat, peraturan, persahabatan; buruk: –
+- **program** (ayu): baik: rapat, peraturan, persahabatan, memulai usaha, berdagang; buruk: –
 - **suatjana** Sribagia: baik: mulai membina persahabatan
 - **marayana** Sribagia: baik: mulai berdagang
 - **gina** Sribagia: baik: mulai membina persahabatan
@@ -1734,7 +1616,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### sri tumpuk
 
-- **program** (ayu): baik: menangkap ikan, berburu, mepikat; buruk: –
+- **program** (ayu): baik: menangkap ikan, berburu, mepikat, memulai usaha, berdagang, berburu binatang; buruk: –
 - **suatjana** Sri Tumpuk: baik: menangkap burung
 - **marayana** Sri Tumpuk: baik: mulai berusaha
 - **gina** Sritumpuk: baik: mapikat (mencari burung)
@@ -1755,7 +1637,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### srigati muṅgah
 
-- **program** (campur): baik: menanam (umum), menanam padi, membuat senjata, perkakas, alat, membuat lumbung, dapur; buruk: memulai usaha, berdagang; Suartha: anjuran menanam padi, anjuran menanam palawija, umbi, tebu
+- **program** (ayu): baik: menanam (umum), menanam padi, membuat senjata, perkakas, alat, membuat lumbung, dapur, menyimpan padi di lumbung, memulai usaha, berdagang; buruk: –; Suartha: anjuran menanam palawija, umbi, tebu, anjuran menanam padi
 - **rawi** Srigati Munggah: baik: mewinih, menandur padi dan kelapa, menyimpan padi / mantening di lumbung; buruk: melepaskan / meminjamkan uang atau benda
 - **suatjana** Srigati Munggah: baik: membibit / menanam padi; membuat alat berjualan; membuat pahat; menyimpan / upacara padi di lumbung; buruk: meminjamkan sesuatu; menjual beli beras
 - **marayana** Srigati Munggah: baik: membibit, menanam, menyimpan serta mantenin padi; membuat alat untuk berjualan
@@ -1764,7 +1646,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### srigati turun
 
-- **program** (ayu): baik: menanam (umum), menanam padi, menanam pohon, kelapa, pisang, bunga, membuat lumbung, dapur, memulai usaha, berdagang; buruk: –; Suartha: anjuran menyimpan padi di lumbung
+- **program** (ayu): baik: menanam (umum), menanam padi, menanam pohon, kelapa, pisang, bunga, membuat lumbung, dapur, memulai usaha, berdagang, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.); buruk: –; Suartha: anjuran menyimpan padi di lumbung
 - **rawi** Srigati Turun: baik: membuat bibit, menandur padi dan kelapa, menyimpan padi di lumbung, upacara yadnya (mantening), membuat barang dagangan
 - **suatjana** Srigati Turun: baik: membibit, menanam padi; menyimpan, mengupacarai padi di lumbung; menanam kelapa; mulai membuat barang dagangan
 - **marayana** Srigati Turun: baik: membibit dan menanam padi, mantenin padi
@@ -1773,7 +1655,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### subacară
 
-- **program** (ayu, umum 1): baik: rapat, peraturan, persahabatan, belajar, menuntut ilmu; buruk: –; Suartha: anjuran berlatih tari, tabuh, bela diri, anjuran belajar, menuntut ilmu, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan
+- **program** (ayu, umum 1): baik: rapat, peraturan, persahabatan, belajar, menuntut ilmu, Manusa Yadnya (otonan, potong rambut, dll.), membangun rumah, mengatapi, mengesahkan peraturan, awig-awig, pelantikan pejabat, pengurus; buruk: –; Suartha: anjuran berlatih tari, tabuh, bela diri, anjuran belajar, menuntut ilmu, anjuran Dewa Yadnya, piodalan, anjuran Resi Yadnya, dwijati, pawintenan
 - **rawi** Subacara: baik: Panca Yadnya, membangun, membuat tata tertib, membuat rencana, memberi pelajaran / berlatih, mengangkat petugas
 - **suatjana** Subacara: baik: upacara, membuat rencana, membuat peraturan, mengangkat petugas, mulai belajar
 - **marayana** Subacara: baik: upacara yadnya, membuat awig-awig, upacara pelantikan
@@ -1787,7 +1669,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### taliwaṅké
 
-- **program** (campur): baik: membangun rumah, mengatapi; buruk: memelihara ternak, membuat kandang; Suartha: hindari memulai usaha, berdagang, hindari pawiwahan (perkawinan)
+- **program** (campur, umum -1): baik: membuat pintu gerbang, tembok, membuat senjata, perkakas, alat; buruk: memelihara ternak, membuat kandang, membangun rumah, mengatapi; Suartha: hindari memulai usaha, berdagang, hindari pawiwahan (perkawinan)
 - **rawi** Tali Wangke: baik: memasang tali antang / pambat-pambat di sawah / kebun, membuat tali pengikat pagar; buruk: membuat tali pengikat khewan
 - **suatjana** Taliwangke: baik: memperbaiki pagar, membuat tali pengikat padi, memasang tali lelakut di sawah, mengerjakan benang tenun; buruk: membuat tali ternak
 - **marayana** Tali Wangke: baik: membuat tali pagar, jerat; buruk: membuat tali hewan, tali ayunan
@@ -1796,7 +1678,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### titibuwuk
 
-- **program** (campur, umum -1): baik: pengobatan, membuat obat, sesikepan, sesirep, guna-guna; buruk: bepergian; Suartha: hindari rapat, peraturan, persahabatan
+- **program** (campur, umum -1): baik: pengobatan, membuat obat, sesikepan, sesirep, guna-guna, meracik obat, membuat jimat; buruk: bepergian; Suartha: hindari rapat, peraturan, persahabatan
 - **rawi** Titi Buwuk: buruk: bepergian; catatan: jembatan lapuk atau jalan buntu
 - **suatjana** Titibuuk: baik: menghilangkan penyakit karena guna-guna dsb.; buruk: mulai pekerjaan penting; bepergian; membuat tangga
 - **marayana** Titi Buwuk: baik: mengobati penyakit karena guna-guna atau pepasangan; buruk: membuat jan, bangul, jembatan
@@ -1805,7 +1687,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### tunut masih
 
-- **program** (ayu): baik: memelihara ternak, membuat kandang, belajar, menuntut ilmu; buruk: –; Suartha: anjuran menelusuk hidung ternak, melatih hewan, anjuran belajar, menuntut ilmu
+- **program** (ayu): baik: memelihara ternak, membuat kandang, belajar, menuntut ilmu, Manusa Yadnya (otonan, potong rambut, dll.), rapat, peraturan, persahabatan; buruk: –; Suartha: anjuran menelusuk hidung ternak, melatih hewan, anjuran belajar, menuntut ilmu
 - **rawi** Tutut Masih: baik: memberi pelajaran / latihan
 - **suatjana** Tutut Masih: baik: melas rare; melatih ternak; membuat organisasi; membuka perguruan; nlusukin
 - **marayana** Tutut Masih: baik: melas rare / bayi, melatih ternak, nelusuk ternak, membuat perkumpulan, mengadakan pertemuan
@@ -1823,13 +1705,13 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### uncal baluṅ
 
-- **program** (ala, umum -1): baik: –; buruk: –
+- **program** (ala, umum -1): baik: –; buruk: pawiwahan (perkawinan)
 - **suatjana** Uncal Balung: buruk: segala karya ayu
 - **marayana** Uncal Balung: buruk: dipakai dewasa, terutama upacara wiwaha / perkawinan
 
 ### upadană amĕrtă
 
-- **program** (ayu): baik: menanam (umum), membuat senjata, perkakas, alat, memulai usaha, berdagang; buruk: –
+- **program** (ayu): baik: menanam (umum), membuat senjata, perkakas, alat, memulai usaha, berdagang, Dewa Yadnya, piodalan, Manusa Yadnya (otonan, potong rambut, dll.); buruk: –
 - **rawi** Upadana Amertha: baik: upacara Panca Yadnya, membuat alat perdagangan, menandur; catatan: hati-hati, kadang dicampuri Genirawana
 - **suatjana** Upadana Merta: baik: mulai bertanam; membuat alat berdagang dan mulai berdagang
 - **gina** Upadanaamerta: baik: membuat alat pedagang, mulai berjualan, mulai menanam suatu tanaman
@@ -1854,13 +1736,13 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### sonă aṅsă
 
-- **program** (ayu, WARIGA; Wariga Siddhi): baik: menanam padi, membuat lumbung, dapur; buruk: –
+- **program** (ayu, WARIGA; Wariga Siddhi): baik: menanam padi, membuat lumbung, dapur, menanam (umum); buruk: –
 - **marayana** Sona Angsa: baik: membibit, menanam padi
 - **gina** Sonaangsa: baik: membibit dan menanam padi
 
 ### sri kulă kuli
 
-- **program** (ayu, WARIGA): baik: panen, memetik hasil; buruk: –
+- **program** (ayu, umum 1, WARIGA): baik: panen, memetik hasil; buruk: –
 - **gina** Srikulakuli: baik: dipakai dewasa memetik
 
 ### dină kĕkĕran
@@ -1870,14 +1752,14 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală busah
 
-- **program** (ayu, WARIGA): baik: memelihara ternak, membuat kandang; buruk: –
+- **program** (ayu, WARIGA): baik: memelihara ternak, membuat kandang, menelusuk hidung ternak, melatih hewan; buruk: –
 - **marayana** Kala Busah: baik: mengambil atau memelihara hewan / ayam untuk diadu
 - **gina** Kala Busah: baik: mengambil atau melatih hewan untuk pertandingan
 - **wisma** Kala Busah: baik: memulai pekerjaan
 
 ### kală luṅluṅan
 
-- **program** (ayu, WARIGA): baik: membuat senjata, perkakas, alat; buruk: –
+- **program** (ayu, WARIGA): baik: membuat senjata, perkakas, alat, menggali sumur, membuat terowongan; buruk: –
 - **marayana** Kala Lunglungan: baik: membuat senjata
 - **gina** Kala Lunglungan: baik: membuat senjata
 - **wisma** Kala Lunglungan: baik: membuat terowongan
@@ -1889,7 +1771,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală ṅarabin
 
-- **program** (ayu, WARIGA): baik: pekerjaan dengan api (membakar bata, gerabah); buruk: –
+- **program** (ayu, WARIGA): baik: pekerjaan dengan api (membakar bata, gerabah), membuat lumbung, dapur; buruk: –
 - **rawi** Kala Ngarabin: baik: pekerjaan yang berhubungan dengan api (mepasuh ke pande besi dll.)
 - **marayana** Kala Ngarabin: baik: pekerjaan yang terkait dengan api, dapur, open
 - **gina** Kala Ngarabin: baik: pekerjaan yang berhubungan dengan api
@@ -1897,7 +1779,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### kală siṅal
 
-- **program** (ayu, WARIGA): baik: menanam pohon, kelapa, pisang, bunga; buruk: –
+- **program** (campur, WARIGA): baik: menanam pohon, kelapa, pisang, bunga, menanam (umum); buruk: bepergian
 - **marayana** Kala Singal: baik: menanam buah-buahan
 - **gina** Kala Singal: baik: menanam buah-buahan
 - **wisma** Kala Singgal: baik: membuat lubang; buruk: bepergian
@@ -1920,14 +1802,14 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### amĕrtă sĕdană
 
-- **program** (ayu, WARIGA): baik: pawiwahan (perkawinan); buruk: –
+- **program** (ayu, WARIGA): baik: pawiwahan (perkawinan), potong gigi (mapandes), Manusa Yadnya (otonan, potong rambut, dll.); buruk: –
 - **rawi** Amertha Sedana: baik: Manusa Yadnya / potong gigi dll., nikah tan ngawilang sasih
 - **gina** (tentatif) Amertasadana: baik: menikah tanpa menghitung sasih
 - **wisma** Amertha Sedana: baik: Manusa Yadnya/potong gigi
 
 ### amĕrtă wibuh
 
-- **program** (ayu, WARIGA): baik: pawiwahan (perkawinan); buruk: –
+- **program** (ayu, WARIGA): baik: pawiwahan (perkawinan), Manusa Yadnya (otonan, potong rambut, dll.), menanam (umum); buruk: –
 - **rawi** Amertha Wibuh: baik: upacara Manusa Yadnya, mahayu sarira, nikah tidak ngewilangin sasih, menandur
 - **marayana** Amertawibuh: baik: upacara wiwaha
 - **gina** Amertawibuh: baik: dewasa nikah tanpa menghitung sasih
@@ -1945,19 +1827,19 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### pagĕrwĕsi
 
-- **program** (ayu, WARIGA): baik: membangun rumah, mengatapi; buruk: –
+- **program** (ayu, WARIGA): baik: membangun rumah, mengatapi, membuat pintu gerbang, tembok; buruk: –
 - **rawi** Dewasa Pager Wesi: baik: memasang pagar, patok-patok penyengker karang
 - **gina** Pagerwesi: baik: membuat pagar atau tembok pekarangan
 - **wisma** Dewasa Pager Wesi: baik: memasang pagar, memasang patok-patok penyengker karang
 
 ### pagĕh bumi
 
-- **program** (ayu, WARIGA): baik: pindah atau memasuki rumah baru, rapat, peraturan, persahabatan; buruk: –
+- **program** (ayu, WARIGA): baik: pindah atau memasuki rumah baru, rapat, peraturan, persahabatan, pelantikan pejabat, pengurus; buruk: –
 - **gina** Pageh Bumi: baik: memasuki rumah baru, mabiseka ratu, pelantikan
 
 ### kală andă
 
-- **program** (ayu, WARIGA): baik: menangkap ikan, berburu, mepikat, kerajinan: anyaman, topeng, barong; buruk: –; Suartha: anjuran menangkap ikan
+- **program** (ayu, WARIGA): baik: menangkap ikan, berburu, mepikat, kerajinan: anyaman, topeng, barong, membuat alat tangkap ikan, membuat sampan, perahu, kapal, jaring; buruk: –; Suartha: anjuran menangkap ikan
 - **rawi** Kala Anda: baik: membuat alat penangkap ikan, jukung, janggolan, jala, jaring, sau dll.
 - **gina** Kala Anda: baik: membuat jala, sawu, seser, tapis dsj.
 - **wisma** Kala Anda: baik: membuat jukung dan perlengkapan alat-alat menangkap ikan
@@ -1981,7 +1863,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### pati pată
 
-- **program** (ala, WARIGA; Wariga Siddhi): baik: –; buruk: Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru; Suartha: hindari bersenggama (suami istri)
+- **program** (ala, umum -1, WARIGA; Wariga Siddhi): baik: –; buruk: Dewa Yadnya, piodalan, Pitra Yadnya, ngaben, Manusa Yadnya (otonan, potong rambut, dll.), potong gigi (mapandes), pawiwahan (perkawinan), Resi Yadnya, dwijati, pawintenan, Bhuta Yadnya, caru; Suartha: hindari bersenggama (suami istri)
 - **suatjana** Pati Pata: buruk: dewasa ayu
 - **gina** Patipata: buruk: semua yadnya
 
@@ -2017,14 +1899,14 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### waspaṅantĕn
 
-- **program** (campur, WARIGA; Wariga Siddhi): baik: membuat senjata, perkakas, alat, rapat, peraturan, persahabatan; buruk: pawiwahan (perkawinan), Pitra Yadnya, ngaben; Suartha: hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
+- **program** (campur, WARIGA; Wariga Siddhi): baik: membuat senjata, perkakas, alat, rapat, peraturan, persahabatan, membuat pintu gerbang, tembok; buruk: pawiwahan (perkawinan), Pitra Yadnya, ngaben; Suartha: hindari Pitra Yadnya, ngaben, hindari palebon, ngaben
 - **suatjana** Was Panganten: baik: membuat benda tajam, tembok dan pagar; buruk: pernikahan, mengubur, membakar mayat
 - **marayana** Was Penganten: buruk: upacara wiwaha
 - **gina** Waspenganten: baik: membuat suatu yang runcing, mengadakan pertemuan, membuat pagar / tembok; buruk: pernikahan, atiwa-tiwa
 
 ### wuku lanus
 
-- **program** (ayu, Wariga Siddhi; Suartha): baik: menanam padi; buruk: –; Suartha: anjuran mengolah tanah, mengerjakan sawah dan kebun
+- **program** (ayu, Wariga Siddhi; Suartha): baik: menanam padi, menanam (umum); buruk: –; Suartha: anjuran mengolah tanah, mengerjakan sawah dan kebun
 - **marayana** Lanus: baik: bercocok tanam
 - **gina** Lanus: baik: bercocok tanam
 
@@ -2035,7 +1917,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### basah gĕdé
 
-- **program** (ayu, Suartha): baik: menanam padi, menanam palawija, umbi, tebu; buruk: –; Suartha: anjuran menanam padi, anjuran menanam palawija, umbi, tebu
+- **program** (ala, Suartha): baik: –; buruk: menanam (umum)
 - **marayana** Basah Gede / Ehep: buruk: bercocok tanam
 - **gina** Basah Gede / Ehep: buruk: memulai bercocok tanam
 
@@ -2047,7 +1929,7 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 
 ### éhĕp
 
-- **program** (campur, Suartha): baik: –; buruk: –
+- **program** (ala, Suartha): baik: –; buruk: menanam (umum)
 - **marayana** Basah Gede / Ehep: buruk: bercocok tanam
 - **gina** Basah Gede / Ehep: buruk: memulai bercocok tanam
 
