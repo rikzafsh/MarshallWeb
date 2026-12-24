@@ -28,7 +28,7 @@
 //   bulanSistem(jd)   nama bulan sistem untuk jd (pendamping bila utama Gregorian)
 //   namaHari(jd)      nama hari ("rĕdité umanis")
 //   sub(jd, utama)    satu baris di bawah nama hari
-//   hariRaya(jd)      daftar hari raya sistem (libur nasional ditambahkan mesin)
+//   hariRaya(jd, utama)  daftar hari raya sistem (libur nasional ditambahkan mesin)
 //   keteranganSobek(jd, utama)  baris-baris kecil di bawah hari raya (sobek)
 //   unsurSobek(jd)    pasangan [label, nilai] untuk tabel sobek (dua per baris)
 //   rincianSobek(jd)  teks panjang sobek (dikecilkan bila tidak muat)
@@ -101,12 +101,12 @@ function bulanInfo(info, jd) {
 }
 
 // Libur nasional (merah) lalu hari raya sistem
-function daftarHariRaya(a, jd) {
-    return [...jd2liburNasional(jd).map(n => `<span class="libur">${n}</span>`), ...a.hariRaya(jd)];
+function daftarHariRaya(a, jd, utama) {
+    return [...jd2liburNasional(jd).map(n => `<span class="libur">${n}</span>`), ...a.hariRaya(jd, utama)];
 }
 
-function htmlHariRaya(a, jd, kelas) {
-    const isi = daftarHariRaya(a, jd);
+function htmlHariRaya(a, jd, kelas, utama) {
+    const isi = daftarHariRaya(a, jd, utama);
     return isi.length ? `<div class="${kelas}">${isi.join(" &middot; ")}</div>` : "";
 }
 
@@ -122,7 +122,7 @@ function htmlKalenderMini(a, info, b, sorot = null, besar = false) {
     const sel = [];
     for (let i = 0; i < kosong; i++) sel.push(`<td></td>`);
     for (let jd = b.jdAwal; jd <= b.jdAkhir; jd++) {
-        const kelas = [jd === sorot ? "sorot" : "", daftarHariRaya(a, jd).length ? "ada-hari-raya" : ""].join(" ").trim();
+        const kelas = [jd === sorot ? "sorot" : "", daftarHariRaya(a, jd, info.utama).length ? "ada-hari-raya" : ""].join(" ").trim();
         let isi = angkaUtama(a, jd, info.utama);
         if (besar) {
             const lain = a.miniLain ? a.miniLain(jd, info.utama) : [tanggalGregPendek(jd)];
@@ -169,7 +169,7 @@ function sobekHari(a, info, jd, hariKe, jumlah, judul) {
         <div class="sobek-angka">${angkaUtama(a, jd, info.utama)}</div>
         <div class="sobek-hari">${a.namaHari(jd)}</div>
         <div class="sobek-sub">${pas(a.sub(jd, info.utama))}</div>
-        ${htmlHariRaya(a, jd, "sobek-hari-raya")}
+        ${htmlHariRaya(a, jd, "sobek-hari-raya", info.utama)}
         <div class="sobek-tanggal-lain">${a.keteranganSobek(jd, info.utama).map(pas).join("")}</div>
         ${baris.length ? `<table class="sobek-wara">${baris.join("")}</table>` : ""}
         <div class="sobek-dewasa lentur">${a.rincianSobek(jd) || ""}</div>
@@ -281,7 +281,7 @@ function almanakRingkasan(a, info) {
 function almanakPembukaBulan(a, info, b) {
     const hariRaya = [];
     for (let jd = b.jdAwal; jd <= b.jdAkhir; jd++) {
-        const isi = daftarHariRaya(a, jd);
+        const isi = daftarHariRaya(a, jd, info.utama);
         if (isi.length) hariRaya.push(`<b>${angkaUtama(a, jd, info.utama)}</b> (${tanggalGregPendek(jd)}): ${isi.join(", ")}`);
     }
     return `
@@ -308,7 +308,7 @@ function almanakHari(a, info, jd) {
                 <div class="kecil">hari ke-${jd - info.jdAwal + 1} dari ${info.jdAkhir - info.jdAwal + 1}</div>
             </div>
         </div>
-        ${htmlHariRaya(a, jd, "almanak-hari-raya")}
+        ${htmlHariRaya(a, jd, "almanak-hari-raya", info.utama)}
         <div class="almanak-dua-kolom">
             ${kolom.map(k => `<div><div class="almanak-subjudul">${k.judul}</div>${htmlDaftarNilai(k.baris)}</div>`).join("")}
         </div>

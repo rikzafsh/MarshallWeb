@@ -68,6 +68,7 @@ const DAFTAR = [
     ["batak.html", "ADAPTOR_BATAK", [["batak", 2026]]],
     ["jawa-kuno.html", "ADAPTOR_JAWA_KUNO", [["jawaKuno", 1948]]],
     ["masehi.html", "ADAPTOR_MASEHI", [["gregorian", 2026], ["julian", 1500], ["julianTerevisi", 2800], ["symmetry454", 2026], ["romawi", 2779]]],
+    ["hijriah.html", "ADAPTOR_HIJRIAH", [["mabims", 1448], ["khgt", 1448], ["II", 1448], ["bugis", 1448], ["syamsiah", 1405]]],
 ];
 // Daftar kalender di Alat Cetak (halaman/cetak.js)
 const ctxAlat = vm.createContext({ document: { addEventListener() {} }, URLSearchParams });

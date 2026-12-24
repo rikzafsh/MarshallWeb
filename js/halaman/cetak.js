@@ -28,6 +28,11 @@ const DAFTAR_KALENDER_CETAK = [
     { halaman: "jawa-kuno.html", nama: "Jawa Kuno", windu: {}, utama: [["jawaKuno", "Jawa Kuno"], ["gregorian", "Gregorian"]] },
     { halaman: "masehi.html", nama: "Masehi", windu: {},
       utama: [["gregorian", "Gregorian"], ["julian", "Julian"], ["julianTerevisi", "Julian Terevisi"], ["symmetry454", "Symmetry454"], ["romawi", "Romawi"]] },
+    { halaman: "hijriah.html", nama: "Hijriah", windu: { bugis: 8 },
+      utama: [["mabims", "MABIMS"], ["mabimsLama", "MABIMS 2-3-8"], ["wujudulHilal", "Wujudulhilal"], ["ummulQura", "Ummulqura"],
+              ["khgt", "KHGT"], ["I", "Aritmetis I (Kūšyār)"], ["II", "Aritmetis II (al-Ḵwārizmī)"], ["III", "Aritmetis III (Fāṭimī)"],
+              ["IV", "Aritmetis IV (Ḥabaš al-Ḥāsib)"], ["V", "Aritmetis V (Ibn Fattūḥ)"], ["bugis", "Aritmetis 8 tahunan (Bugis)"],
+              ["syamsiah", "Hijriah Syamsiah"]] },
 ];
 
 const JENIS_CETAK = {

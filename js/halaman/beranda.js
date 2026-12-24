@@ -85,6 +85,15 @@ function kiniMasehi(jd) {
         huruf dominikal ${hurufDominikal("gregorian", g.tahun)}`;
 }
 
+// Hijriah: aritmetis II, daur 8 tahun (Bugis), dan KHGT (tabel); hisab hilal
+// dan Syamsiah hanya di hijriah.html karena memerlukan data astronomi besar
+function kiniHijriah(jd) {
+    const a = jd2hijriahAritmetis("II", jd), b = jd2hijriahBugis(jd), k = jd2hijriahKhgt(jd);
+    const teks = (t, bl, th) => `${t} ${daftar_bulanHijriah[bl]} ${th}`;
+    return `Aritmetis II ${teks(a.tanggal, a.bulan, a.tahun)} H; 8 tahunan ${teks(b.tanggalHijriahBugis, b.bulanHijriahBugis, b.tahunHijriahBugis)} H`
+        + (k ? `; KHGT ${teks(k.day, k.month, k.year)} H` : "");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const jd = jdHariIni();
     const g = jd2greg(jd);
@@ -93,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // satu kartu yang gagal tidak menghentikan kartu lain
     for (const [id, fn] of [["kini-jawa", kiniJawa], ["kini-bugis", kiniBugis], ["kini-bali", kiniBali], ["kini-sasak", kiniSasak],
                            ["kini-sunda", kiniSunda], ["kini-tengger", kiniTengger],
-                           ["kini-batak", kiniBatak], ["kini-masehi", kiniMasehi]]) {
+                           ["kini-batak", kiniBatak], ["kini-masehi", kiniMasehi], ["kini-hijriah", kiniHijriah]]) {
         try { isiElemen(id, fn(jd)); } catch { /* biarkan kosong */ }
     }
 });

@@ -1,0 +1,26 @@
+/* =============================================================================
+   Gaya khusus hijriah.html (dimuat setelah kalender.css)
+   ============================================================================= */
+
+/* Sel: kolom kiri dan kanan masing-masing empat kalender lain, angka di tengah */
+#outer-calendar .kol-kiri   { width: 30%; }
+#outer-calendar .kol-tengah { width: 40%; }
+#outer-calendar .kol-kanan  { width: 30%; }
+
+/* Ahad, libur nasional, hari besar libur kalender utama */
+.angka-merah {
+    color: #e73057;
+}
+
+/* Jumat */
+.angka-jumat {
+    color: #198754;
+}
+
+.hari-raya {
+    color: #e73057;
+    font-weight: 600;
+}
+.hari-raya .libur {
+    color: #e73057;
+}

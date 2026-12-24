@@ -114,6 +114,16 @@
                 </a>
             </div>
             <div class="col-12 col-md-6 col-xl-4">
+                <a class="kartu-kalender" href="hijriah.html">
+                    <img src="assets/marshall-web-hijriah.png" alt="" class="kartu-logo">
+                    <h3>Hijriah</h3>
+                    <p class="kartu-ket">Hijriah aritmetis daur 30 tahun (lima versi) dan daur 8 tahun, hisab hilal
+                        (MABIMS, wujudulhilal, Ummulqura), KHGT, serta Hijriah Syamsiah.</p>
+                    <p class="kartu-kini" id="kini-hijriah">&nbsp;</p>
+                    <span class="kartu-tombol">Buka kalender &rsaquo;</span>
+                </a>
+            </div>
+            <div class="col-12 col-md-6 col-xl-4">
                 <a class="kartu-kalender" href="jawa-kuno.html">
                     <img src="assets/marshall-web-jawa-kuno.png" alt="" class="kartu-logo">
                     <h3>Jawa Kuno</h3>
@@ -130,8 +140,6 @@
     <section class="mb-5">
         <h2 class="judul-bagian">Segera hadir</h2>
         <div class="row g-3">
-            <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-hijriah.png" alt="" class="kartu-logo-kecil"><span>Hijriah</span></div></div>
-            <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-masehi.png" alt="" class="kartu-logo-kecil"><span>Masehi</span></div></div>
             <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-maya.png" alt="" class="kartu-logo-kecil"><span>Maya</span></div></div>
             <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-astronomi.png" alt="" class="kartu-logo-kecil"><span>Astronomi</span></div></div>
             <div class="col-6 col-md-4 col-xl-2"><div class="kartu-segera"><img src="assets/marshall-web-nusantara.png" alt="" class="kartu-logo-kecil"><span>Nusantara</span></div></div>
@@ -174,6 +182,7 @@
 
 <!-- Urutan: inti -> sistem -> data -> primbon -> ui -> halaman.
      Hanya untuk menulis tanggal hari ini di setiap kartu. -->
+<script src="js/vendor/khgt-browser.js"></script>
 <script src="js/inti/format.js"></script>
 <script src="js/inti/tanggal.js"></script>
 <script src="js/sistem/pawukon.js"></script>
@@ -188,6 +197,8 @@
 <script src="js/sistem/astronomi-ringan.js"></script>
 <script src="js/sistem/batak.js"></script>
 <script src="js/sistem/masehi.js"></script>
+<script src="js/sistem/hijriah.js"></script>
+<script src="js/sistem/hijriah-aritmetis.js"></script>
 <script src="js/data/nama-jawa.js"></script>
 <script src="js/data/nama-bugis.js"></script>
 <script src="js/data/nama-bali.js"></script>

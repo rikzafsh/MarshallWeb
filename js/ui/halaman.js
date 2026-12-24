@@ -27,6 +27,7 @@ function isiElemen(id, html) {
 //       awalBulan(bulan, tahun) -> JD hari pertama bulan itu
 //       jd2bulan(jd)    -> { bulan, tahun } tempat JD itu berada
 //       tahunMin        (opsional) tahun terkecil, bawaan 1
+//       tahunMaks       (opsional) tahun terbesar (kalender bertabel), bawaan tanpa batas
 //       windu(tahun)    (opsional) -> { awal, akhir }: tahun pertama dan terakhir
 //                       windu yang memuat tahun itu (cetak bulanan per windu)
 //       pindahTahun(bulan, tahunLama, tahunBaru)   (opsional) nomor bulan padanannya di
@@ -84,6 +85,8 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
         let aktif = kodeKalender.includes(simpanan.baca()) ? simpanan.baca() : kodeKalender[0];
         const def = () => kalender[aktif];
         const tahunMin = () => def().tahunMin ?? 1;
+        const tahunMaks = () => def().tahunMaks ?? Infinity;
+        const batasiTahun = tahun => Math.min(Math.max(tahun, tahunMin()), tahunMaks());
         const namaBulan = tahun => {
             const { namaBulan } = def();
             return typeof namaBulan === "function" ? namaBulan(tahun) : namaBulan;
@@ -99,7 +102,7 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
 
         const baca = () => [parseInt(elBulan.value), parseInt(elTahun.value)];
         const valid = (bulan, tahun) => Number.isInteger(bulan) && Number.isInteger(tahun)
-            && tahun >= tahunMin() && bulan >= 1 && bulan <= jumlahBulan(tahun);
+            && tahun >= tahunMin() && tahun <= tahunMaks() && bulan >= 1 && bulan <= jumlahBulan(tahun);
         const tulis = (bulan, tahun) => {
             isiPilihanBulan(tahun);
             elBulan.value = String(bulan);
@@ -120,15 +123,16 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
             isiElemen(labelBulan, `Bulan ${label}:`);
             isiElemen(labelTahun, `Tahun ${teksTahun}:`);
             elTahun.min = String(tahunMin());
+            elTahun.max = Number.isFinite(tahunMaks()) ? String(tahunMaks()) : "";
         };
         const keJd = jd => {
             const { bulan, tahun } = def().jd2bulan(jd);
-            tulis(bulan, Math.max(tahun, tahunMin()));
+            tulis(bulan, batasiTahun(tahun));
         };
 
         const tampilkan = () => {
             let [bulan, tahun] = baca();
-            if (Number.isInteger(tahun) && tahun < tahunMin()) tahun = tahunMin();   // terlalu kecil: batas bawah
+            if (Number.isInteger(tahun)) tahun = batasiTahun(tahun);   // di luar batas: batas bawah/atas
             if (Number.isInteger(bulan) && Number.isInteger(tahun)) {
                 bulan = Math.min(bulan, jumlahBulan(tahun));   // tahun lain bisa punya bulan lebih sedikit
                 tulis(bulan, tahun);
@@ -143,7 +147,7 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
             if (satuan === "tahun") {
                 const { pindahTahun } = def();
                 tahun += arah;
-                if (tahun >= tahunMin()) {
+                if (tahun >= tahunMin() && tahun <= tahunMaks()) {
                     bulan = pindahTahun ? pindahTahun(bulan, tahun - arah, tahun) : bulan;
                     bulan = Math.min(bulan, jumlahBulan(tahun));
                 }
@@ -225,6 +229,7 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
             } else if (cakupan === "rentangBulan" || cakupan === "rentangTahun") {
                 const t2 = angka("tahunAkhir");
                 if (!Number.isInteger(t2) || t2 < tahun) throw new Error("Tahun akhir harus diisi dan tidak lebih kecil dari tahun awal.");
+                if (t2 > tahunMaks()) throw new Error(`Tahun terbesar untuk ${def().nama} adalah ${tahunMaks()}.`);
                 if (cakupan === "rentangTahun") {
                     daftar = semuaBulan(tahun, t2);
                     keterangan = `${tahun}\u2013${t2}`;
@@ -270,6 +275,7 @@ function pasangFormKalender({ kalender, render, kunciSimpan = null,
                     const angka = nama => parseInt(minta.get(nama));
                     const tahun = Number.isInteger(angka("tahun")) ? angka("tahun") : def().jd2bulan(jdHariIni()).tahun;
                     if (tahun < tahunMin()) throw new Error(`Tahun terkecil untuk ${def().nama} adalah ${tahunMin()}.`);
+                    if (tahun > tahunMaks()) throw new Error(`Tahun terbesar untuk ${def().nama} adalah ${tahunMaks()}.`);
                     tulis(1, tahun);
                     tampilkan();
                     const judul = { bulanan: "Kalender", setahun: "Kalender", sobek: "Kalender sobek", almanak: "Almanak" }[jenisCetak];

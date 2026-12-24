@@ -14,6 +14,7 @@ sunda.html                halaman Kalender Sunda
 tengger.html              halaman Kalender Tengger
 batak.html                halaman Kalender Batak (Parhalaan)
 masehi.html               halaman Kalender Masehi (Gregorian, Julian, Julian Terevisi, Symmetry454, Romawi)
+hijriah.html              halaman Kalender Hijriah (aritmetis daur 30 dan 8, hisab hilal, KHGT, Syamsiah)
 jawa-kuno.html            halaman Kalender Jawa Kuno (jyotiṣa)
 wara.html                 perbandingan wara, wuku, dan bilaṅ antarkalender
 cetak.html                alat cetak: cetak bulanan (A3; bulan, rentang, tahun, windu), sobek (A6), almanak (A5)
@@ -31,6 +32,7 @@ css/
   kalender-tengger.css    khusus tengger.html
   kalender-batak.css      khusus batak.html
   kalender-masehi.css     khusus masehi.html
+  kalender-hijriah.css    khusus hijriah.html
   kalender-jawa-kuno.css  khusus jawa-kuno.html
   wara.css                khusus wara.html
   alat-cetak.css          khusus cetak.html
@@ -52,6 +54,10 @@ js/
     bilang-bugis.js       siklus hari Bugis (bilaṅ 3, 4, 5, 9, 20, 60)
     bugis.js              kalender Bugis (bilaṅ tauṅ): bugis2jd/jd2bugis
     hijriah-bugis.js      kalender Hijriah Bugis (sipariyama, taqwīm)
+    hijriah-aritmetis.js  Hijriah aritmetis daur 30 tahun, lima susunan kabisat (I-V), epoch Jumat/Kamis
+    hijriah-astronomis.js Hijriah hisab hilal: MABIMS, MABIMS 2-3-8, wujudulhilal (markaz Indonesia),
+                          Ummulqura (Makkah), KHGT (tabel)
+    hijriah-syamsiah.js   Hijriah Syamsiah (Iran/Afganistan): Nowruz dari ekuinoks Maret
     sasak.js              kalender Rowot Sasak: tanggal Hijriah windon, ngandaṅ rowot, mangsĕ
     sunda.js              kalender Sunda: Saka Sunda (surya), Caka Sunda (candra), induṅ poé,
                           kala Sunda tĕmbĕy,
@@ -78,6 +84,8 @@ js/
     nama-sunda.js         nama unsur kalender Sunda
     nama-tengger.js       nama unsur kalender Tengger
     nama-batak.js         nama unsur kalender Batak (bulan, 30 hari, pomersa, jam, desa na uwalu)
+    nama-hijriah.js       nama bulan Hijriah (alih aksara Arab), bulan Syamsiah Iran/Afganistan, nama
+                          hari Arab/Persia, hari besar Islam
     nama-masehi.js        nama bulan Latin (nominatif, ablatif, akusatif), nama hari Indonesia/Latin/gerejawi,
                           era Jepang, penguasa Britania
     nama-jyotisa.js       nama Jawa Kuno/jyotisa (bulan, tithi, nakṣatra, yoga, karaṇa, wara, wuku)
@@ -105,12 +113,13 @@ js/
     bugis.js              penyusun bugis.html (hanya bagian khusus Bugis)
     bali.js               penyusun bali.html (hanya bagian khusus Bali)
     *-harian.js           adaptor sobek/almanak tiap halaman (bali, jawa, sunda, sasak, bugis,
-                          tengger, batak, jawa-kuno, masehi): isi satu hari untuk ui/cetak-harian.js
+                          tengger, batak, jawa-kuno, masehi, hijriah): isi satu hari untuk ui/cetak-harian.js
     sasak.js              penyusun sasak.html (hanya bagian khusus Sasak)
     sunda.js              penyusun sunda.html (hanya bagian khusus Sunda)
     tengger.js            penyusun tengger.html (hanya bagian khusus Tengger)
     batak.js              penyusun batak.html (hanya bagian khusus Batak)
     masehi.js             penyusun masehi.html (hanya bagian khusus Masehi)
+    hijriah.js            penyusun hijriah.html (hanya bagian khusus Hijriah)
     jawa-kuno.js          penyusun jawa-kuno.html (hanya bagian khusus Jawa Kuno)
     wara.js               penyusun wara.html (perbandingan wara satu hari dan satu siklus)
     cetak.js              penyusun cetak.html: membuka halaman kalender dengan ?cetak=…
@@ -189,7 +198,7 @@ Contoh: kalender Bali di `bali.html`.
                namaBulan: [/* 12 nama bulan */],
                awalBulan: (bulan, tahun) => bali2jd(1, bulan, tahun),
                jd2bulan: jd => ({ bulan: /* … */, tahun: /* … */ }),
-               tahunMin: 1,
+               tahunMin: 1,            // tahunMaks: batas atas untuk kalender bertabel (mis. KHGT)
            },
            gregorian: {
                nama: "Gregorian", label: "Gregorian",
@@ -252,6 +261,7 @@ node tests/uji-tenganan.js        # kalender Tenganan: panjang tahun, Agustus 20
 node tests/uji-tengger.js         # kalender Tengger: tabel mecak, Tabel 3.10, Kasada 2012-2026, Karo
 node tests/uji-batak.js           # kalender Batak: Tahun Baru 2008-2022, fase Bulan ringan vs persis
 node tests/uji-masehi.js          # Gregorian/Julian/JT/Symmetry454, tanggal Romawi, huruf dominikal, Paskah, ISO, era
+node tests/uji-hijriah.js         # Hijriah aritmetis I-V, hisab hilal vs penetapan resmi, Ummulqura, KHGT, Syamsiah
 node tests/uji-cetak-harian.js    # libur nasional pasti, susunan lembar sobek/almanak semua halaman
 ```
 
