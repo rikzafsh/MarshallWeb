@@ -98,6 +98,8 @@ js/
     rahinan-bali.js       rahinan (hari raya) Bali
     dewasa-bali.js        ala-ayuning dewasa Bali + DAFTAR_KEGIATAN_BALI (DIBUAT oleh
                           alat/bangun-dewasa-bali.js)
+    dewasa-bali-suartha.js  aturan dewasa ayu per kegiatan dari kalender I Gusti Nyoman Suartha:
+                          kegiatan rinci, anjuran, hindari, waspada
     dewasa-bali-mesin.js  jd2dewasaBali, pemilihan dewasa ayu (cariDewasaAyu)
     wariga-krimping.js    ngunya dina, ratu, rasi harian, dewasa khas lontar Wariga
                           Krimping tiap hari pawukon
@@ -256,7 +258,7 @@ contoh perhitungan, dan keterbatasannya) dijelaskan di [docs/hari-baik.md](docs/
 node tests/uji-kalender-jawa.js   # konversi kalender Jawa & titik acuan
 node tests/uji-struktur.js        # skrip termuat, DAFTAR_PRIMBON, global bocor, dll.
 node tests/uji-sengkalan.js       # imbuhan, ketepatan pembaca pada korpus, pembuat
-node tests/uji-dewasa-bali.js     # syarat ala-ayuning dewasa Bali, pemilihan dewasa ayu
+node tests/uji-dewasa-bali.js     # syarat ala-ayuning dewasa Bali, pemilihan dewasa ayu, aturan Suartha
 node tests/uji-tenganan.js        # kalender Tenganan: panjang tahun, Agustus 2014, perang pandan
 node tests/uji-tengger.js         # kalender Tengger: tabel mecak, Tabel 3.10, Kasada 2012-2026, Karo
 node tests/uji-batak.js           # kalender Batak: Tahun Baru 2008-2022, fase Bulan ringan vs persis

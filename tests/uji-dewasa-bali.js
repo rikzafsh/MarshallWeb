@@ -1,4 +1,4 @@
-// Uji ala-ayuning dewasa Bali (primbon/dewasa-bali.js, dewasa-bali-mesin.js).
+// Uji ala-ayuning dewasa Bali (primbon/dewasa-bali.js, dewasa-bali-suartha.js, dewasa-bali-mesin.js).
 // Jalankan dari akar proyek:
 //     node tests/uji-dewasa-bali.js
 // Data dibangun ulang dengan: node alat/bangun-dewasa-bali.js <halaman.mhtml>
@@ -13,7 +13,8 @@ ctx.window = ctx;
 vm.createContext(ctx);
 for (const f of ["js/inti/format.js", "js/inti/tanggal.js", "js/sistem/pawukon.js", "js/sistem/pawukon-bali.js",
                  "js/sistem/saka-bali.js", "js/data/nama-bali.js",
-                 "js/primbon/dewasa-bali.js", "js/primbon/dewasa-bali-mesin.js", "js/primbon/wariga-krimping.js"]) {
+                 "js/primbon/rahinan-bali.js", "js/primbon/dewasa-bali.js", "js/primbon/dewasa-bali-suartha.js",
+                 "js/primbon/dewasa-bali-mesin.js", "js/primbon/wariga-krimping.js"]) {
     vm.runInContext(fs.readFileSync(path.join(AKAR, f), "utf8"), ctx, { filename: f });
 }
 const ambil = nama => vm.runInContext(nama, ctx);
@@ -123,6 +124,60 @@ function cek(nama, kondisi, info = "") {
     }
     cek(`prok tawok (buku) tepat pada harinya (${nPT} hari 2000-2039)`, !salahPT && nPT > 0, `(${salahPT})`);
     cek("dewasa buku bertanda sumber", D.filter(d => d.sumber).every(d => /WARIGA|Wariga Siddhi/.test(d.sumber)));
+}
+
+// 2d. Aturan dewasa ayu per kegiatan (Suartha)
+{
+    const A = ambil("ATURAN_SUARTHA"), S = ambil("SYARAT_SUARTHA"), KL = ambil("KELOMPOK_SUARTHA"), BD = ambil("BELUM_DIKETAHUI_SUARTHA");
+    const id = new Set(K.flatMap(g => g.items.map(k => k.id))), nama = new Set(D.map(d => d.nama));
+    const asingId = A.flatMap(a => a.untuk).filter(x => !id.has(x));
+    cek("kegiatan aturan Suartha terdaftar; kegiatan baru disisipkan", !asingId.length && id.has("ngaben") && id.has("menanam_umbi") && id.size === 65,
+        `${asingId.join()} (${id.size})`);
+    const semua = A.flatMap(a => [...(a.anjuran ?? []), ...(a.hindari ?? []), ...(a.waspada ?? [])]);
+    const asing = [...new Set(semua.filter(n => !nama.has(n) && !S[n] && !KL[n] && !BD.includes(n)))];
+    cek("semua nama dalam aturan Suartha dikenal (atau tercatat belum diketahui)", !asing.length, asing.join("; "));
+    const kosong = Object.keys(KL).filter(k => !KL[k]().length);
+    cek("kelompok tidak kosong (semua dewasa geni berisi gĕni rawană dan brahmă)", !kosong.length
+        && KL["semua dewasa geni"]().includes("gĕni rawană") && KL["semua dewasa geni"]().includes("brahmă"), kosong.join());
+    cek("tidak ada nama yang sekaligus dianjurkan dan dihindari untuk kegiatan yang sama",
+        A.every(a => !(a.anjuran ?? []).some(n => (a.hindari ?? []).includes(n))));
+    const S2 = ambil("_dewasaSuartha");
+    cek("pawiwahan: 25 dari 27 hindari terurai (suduk ragă, suduk rabi belum diketahui)", S2.pawiwahan.hindari.length === 25, `(${S2.pawiwahan.hindari.length})`);
+
+    // penilaian
+    let salahWr = 0, nWr = 0, salahKK = 0, salahTampak = 0, nTampak = 0, salahUrug = 0, nUrug = 0;
+    for (let jd = c.greg2JD(2024, 1, 1); jd < c.greg2JD(2028, 1, 1); jd++) {
+        const nPadi = c.nilaiDewasaBali(jd, "menanam_padi");
+        if (c.jd2w7(jd) === 5) { nWr++; if (!nPadi.baik.includes("wraspati")) salahWr++; }
+        if (c.jd2w3(jd) === 3 && c.jd2w5(jd) === 5 && !c.nilaiDewasaBali(jd, "bersenggama").larangan.includes("kajĕṅ kliwon")) salahKK++;
+        const dw = c.jd2dewasaBali(jd).map(d => d.nama);
+        if (dw.includes("kală tampak")) {
+            nTampak++;
+            // kală tampak (ala-umum di DEWASA_BALI) dianjurkan Suartha untuk menanam umbi
+            const n = c.nilaiDewasaBali(jd, "menanam_umbi");
+            if (!n.baik.includes("kală tampak") || n.ala.includes("kală tampak")) salahTampak++;
+        }
+        if (dw.includes("bañu urug")) {
+            nUrug++;
+            // bañu urug buruk untuk pengairan, tetapi dianjurkan untuk bendungan
+            if (!c.nilaiDewasaBali(jd, "bendungan").baik.includes("bañu urug") || !c.nilaiDewasaBali(jd, "pengairan").larangan.includes("bañu urug")) salahUrug++;
+        }
+    }
+    cek("wraspati dianjurkan untuk menanam padi (bobot wewaran)", !salahWr && nWr > 0, `(${salahWr})`);
+    cek("kajĕṅ kliwon dihindari untuk bersenggama", !salahKK, `(${salahKK})`);
+    cek(`sebutan Suartha mendahului kegunaan umum: kală tampak (${nTampak} hari), bañu urug (${nUrug} hari)`,
+        !salahTampak && !salahUrug && nTampak > 0 && nUrug > 0, `(${salahTampak}, ${salahUrug})`);
+    // uncal walung: aṅgară duṅulan sampai budă pahaṅ
+    let salahUW = 0;
+    for (let jd = c.greg2JD(2026, 1, 1); jd < c.greg2JD(2027, 1, 1); jd++) {
+        const w = c.jd2wuku(jd), w7 = c.jd2w7(jd);
+        const h = (w === 11 && w7 >= 3) || (w >= 12 && w <= 15) || (w === 16 && w7 <= 4);
+        if (c.nilaiDewasaBali(jd, "pawiwahan").larangan.includes("uncal walung (aṅgară duṅulan - budă pahaṅ)") !== h) salahUW++;
+    }
+    cek("uncal walung menggugurkan pawiwahan dari aṅgară duṅulan sampai budă pahaṅ", !salahUW, `(${salahUW})`);
+    const hari = c.cariDewasaAyu("pawiwahan", c.greg2JD(2027, 1, 1), c.greg2JD(2027, 12, 31));
+    cek(`cariDewasaAyu pawiwahan 2027: ${hari.length} hari, semuanya pĕnaṅgal`, hari.length > 0
+        && hari.every(h => !c.nilaiDewasaBali(h.jd, "pawiwahan").larangan.length && !c._dewasaUnsur(h.jd).pangelong));
 }
 
 // 2c. Wariga Krimping
