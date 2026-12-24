@@ -2,6 +2,12 @@
    Gaya khusus masehi.html (dimuat setelah kalender.css)
    ============================================================================= */
 
+/* Sel: kolom kiri (huruf, hari ke-n, kalender lain), angka, kolom kanan
+   (ISO, Symmetry454, Romawi) */
+#outer-calendar .kol-kiri   { width: 27%; }
+#outer-calendar .kol-tengah { width: 33%; }
+#outer-calendar .kol-kanan  { width: 40%; }
+
 /* Minggu, libur nasional, hari raya komputus kalender utama */
 .angka-merah {
     color: #e73057;

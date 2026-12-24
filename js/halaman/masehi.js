@@ -176,48 +176,73 @@ function dataHari(jd, utama = "gregorian") {
     const kal = kalDasar(utama), kh = kalHuruf(utama);
     const d = jd2masehi(kal, jd), dh = jd2masehi(kh, jd);
     const huruf = hurufHariMasehi(kh, dh.tahun, dh.bulan, dh.tanggal);
-    const lain = kalLain(utama).map(k => `${daftar_kalenderMasehi[k].singkat} ${teksTanggalMasehi(k, jd, true)}`);
-    const iso = [`ISO ${teksISO(jd)}`];
-    if (utama !== "symmetry454") iso.push(`S454 ${teksTanggalMasehi("symmetry454", jd, true)}`);
     const j = jd2masehi("julian", jd);
     const r = tanggalRomawi(j.tahun, j.bulan, j.tanggal);
     const titik = ["kalendae", "nonae", "idus"].includes(r.jenis);
+    const num = utama === "romawi" ? teksTanggalRomawi(r, true) : d.tanggal;
+    // kalender lain: Romawi (basis Julian) menampilkan Gregorian dan Julian Terevisi
+    const lain = (utama === "romawi" ? ["gregorian", "julianTerevisi"] : kalLain(utama))
+        .map(k => teksTanggalMasehi(k, jd, true));
+    const p = pekanISO(jd);
+    // Romawi: tanpa nama bulan ("a.d. XIV Kal."); bila Romawi kalender utama,
+    // sisanya setelah angka besar ("Kal. Decembres") sehingga keduanya terbaca utuh
+    const penuh = teksTanggalRomawi(r);
+    const romawi = utama === "romawi"
+        ? penuh.slice(penuh.indexOf(num) + num.length).trim()
+        : penuh.slice(0, penuh.lastIndexOf(" "));
     return {
-        num: utama === "romawi" ? teksTanggalRomawi(r, true) : d.tanggal,
-        merah: merahHari(jd, utama),
-        titik: utama === "romawi" && titik,
-        huruf: `huruf <b class="${jd2hariPekan(jd) === 0 ? "huruf-dominikal" : ""}">${huruf.toLowerCase()}</b> &middot; hari ke-${d.hariKe}`,
-        lain: lain.join(" &middot; "),
-        iso: iso.join(" &middot; "),
-        romawi: utama === "romawi" ? `<b>${teksTanggalRomawi(r)}</b>` : teksTanggalRomawi(r),
+        num, merah: merahHari(jd, utama), titik: utama === "romawi" && titik,
+        huruf: `<b class="${jd2hariPekan(jd) === 0 ? "huruf-dominikal" : ""}">${huruf}</b>`,
+        hariKe: d.hariKe,
+        lain1: lain[0], lain2: lain[1],
+        iso: `${p.pekan}-${p.hari}`,
+        // Symmetry454, atau kalender lain ketiga bila utamanya Symmetry454
+        s454: utama === "symmetry454" ? lain[2] : teksTanggalMasehi("symmetry454", jd, true),
+        romawi,
         raya: hariRayaHari(jd).join(", "),
     };
 }
 
-// Isi satu sel: angka besar, huruf, tanggal lain, ISO dan Symmetry454, tanggal Romawi, hari raya
+// Isi satu sel, bertata letak seperti kalender Jawa: angka besar di tengah,
+// di kirinya huruf hari, hari ke-n, dan dua kalender lain; di kanannya tanggal
+// pekan ISO, Symmetry454, dan tanggal Romawi; hari raya di baris bawah
 function htmlTabelHari(f) {
     const p = isi => `<span class="pas">${isi ?? ""}</span>`;
     const kelas = ["angka-besar", f.merah === true ? "angka-merah" : "", f.titik === true ? "angka-titik" : ""].join(" ").trim();
     return `
     <table class="inner-table text-center align-middle table-borderless m-0 w-100 h-100">
-        <tr><td class="${kelas}">${f.num}</td></tr>
-        <tr><td>${p(f.huruf)}</td></tr>
-        <tr><td>${p(f.lain)}</td></tr>
-        <tr><td>${p(f.iso)}</td></tr>
-        <tr><td>${p(f.romawi)}</td></tr>
-        <tr><td class="hari-raya">${p(f.raya)}</td></tr>
+        <colgroup><col class="kol-kiri"><col class="kol-tengah"><col class="kol-kanan"></colgroup>
+        <tr>
+            <td class="kolom-kiri">${p(f.huruf)}</td>
+            <td rowspan="4" class="${kelas}">${p(f.num)}</td>
+            <td class="kolom-kanan">${p(f.iso)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.hariKe)}</td>
+            <td class="kolom-kanan">${p(f.s454)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.lain1)}</td>
+            <td class="kolom-kanan">${p(f.romawi)}</td>
+        </tr>
+        <tr>
+            <td class="kolom-kiri">${p(f.lain2)}</td>
+            <td class="kolom-kanan"></td>
+        </tr>
+        <tr><td colspan="3" class="hari-raya">${p(f.raya)}</td></tr>
     </table>
     `;
 }
 
 // Legenda: contoh sel yang memberi nama tiap petak
 function htmlLegenda(utama = "gregorian") {
+    const lain = (utama === "romawi" ? ["gregorian", "julianTerevisi"] : kalLain(utama))
+        .map(k => daftar_kalenderMasehi[k].nama.toLowerCase());
     return htmlTabelHari({
         num: utama === "romawi" ? "a.d." : "t",
-        huruf: "huruf hari &middot; hari ke-n",
-        lain: kalLain(utama).map(k => daftar_kalenderMasehi[k].nama.toLowerCase()).join(" &middot; "),
-        iso: utama === "symmetry454" ? "pekan ISO" : "pekan ISO &middot; symmetry454",
-        romawi: "tanggal Romawi", raya: "hari raya &middot; libur",
+        huruf: "huruf", hariKe: "hari ke-n", lain1: lain[0], lain2: lain[1],
+        iso: "pekan-hari ISO", s454: utama === "symmetry454" ? lain[2] : "symmetry454",
+        romawi: utama === "romawi" ? "acuan Romawi" : "tanggal Romawi", raya: "hari raya &middot; libur",
     });
 }
 
