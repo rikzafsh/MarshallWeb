@@ -10,6 +10,8 @@
 //     Suartha dihitung satu suara; daftar abjad Wisma satu suara dengan Rawi);
 //   - larangan umum (umum -1) dengan kegunaan baik tertentu: yang baik menjadi
 //     pengecualian (lihat nilaiDewasaBali).
+//   - pantangan saḍwara (Wisma) tidak dipakai: siklus 6 hari dinilai lewat
+//     jĕjĕpan saja (iṅkĕl dan jĕjĕpan patră di aturan Suartha), agar tidak ganda.
 // Usulan dibuat oleh: node alat/banding-kegunaan-dewasa.js --usul, lalu
 // disaring dari salah kenal kata kunci; sumber = sumber yang mendukung tiap
 // perubahan (+id baik, -id buruk, +umum / -umum).
