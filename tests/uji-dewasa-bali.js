@@ -40,7 +40,7 @@ function cek(nama, kondisi, info = "") {
         }
     }
     const web = D.filter(d => !d.sumber).length, buku = D.filter(d => d.sumber).length;
-    cek(`${web} dewasa dari web + ${buku} dari buku, semua syarat sah`, web === 220 && buku === 34 && !salah.length, salah.slice(0, 5).join("; "));
+    cek(`${web} dewasa dari web + ${buku} dari buku, semua syarat sah`, web === 220 && buku === 36 && !salah.length, salah.slice(0, 5).join("; "));
     cek("nama dewasa tidak kembar", new Set(D.map(d => d.nama)).size === D.length);
     const id = new Set(K.flatMap(g => g.items.map(k => k.id)));
     const asing = D.flatMap(d => [...d.baik, ...d.buruk]).filter(x => !id.has(x));
@@ -123,7 +123,21 @@ function cek(nama, kondisi, info = "") {
         if (h) nPT++;
     }
     cek(`prok tawok (buku) tepat pada harinya (${nPT} hari 2000-2039)`, !salahPT && nPT > 0, `(${salahPT})`);
-    cek("dewasa buku bertanda sumber", D.filter(d => d.sumber).every(d => /WARIGA|Wariga Siddhi|Suartha/.test(d.sumber)));
+    cek("dewasa buku bertanda sumber", D.filter(d => d.sumber).every(d => /WARIGA|Wariga Siddhi|Suartha|Marayana/.test(d.sumber)));
+    // sĕdină: neptu (urip saptawara + pañcawara) sama dengan sĕmut sĕdulur (13) atau kală gotoṅan (14),
+    // di luar tiga hari berturut-turutnya; Januari 2021 menurut kalender Marayana
+    const URIP7 = [0, 5, 4, 3, 7, 8, 6, 9], URIP5 = [0, 5, 9, 7, 4, 8];
+    let salahSedina = 0;
+    for (let jd = c.greg2JD(2000, 1, 1); jd < c.greg2JD(2001, 1, 1); jd++) {
+        const n = URIP7[c.jd2w7(jd)] + URIP5[c.jd2w5(jd)];
+        const s13 = ada(jd, "sĕmut sĕdulur"), s14 = ada(jd, "kală gotoṅan");
+        if (ada(jd, "sĕmut sĕdulur sĕdină") !== (n === 13 && !s13) || ada(jd, "kală gotoṅan sĕdină") !== (n === 14 && !s14)) salahSedina++;
+        if ((n === 13) !== (s13 || ada(jd, "sĕmut sĕdulur sĕdină")) || (n === 14) !== (s14 || ada(jd, "kală gotoṅan sĕdină"))) salahSedina++;
+    }
+    const jan = t => c.greg2JD(2021, 1, t);
+    cek("sĕmut sĕdulur dan kală gotoṅan sĕdină: neptu 13/14 di luar tiga hari berturut-turut (2000; 11 dan 27 Januari 2021)",
+        !salahSedina && ada(jan(11), "sĕmut sĕdulur sĕdină") && ada(jan(27), "kală gotoṅan sĕdină")
+        && [22, 23, 24].every(t => ada(jan(t), "sĕmut sĕdulur")) && [29, 30, 31].every(t => ada(jan(t), "kală gotoṅan")), `(${salahSedina})`);
 }
 
 // 2d. Aturan dewasa ayu per kegiatan (Suartha)

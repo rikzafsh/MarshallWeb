@@ -140,7 +140,7 @@ const ADAPTOR_BALI = {
         dan pañcawară.`,
         `<b>Wewaran.</b> Triwară merah: pasah atau kajĕṅ kliwon; pañcawară merah: kajĕṅ kliwon.`,
         `<b>Dewasa</b> (gaya kalender Suartha). <span class="dewasa-tebal">tebal hitam</span>: nagă naut;
-        <span class="dewasa-tebal-merah">tebal merah</span>: sĕmut sĕdulur, kală gotoṅan; miring: dewasa karena taṅgal,
+        <span class="dewasa-tebal-merah">tebal merah</span>: sĕmut sĕdulur, kală gotoṅan (juga yang sĕdină); miring: dewasa karena taṅgal,
         <span class="dewasa-penanggal">merah</span> pĕnaṅgal dan <span class="dewasa-pangelong">hitam</span> paṅĕloṅ;
         tegak: dewasa lain, lalu dewasa khas Wariga Krimping. Sifat (ayu, campur, ala) tampil saat penunjuk diarahkan.
         "Baik untuk" dihitung dari dewasa hari itu (skor ${DEWASA_SKOR_MINIMAL} ke atas, tanpa larangan).`,

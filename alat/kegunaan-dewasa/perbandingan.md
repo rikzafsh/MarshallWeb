@@ -1938,6 +1938,16 @@ Kode program: `+` baik, `−` buruk (larangan), `+u`/`−u` baik/buruk umum, `+?
 - **program** (ala, Suartha): baik: –; buruk: –
 - (tidak ada di sumber mana pun)
 
+### sĕmut sĕdulur sĕdină
+
+- **program** (campur, Marayana): baik: rapat, peraturan, persahabatan; buruk: Pitra Yadnya, ngaben
+- (tidak ada di sumber mana pun)
+
+### kală gotoṅan sĕdină
+
+- **program** (campur, Marayana): baik: memulai usaha, berdagang, rapat, peraturan, persahabatan; buruk: Pitra Yadnya, ngaben
+- (tidak ada di sumber mana pun)
+
 ## 3. Dewasa dari sumber yang belum ada di program
 
 - **Kala Agung** (rawi, gina, wisma): rawi: buruk bepergian menuju / berhadapan dengan letak Kala Agung / gina: buruk menuju tempat kala agung / wisma: buruk bepergian berhadapan (dengan arahnya)

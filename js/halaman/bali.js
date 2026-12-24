@@ -346,10 +346,11 @@ function blokRahinan(jdAwal, jdAkhir, utama) {
 //   hari     nama hari menurut taṅgal
 //   ngunya   saptawara dan ṅuñă dină; ratu, rasi harian (primbon/wariga-krimping.js)
 //   dewasa   gaya kalender Suartha (css/kalender-bali.css): tebal untuk nagă naut
-//            (hitam), sĕmut sĕdulur dan kală gotoṅan (merah); miring untuk dewasa
+//            (hitam), sĕmut sĕdulur dan kală gotoṅan (juga yang sĕdină; merah); miring untuk dewasa
 //            karena taṅgal (merah pĕnaṅgal, hitam paṅĕloṅ); lalu dewasa lain dan
 //            dewasa khas Wariga Krimping. Sifat (ayu, campur, ala) di tooltip.
-const DEWASA_TEBAL_BALI = { "nagă naut": "dewasa-tebal", "sĕmut sĕdulur": "dewasa-tebal-merah", "kală gotoṅan": "dewasa-tebal-merah" };
+const DEWASA_TEBAL_BALI = { "nagă naut": "dewasa-tebal", "sĕmut sĕdulur": "dewasa-tebal-merah", "kală gotoṅan": "dewasa-tebal-merah",
+    "sĕmut sĕdulur sĕdină": "dewasa-tebal-merah", "kală gotoṅan sĕdină": "dewasa-tebal-merah" };
 function dewasaHariBali(jd) {
     const wk = jd2warigaKrimping(jd), tanggal = dewasaTanggalBali(jd);
     const tithi = sakaBali2tanggalParo(jd2sakaBali(jd)).map(tanggalParo2tithi);

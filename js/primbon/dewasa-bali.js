@@ -3,7 +3,7 @@
 //
 // Dibuat oleh alat/bangun-dewasa-bali.js dari tabel "Wewaran Penyusun Ala-Ayuning
 // Dewasa" Kalender Bali Digital (kalenderbali.org/referensialaayu.php), ditambah
-// dewasa dari buku WARIGA, Wariga Siddhi, dan kalender Suartha (alat/dewasa-bali-tambahan.json; kolom
+// dewasa dari buku WARIGA, Wariga Siddhi, kalender Suartha dan Marayana (alat/dewasa-bali-tambahan.json; kolom
 // sumber). Jangan disunting langsung; perbaiki alat itu lalu bangun ulang.
 //
 // DEWASA_BALI: [{ nama, sumber?, sifat (ayu | ala | campur), syarat: [alternatif], baik: [id],
@@ -272,7 +272,9 @@ const DEWASA_BALI = [
   {"nama":"basah gĕdé","sumber":"Suartha","sifat":"ayu","syarat":[{"wuku":1},{"wuku":9},{"wuku":20},{"wuku":21},{"wuku":26},{"wuku":27},{"wuku":30}],"baik":["menanam_padi","menanam_palawija"],"buruk":[],"umum":0},
   {"nama":"basah cĕnik","sumber":"Suartha","sifat":"ayu","syarat":[{"wuku":2},{"wuku":4},{"wuku":5},{"wuku":6},{"wuku":7},{"wuku":8},{"wuku":13},{"wuku":14},{"wuku":15},{"wuku":19},{"wuku":25}],"baik":[],"buruk":[],"umum":0},
   {"nama":"éhĕp","sumber":"Suartha","sifat":"campur","syarat":[{"wuku":1},{"wuku":4},{"wuku":9},{"wuku":20},{"wuku":26},{"wuku":27},{"wuku":30}],"baik":[],"buruk":[],"umum":0},
-  {"nama":"wuku kală pati","sumber":"Suartha","sifat":"ala","syarat":[{"wuku":5},{"wuku":11},{"wuku":23},{"wuku":28},{"wuku":29}],"baik":[],"buruk":[],"umum":0}
+  {"nama":"wuku kală pati","sumber":"Suartha","sifat":"ala","syarat":[{"wuku":5},{"wuku":11},{"wuku":23},{"wuku":28},{"wuku":29}],"baik":[],"buruk":[],"umum":0},
+  {"nama":"sĕmut sĕdulur sĕdină","sumber":"Marayana","sifat":"campur","syarat":[{"w7":2,"w5":2},{"w7":5,"w5":1}],"baik":["pertemuan"],"buruk":["pitra_yadnya"],"umum":0},
+  {"nama":"kală gotoṅan sĕdină","sumber":"Marayana","sifat":"campur","syarat":[{"w7":4,"w5":3}],"baik":["usaha_dagang","pertemuan"],"buruk":["pitra_yadnya"],"umum":0}
 ];
 
 const DAFTAR_KEGIATAN_BALI = [

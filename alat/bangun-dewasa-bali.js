@@ -229,7 +229,7 @@ const EJAAN = {
     wisesa: "wisésă", wredhi: "wrĕdi",
     // dewasa tambahan (buku)
     kekeran: "kĕkĕran", pamelastali: "pamĕlastali", werdibakti: "wĕrdibakti", pagerwesi: "pagĕrwĕsi",
-    setra: "sĕtră", waspanganten: "waspaṅantĕn", angsa: "aṅsă", gede: "gĕdé", cenik: "cĕnik", ehep: "éhĕp",
+    setra: "sĕtră", waspanganten: "waspaṅantĕn", angsa: "aṅsă", gede: "gĕdé", cenik: "cĕnik", ehep: "éhĕp", sedina: "sĕdină",
 };
 const ejaKata = k => EJAAN[k] ?? k.replace(/ng/g, "ṅ").replace(/ny/g, "ñ").replace(/a$/, "ă");
 const ejaNama = nama => nama.toLowerCase().split(/([\s,/-]+)/).map((k, i) => i % 2 ? k : ejaKata(k)).join("");
@@ -276,7 +276,7 @@ function main() {
         "//",
         "// Dibuat oleh alat/bangun-dewasa-bali.js dari tabel \"Wewaran Penyusun Ala-Ayuning",
         "// Dewasa\" Kalender Bali Digital (kalenderbali.org/referensialaayu.php), ditambah",
-        "// dewasa dari buku WARIGA, Wariga Siddhi, dan kalender Suartha (alat/dewasa-bali-tambahan.json; kolom",
+        "// dewasa dari buku WARIGA, Wariga Siddhi, kalender Suartha dan Marayana (alat/dewasa-bali-tambahan.json; kolom",
         "// sumber). Jangan disunting langsung; perbaiki alat itu lalu bangun ulang.",
         "//",
         "// DEWASA_BALI: [{ nama, sumber?, sifat (ayu | ala | campur), syarat: [alternatif], baik: [id],",

@@ -5,7 +5,8 @@
     "Hanya aturannya yang dicatat; kegunaan ditulis sebagai id kegiatan, '*yadnya' = semua upacara yadnya.",
     "syarat memakai kata penyusun yang sama dengan halaman web (lihat KATA); bila berbeda dengan web, web didahulukan.",
     "Suartha: kalender Bali karya Drs. I Gusti Nyoman Suartha (ala-ayuning dewasa wuku); sifat ditulis langsung bila tidak tersirat dari kegunaan.",
-    "Prok Tawok: buku menulis 'Sasih IX,X - Tumpek Wayang', dibaca IV,X (pola pasangan sasih n dan n+6)."
+    "Prok Tawok: buku menulis 'Sasih IX,X - Tumpek Wayang', dibaca IV,X (pola pasangan sasih n dan n+6).",
+    "Marayana: kalender I Gede Marayana. Semut Sedulur Sedina dan Kala Gotongan Sedina = hari lain dengan neptu sama (13 dan 14) di luar tiga hari berturut-turut; kegunaannya mengikuti dewasa induknya."
   ],
   "dewasa": [
     { "nama": "Sona Angsa", "sumber": "WARIGA; Wariga Siddhi", "syarat": ["Kajeng Urukung", "Kajeng Maulu"], "baik": ["menanam_padi", "lumbung_dapur"] },
@@ -86,6 +87,8 @@
     { "nama": "Basah Gede", "sumber": "Suartha", "syarat": ["Sinta", "Julungwangi", "Medangkungan", "Matal", "Ugu", "Wayang", "Watugunung"], "baik": ["menanam_padi", "menanam_palawija"] },
     { "nama": "Basah Cenik", "sumber": "Suartha", "syarat": ["Landep", "Kulantir", "Tolu", "Gumbreg", "Wariga", "Warigadean", "Langkir", "Medangsia", "Pujut", "Tambir", "Bala"] },
     { "nama": "Ehep", "sumber": "Suartha", "syarat": ["Sinta", "Kulantir", "Julungwangi", "Medangkungan", "Ugu", "Wayang", "Watugunung"], "sifat": "campur" },
-    { "nama": "Wuku Kala Pati", "sumber": "Suartha", "syarat": ["Tolu", "Dunggulan", "Menail", "Kulawu", "Dukut"], "sifat": "ala" }
+    { "nama": "Wuku Kala Pati", "sumber": "Suartha", "syarat": ["Tolu", "Dunggulan", "Menail", "Kulawu", "Dukut"], "sifat": "ala" },
+    { "nama": "Semut Sedulur Sedina", "sumber": "Marayana", "syarat": ["Soma Paing", "Wraspati Umanis"], "baik": ["pertemuan"], "buruk": ["pitra_yadnya"], "sifat": "campur" },
+    { "nama": "Kala Gotongan Sedina", "sumber": "Marayana", "syarat": ["Buda Pon"], "baik": ["usaha_dagang", "pertemuan"], "buruk": ["pitra_yadnya"], "sifat": "campur" }
   ]
 }
