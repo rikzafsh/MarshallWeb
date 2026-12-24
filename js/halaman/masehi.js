@@ -41,7 +41,7 @@ function tahunHuruf(kal, tahun) {
 function rentangKal(kal, jdAwal, jdAkhir, huruf = kal !== "symmetry454") {
     const a = jd2masehi(kal, jdAwal), z = jd2masehi(kal, jdAkhir);
     const th = t => huruf ? tahunHuruf(kal, t) : teksTahunMasehi(t);
-    const bln = b => daftar_bulanGreg[b];
+    const bln = b => `${superscript(b)}${daftar_bulanGreg[b]}`;
     if (a.tahun !== z.tahun) return `${a.tanggal} ${bln(a.bulan)} ${th(a.tahun)} &ndash; ${z.tanggal} ${bln(z.bulan)} ${th(z.tahun)}`;
     if (a.bulan !== z.bulan) return `${a.tanggal} ${bln(a.bulan)} &ndash; ${z.tanggal} ${bln(z.bulan)} ${th(a.tahun)}`;
     return `${a.tanggal}&ndash;${z.tanggal} ${bln(a.bulan)} ${th(a.tahun)}`;
@@ -64,7 +64,7 @@ function teksAUC(tahunJulian) {
     return auc > 0 ? `${angkaRomawi(auc)} a.u.c. (${auc})` : `${auc} a.u.c.`;
 }
 
-const hariKe7 = jd => jd2hariPekan(jd) + 1;          // 1 = Minggu … 7 = Sabtu
+const hariKe7 = jd => jd2hariPekan(jd) + 1;          // 1 = Ahad … 7 = Sabtu
 
 // Hari raya pada jd: libur nasional pasti, lalu hari raya komputus; hari raya
 // yang sama pada kedua komputus ditulis sekali
@@ -79,7 +79,7 @@ function hariRayaHari(jd) {
     return [...libur.map(l => `<span class="libur">${l}</span>`), ...nama];
 }
 
-// Angka merah: Minggu, libur nasional, atau hari raya komputus kalender utama
+// Angka merah: Ahad, libur nasional, atau hari raya komputus kalender utama
 function merahHari(jd, utama) {
     const komputus = ["julian", "romawi"].includes(utama) ? "julian" : "gregorian";
     return jd2hariPekan(jd) === 0 || jd2liburNasional(jd).length > 0
@@ -112,7 +112,13 @@ function htmlKolomKal(kal, jdAwal, jdAkhir) {
 // Kolom Romawi: tanggal Romawi di ujung bulan dan tahun AUC
 function htmlKolomRomawi(jdAwal, jdAkhir) {
     const t = jd => jd2masehi("julian", jd).tahun;
-    return `${teksRomawi(jdAwal)} &ndash; ${teksRomawi(jdAkhir)}<br>
+    // nomor bulan acuan sebagai superskrip sebelum nama bulan Latin
+    const bernomorRomawi = jd => {
+        const j = jd2masehi("julian", jd), r = tanggalRomawi(j.tahun, j.bulan, j.tanggal);
+        const t = teksTanggalRomawi(r), i = t.lastIndexOf(" ") + 1;
+        return `${t.slice(0, i)}${superscript(r.bulanAcuan)}${t.slice(i)}`;
+    };
+    return `${bernomorRomawi(jdAwal)} &ndash; ${bernomorRomawi(jdAkhir)}<br>
         ${rentangNilai(teksAUC(t(jdAwal)), teksAUC(t(jdAkhir)))}`;
 }
 

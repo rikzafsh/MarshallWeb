@@ -2,7 +2,7 @@
 
 // =============================================================================
 // data/nama-masehi.js - nama untuk kalender Masehi dan penanggalan Romawi
-// (indeks 0 kosong; bulan 1-12, hari 1 = Minggu sampai 7 = Sabtu)
+// (indeks 0 kosong; bulan 1-12, hari 1 = Ahad sampai 7 = Sabtu)
 // =============================================================================
 
 // Nama bulan Latin: nominatif (nama bulan), ablatif (pada hari Kalendae, Nonae,
@@ -17,7 +17,7 @@ const daftar_bulanLatinAkusatif = ["", "Ianuarias", "Februarias", "Martias", "Ap
     "Iulias", "Augustas", "Septembres", "Octobres", "Novembres", "Decembres", "Quinctiles", "Sextiles"];
 
 // Nama hari: Indonesia, Latin (planet), dan gerejawi (feria)
-const daftar_hariMasehi = ["", "Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+const daftar_hariMasehi = ["", "Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
 const daftar_hariLatin = ["", "dies Solis", "dies Lunae", "dies Martis", "dies Mercurii",
     "dies Iovis", "dies Veneris", "dies Saturni"];
 const daftar_hariGerejawi = ["", "Dominica", "feria II", "feria III", "feria IV",

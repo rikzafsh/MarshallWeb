@@ -24,14 +24,14 @@
 // setiap bulan dan tahun mulai hari Senin; tahun kabisat (52 dari tiap 293 tahun,
 // (52 × tahun + 146) mod 293 < 52) mendapat satu pekan tambahan di Desember.
 //
-// Tanggal pekan ISO 8601: tahun ISO, pekan 1-53, hari 1 (Senin) - 7 (Minggu).
+// Tanggal pekan ISO 8601: tahun ISO, pekan 1-53, hari 1 (Senin) - 7 (Ahad).
 //
 // Era berbasis Gregorian: Holosen (tahun + 10000), Jepang (nengō sejak 1873),
 // tahun takhta Britania (sejak George III), Minguo (Republik Tiongkok, sejak 1912),
 // dan Buddha Thai (tahun + 543, sejak tahun baru 1 Januari 1941).
 //
 // Huruf dominikal: huruf A-G diberikan berurutan pada tanggal tahun biasa
-// (1 Januari = A); huruf hari Minggu adalah huruf dominikal tahun itu. Tahun
+// (1 Januari = A); huruf hari Ahad adalah huruf dominikal tahun itu. Tahun
 // kabisat mempunyai dua huruf: yang kedua berlaku mulai 25 Februari, karena
 // 24 dan 25 Februari memakai huruf yang sama (f), seperti Calendarium 1582.
 //

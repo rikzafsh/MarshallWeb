@@ -109,7 +109,7 @@ const ADAPTOR_MASEHI = {
     keterangan: [
         `<b>Kalender.</b> Gregorian, Julian, dan Julian Terevisi dihitung proleptik dengan tahun astronomis
         (0 = 1 SM). Tanggal Romawi memakai bulan Julian dengan tahun ab urbe condita (a.u.c.).`,
-        `<b>Huruf hari.</b> Huruf a&ndash;g diberikan berurutan mulai 1 Januari; huruf hari Minggu adalah huruf
+        `<b>Huruf hari.</b> Huruf a&ndash;g diberikan berurutan mulai 1 Januari; huruf hari Ahad adalah huruf
         dominikal tahun itu. Tahun kabisat mempunyai dua huruf dominikal; yang kedua berlaku mulai 25 Februari.`,
         `<b>Symmetry454 dan ISO.</b> Symmetry454 (Irv Bromberg) membagi tahun menjadi bulan 4-5-4 pekan yang
         selalu mulai Senin; tahun kabisatnya mendapat satu pekan di Desember. Tanggal pekan ISO 8601 ditulis
