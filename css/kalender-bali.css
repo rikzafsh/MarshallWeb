@@ -20,14 +20,26 @@
     color: #000;
 }
 
-/* Ala-ayuning dewasa: ala merah, campur merah tua, ayu hitam */
-.dewasa-ala {
+/* Ala-ayuning dewasa, gaya kalender Suartha: tebal untuk nagă naut (hitam), sĕmut
+   sĕdulur dan kală gotoṅan (merah); miring untuk dewasa karena taṅgal (merah
+   pĕnaṅgal, hitam paṅĕloṅ); tegak hitam untuk dewasa lain */
+.dewasa-tebal {
+    font-weight: bold;
+    color: #000;
+}
+.dewasa-tebal-merah {
+    font-weight: bold;
     color: #e73057;
 }
-.dewasa-campur {
-    color: #8b1a2e;
+.dewasa-penanggal {
+    font-style: italic;
+    color: #e73057;
 }
-.dewasa-ayu {
+.dewasa-pangelong {
+    font-style: italic;
+    color: #000;
+}
+.dewasa-lain {
     color: #000;
 }
 

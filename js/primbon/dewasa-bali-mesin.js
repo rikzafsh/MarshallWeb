@@ -67,6 +67,18 @@ function jd2dewasaBali(jd) {
   return hasil;
 }
 
+// Dewasa hari itu yang jatuh karena taṅgal: Map nama → "penanggal" | "pangelong"
+// (alternatif syarat yang cocok memuat penanggal/purnama atau pangelong/tilem).
+function dewasaTanggalBali(jd) {
+  const u = _dewasaUnsur(jd2midnight(jd)), hasil = new Map();
+  for (const d of jd2dewasaBali(jd)) {
+    const cocok = d.syarat.filter(s => _dewasaCocok(s, u));
+    if (cocok.some(s => "penanggal" in s || s.purnama)) hasil.set(d.nama, "penanggal");
+    else if (cocok.some(s => "pangelong" in s || s.tilem)) hasil.set(d.nama, "pangelong");
+  }
+  return hasil;
+}
+
 // Penilaian satu hari untuk satu kegiatan:
 //   { skor, baik: [nama dewasa], umum: [ayu-umum], ala: [ala-umum], larangan: [nama dewasa] }
 const _dewasaInduk = (() => {

@@ -345,20 +345,25 @@ function blokRahinan(jdAwal, jdAkhir, utama) {
 //   tithi    tiŧi dengan urip ("…/…" pada ṅunaratri)
 //   hari     nama hari menurut taṅgal
 //   ngunya   saptawara dan ṅuñă dină; ratu, rasi harian (primbon/wariga-krimping.js)
-//   dewasa   dewasa ayu, khas Wariga Krimping, campur, ala; warnanya menurut sifat
-//            (css/kalender-bali.css)
+//   dewasa   gaya kalender Suartha (css/kalender-bali.css): tebal untuk nagă naut
+//            (hitam), sĕmut sĕdulur dan kală gotoṅan (merah); miring untuk dewasa
+//            karena taṅgal (merah pĕnaṅgal, hitam paṅĕloṅ); lalu dewasa lain dan
+//            dewasa khas Wariga Krimping. Sifat (ayu, campur, ala) di tooltip.
+const DEWASA_TEBAL_BALI = { "nagă naut": "dewasa-tebal", "sĕmut sĕdulur": "dewasa-tebal-merah", "kală gotoṅan": "dewasa-tebal-merah" };
 function dewasaHariBali(jd) {
-    const wk = jd2warigaKrimping(jd), dewasa = jd2dewasaBali(jd);
+    const wk = jd2warigaKrimping(jd), tanggal = dewasaTanggalBali(jd);
     const tithi = sakaBali2tanggalParo(jd2sakaBali(jd)).map(tanggalParo2tithi);
-    const html = d => `<span class="dewasa-${d.sifat}">${d.nama}</span>`;
+    const kelas = d => DEWASA_TEBAL_BALI[d.nama] || (tanggal.has(d.nama) ? "dewasa-" + tanggal.get(d.nama) : "dewasa-lain");
+    const urutan = { "dewasa-tebal": 0, "dewasa-tebal-merah": 0, "dewasa-penanggal": 1, "dewasa-pangelong": 1, "dewasa-lain": 2 };
+    const dewasa = jd2dewasaBali(jd).map(d => ({ d, k: kelas(d) })).sort((a, b) => urutan[a.k] - urutan[b.k]);
+    const html = ({ d, k }) => `<span class="${k}" title="${d.sifat}">${d.nama}</span>`;
     return {
         tithi: tithi.map(t => t.nama + subscript(t.urip)).join("/"),
         hari: tithi.map(t => daftar_hariTanggalBali[t.hari]).join("/"),
         ngunya: `${daftar_saptawaraBali[jd2w7(jd)]} ṅuñă ${daftar_saptawaraBali[wk.ngunya]}`,
         ratu: wk.ratu || "",
         rasi: daftar_rasiHarianBali[wk.rasi],
-        dewasa: [...dewasa.filter(d => d.sifat === "ayu").map(html), ...wk.dewasa,
-            ...dewasa.filter(d => d.sifat === "campur").map(html), ...dewasa.filter(d => d.sifat === "ala").map(html)],
+        dewasa: [...dewasa.map(html), ...wk.dewasa],
     };
 }
 
