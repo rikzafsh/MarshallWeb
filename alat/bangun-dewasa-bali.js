@@ -198,7 +198,7 @@ function bacaTambahan(tidakDikenal) {
         .map(x => { if (!id.has(x)) throw new Error(`kegiatan tidak dikenal: ${x}`); return x; });
     return sumber.dewasa.map(e => ({
         nama: e.nama, sumber: e.sumber, syarat: e.syarat.map(s => uraiSyarat(s, tidakDikenal)),
-        baik: urai(e.baik), buruk: urai(e.buruk), umum: e.umum ?? 0,
+        baik: urai(e.baik), buruk: urai(e.buruk), umum: e.umum ?? 0, sifat: e.sifat,
     }));
 }
 const sifatDari = g => {
@@ -229,7 +229,7 @@ const EJAAN = {
     wisesa: "wisésă", wredhi: "wrĕdi",
     // dewasa tambahan (buku)
     kekeran: "kĕkĕran", pamelastali: "pamĕlastali", werdibakti: "wĕrdibakti", pagerwesi: "pagĕrwĕsi",
-    setra: "sĕtră", waspanganten: "waspaṅantĕn", angsa: "aṅsă",
+    setra: "sĕtră", waspanganten: "waspaṅantĕn", angsa: "aṅsă", gede: "gĕdé", cenik: "cĕnik", ehep: "éhĕp",
 };
 const ejaKata = k => EJAAN[k] ?? k.replace(/ng/g, "ṅ").replace(/ny/g, "ñ").replace(/a$/, "ă");
 const ejaNama = nama => nama.toLowerCase().split(/([\s,/-]+)/).map((k, i) => i % 2 ? k : ejaKata(k)).join("");
@@ -250,7 +250,7 @@ function main() {
     for (const e of bacaTambahan(tidakDikenal)) {
         const nama = ejaNama(e.nama);
         if (namaWeb.has(nama)) continue;                              // web didahulukan
-        data.push({ nama, sumber: e.sumber, sifat: sifatDari(e), syarat: e.syarat, baik: e.baik, buruk: e.buruk, umum: e.umum });
+        data.push({ nama, sumber: e.sumber, sifat: e.sifat ?? sifatDari(e), syarat: e.syarat, baik: e.baik, buruk: e.buruk, umum: e.umum });
     }
 
     if (opsi.includes("--periksa")) {
@@ -276,7 +276,7 @@ function main() {
         "//",
         "// Dibuat oleh alat/bangun-dewasa-bali.js dari tabel \"Wewaran Penyusun Ala-Ayuning",
         "// Dewasa\" Kalender Bali Digital (kalenderbali.org/referensialaayu.php), ditambah",
-        "// dewasa dari buku WARIGA dan Wariga Siddhi (alat/dewasa-bali-tambahan.json; kolom",
+        "// dewasa dari buku WARIGA, Wariga Siddhi, dan kalender Suartha (alat/dewasa-bali-tambahan.json; kolom",
         "// sumber). Jangan disunting langsung; perbaiki alat itu lalu bangun ulang.",
         "//",
         "// DEWASA_BALI: [{ nama, sumber?, sifat (ayu | ala | campur), syarat: [alternatif], baik: [id],",

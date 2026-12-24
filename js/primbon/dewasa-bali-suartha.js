@@ -168,7 +168,7 @@ const KELOMPOK_SUARTHA = {
   "dewasa amĕrtă": () => DEWASA_BALI.filter(d => d.sifat === "ayu" && /^amĕrtă/.test(d.nama)).map(d => d.nama),
 };
 
-const BELUM_DIKETAHUI_SUARTHA = ["basah cĕnik", "basah gĕdé", "kală kutilă muṅgah", "kală kutilă turun", "kală mapas",
+const BELUM_DIKETAHUI_SUARTHA = ["kală kutilă muṅgah", "kală kutilă turun", "kală mapas",
   "suduk ragă", "suduk rabi"];
 
 // ---- Aturan per kegiatan ----

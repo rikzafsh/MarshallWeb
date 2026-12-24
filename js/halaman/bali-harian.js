@@ -87,7 +87,7 @@ const ADAPTOR_BALI = {
                 ["saptawară", `${daftar_saptawaraBali[jd2w7(jd)]}${subscript(neptu_saptawara[jd2w7(jd)])}`],
                 ["aṣṭawară", f.astawara], ["saṅawară", f.sangawara], ["dasawară", f.dasawara]] },
             { judul: "pawukon", baris: [
-                ["wuku", wukuPanjangBali(jd)], ["iṅkĕl", daftar_ingkel[jd2ingkel(jd)]],
+                ["wuku", wukuPanjangBali(jd)], ["lintaṅ wuku", daftar_lintangWukuBali[jd2wuku(jd)]], ["iṅkĕl", daftar_ingkel[jd2ingkel(jd)]],
                 ["jĕjĕpan-iṅkĕl", f.jejepan], ["pañcasudă", f.pancasuda], ["rakam", f.rakam],
                 ["pararasan", f.pararasan], ["lintaṅ", f.lintang], ["watĕk", f.watek],
                 ["éka jală rsi", f.ekaJalaRsi], ["pratithi", f.pratithi]] },

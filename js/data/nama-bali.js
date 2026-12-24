@@ -52,6 +52,11 @@ const daftar_paarasanBali = ["pararasan",
   "aras tudiṅ", "aras kĕmbaṅ", "laku bintaṅ", "laku bulan", "laku suryă",
   "laku air", "laku bumi", "laku api", "laku aṅin", "laku paṇḍită sakti"];
 
+// Lintang wuku (ala-ayuning dewasa wuku, kalender Suartha), indeks = nomor wuku
+const daftar_lintangWukuBali = ["lintaṅ wuku",
+  "eraṅ-eraṅ", "tejă", "bade", "kukus", "lawean", "puwuh", "waraṅan", "margă", "aṅin", "salah ukur",
+  "taṅis", "kukus", "uluku", "siaṅan", "dĕpat", "prahu pĕgat", "salah ukur", "kiriman", "gowaṅ", "kĕndi",
+  "tambak", "waraṅan", "deliṅ", "kumbă", "kumbă", "pĕdati", "werayaṅ", "uluku", "kumbă", "bade"];
 const daftar_lintangBali = ["lintaṅ",
   "gajah", "kiriman", "juṅ sarat", "atiwă-tiwă", "saṅkă tikĕl", "bubu boloṅ", "suṅĕṅé",
   "uluku", "pĕdati", "kudă", "gajah mină", "badé", "magĕlut", "pagĕlaṅan",

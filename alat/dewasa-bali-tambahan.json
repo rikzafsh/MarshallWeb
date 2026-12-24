@@ -4,6 +4,7 @@
     "Sumber: WARIGA (bahan ajar, Bab III Padewasaan) dan Wariga Siddhi (Yayasan Puri Kauhan Ubud, 2023).",
     "Hanya aturannya yang dicatat; kegunaan ditulis sebagai id kegiatan, '*yadnya' = semua upacara yadnya.",
     "syarat memakai kata penyusun yang sama dengan halaman web (lihat KATA); bila berbeda dengan web, web didahulukan.",
+    "Suartha: kalender Bali karya Drs. I Gusti Nyoman Suartha (ala-ayuning dewasa wuku); sifat ditulis langsung bila tidak tersirat dari kegunaan.",
     "Prok Tawok: buku menulis 'Sasih IX,X - Tumpek Wayang', dibaca IV,X (pola pasangan sasih n dan n+6)."
   ],
   "dewasa": [
@@ -81,6 +82,10 @@
     { "nama": "Wuku Lanus", "sumber": "Wariga Siddhi", "syarat": ["Ukir", "Sungsang", "Dunggulan", "Kuningan", "Krulut", "Merakih", "Uye", "Menail", "Prangbakat", "Kulawu", "Dukut"],
       "baik": ["menanam_padi"] },
     { "nama": "Untal Galung", "sumber": "Wariga Siddhi", "syarat": ["Dunggulan", "Kuningan", "Langkir", "Medangsia", "Pujut", "Pahang"],
-      "buruk": ["pawiwahan"] }
+      "buruk": ["pawiwahan"] },
+    { "nama": "Basah Gede", "sumber": "Suartha", "syarat": ["Sinta", "Julungwangi", "Medangkungan", "Matal", "Ugu", "Wayang", "Watugunung"], "baik": ["menanam_padi", "menanam_palawija"] },
+    { "nama": "Basah Cenik", "sumber": "Suartha", "syarat": ["Landep", "Kulantir", "Tolu", "Gumbreg", "Wariga", "Warigadean", "Langkir", "Medangsia", "Pujut", "Tambir", "Bala"] },
+    { "nama": "Ehep", "sumber": "Suartha", "syarat": ["Sinta", "Kulantir", "Julungwangi", "Medangkungan", "Ugu", "Wayang", "Watugunung"], "sifat": "campur" },
+    { "nama": "Wuku Kala Pati", "sumber": "Suartha", "syarat": ["Tolu", "Dunggulan", "Menail", "Kulawu", "Dukut"], "sifat": "ala" }
   ]
 }
