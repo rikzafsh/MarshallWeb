@@ -24,3 +24,20 @@
 .hari-raya .libur {
     color: #e73057;
 }
+
+/* Hukum puasa (warna persis-times-js): latar kotak angka tanggal, warna angka
+   mengikuti latar; Ahad/libur tetap ditandai di baris hari raya */
+#outer-calendar td.angka-puasa {
+    background: var(--latar-puasa);
+    color: var(--teks-puasa);
+    border-radius: 6px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.kotak-puasa {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
