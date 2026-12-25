@@ -147,8 +147,8 @@ alat/                     skrip penyusun data
                           gina.json (Wayan Gina, termasuk kegunaan iṅkĕl dan watĕk), wisma.json
                           (I Kt. Bangbang Gde Wisma: dewasa, kegunaan wewaran, tabel taṅgal Catur
                           Labha dan pawiwahan); perbandingan.md dibuat oleh banding-kegunaan-dewasa.js;
-                          gina-2027-harian.json (dewasa harian kalender Gina Jan-Agu 2027) dan
-                          analisis-gina-2027.md (pola dewasa yang belum ada di program)
+                          wisma-2027-harian.json (dewasa harian kalender Wisma Jan-Agu 2027) dan
+                          analisis-wisma-2027.md (pola dewasa yang belum ada di program)
   banding-kegunaan-dewasa.js  bandingkan himpunan kegunaan dengan data program (dewasa-bali.js dan
                           aturan Suartha); node alat/banding-kegunaan-dewasa.js
 tests/                    uji Node tanpa dependensi
