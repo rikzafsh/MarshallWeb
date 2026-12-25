@@ -132,10 +132,9 @@ function hariBesarHijriah(kode, jd) {
 // Prioritas: haram > wajib > makruh Syaban (16 s.d. akhir, termasuk hari syak) >
 // sunah (Senin, Kamis, Ayyamulbid 13-15, Tasua, Asyura, Syawal 2-7, Zulhijah 1-9)
 // > Jumat (makruh bila tidak bertepatan puasa sunah). Haram: 1 Syawal, 10-13
-// Zulhijah. Sunah dengan lebih dari satu sebab diberi hijau lebih pekat.
-const WARNA_PUASA = { wajib: ["#3b82d6", "#fff"], makruh: ["#f2c744", "#222"], haram: ["#d9534f", "#fff"] };
-const WARNA_PUASA_SUNAH = [["#8fd3a6", "#10381f"], ["#2f9e5a", "#fff"], ["#14703a", "#fff"]];   // 1, 2, ≥3 sebab
-const OPSI_PUASA = { seninKamis: true, ayyamulbid: true };          // diatur dari formulir (lihat bawah)
+// Zulhijah.
+// warna angka tanggal: sunah satu warna (hijau sedang); makruh kuning tua agar terbaca di kertas putih
+const WARNA_PUASA = { wajib: "#3b82d6", sunah: "#2f9e5a", makruh: "#b8860b", haram: "#d9534f" };
 
 // { k: "wajib" | "sunah" | "makruh" | "haram", n: banyak sebab sunah, t: keterangan } atau null
 function hukumPuasa(kode, jd) {
@@ -153,15 +152,16 @@ function hukumPuasa(kode, jd) {
         const syak = a !== null && b !== null && d === b - a;
         return { k: "makruh", t: syak ? "makruh: hari syak (akhir Syaban)" : "makruh: puasa sesudah pertengahan Syaban" };
     }
-    if (OPSI_PUASA.seninKamis) { if (hari === 1) sunah.push("Senin"); if (hari === 4) sunah.push("Kamis"); }
-    if (OPSI_PUASA.ayyamulbid && d >= 13 && d <= 15) sunah.push("Ayyamulbid");
+    if (hari === 1) sunah.push("Senin");
+    if (hari === 4) sunah.push("Kamis");
+    if (d >= 13 && d <= 15) sunah.push("Ayyamulbid");
     if (m === 1 && d === 9) sunah.push("Tasua");
     if (m === 1 && d === 10) sunah.push("Asyura");
     if (m === 10 && d >= 2 && d <= 7) sunah.push("Syawal");
     if (m === 12 && d >= 1 && d <= 7) sunah.push("awal Zulhijah");
     if (m === 12 && d === 8) sunah.push("Tarwiah");
     if (m === 12 && d === 9) sunah.push("Arafah");
-    if (sunah.length) return { k: "sunah", n: sunah.length, t: `sunah${sunah.length > 1 ? ` (${sunah.length} sebab)` : ""}: ${sunah.join(", ")}` };
+    if (sunah.length) return { k: "sunah", t: `sunah: ${sunah.join(", ")}` };
     if (hari === 5) return { k: "makruh", t: "makruh: Jumat" };
     return null;
 }
@@ -169,7 +169,7 @@ function hukumPuasa(kode, jd) {
 // Warna angka tanggal untuk hukum puasa (warna persis-times-js), atau null
 function warnaPuasa(h) {
     if (!h) return null;
-    return (h.k === "sunah" ? WARNA_PUASA_SUNAH[Math.min(h.n, 3) - 1] : WARNA_PUASA[h.k])[0];
+    return WARNA_PUASA[h.k];
 }
 
 // Teks dengan warna dan tooltip hukum puasa (tanpa perubahan bila tidak ada hukumnya)
@@ -213,27 +213,6 @@ function htmlKolomSyamsiah(jdAwal, jdAkhir) {
     return `${rentangHijriah("syamsiah", jdAwal, jdAkhir)}<br>
         <span class="small">${kabisatHijriahSyamsiah(d.tahun) ? "tahun kabisat" : "tahun biasa"}</span>`;
 }
-
-// Ijtimak menjelang awal bulan tampil (sampai 3 hari sebelumnya) dan dalam bulan itu, waktu WIB
-function daftarIjtimak(jdAwal, jdAkhir) {
-    const hasil = [];
-    const k0 = Math.floor((jdAwal - 2451550.09766) / 29.530588861) - 1;
-    for (let k = k0; k <= k0 + 3; k++) {
-        const jd = jdIjtimak(k);
-        const tanggal = jdUT2tanggal(jd, { zona: 7 });
-        if (tanggal >= jdAwal - 3 && tanggal <= jdAkhir + 1) hasil.push({ k, jd, tanggal });
-    }
-    return hasil;
-}
-
-function htmlKolomIjtimak(jdAwal, jdAkhir) {
-    return daftarIjtimak(jdAwal, jdAkhir).map(({ k, jd, tanggal }) => {
-        const { tahun, bulan } = hijriahLunasi(k);
-        return `${teksTanggalGreg(tanggal)} ${teksJam(jd, 7)} WIB<br>
-            <span class="small">menjelang ${superscript(bulan)}${daftar_bulanHijriah[bulan]} ${tahun} H</span>`;
-    }).join("<br>") || "&ndash;";
-}
-
 
 // ----------------------------------------------------------------------------
 // 2. GRID KALENDER
@@ -325,7 +304,7 @@ function tandaiSelUtama(utama, jdAwal) {
     el.closest("td").classList.add("sel-periode-utama");
     const kal = KALENDER_UTAMA[utama], b = kal.jd2bulan(jdAwal);
     el.innerHTML = `<span class="fw-bold d-block">${kal.nama}</span>
-        <span class="judul-utama d-block mb-1">${superscript(b.bulan)}${kal.namaBulan[b.bulan - 1]}<br>${b.tahun}</span>
+        <span class="judul-utama d-block mb-1">${superscript(b.bulan)}${kal.namaBulan[b.bulan - 1]} ${b.tahun}</span>
         ${el.innerHTML}`;
 }
 
@@ -353,7 +332,7 @@ function blokKeterangan({ utama, tahun, jdAwal, jdAkhir }) {
                 <b>TAHUN ${tH} H</b><br>
                 <b>daur 30:</b> tahun ke-${tahunDaurHijriah(tH)}, kabisat menurut ${kabisat.length ? kabisat.join(", ") : "tidak ada versi"},<br>
                 <b>daur 8:</b> ${daftar_tahunSipariyama[tahunHijriahBugis2sipariyama(tH)]} (${panjangTahunHijriah("bugis", tH)} hari),<br>
-                <b>MABIMS:</b> ${panjangTahunHijriah("mabims", tH)} hari
+                <b>Neo-MABIMS:</b> ${panjangTahunHijriah("mabims", tH)} hari
             </div>
         </div>`,
     ];
@@ -365,12 +344,12 @@ function blokKeterangan({ utama, tahun, jdAwal, jdAkhir }) {
 
 // Legenda warna hukum puasa (blok di sel kosong grid)
 function htmlLegendaPuasa() {
-    const kotak = ([latar], teks) =>
+    const kotak = (latar, teks) =>
         `<span class="d-inline-block align-middle me-1 kotak-puasa" style="background:${latar}"></span>${teks}`;
     return `<div class="blok-info blok-info-tengah"><div>
         <b>HUKUM PUASA</b> (warna angka)<br>
         ${kotak(WARNA_PUASA.wajib, "wajib (Ramadan)")}<br>
-        ${kotak(WARNA_PUASA_SUNAH[0], "sunah")}, ${kotak(WARNA_PUASA_SUNAH[1], "2 sebab")}, ${kotak(WARNA_PUASA_SUNAH[2], "≥ 3 sebab")}<br>
+        ${kotak(WARNA_PUASA.sunah, "sunah")}<br>
         ${kotak(WARNA_PUASA.makruh, "makruh")}, ${kotak(WARNA_PUASA.haram, "haram")}
     </div></div>`;
 }
@@ -439,7 +418,7 @@ function blokTahun(tahun) {
     }
     const awalG = awalBulanHijriah("mabims", tahun, 1);
     const hs = jd2hijriahSyamsiah(awalG);
-    baris.push(`1 Muharam (MABIMS) = ${teksTanggalGreg(awalG)} = ${teksTanggalHijriah("syamsiah", awalG)}`,
+    baris.push(`1 Muharam (Neo-MABIMS) = ${teksTanggalGreg(awalG)} = ${teksTanggalHijriah("syamsiah", awalG)}`,
         `Nowruz ${hs.tahun + 1} HS: ${teksTanggalGreg(jdNowruz(hs.tahun + 1))}`);
     return baris;
 }
@@ -476,7 +455,7 @@ function blokAturan() {
     }, {
         kelas: "lh-sm small",
         html: `<b>astronomis</b><br>Awal bulan = sehari sesudah petang (hari ijtimak atau sesudahnya)
-            yang memenuhi kriteria. <b>MABIMS</b>: tinggi ≥ 3°, elongasi ≥ 6,4°; <b>2-3-8</b>: tinggi ≥ 2° dan
+            yang memenuhi kriteria. <b>Neo-MABIMS</b>: tinggi ≥ 3°, elongasi ≥ 6,4°; <b>MABIMS</b> (2-3-8): tinggi ≥ 2° dan
             elongasi ≥ 3° atau umur ≥ 8 jam; <b>wujudulhilal</b>: ijtimak sebelum gurub dan Bulan terbenam
             sesudah Matahari, di salah satu titik Indonesia (Sabang sampai Merauke). <b>Ummulqura</b>: syarat
             wujudulhilal di Makkah (aturan sejak 1423 H). <b>KHGT</b>: tabel resmi Muhammadiyah (1447&ndash;1747 H).
@@ -493,9 +472,7 @@ function blokAturan() {
             utama, tanggal kecil menurut kalender Hijriah kamariah masing-masing.
             Prioritas: haram &gt; wajib &gt; makruh Syaban (16 s.d. akhir, termasuk hari syak) &gt; sunah (Senin,
             Kamis, Ayyamulbid 13&ndash;15, Tasua, Asyura, Syawal 2&ndash;7, Zulhijah 1&ndash;9) &gt; Jumat (makruh bila
-            tidak bertepatan puasa sunah). Haram: 1 Syawal, 10&ndash;13 Zulhijah. Sunah yang bertemu lebih dari satu
-            sebab diberi hijau lebih pekat; makruh tidak ditumpuk. Senin&ndash;Kamis dan Ayyamulbid dapat dimatikan
-            di formulir. Tidak dipakai bila kalender utamanya Hijriah Syamsiah.`,
+            tidak bertepatan puasa sunah). Haram: 1 Syawal, 10&ndash;13 Zulhijah. Tidak dipakai untuk Hijriah Syamsiah.`,
     }, {
         kelas: "lh-sm small",
         html: `<b>catatan</b><br>Hasil hisab hanyalah perkiraan; penetapan resmi (sidang isbat, Majelis Tarjih,
@@ -523,9 +500,7 @@ function renderBlokTeks(ctx) {
 // ----------------------------------------------------------------------------
 // RENDER UTAMA
 // ----------------------------------------------------------------------------
-let _konteksTerakhir = null;     // untuk menggambar ulang saat pilihan puasa diubah
 function renderKalender({ utama, tahun, jdAwal, jdAkhir }) {
-    _konteksTerakhir = { utama, tahun, jdAwal, jdAkhir };
     const jumlahHari = jdAkhir - jdAwal + 1;
     const ctx = { utama, tahun, jdAwal, jdAkhir, jumlahHari };
 
@@ -534,7 +509,6 @@ function renderKalender({ utama, tahun, jdAwal, jdAkhir }) {
     isiElemen("bugis-range", htmlKolomBugis(jdAwal, jdAkhir));
     isiElemen("astronomis-range", htmlKolomKelompok(KODE_ASTRONOMIS, jdAwal, jdAkhir));
     isiElemen("syamsiah-range", htmlKolomSyamsiah(jdAwal, jdAkhir));
-    isiElemen("ijtimak-range", htmlKolomIjtimak(jdAwal, jdAkhir));
     tandaiSelUtama(utama, jdAwal);
 
     renderGridBulan({
@@ -594,21 +568,6 @@ const KALENDER_UTAMA = {
         tahunMin: 1,
     },
 };
-
-// Pilihan puasa sunah Senin-Kamis dan Ayyamulbid (disimpan di localStorage)
-document.addEventListener("DOMContentLoaded", () => {
-    for (const [id, kunci] of [["cek-senin-kamis", "seninKamis"], ["cek-ayyamulbid", "ayyamulbid"]]) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        try { const v = localStorage.getItem(`marshall.hijriah.puasa.${kunci}`); if (v !== null) OPSI_PUASA[kunci] = v === "1"; } catch { /* tanpa penyimpanan */ }
-        el.checked = OPSI_PUASA[kunci];
-        el.addEventListener("change", () => {
-            OPSI_PUASA[kunci] = el.checked;
-            try { localStorage.setItem(`marshall.hijriah.puasa.${kunci}`, el.checked ? "1" : "0"); } catch { /* tanpa penyimpanan */ }
-            if (_konteksTerakhir) renderKalender(_konteksTerakhir);
-        });
-    }
-});
 
 pasangFormKalender({
     kalender: KALENDER_UTAMA, render: renderKalender, kunciSimpan: "marshall.hijriah.kalenderUtama",

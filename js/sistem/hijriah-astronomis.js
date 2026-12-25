@@ -56,12 +56,12 @@ const MARKAZ_HILAL = {
 
 const KRITERIA_HILAL = {
     mabims: {
-        nama: "MABIMS", markaz: "indonesia",
+        nama: "Neo-MABIMS", markaz: "indonesia",
         syarat: d => d.umur > 0 && d.tinggi >= 3 && d.elongasi >= 6.4,
         aturan: "tinggi ≥ 3°, elongasi ≥ 6,4°",
     },
     mabimsLama: {
-        nama: "MABIMS 2-3-8", markaz: "indonesia",
+        nama: "MABIMS", markaz: "indonesia",
         syarat: d => d.umur > 0 && d.tinggi >= 2 && (d.elongasi >= 3 || d.umur >= 8),
         aturan: "tinggi ≥ 2°, elongasi ≥ 3° atau umur ≥ 8 jam",
     },

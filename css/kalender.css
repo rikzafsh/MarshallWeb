@@ -24,6 +24,14 @@
     width: 26.67%;
 }
 
+/* Tabel periode 3 sel (Hijriah): sel yang memuat kalender utama sedikit lebih lebar */
+#tabel-periode.periode-tiga .sel-periode {
+    width: 31%;
+}
+#tabel-periode.periode-tiga .sel-periode-utama {
+    width: 38%;
+}
+
 /* Sel kalender utama (ui/halaman.js isiTabelPeriodeUtama): huruf besar */
 .sel-periode-utama .judul-utama {
     font-size: 34px;

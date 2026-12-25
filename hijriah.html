@@ -50,45 +50,33 @@
                                 title="Tahun berikutnya" aria-label="Tahun berikutnya">&rsaquo;</button>
                     </div>
                 </div>
-                <div class="d-flex align-items-center gap-3 small" title="Puasa sunah yang ikut diwarnai">
-                    <label class="form-check-label text-nowrap"><input id="cek-senin-kamis" type="checkbox" class="form-check-input me-1" checked>Senin&ndash;Kamis</label>
-                    <label class="form-check-label text-nowrap"><input id="cek-ayyamulbid" type="checkbox" class="form-check-input me-1" checked>Ayyamulbid</label>
-                </div>
                 <button type="button" class="btn btn-sm btn-primary px-3 fw-bold bg-royalBlue" data-kini>Bulan ini</button>
             </form>
         </div>
     </div>
 </nav>
 
-<!-- Periode: Masehi | aritmetis 30 tahunan | 8 tahunan | astronomis | Syamsiah | ijtimak -->
+<!-- Periode: Masehi + Syamsiah | aritmetis 30 + 8 tahunan | astronomis; kelompok kalender utama dibesarkan (hijriah.js) -->
 <div class="container py-0">
     <div class="overflow-auto mb-0">
-        <table id="tabel-periode" class="table table-bordered text-center align-middle w-100 my-2 py-0 mb-0 text-black">
+        <table id="tabel-periode" class="periode-tiga table table-bordered text-center align-middle w-100 my-2 py-0 mb-0 text-black">
             <tbody>
                 <tr>
                     <td class="sel-periode p-3">
-                        <span class="fw-bold text-uppercase text-dark d-block mb-1">Kalender Masehi</span>
-                        <span id="greg-range" class="text-dark">-</span>
+                        <div class="kelompok-periode"><span class="fw-bold text-uppercase text-dark d-block mb-1">Kalender Masehi</span>
+                        <span id="greg-range" class="text-dark d-block mb-2">-</span></div>
+                        <div class="kelompok-periode"><span class="fw-bold text-uppercase text-dark d-block mb-1">Hijriah Syamsiah</span>
+                        <span id="syamsiah-range" class="text-dark d-block mb-2">-</span></div>
                     </td>
                     <td class="sel-periode p-3">
-                        <span class="fw-bold text-uppercase text-dark d-block mb-1">Aritmetis 30 tahunan</span>
-                        <span id="aritmetis-range" class="text-dark">-</span>
+                        <div class="kelompok-periode"><span class="fw-bold text-uppercase text-dark d-block mb-1">Aritmetis 30 tahunan</span>
+                        <span id="aritmetis-range" class="text-dark d-block mb-2">-</span></div>
+                        <div class="kelompok-periode"><span class="fw-bold text-uppercase text-dark d-block mb-1">Aritmetis 8 tahunan</span>
+                        <span id="bugis-range" class="text-dark d-block mb-2">-</span></div>
                     </td>
                     <td class="sel-periode p-3">
-                        <span class="fw-bold text-uppercase text-dark d-block mb-1">Aritmetis 8 tahunan</span>
-                        <span id="bugis-range" class="text-dark">-</span>
-                    </td>
-                    <td class="sel-periode p-3">
-                        <span class="fw-bold text-uppercase text-dark d-block mb-1">Astronomis</span>
-                        <span id="astronomis-range" class="text-dark">-</span>
-                    </td>
-                    <td class="sel-periode p-3">
-                        <span class="fw-bold text-uppercase text-dark d-block mb-1">Hijriah Syamsiah</span>
-                        <span id="syamsiah-range" class="text-dark">-</span>
-                    </td>
-                    <td class="sel-periode p-3">
-                        <span class="fw-bold text-uppercase text-dark d-block mb-1">Ijtimak</span>
-                        <span id="ijtimak-range" class="text-dark">-</span>
+                        <div class="kelompok-periode"><span class="fw-bold text-uppercase text-dark d-block mb-1">Astronomis</span>
+                        <span id="astronomis-range" class="text-dark d-block mb-2">-</span></div>
                     </td>
                 </tr>
             </tbody>

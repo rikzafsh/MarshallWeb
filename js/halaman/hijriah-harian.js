@@ -27,7 +27,7 @@ const ADAPTOR_HIJRIAH = {
     },
     namaHari: jd => `${daftar_hariMasehi[jd2hariPekan(jd) + 1]} <i>${daftar_hariArab[jd2hariPekan(jd) + 1]}</i>`,
     sub: (jd, utama) => utama === "syamsiah"
-        ? `${teksTanggalHijriah("mabims", jd)} (MABIMS)`
+        ? `${teksTanggalHijriah("mabims", jd)} (Neo-MABIMS)`
         : `${teksTanggalHijriah("syamsiah", jd)} &middot; hari ke-${jd2hijriah(utama, jd)?.hariKe ?? "&ndash;"}`,
     // libur nasional pasti ditambahkan mesin; di sini hari besar kalender utama
     hariRaya: (jd, utama) => hariBesarHijriah(utama, jd).map(h => h.nama),
@@ -90,7 +90,7 @@ const ADAPTOR_HIJRIAH = {
         `<b>Kalender aritmetis.</b> Daur 30 tahun dengan lima susunan tahun kabisat (I Kūšyār, II al-Ḵwārizmī,
         III Fāṭimī, IV Ḥabaš al-Ḥāsib, V Ibn Fattūḥ), epoch Jumat 16 Juli 622 Julian; daur 8 tahun mengikuti
         kalender Hijriah Bugis.`,
-        `<b>Kalender astronomis.</b> MABIMS (tinggi ≥ 3°, elongasi ≥ 6,4°), MABIMS 2-3-8, dan wujudulhilal dihitung
+        `<b>Kalender astronomis.</b> Neo-MABIMS (tinggi ≥ 3°, elongasi ≥ 6,4°), MABIMS (2-3-8), dan wujudulhilal dihitung
         untuk titik-titik di Indonesia; Ummulqura untuk Makkah; KHGT dari tabel resmi Muhammadiyah. Penetapan
         resmi bisa berbeda dari hisab.`,
         `<b>Hijriah Syamsiah.</b> Tahun matahari Iran; Nowruz pada hari ekuinoks Maret (sebelum tengah hari waktu

@@ -55,7 +55,7 @@ js/
     bugis.js              kalender Bugis (bilaṅ tauṅ): bugis2jd/jd2bugis
     hijriah-bugis.js      kalender Hijriah Bugis (sipariyama, taqwīm)
     hijriah-aritmetis.js  Hijriah aritmetis daur 30 tahun, lima susunan kabisat (I-V), epoch Jumat/Kamis
-    hijriah-astronomis.js Hijriah hisab hilal: MABIMS, MABIMS 2-3-8, wujudulhilal (markaz Indonesia),
+    hijriah-astronomis.js Hijriah hisab hilal: Neo-MABIMS, MABIMS (2-3-8), wujudulhilal (markaz Indonesia),
                           Ummulqura (Makkah), KHGT (tabel)
     hijriah-syamsiah.js   Hijriah Syamsiah (Iran/Afganistan): Nowruz dari ekuinoks Maret
     sasak.js              kalender Rowot Sasak: tanggal Hijriah windon, ngandaṅ rowot, mangsĕ
