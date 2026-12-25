@@ -16,6 +16,30 @@
     font-size: 16px;
 }
 
+/* Tabel periode 4 sel: sel kalender utama sedikit lebih lebar dari sel lain */
+#tabel-periode.periode-empat .sel-periode {
+    width: 24.44%;
+}
+#tabel-periode.periode-empat .sel-periode-utama {
+    width: 26.67%;
+}
+
+/* Sel kalender utama (ui/halaman.js isiTabelPeriodeUtama): huruf besar */
+.sel-periode-utama .judul-utama {
+    font-size: 34px;
+    font-weight: bold;
+    line-height: 1.1;
+}
+.sel-periode-utama .catatan-utama {
+    font-size: inherit;     /* sama dengan teks biasa di sel periode lain */
+    margin-top: 0.4em;
+}
+
+/* Nomor pekan menurut tahun kalender utama, di atas isi kolom kiri grid */
+.pekan-utama {
+    font-size: 0.85em;
+}
+
 
 /* ---------- 2. Grid kalender (kolom wuku + 7 kolom hari) ---------- */
 /* Kunci layout tabel agar lebar kolom tidak berubah mengikuti panjang teks */

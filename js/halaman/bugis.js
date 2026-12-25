@@ -290,12 +290,21 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     const ctx = { utama, tahun, bulanAktif, jdAwal, jdAkhir, jumlahHari };
 
     // 1. Tabel periode
-    isiElemen("hijriah-range", `${ujungHijriah(jdAwal)} &ndash; ${ujungHijriah(jdAkhir)}`);
-    isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
-    isiElemen("bugis-range", htmlKolomBugis(jdAwal, jdAkhir));
-    isiElemen("hijriah-bugis-range", htmlKolomHijriahBugis(jdAwal, jdAkhir));
-    isiElemen("jawa-range", htmlKolomJawa(jdAwal, jdAkhir));
-    isiElemen("bilang-range", htmlKolomBilang(jdAwal, jdAkhir, utama));
+    // tabel periode menurut kalender utama (ui/halaman.js)
+    isiTabelPeriodeUtama({
+        utama, rumah: "bugis",
+        keping: {
+            hijriah: { judul: "Kalender Hijriah", isi: `${ujungHijriah(jdAwal)} &ndash; ${ujungHijriah(jdAkhir)}` },
+            gregorian: { judul: "Kalender Gregorian", isi: `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`,
+                         ringkas: ringkasGregorian(jdAwal, jdAkhir, daftar_bulanGreg, gregBugis) },
+            bugis: kepingDariJudul("Kalender Bugis", htmlKolomBugis(jdAwal, jdAkhir)),
+            hijriahBugis: { judul: "Kalender Hijriah Bugis", isi: htmlKolomHijriahBugis(jdAwal, jdAkhir) },
+            jawa: { judul: "Kalender Jawa Mataraman", isi: htmlKolomJawa(jdAwal, jdAkhir) },
+            bilang: { html: htmlKolomBilang(jdAwal, jdAkhir, utama) },
+        },
+        sel: { "periode-kiri": ["hijriah", "gregorian"], "periode-utama": ["bugis"], "periode-hijriah-bugis": ["hijriahBugis"],
+               "periode-jawa": ["jawa"], "bilang-range": ["bilang"] },
+    });
 
     // 2. Grid
     renderGridBulan({
@@ -304,6 +313,8 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
         jdAwal,
         jumlahHari,
         judulHari: judulHariBugis(),
+        // kolom kiri: pekan ke-n dalam tahun kalender utama
+        kolomKiri: jd => `<div class="vertikal">${htmlPekanUtama(jd, utama)}</div>`,
         htmlSel: jd => htmlSelHari(jd, utama),
         blokInfo: blokKeterangan(ctx),
     });

@@ -85,12 +85,12 @@ function ujungGreg(jd) {
 // lebih dari satu bulan/tahun Jawa, yaitu saat kalender utamanya bukan Jawa)
 function htmlKolomJawa(jdAwal, jdAkhir) {
     const a = jd2jawa(jdAwal), b = jd2jawa(jdAkhir);
+    // nama bulan/tahun dengan neptu dan kurupnya sebagai subskrip, mis. ⁷rĕjĕb₂₇, ⁶bé₂₇ 1960
     const bulan = m =>
-        `${superscript(m)}${daftar_bulanJawa[m]}${subscript(neptu_bulanJawa[m])}₍${subscript(kurup_bulanJawa[m])}₎`;
+        `${superscript(m)}${daftar_bulanJawa[m]}${subscript(neptu_bulanJawa[m])}${subscript(kurup_bulanJawa[m])}`;
     const tahun = t => {
         const no = tahunJawa2noTahunJawa(t);
-        return `${superscript(no)}${daftar_tahunJawa[no]}${subscript(neptu_tahunJawa[no])}₍${subscript(kurup_tahunJawa[no])}₎
-          ${t} ${t >= 1555 ? "₍" + subscript(t - 1554) + "₎" : ``}`;
+        return `${superscript(no)}${daftar_tahunJawa[no]}${subscript(neptu_tahunJawa[no])}${subscript(kurup_tahunJawa[no])} ${t}`;
     };
     const rentang = (x, y) => x === y ? x : `${x} &ndash; ${y}`;
     return `${rentang(bulan(a.bulanJawa), bulan(b.bulanJawa))}<br>
@@ -143,7 +143,6 @@ function blokWindu(jd) {
 // ringkas (opsional): bulan dan tahun saja, dipakai di sel kalender utama bila
 // awal dan akhir tampilan ada di bulan yang sama.
 function kepingPeriode(jdAwal, jdAkhir) {
-    const g1 = jd2greg(jdAwal), g2 = jd2greg(jdAkhir);
     const m1 = jd2pranataMangsa(jdAwal), m2 = jd2pranataMangsa(jdAkhir);
     const w1 = jd2masaWuku(jdAwal), w2 = jd2masaWuku(jdAkhir);
     const masaWuku = m =>
@@ -153,8 +152,7 @@ function kepingPeriode(jdAwal, jdAkhir) {
     return {
         hijriah:       { judul: "Kalender Hijriah", isi: htmlKolomHijriah(jdAwal, jdAkhir) },
         gregorian:     { judul: "Kalender Gregorian", isi: `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`,
-                         ringkas: g1.month === g2.month && g1.year === g2.year &&
-                             `${superscript(g1.month)}${daftar_bulanGreg[g1.month]}<br>${g1.year}${superscript(jd2dominicalLetter(jdAwal).hurufTahun)}` },
+                         ringkas: ringkasGregorian(jdAwal, jdAkhir, daftar_bulanGreg) },
         jawa:          { judul: "Kalender Jawa Mataraman", isi: htmlKolomJawa(jdAwal, jdAkhir),
                          catatan: ringkasWinduJawa(jdAwal) },
         masaWuku:      { judul: "Måså Wuku", isi: `${masaWuku(w1)} &ndash; ${masaWuku(w2)}`,
@@ -175,28 +173,21 @@ function ringkasWinduJawa(jd) {
         a${daftar_saptawara_kurup[kurup.w7]}${daftar_pancawara_kurup[kurup.w5]}`;
 }
 
-// Tabel periode: sel kiri (Hijriah, Gregorian), sel utama yang lebar (Jawa),
-// sel måså (måså wuku, pranåtå måṅså), lalu saṅgråhå/pali/purwå måså. Bila
-// kalender utamanya bukan Jawa, keterangannya bertukar tempat dengan Jawa.
+// Tabel periode (ui/halaman.js isiTabelPeriodeUtama): sel kiri (Hijriah,
+// Gregorian), sel utama yang lebar (Jawa), sel måså (måså wuku, pranåtå måṅså),
+// lalu saṅgråhå/pali/purwå måså. Bila kalender utamanya bukan Jawa, keterangannya
+// bertukar tempat dengan Jawa.
 function isiTabelPeriode(utama, jdAwal, jdAkhir) {
-    const keping = kepingPeriode(jdAwal, jdAkhir);
-    const tukar = k => k === utama ? "jawa" : k === "jawa" ? utama : k;
-    const kecil = k => `<span class="fw-bold text-uppercase d-block">${keping[k].judul}</span>
-        <span class="d-block mb-1">${keping[k].isi}</span>`;
-    isiElemen("periode-kiri", ["hijriah", "gregorian"].map(tukar).map(kecil).join(""));
-    isiElemen("periode-masa", ["masaWuku", "pranataMangsa"].map(tukar).map(kecil).join(""));
-    isiElemen("periode-utama", `<span class="fw-bold text-uppercase d-block mb-1">${keping[utama].judul}</span>
-        <span class="judul-utama">${keping[utama].ringkas || keping[utama].isi}</span>
-        ${keping[utama].catatan ? `<span class="d-block catatan-utama">${keping[utama].catatan}</span>` : ""}`);
-    isiElemen("kolom5-range", htmlKolomMasa(jdAwal, jdAkhir));
-}
-
-// Nomor pekan menurut tahun kalender utama: pekan 1 = pekan (Ahad-Sabtu) yang
-// memuat hari pertama tahun; jd = Ahad awal baris, tahunnya dari Sabtu akhir baris
-function pekanTahunUtama(jd, utama) {
-    const k = KALENDER_UTAMA[utama];
-    const awal = k.awalBulan(1, k.jd2bulan(jd + 6).tahun);
-    return Math.round((jd - (awal - jd2hariPekan(awal))) / 7) + 1;
+    isiTabelPeriodeUtama({
+        utama, rumah: "jawa",
+        keping: { ...kepingPeriode(jdAwal, jdAkhir), masa: { html: htmlKolomMasa(jdAwal, jdAkhir) } },
+        sel: {
+            "periode-kiri": ["hijriah", "gregorian"],
+            "periode-utama": ["jawa"],
+            "periode-masa": ["masaWuku", "pranataMangsa"],
+            "kolom5-range": ["masa"],
+        },
+    });
 }
 
 // Kolom 5: saṅgråhå, pali, dan purwå måså
@@ -350,7 +341,7 @@ function htmlKolomWuku(jd, utama = "jawa") {
 
     return `
             <div class="vertikal">
-                <span class="d-block text-muted pekan-utama">pekan ${pekanTahunUtama(jd, utama)}</span>
+                ${htmlPekanUtama(jd, utama)}
                 <span class="fw-bold text-dark">${wuku}</span>
                 <span class="text-muted fst-italic ms-1">${ringkel}</span>
             </div>
@@ -400,7 +391,7 @@ function blokKeterangan(ctx) {
         // siklus tahun
         `<div class="blok-info blok-info-tengah">
             <div>
-                <b>SIKLUS TAHUN</b><br>
+                <b>SIKLUS TAHUN${tahunJawa >= 1555 ? ` (${tahunJawa - 1554})` : ""}</b><br>
                 <b>tahun 5:</b> ${bernomor(daftar_pancawara, s5)},<br>
                 <b>tahun 7:</b> ${bernomor(daftar_tahun7, s7)},<br>
                 <b>tahun 8:</b> ${bernomor(daftar_tahun8, s8)},<br>

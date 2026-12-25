@@ -106,7 +106,9 @@ js/
     wariga-krimping.js    ngunya dina, ratu, rasi harian, dewasa khas lontar Wariga
                           Krimping tiap hari pawukon
   ui/                     komponen tampilan umum
-    halaman.js            isiElemen, pasangFormKalender
+    halaman.js            isiElemen, pasangFormKalender, isiTabelPeriodeUtama (sel kalender utama di tabel periode,
+                          bertukar tempat dengan kalender rumah), pekanTahunKalender (pekan ke-n tahun
+                          kalender utama di kolom kiri grid)
     grid-bulan.js         renderGridBulan, htmlKoran
     pas-teks.js           pasTeks, pasTinggi, pasangPasGrid: sel berukuran tetap, teks dipersempit/dikecilkan
     cetak-buku.js         cetakBuku: lembar cetak berukuran tetap (sobek, almanak), dibuat bertahap

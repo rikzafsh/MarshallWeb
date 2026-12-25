@@ -137,9 +137,10 @@ function htmlLegenda(utama = "batak") {
 }
 
 // Kolom kiri tiap baris: pomersa (rasi Matahari) pada hari pertama baris, vertikal
-function htmlKolomPomersaMinggu(jd) {
+function htmlKolomPomersaMinggu(jd, utama) {
     return `
             <div class="vertikal">
+                ${htmlPekanUtama(jd, utama)}
                 <span class="fw-bold text-dark">${bernomor(daftar_pomersaBatak, jd2pomersaBatak(jd))}</span>
             </div>
         `;
@@ -240,10 +241,18 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     const ctx = { utama, tahun, jdAwal, jdAkhir, jumlahHari };
 
     // 1. Tabel periode
-    isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
-    isiElemen("batak-range", htmlKolomBatak(jdAwal, jdAkhir));
-    isiElemen("fase-range", htmlKolomFase(jdAwal, jdAkhir));
-    isiElemen("pomersa-range", htmlKolomPomersa(jdAwal, jdAkhir));
+    // tabel periode menurut kalender utama (ui/halaman.js)
+    isiTabelPeriodeUtama({
+        utama, rumah: "batak",
+        keping: {
+            gregorian: { judul: "Kalender Gregorian", isi: `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`,
+                          ringkas: ringkasGregorian(jdAwal, jdAkhir, daftar_bulanGreg) },
+            batak: kepingDariJudul("Kalender Batak", htmlKolomBatak(jdAwal, jdAkhir)),
+            fase: { html: htmlKolomFase(jdAwal, jdAkhir) },
+            pomersa: { html: htmlKolomPomersa(jdAwal, jdAkhir) },
+        },
+        sel: { "periode-kiri": ["gregorian"], "periode-utama": ["batak"], "fase-range": ["fase"], "pomersa-range": ["pomersa"] },
+    });
 
     // 2. Grid
     renderGridBulan({
@@ -252,7 +261,7 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
         jdAwal,
         jumlahHari,
         judulHari: judulHariBatak(),
-        kolomKiri: htmlKolomPomersaMinggu,
+        kolomKiri: jd => htmlKolomPomersaMinggu(jd, utama),
         htmlSel: jd => htmlSelHari(jd, utama),
         blokInfo: blokKeterangan(ctx),
     });

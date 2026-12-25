@@ -181,12 +181,13 @@ function htmlLegenda(utama = "tengger") {
 
 // Kolom wuku di kiri tiap baris: nama wuku, ditulis vertikal; pada minggu yang
 // memuat mecak, saṅkĕr dan lingkarannya ditulis di depan: "¹éka₁ ¹⁰suṅsaṅ"
-function htmlKolomWuku(jd) {
+function htmlKolomWuku(jd, utama) {
     const wuku = jd2wuku(jd);
     const mecak = daftarMecakTengger(jd, jd + 6)[0];
     const sangker = mecak ? `${superscript(mecak.sangker)}${daftar_sangkerTengger[mecak.sangker]}${subscript(mecak.lingkar)} ` : "";
     return `
             <div class="vertikal">
+                ${htmlPekanUtama(jd, utama)}
                 <span class="fw-bold text-dark">${sangker}${superscript(wuku)}${daftar_wukuTengger[wuku]}</span>
             </div>
         `;
@@ -306,10 +307,18 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     const ctx = { utama, tahun, jdAwal, jdAkhir, jumlahHari };
 
     // 1. Tabel periode
-    isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
-    isiElemen("tengger-range", htmlKolomTengger(jdAwal, jdAkhir));
-    isiElemen("mecak-range", htmlKolomMecak(jdAwal, jdAkhir));
-    isiElemen("pawukon-range", htmlKolomPawukon(jdAwal, jdAkhir));
+    // tabel periode menurut kalender utama (ui/halaman.js)
+    isiTabelPeriodeUtama({
+        utama, rumah: "tengger",
+        keping: {
+            gregorian: { judul: "Kalender Gregorian", isi: `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`,
+                          ringkas: ringkasGregorian(jdAwal, jdAkhir, daftar_bulanGreg) },
+            tengger: kepingDariJudul("Kalender Tĕṅgĕr", htmlKolomTengger(jdAwal, jdAkhir)),
+            mecak: { html: htmlKolomMecak(jdAwal, jdAkhir) },
+            pawukon: { html: htmlKolomPawukon(jdAwal, jdAkhir) },
+        },
+        sel: { "periode-kiri": ["gregorian"], "periode-utama": ["tengger"], "mecak-range": ["mecak"], "pawukon-range": ["pawukon"] },
+    });
 
     // 2. Grid
     renderGridBulan({
@@ -318,7 +327,7 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
         jdAwal,
         jumlahHari,
         judulHari: judulHariTengger(),
-        kolomKiri: htmlKolomWuku,
+        kolomKiri: jd => htmlKolomWuku(jd, utama),
         htmlSel: jd => htmlSelHari(jd, utama),
         blokInfo: blokKeterangan(ctx),
     });

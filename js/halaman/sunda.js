@@ -197,10 +197,11 @@ function htmlLegenda(utama = "caka") {
 }
 
 // Kolom wuku di kiri tiap baris: nama wuku Sunda, ditulis vertikal
-function htmlKolomWuku(jd) {
+function htmlKolomWuku(jd, utama) {
     const wuku = jd2wukuSunda(jd);
     return `
             <div class="vertikal">
+                ${htmlPekanUtama(jd, utama)}
                 <span class="fw-bold text-dark">${superscript(wuku)}${daftar_wukuSunda[wuku]}</span>
             </div>
         `;
@@ -374,11 +375,19 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     };
 
     // 1. Tabel periode
-    isiElemen("hijriah-range", `${ujungHijriah(jdAwal)} &ndash; ${ujungHijriah(jdAkhir)}`);
-    isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
-    isiElemen("caka-range", htmlKolomCaka(jdAwal, jdAkhir));
-    isiElemen("saka-range", htmlKolomSaka(jdAwal, jdAkhir));
-    isiElemen("pawukon-range", htmlKolomPawukon(jdAwal, jdAkhir));
+    // tabel periode menurut kalender utama (ui/halaman.js)
+    isiTabelPeriodeUtama({
+        utama, rumah: "caka",
+        keping: {
+            hijriah: { judul: "Kalender Hijriah", isi: `${ujungHijriah(jdAwal)} &ndash; ${ujungHijriah(jdAkhir)}` },
+            gregorian: { judul: "Kalender Gregorian", isi: `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`,
+                          ringkas: ringkasGregorian(jdAwal, jdAkhir, daftar_bulanGreg) },
+            caka: kepingDariJudul("Caka Sunda", htmlKolomCaka(jdAwal, jdAkhir)),
+            saka: kepingDariJudul("Saka Sunda", htmlKolomSaka(jdAwal, jdAkhir)),
+            pawukon: { html: htmlKolomPawukon(jdAwal, jdAkhir) },
+        },
+        sel: { "periode-kiri": ["hijriah", "gregorian"], "periode-utama": ["caka"], "periode-saka": ["saka"], "pawukon-range": ["pawukon"] },
+    });
 
     // 2. Grid
     renderGridBulan({
@@ -387,7 +396,7 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
         jdAwal,
         jumlahHari,
         judulHari: judulHariSunda(),
-        kolomKiri: htmlKolomWuku,
+        kolomKiri: jd => htmlKolomWuku(jd, utama),
         htmlSel: jd => htmlSelHari(jd, utama),
         blokInfo: blokKeterangan(ctx),
     });

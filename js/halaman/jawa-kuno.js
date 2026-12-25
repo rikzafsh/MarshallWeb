@@ -346,10 +346,11 @@ function htmlLegenda(utama = "jawaKuno") {
 }
 
 // Kolom wuku di kiri tiap baris, ditulis vertikal
-function htmlKolomWuku(jd) {
+function htmlKolomWuku(jd, utama) {
     const wuku = jd2wuku(jd);
     return `
             <div class="vertikal">
+                ${htmlPekanUtama(jd, utama)}
                 <span class="fw-bold text-dark">${superscript(wuku)}${daftar_wukuJawaKuno[wuku]}</span>
             </div>
         `;
@@ -487,10 +488,18 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     const ctx = { utama, tahunSaka, jdAwal, jdAkhir, jumlahHari };
 
     // 1. Tabel periode
-    isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
-    isiElemen("jawa-kuno-range", htmlKolomJawaKuno(jdAwal, jdAkhir));
-    isiElemen("parwesa-range", htmlKolomParwesa(jdAwal, jdAkhir));
-    isiElemen("lokasi-range", htmlKolomLokasi());
+    // tabel periode menurut kalender utama (ui/halaman.js)
+    isiTabelPeriodeUtama({
+        utama, rumah: "jawaKuno",
+        keping: {
+            gregorian: { judul: "Kalender Gregorian", isi: `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`,
+                          ringkas: ringkasGregorian(jdAwal, jdAkhir, daftar_bulanGreg) },
+            jawaKuno: kepingDariJudul("Kalender Jawa Kuno", htmlKolomJawaKuno(jdAwal, jdAkhir)),
+            parwesa: { html: htmlKolomParwesa(jdAwal, jdAkhir) },
+            lokasi: { html: htmlKolomLokasi() },
+        },
+        sel: { "periode-kiri": ["gregorian"], "periode-utama": ["jawaKuno"], "parwesa-range": ["parwesa"], "lokasi-range": ["lokasi"] },
+    });
 
     // 2. Grid
     renderGridBulan({
@@ -499,7 +508,7 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
         jdAwal,
         jumlahHari,
         judulHari: judulHariJawaKuno(),
-        kolomKiri: htmlKolomWuku,
+        kolomKiri: jd => htmlKolomWuku(jd, utama),
         htmlSel: jd => htmlSelHari(jd, utama),
         blokInfo: blokKeterangan(ctx),
     });

@@ -271,7 +271,7 @@ function htmlLegenda(utama = "saka") {
 // Kolom wuku di kiri tiap baris: nama wuku + iṅkĕl, di bawahnya lintang wuku,
 // ditulis vertikal; pada minggu
 // yang memuat ṅunaratri, saṅkĕr dan bagian pengalihannya ditulis di depan: "¹éka₃ ¹⁰suṅsaṅ₁"
-function htmlKolomWuku(jd) {
+function htmlKolomWuku(jd, utama) {
     const wuku = jd2wuku(jd);
     let sangker = "";
     for (let i = 0; i < 7; i++) {
@@ -280,6 +280,7 @@ function htmlKolomWuku(jd) {
     }
     return `
             <div class="vertikal">
+                ${htmlPekanUtama(jd, utama)}
                 <span class="fw-bold text-dark">${sangker}${superscript(wuku)}${daftar_wukuBali[wuku]}${subscript(urip_wukuBali[wuku])}</span>
                 <span class="text-muted fst-italic ms-1">${daftar_ingkel[jd2ingkel(jd)]}</span>
                 <span class="d-block text-muted small">lintaṅ ${daftar_lintangWukuBali[wuku]}</span>
@@ -418,10 +419,18 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     const ctx = { utama, tahunSaka, jdAwal, jdAkhir, jumlahHari };
 
     // 1. Tabel periode
-    isiElemen("greg-range", `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`);
-    isiElemen("saka-range", htmlKolomSaka(jdAwal, jdAkhir));
-    isiElemen("wuku-range", `${htmlTahunWuku(jdAwal, jdAkhir)}<br>${htmlTenganan(jdAwal, jdAkhir)}<br>${htmlPranataMasa(jdAwal, jdAkhir)}`);
-    isiElemen("pawukon-range", htmlKolomPawukon(jdAwal, jdAkhir));
+    // tabel periode menurut kalender utama (ui/halaman.js)
+    isiTabelPeriodeUtama({
+        utama, rumah: "saka",
+        keping: {
+            gregorian: { judul: "Kalender Gregorian", isi: `${ujungGreg(jdAwal)} &ndash; ${ujungGreg(jdAkhir)}`,
+                          ringkas: ringkasGregorian(jdAwal, jdAkhir, daftar_bulanGreg) },
+            saka: kepingDariJudul("Kalender Saka Bali", htmlKolomSaka(jdAwal, jdAkhir)),
+            wuku: { html: `${htmlTahunWuku(jdAwal, jdAkhir)}<br>${htmlTenganan(jdAwal, jdAkhir)}<br>${htmlPranataMasa(jdAwal, jdAkhir)}` },
+            pawukon: { html: htmlKolomPawukon(jdAwal, jdAkhir) },
+        },
+        sel: { "periode-kiri": ["gregorian"], "periode-utama": ["saka"], "wuku-range": ["wuku"], "pawukon-range": ["pawukon"] },
+    });
 
     // 2. Grid
     renderGridBulan({
@@ -430,7 +439,7 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
         jdAwal,
         jumlahHari,
         judulHari: judulHariBali(),
-        kolomKiri: htmlKolomWuku,
+        kolomKiri: jd => htmlKolomWuku(jd, utama),
         htmlSel: jd => htmlSelHari(jd, utama),
         blokInfo: blokKeterangan(ctx),
     });

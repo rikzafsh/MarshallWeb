@@ -136,5 +136,20 @@ for (const [html, namaAdaptor, kasus] of DAFTAR) {
     }
 }
 
+// Pekan ke-n menurut tahun kalender utama (ui/halaman.js pekanTahunKalender):
+// baris yang memuat hari pertama tahun = pekan 1, nomor naik satu tiap baris
+console.log("\npekan menurut tahun kalender utama");
+for (const [html, utama] of [["jawa.html", "jawa"], ["bali.html", "saka"], ["bali.html", "gregorian"], ["sunda.html", "caka"],
+                             ["batak.html", "batak"], ["masehi.html", "romawi"], ["hijriah.html", "syamsiah"]]) {
+    const m = muatPenuh(html);
+    const kal = m.ambil("KALENDER_UTAMA")[utama], pekan = m.ambil("pekanTahunKalender"), awalTahun = m.ambil("awalTahunKalender");
+    const tahun = kal.jd2bulan(m.ctx.greg2JD(2026, 7, 1)).tahun;
+    const awal = awalTahun(kal, tahun), akhir = awalTahun(kal, tahun + 1) - 1;
+    const ahad = jd => jd - m.ctx.jd2hariPekan(jd);
+    let benar = kal.jd2bulan(awal).tahun === tahun && kal.jd2bulan(awal - 1).tahun === tahun - 1;
+    for (let r = ahad(awal), n = 1; r + 6 <= akhir; r += 7, n++) benar &&= pekan(r, kal) === n;
+    cek(`${html} ${utama} ${tahun}: awal tahun tepat, pekan 1 sampai ${Math.floor((ahad(akhir) - ahad(awal)) / 7)} berurutan`, benar);
+}
+
 console.log(gagal ? `\n${gagal} uji gagal.` : "\nSemua uji lulus.");
 process.exit(gagal ? 1 : 0);

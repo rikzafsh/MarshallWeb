@@ -1,13 +1,112 @@
 // =============================================================================
 // ui/halaman.js - pembantu DOM umum untuk halaman kalender
 //
-// Butuh: inti/tanggal.js (jdHariIni)
+// Butuh: inti/tanggal.js (jdHariIni, jd2greg, jd2hariPekan), inti/format.js (superscript)
 // =============================================================================
 
 // Isi innerHTML elemen ber-id tertentu; diam saja bila elemen tidak ada
 function isiElemen(id, html) {
     const el = document.getElementById(id);
     if (el) el.innerHTML = html;
+}
+
+// ---------------------------------------------------------------------------
+// Tabel periode menurut kalender utama
+//
+// Keterangan rentang tiap kalender ditulis sebagai keping:
+//   keping = { kode: { judul, isi, ringkas?, catatan? } | { html } }
+//     judul    nama kalender (huruf kapital di tampilan); boleh kosong
+//     isi      rentang tanggal/bulan/tahun
+//     ringkas  (opsional) isi singkat untuk sel utama, mis. bulan dan tahun saja
+//     catatan  (opsional) teks kecil di bawahnya, hanya di sel utama
+//     html     keping tetap (tidak ikut ditukar), ditulis apa adanya
+//   sel = { idElemen: [kode, ...] }; sel "periode-utama" berisi kalender rumah
+//   halaman (mis. jawa). Bila kalender utama yang dipilih lain, kepingnya
+//   bertukar tempat dengan keping rumah. Kode utama yang tidak punya keping
+//   diabaikan (sel utama tetap berisi rumah).
+// ---------------------------------------------------------------------------
+function isiTabelPeriodeUtama({ utama, rumah, keping, sel }) {
+    const pakai = keping[utama] && !keping[utama].html ? utama : rumah;
+    const tukar = k => k === pakai ? rumah : k === rumah ? pakai : k;
+    const kecil = k => {
+        const x = keping[k];
+        if (!x) return "";
+        if (x.html !== undefined) return x.html;
+        return `${x.judul ? `<span class="fw-bold text-uppercase d-block">${x.judul}</span>` : ""}
+            <span class="d-block mb-1">${x.isi}</span>`;
+    };
+    const besar = k => {
+        const x = keping[k];
+        return `${x.judul ? `<span class="fw-bold text-uppercase d-block mb-1">${x.judul}</span>` : ""}
+            <span class="judul-utama">${x.ringkas || x.isi}</span>
+            ${x.catatan ? `<span class="d-block catatan-utama">${x.catatan}</span>` : ""}`;
+    };
+    for (const [id, kode] of Object.entries(sel)) {
+        isiElemen(id, id === "periode-utama" ? besar(pakai) : kode.map(tukar).map(kecil).join(""));
+    }
+}
+
+// Keping dari keluaran htmlKolom* halaman yang berbentuk
+// `<span class="judul-…">judul</span><br>rincian`: judul menjadi isi ringkas sel
+// utama, rincian menjadi catatannya
+function kepingDariJudul(judul, html) {
+    const m = html.match(/<span class="judul-[^"]*">([\s\S]*?)<\/span>\s*<br>([\s\S]*)/);
+    if (!m) return { judul, isi: html };
+    const rincian = m[2].trim();
+    return { judul, isi: rincian ? `${m[1]}<br>${rincian}` : m[1], ringkas: m[1], catatan: rincian || undefined };
+}
+
+// Bulan dan tahun Gregorian saja bila awal dan akhir tampilan di bulan yang sama
+// (untuk keping.ringkas); namaBulan[1..12]
+function ringkasGregorian(jdAwal, jdAkhir, namaBulan, keGreg = jd2greg) {
+    const a = keGreg(jdAwal), b = keGreg(jdAkhir);
+    if (a.month !== b.month || a.year !== b.year) return null;
+    let dom = "";                        // huruf dominikal bila halaman memuat fungsinya
+    try { dom = superscript(jd2dominicalLetter(jdAwal).hurufTahun); } catch { /* tanpa huruf dominikal */ }
+    return `${superscript(a.month)}${namaBulan[a.month]}<br>${a.year}${dom}`;
+}
+
+// ---------------------------------------------------------------------------
+// Nomor pekan menurut tahun kalender utama
+//
+// Pekan 1 = pekan (Ahad-Sabtu) yang memuat hari pertama tahun. jd = Ahad awal
+// baris grid; tahunnya diambil dari Sabtu akhir baris. Hari pertama tahun dicari
+// dari awal tiap bulan tahun itu, jadi berlaku juga bila tahun tidak mulai di
+// bulan ke-1 (mis. Saka Bali mulai sasih kadasa). kal = KALENDER_UTAMA[kode].
+// ---------------------------------------------------------------------------
+const _awalTahunKalender = new Map();
+function awalTahunKalender(kal, tahun) {
+    if (!_awalTahunKalender.has(kal)) _awalTahunKalender.set(kal, new Map());
+    const simpan = _awalTahunKalender.get(kal);
+    if (simpan.has(tahun)) return simpan.get(tahun);
+    const banyak = (typeof kal.namaBulan === "function" ? kal.namaBulan(tahun) : kal.namaBulan).length;
+    let awal = Infinity;
+    for (let b = 1; b <= banyak; b++) {
+        try {
+            const jd = kal.awalBulan(b, tahun);
+            if (Number.isFinite(jd) && kal.jd2bulan(jd).tahun === tahun) awal = Math.min(awal, jd);
+        } catch { /* bulan tidak ada pada tahun itu */ }
+    }
+    simpan.set(tahun, awal);
+    return awal;
+}
+
+function pekanTahunKalender(jd, kal) {
+    try {
+        const awal = awalTahunKalender(kal, kal.jd2bulan(jd + 6).tahun);
+        if (!Number.isFinite(awal)) return null;
+        return Math.round((jd2midnight(jd) - (awal - jd2hariPekan(awal))) / 7) + 1;
+    } catch {
+        return null;
+    }
+}
+
+// Baris "pekan n" untuk kolom kiri grid (di dalam .vertikal), menurut kalender
+// utama halaman (KALENDER_UTAMA[utama])
+function htmlPekanUtama(jd, utama) {
+    const kal = typeof KALENDER_UTAMA !== "undefined" ? KALENDER_UTAMA[utama] : null;
+    const n = kal ? pekanTahunKalender(jd, kal) : null;
+    return n ? `<span class="d-block text-muted pekan-utama">pekan ${n}</span>` : "";
 }
 
 // Pasang form pilihan kalender utama + bulan + tahun.

@@ -257,6 +257,22 @@ function htmlKolomPekan(jd, utama) {
     return `<div class="vertikal"><span class="fw-bold text-dark">${isi}</span></div>`;
 }
 
+// Sel tabel periode yang memuat kalender utama dibesarkan (gaya .sel-periode-utama):
+// nama kalender utama, bulan dan tahunnya dengan huruf besar, lalu isi kelompoknya
+function tandaiSelUtama(utama, jdAwal) {
+    const id = KODE_ARITMETIS.includes(utama) ? "aritmetis-range"
+        : KODE_ASTRONOMIS.includes(utama) ? "astronomis-range"
+        : utama === "bugis" ? "bugis-range" : "syamsiah-range";
+    document.querySelectorAll("#tabel-periode .sel-periode-utama").forEach(td => td.classList.remove("sel-periode-utama"));
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.closest("td").classList.add("sel-periode-utama");
+    const kal = KALENDER_UTAMA[utama], b = kal.jd2bulan(jdAwal);
+    el.innerHTML = `<span class="fw-bold d-block">${kal.nama}</span>
+        <span class="judul-utama d-block mb-1">${superscript(b.bulan)}${kal.namaBulan[b.bulan - 1]}<br>${b.tahun}</span>
+        ${el.innerHTML}`;
+}
+
 function judulHari(utama) {
     const lain = utama === "syamsiah" ? daftar_hariPersia : daftar_hariArab;
     return Array.from({ length: 7 }, (_, i) =>
@@ -439,6 +455,7 @@ function renderKalender({ utama, tahun, jdAwal, jdAkhir }) {
     isiElemen("astronomis-range", htmlKolomKelompok(KODE_ASTRONOMIS, jdAwal, jdAkhir));
     isiElemen("syamsiah-range", htmlKolomSyamsiah(jdAwal, jdAkhir));
     isiElemen("ijtimak-range", htmlKolomIjtimak(jdAwal, jdAkhir));
+    tandaiSelUtama(utama, jdAwal);
 
     renderGridBulan({
         thead: document.querySelector("#header-kalender"),

@@ -122,12 +122,24 @@ function htmlKolomRomawi(jdAwal, jdAkhir) {
         ${rentangNilai(teksAUC(t(jdAwal)), teksAUC(t(jdAkhir)))}`;
 }
 
-// Kolom pekan ISO dan Symmetry454
+// Rentang pekan ISO 8601
 function htmlKolomISO(jdAwal, jdAkhir) {
     const a = pekanISO(jdAwal), z = pekanISO(jdAkhir);
-    const iso = a.tahun === z.tahun ? `${a.tahun}-W${a.pekan}&ndash;W${z.pekan}` : `${a.tahun}-W${a.pekan} &ndash; ${z.tahun}-W${z.pekan}`;
+    return a.tahun === z.tahun ? `${a.tahun}-W${a.pekan}&ndash;W${z.pekan}` : `${a.tahun}-W${a.pekan} &ndash; ${z.tahun}-W${z.pekan}`;
+}
+
+// Rentang Symmetry454 (dengan tanda kabisat)
+function htmlKolomS454(jdAwal, jdAkhir) {
     const t = jd2masehi("symmetry454", jdAwal).tahun;
-    return `<b>ISO</b> ${iso}<br><b>S454</b> ${rentangKal("symmetry454", jdAwal, jdAkhir)}${kabisatMasehi("symmetry454", t) ? " (kabisat)" : ""}`;
+    return `${rentangKal("symmetry454", jdAwal, jdAkhir)}${kabisatMasehi("symmetry454", t) ? " (kabisat)" : ""}`;
+}
+
+// Bulan dan tahun saja (sel kalender utama) bila awal dan akhir tampilan di bulan yang sama
+function ringkasMasehi(kal, jdAwal, jdAkhir) {
+    const a = jd2masehi(kal === "romawi" ? "julian" : kal, jdAwal), b = jd2masehi(kal === "romawi" ? "julian" : kal, jdAkhir);
+    if (a.bulan !== b.bulan || a.tahun !== b.tahun) return null;
+    if (kal === "romawi") return `${superscript(a.bulan)}${bulanRomawi(a.bulan, a.tahun)}<br>${teksAUC(a.tahun)}`;
+    return `${superscript(a.bulan)}${daftar_bulanGreg[a.bulan]}<br>${teksTahunMasehi(a.tahun)}`;
 }
 
 // Era berbasis Gregorian pada awal dan akhir bulan
@@ -252,12 +264,14 @@ function htmlLegenda(utama = "gregorian") {
     });
 }
 
-// Kolom kiri tiap baris: pekan ISO 8601 hari pertama baris, vertikal
-function htmlKolomPekan(jd) {
+// Kolom kiri tiap baris: pekan ke-n dalam tahun kalender utama, lalu pekan
+// ISO 8601 Senin baris itu, vertikal
+function htmlKolomPekan(jd, utama) {
     const p = pekanISO(jd + 1);           // Senin baris itu
     return `
             <div class="vertikal">
-                <span class="fw-bold text-dark">pekan ${p.pekan}</span>
+                ${htmlPekanUtama(jd, utama)}
+                <span class="fw-bold text-dark">ISO ${p.pekan}</span>
             </div>
         `;
 }
@@ -442,12 +456,22 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
     const ctx = { utama, tahun, jdAwal, jdAkhir, jumlahHari };
 
     // 1. Tabel periode
-    isiElemen("greg-range", htmlKolomKal("gregorian", jdAwal, jdAkhir));
-    isiElemen("julian-range", htmlKolomKal("julian", jdAwal, jdAkhir));
-    isiElemen("jt-range", htmlKolomKal("julianTerevisi", jdAwal, jdAkhir));
-    isiElemen("romawi-range", htmlKolomRomawi(jdAwal, jdAkhir));
-    isiElemen("iso-range", htmlKolomISO(jdAwal, jdAkhir));
-    isiElemen("era-range", htmlKolomEra(jdAwal, jdAkhir));
+    // tabel periode menurut kalender utama (ui/halaman.js); rumah: Gregorian
+    const kepingKal = (kal, judul, isi) => ({ judul, isi, ringkas: ringkasMasehi(kal, jdAwal, jdAkhir) });
+    isiTabelPeriodeUtama({
+        utama, rumah: "gregorian",
+        keping: {
+            gregorian: kepingKal("gregorian", "Kalender Gregorian", htmlKolomKal("gregorian", jdAwal, jdAkhir)),
+            julian: kepingKal("julian", "Kalender Julian", htmlKolomKal("julian", jdAwal, jdAkhir)),
+            julianTerevisi: kepingKal("julianTerevisi", "Julian Terevisi", htmlKolomKal("julianTerevisi", jdAwal, jdAkhir)),
+            romawi: kepingKal("romawi", "Kalender Romawi", htmlKolomRomawi(jdAwal, jdAkhir)),
+            iso: { judul: "ISO 8601", isi: htmlKolomISO(jdAwal, jdAkhir) },
+            symmetry454: kepingKal("symmetry454", "Symmetry454", htmlKolomS454(jdAwal, jdAkhir)),
+            era: { judul: "Era", isi: htmlKolomEra(jdAwal, jdAkhir) },
+        },
+        sel: { "periode-utama": ["gregorian"], "periode-julian": ["julian"], "periode-jt": ["julianTerevisi"],
+               "periode-romawi": ["romawi"], "periode-iso": ["iso", "symmetry454"], "era-range": ["era"] },
+    });
 
     // 2. Grid
     renderGridBulan({
@@ -456,7 +480,7 @@ function renderKalender({ utama, jdAwal, jdAkhir }) {
         jdAwal,
         jumlahHari,
         judulHari: judulHariMasehi(),
-        kolomKiri: htmlKolomPekan,
+        kolomKiri: jd => htmlKolomPekan(jd, utama),
         htmlSel: jd => htmlSelHari(jd, utama),
         blokInfo: blokKeterangan(ctx),
     });
