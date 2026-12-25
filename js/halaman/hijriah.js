@@ -166,10 +166,16 @@ function hukumPuasa(kode, jd) {
     return null;
 }
 
-// [latar, warna teks] untuk hukum puasa, atau null
+// Warna angka tanggal untuk hukum puasa (warna persis-times-js), atau null
 function warnaPuasa(h) {
     if (!h) return null;
-    return h.k === "sunah" ? WARNA_PUASA_SUNAH[Math.min(h.n, 3) - 1] : WARNA_PUASA[h.k];
+    return (h.k === "sunah" ? WARNA_PUASA_SUNAH[Math.min(h.n, 3) - 1] : WARNA_PUASA[h.k])[0];
+}
+
+// Teks dengan warna dan tooltip hukum puasa (tanpa perubahan bila tidak ada hukumnya)
+function warnaiPuasa(teks, h) {
+    const w = warnaPuasa(h);
+    return w ? `<span class="angka-puasa" style="--warna-puasa:${w}" title="${h.t}">${teks}</span>` : teks;
 }
 
 // Angka merah: Ahad, libur nasional pasti, atau hari besar libur kalender utama
@@ -239,8 +245,11 @@ function kalenderSel(utama) {
     return urut.filter(k => k !== utama).slice(0, 8);
 }
 
+// Tanggal pendek kalender pendamping; tanggal Hijriah kamariah diwarnai menurut
+// hukum puasa pada kalender itu sendiri
 function tanggalPendekKode(kode, jd) {
-    return kode === "gregorian" ? teksTanggalGreg(jd, true) : teksTanggalHijriah(kode, jd, true);
+    if (kode === "gregorian") return teksTanggalGreg(jd, true);
+    return warnaiPuasa(teksTanggalHijriah(kode, jd, true), hukumPuasa(kode, jd));
 }
 
 function dataHari(jd, utama) {
@@ -263,17 +272,15 @@ function dataHari(jd, utama) {
 function htmlTabelHari(f) {
     const p = isi => `<span class="pas">${isi ?? ""}</span>`;
     const kelas = ["angka-besar", f.merah === true ? "angka-merah" : f.jumat === true ? "angka-jumat" : ""].join(" ").trim();
-    // hukum puasa: latar kotak angka (warna persis-times-js), keterangan di tooltip
-    const wp = warnaPuasa(f.puasa);
-    const gayaAngka = wp ? ` style="--latar-puasa:${wp[0]};--teks-puasa:${wp[1]}" title="${f.puasa.t}"` : "";
-    const kelasAngka = wp ? `${kelas} angka-puasa` : kelas;
+    // hukum puasa: warna angka (warna persis-times-js), keterangan di tooltip
+    const num = f.puasa ? warnaiPuasa(f.num, f.puasa) : f.num;
     const kiri = f.lain.slice(0, 4), kanan = f.lain.slice(4, 8);
     return `
     <table class="inner-table text-center align-middle table-borderless m-0 w-100 h-100">
         <colgroup><col class="kol-kiri"><col class="kol-tengah"><col class="kol-kanan"></colgroup>
         <tr>
             <td class="kolom-kiri">${p(kiri[0])}</td>
-            <td rowspan="4" class="${kelasAngka}"${gayaAngka}>${p(f.num)}</td>
+            <td rowspan="4" class="${kelas}">${p(num)}</td>
             <td class="kolom-kanan">${p(kanan[0])}</td>
         </tr>
         <tr><td class="kolom-kiri">${p(kiri[1])}</td><td class="kolom-kanan">${p(kanan[1])}</td></tr>
@@ -361,7 +368,7 @@ function htmlLegendaPuasa() {
     const kotak = ([latar], teks) =>
         `<span class="d-inline-block align-middle me-1 kotak-puasa" style="background:${latar}"></span>${teks}`;
     return `<div class="blok-info blok-info-tengah"><div>
-        <b>HUKUM PUASA</b> (kalender utama)<br>
+        <b>HUKUM PUASA</b> (warna angka)<br>
         ${kotak(WARNA_PUASA.wajib, "wajib (Ramadan)")}<br>
         ${kotak(WARNA_PUASA_SUNAH[0], "sunah")}, ${kotak(WARNA_PUASA_SUNAH[1], "2 sebab")}, ${kotak(WARNA_PUASA_SUNAH[2], "≥ 3 sebab")}<br>
         ${kotak(WARNA_PUASA.makruh, "makruh")}, ${kotak(WARNA_PUASA.haram, "haram")}
@@ -482,7 +489,8 @@ function blokAturan() {
             Nama bulan Afganistan: ${daftar_bulanSyamsiahAfganistan.slice(1).join(", ")}.`,
     }, {
         kelas: "lh-sm small",
-        html: `<b>hukum puasa</b><br>Warna kotak tanggal menurut tanggal kalender utama (seperti persis-times-js).
+        html: `<b>hukum puasa</b><br>Warna angka tanggal (seperti persis-times-js): angka besar menurut kalender
+            utama, tanggal kecil menurut kalender Hijriah kamariah masing-masing.
             Prioritas: haram &gt; wajib &gt; makruh Syaban (16 s.d. akhir, termasuk hari syak) &gt; sunah (Senin,
             Kamis, Ayyamulbid 13&ndash;15, Tasua, Asyura, Syawal 2&ndash;7, Zulhijah 1&ndash;9) &gt; Jumat (makruh bila
             tidak bertepatan puasa sunah). Haram: 1 Syawal, 10&ndash;13 Zulhijah. Sunah yang bertemu lebih dari satu

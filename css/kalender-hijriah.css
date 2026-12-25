@@ -25,12 +25,10 @@
     color: #e73057;
 }
 
-/* Hukum puasa (warna persis-times-js): latar kotak angka tanggal, warna angka
-   mengikuti latar; Ahad/libur tetap ditandai di baris hari raya */
-#outer-calendar td.angka-puasa {
-    background: var(--latar-puasa);
-    color: var(--teks-puasa);
-    border-radius: 6px;
+/* Hukum puasa (warna persis-times-js): warna angka tanggal, mengalahkan merah
+   Ahad/libur (hari besar tetap tertulis di baris hari raya) */
+#outer-calendar .angka-puasa {
+    color: var(--warna-puasa);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
 }
